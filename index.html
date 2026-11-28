@@ -3245,9 +3245,6 @@ html.hb35 .f34-num{font-size:.95rem; padding:calc(var(--k)*4px) calc(var(--k)*10
 .f35-vs i.me{background:linear-gradient(90deg,var(--brand),var(--m-leaf,var(--brand)));}
 .f35-vs.in i{width:var(--w);}
 /* окупаемость идеи */
-.f35-pay{margin:calc(var(--k)*9px) 0 2px;} .f35-pay span{display:block; height:calc(var(--k)*8px); border-radius:calc(var(--k)*6px); background:color-mix(in srgb,var(--ink) 8%,transparent); overflow:hidden;}
-.f35-pay i{display:block; height:100%; width:0; border-radius:calc(var(--k)*6px); background:linear-gradient(90deg,var(--m-leaf,var(--brand)),var(--gold,#C8921E)); transition:width .8s cubic-bezier(.2,.75,.2,1);}
-.f35-pay.in i{width:calc(var(--p) * 100%);} .f35-pay small{display:flex; justify-content:space-between; margin-top:calc(var(--k)*3px); color:var(--muted); font-size:max(.72rem,8.25pt); font-weight:700;} .f35-pay small em{font-style:normal;}
 /* неделя дела дня */
 .f35-week{margin:calc(var(--k)*10px) 0 0;} .f35-week>div{display:flex; gap:calc(var(--k)*6px);}
 .f35-week span{flex:1; display:grid; justify-items:center; gap:calc(var(--k)*3px);} .f35-week span small{font-size:max(.68rem,8.25pt); font-weight:700; color:var(--muted);}
@@ -5541,7 +5538,7 @@ html.m48-live .m54w #m52-pop.m54-menu{animation:m54fade .18s both;} html.m48-liv
 .sheet.m52.m54w .sf-hello.m52-hi{padding:calc(var(--k)*8px) 2px 0;}
 .m54-hi-t{margin:0 !important; font:800 1.75rem/1.15 var(--font-num); letter-spacing:-.02em;}
 .m54-hi-s{margin:calc(var(--k)*6px) 0 calc(var(--k)*16px) !important; color:var(--muted); font-size:.98rem; line-height:1.4;}
-.m54-ins{display:flex; gap:calc(var(--k)*10px); overflow-x:auto; margin:0 calc(var(--k)*-14px) calc(var(--k)*16px); padding:2px calc(var(--k)*14px) calc(var(--k)*8px); scroll-snap-type:x proximity; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+.m54-ins{display:flex; gap:calc(var(--k)*10px); overflow-x:auto; margin:0 calc(var(--k)*-14px) calc(var(--k)*16px); padding:2px calc(var(--k)*14px) calc(var(--k)*8px); scroll-snap-type:x proximity; scrollbar-width:none; -webkit-overflow-scrolling:touch; scroll-padding-inline:calc(var(--k)*14px);}
 .m54-ins::-webkit-scrollbar{display:none;}
 .m54-ic{flex:none; width:calc(var(--k)*200px); min-height:calc(var(--k)*122px); scroll-snap-align:start; display:flex; flex-direction:column; align-items:flex-start; gap:calc(var(--k)*3px); text-align:left; padding:calc(var(--k)*13px) calc(var(--k)*14px) calc(var(--k)*12px); border-radius:calc(var(--k)*22px); border:0; background:var(--surface); box-shadow:var(--shadow); color:var(--ink); font:inherit; position:relative; overflow:hidden; cursor:pointer;}
 .m54-ic small{font-size:max(.74rem,8.25pt); font-weight:800; color:var(--muted);}
@@ -7333,7 +7330,7 @@ html.m72[data-lk] .m72-hh .m71-pill::before{content:""; width:calc(var(--k)*8px)
 html.m72[data-lk] .m72-hh .m71-pill.old::before{background:var(--m-sun); box-shadow:none;} html.m72[data-lk] .m72-hh .m71-pill.busy::before{background:var(--acc); box-shadow:none;}
 .m72-hh .m72-hh-st > small{display:inline-flex; align-items:center; gap:calc(var(--k)*5px); font-size:.84rem; color:var(--m40-hero-mut); font-weight:500;}
 html.m72[data-lk] .m72-hh .m71-bl{margin-left:auto; min-height:calc(var(--k)*44px); padding:0 calc(var(--k)*14px); display:inline-flex; align-items:center; gap:calc(var(--k)*7px); border-radius:calc(var(--k)*999px); border:1px solid color-mix(in srgb,var(--m40-hero-ink) 28%,transparent)!important; background:transparent!important; color:var(--m40-hero-ink)!important; font-family:var(--font-body); font-size:.9rem; font-weight:700;}
-html.m72[data-lk] .m72-hh .m71-bl.on{background:var(--m40-hero-ink)!important; color:var(--m40-hero)!important; border-color:transparent!important;}
+html.m72[data-lk] .m72-hh .m71-bl.on{background:var(--m40-hero-ink)!important; color:var(--m72-hero-inv)!important; border-color:transparent!important;}
 html.m72[data-lk] .m72-hh .m72-hh-sum{margin:0; font-size:1.06rem; line-height:1.5; font-weight:500; color:var(--m40-hero-ink); display:block!important; -webkit-line-clamp:unset!important; overflow:visible!important; max-height:none!important;}
 .m72-key{display:flex; flex-direction:column; gap:calc(var(--k)*6px);}
 .m72-k1{display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:calc(var(--k)*12px); min-height:calc(var(--k)*56px); padding:calc(var(--k)*8px) calc(var(--k)*12px) calc(var(--k)*8px) calc(var(--k)*8px); border:0; border-radius:var(--m72-r2); background:var(--m40-hero-b2); color:var(--m40-hero-ink); text-align:left; font-family:var(--font-body); cursor:pointer;}
@@ -7346,7 +7343,7 @@ html.m72[data-lk="paper"] .m72-k1.good b{background:#DDF3E9; color:#07573F;} htm
 .m72-k1 span{font-size:.92rem; line-height:1.3; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
 html.m72[data-lk] .m72-hh .m72-act{display:flex!important; flex-direction:column; gap:calc(var(--k)*8px); margin:2px 0 0!important; padding:0!important;}
 .m72-listen{display:flex; align-items:center; justify-content:center; gap:calc(var(--k)*10px); width:100%; min-height:calc(var(--k)*58px); border:0; border-radius:var(--m72-rb); background:var(--m40-hero-b1); color:var(--m40-hero-b1-ink); font-family:var(--font-body); font-size:1.06rem; font-weight:700; cursor:pointer; transition:transform .1s;}
-.m72-listen:active{transform:scale(.98);} .m72-listen.on{background:var(--m40-hero-ink); color:var(--m40-hero);}
+.m72-listen:active{transform:scale(.98);} .m72-listen.on{background:var(--m40-hero-ink); color:var(--m72-hero-inv);}
 .m72-act2{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:calc(var(--k)*8px);}
 .m72-ab{position:relative; display:flex; flex-wrap:wrap; align-items:center; align-content:center; justify-content:center; gap:2px calc(var(--k)*7px); min-height:calc(var(--k)*48px); padding:calc(var(--k)*6px); border:0; border-radius:var(--m72-rb); background:var(--m40-hero-b2); color:var(--m40-hero-b2-ink); font-family:var(--font-body); font-size:.9rem; font-weight:700; cursor:pointer; min-width:0;}
 .m72-ab span{flex:0 0 auto; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center;} /* не помещается рядом со значком — подпись встаёт под него целиком, без «Спрос…» */
@@ -7356,7 +7353,7 @@ html.m72[data-lk] .m72-hh .m72-act{display:flex!important; flex-direction:column
 .m72-fxc{display:flex; flex-direction:column; gap:calc(var(--k)*12px); padding:calc(var(--k)*16px); border-radius:var(--m72-r); background:var(--m40-card); border:var(--m72-bd) solid var(--m72-bdc); box-shadow:var(--shadow); color:var(--ink);}
 .m72-fxh h4{margin:0; display:flex; align-items:center; gap:calc(var(--k)*8px); font-family:var(--m66-head); font-size:1.06rem; font-weight:700; letter-spacing:-.01em; color:var(--ink);}
 html.m72[data-lk] .m72-fxc .m71-fxw{margin:0 calc(var(--k)*-16px)!important; padding:0!important; background:none!important; border:0!important;}
-html.m72[data-lk] .m72-fxc .m71-tk{display:flex; gap:calc(var(--k)*8px); overflow-x:auto; scrollbar-width:none; padding:2px calc(var(--k)*16px); scroll-snap-type:x proximity;}
+html.m72[data-lk] .m72-fxc .m71-tk{display:flex; gap:calc(var(--k)*8px); overflow-x:auto; scrollbar-width:none; padding:2px calc(var(--k)*16px); scroll-snap-type:x proximity; scroll-padding-inline:calc(var(--k)*16px);} /* v72.4: без scroll-padding плитка доллара прилипала к краю карточки (привязка прокрутки к самому краю) */
 html.m72[data-lk] .m72-fxc .m71-tk1{flex:none; scroll-snap-align:start; min-width:calc(var(--k)*104px); min-height:calc(var(--k)*72px); padding:calc(var(--k)*10px) calc(var(--k)*12px); display:flex; flex-direction:column; align-items:flex-start; gap:2px; border-radius:var(--m72-r2)!important; border:var(--m72-bd) solid var(--m72-bdc)!important; background:var(--surface-2)!important; color:var(--ink)!important; font-family:var(--font-body); text-align:left; box-shadow:none!important;}
 html.m72[data-lk] .m72-fxc .m71-tk1 .c{font-size:.84rem; color:var(--muted); font-weight:600;}
 html.m72[data-lk] .m72-fxc .m71-tk1 b{font-family:var(--font-num); font-size:1.12rem; font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums; color:inherit;}
@@ -7667,6 +7664,9 @@ svg[data-m69pts],svg.m72-fmb,.m72b{-webkit-tap-highlight-color:transparent;}
 svg[data-m69pts]:focus:not(:focus-visible),svg.m72-fmb:focus:not(:focus-visible){outline:none;}
 .m72-fmb tspan.up{fill:var(--m72-up);} .m72-fmb tspan.dn{fill:var(--m72-dn);}
 .m72-ch .m72-mk.mut{fill:var(--m40-card); stroke:var(--muted); stroke-width:2.5;} .m72-ch .m72-ax.mut{fill:var(--muted);}
+/* v72.4: «включено» у «Слушать» и «Сообщать» — текст сплошным цветом. В «Стекле» и «Золоте» фон шапки — градиент, а градиент не может быть цветом текста:
+   текст становился тёмным на тёмном, кнопка выглядела пустым пятном */
+html.m72{--m72-hero-inv:var(--m40-hero);} html.m72[data-lk="glass"]{--m72-hero-inv:#FFFFFF;} html.m72[data-lk="gold"]{--m72-hero-inv:#F6D27A;}
 /* v72b: ползунок спрятан (остаётся для чтения с экрана через полосу-график и для старой логики) */
 input[type="range"].m72b-r{position:absolute!important; width:1px!important; height:1px!important; margin:-1px!important; padding:0!important; overflow:hidden!important; clip:rect(0 0 0 0)!important; clip-path:inset(50%)!important; border:0!important; opacity:0!important; pointer-events:none!important;}
 .m72b{position:relative; grid-column:1 / -1; display:block; margin:calc(var(--k)*6px) 0 2px; padding:calc(var(--k)*6px) 0 0; touch-action:pan-y; cursor:ew-resize; border-radius:var(--m72-r3,calc(var(--k)*14px)); outline:0; -webkit-user-select:none; user-select:none;}
@@ -7752,6 +7752,61 @@ html.m72[data-lk="gold"] .hb-hero.wait .gp-mini{background:#1A1200!important; co
 .m72c-bar .tr .p{background:var(--muted); opacity:.55;} .m72c-bar .tr .o{background:var(--m72-dn);} .m72c-bar .tr .f{background:var(--warn);}
 .m72c-bar em{font-style:normal; font-size:.86rem; color:var(--muted);}
 .m72c-bar.best span{color:var(--m72-up);} .m72c-bar.best em{color:var(--ink); font-weight:600;}
+/* v72.4: «Окупаемость» у идей и новый «Год вперёд» */
+.m72e-pay{margin:calc(var(--k)*12px) 0 calc(var(--k)*4px); padding:calc(var(--k)*14px) calc(var(--k)*14px) calc(var(--k)*10px); border-radius:var(--m72-r2,calc(var(--k)*16px)); background:var(--surface-2); display:flex; flex-direction:column; gap:calc(var(--k)*8px);}
+.m72e-ph{display:flex; flex-direction:column; gap:2px;}
+.m72e-ph small{font-size:.8rem; font-weight:700; color:var(--muted); letter-spacing:.02em;}
+.m72e-big{font-family:var(--font-head,var(--font-body)); font-size:1.32rem; line-height:1.2; font-weight:800; color:var(--m72-up,#07573F);}
+.m72e-pay.slow .m72e-big{color:var(--m72-dn,#8F2A0E);}
+.m72e-sub{font-size:.88rem; line-height:1.35; color:var(--ink); opacity:.86;}
+.m72e-pcw svg,.m72e-ps{display:block; width:100%; height:auto; overflow:visible;}
+.m72e-pc,.m72e-yc{touch-action:pan-y; -webkit-tap-highlight-color:transparent;}
+.m72e-pc .zu,.m72e-yc .zu{fill:var(--m72-up,#1F8A5B); opacity:.07;} .m72e-pc .zd,.m72e-yc .zd{fill:var(--m72-dn,#C0392B); opacity:.07;}
+.m72e-pc .z0,.m72e-yc .z0,.m72e-yc .bz{stroke:var(--muted); stroke-width:1; opacity:.6; vector-effect:non-scaling-stroke;}
+.m72e-pc .band,.m72e-yc .band{fill:var(--m40-line,var(--acc)); opacity:.13;}
+.m72e-pc .lo,.m72e-pc .hi{fill:none; stroke:var(--m40-line,var(--acc)); stroke-width:1.4; stroke-dasharray:4 4; opacity:.55; vector-effect:non-scaling-stroke;}
+.m72e-pc .you,.m72e-yc .you{fill:none; stroke:var(--m40-line,var(--acc)); stroke-width:3; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke;}
+.m72e-pc .corr{stroke:var(--m72-up,#1F8A5B); stroke-width:7; stroke-linecap:round; opacity:.85; vector-effect:non-scaling-stroke;}
+.m72e-pc .pbm{fill:var(--m40-card,#fff); stroke:var(--m72-up,#1F8A5B); stroke-width:3; vector-effect:non-scaling-stroke;}
+.m72e-pc .zl{font-weight:700; font-size:calc(var(--k)*11px);} .m72e-pc .zl.up{fill:var(--m72-up);} .m72e-pc .zl.dn{fill:var(--m72-dn);}
+.m72e-pc .m72-ax,.m72e-yc .m72-ax{font-size:calc(var(--k)*11.5px);} .m72e-pc .yl,.m72e-yc .yl{font-size:calc(var(--k)*11px); fill:var(--muted);} .m72e-yc .bl{font-size:calc(var(--k)*11px); font-weight:700; fill:var(--muted);}
+.m72e-pill rect{fill:var(--m72-tip,#1E1535);} .m72e-pill text{fill:var(--m72-tip-ink,#fff); font-size:calc(var(--k)*11.5px); font-weight:700; font-family:var(--font-body);}
+.m72e-pill.up rect{fill:var(--m72-up,#07573F);} .m72e-pill.dn rect{fill:var(--m72-dn,#8F2A0E);} .m72e-pill.up text,.m72e-pill.dn text{fill:#fff;}
+.m72e-lg{display:flex; flex-wrap:wrap; gap:calc(var(--k)*4px) calc(var(--k)*14px); font-size:.8rem; color:var(--muted); font-weight:600;}
+.m72e-lg span{display:inline-flex; align-items:center; gap:calc(var(--k)*6px);}
+.m72e-lg i{display:inline-block; width:calc(var(--k)*18px); height:calc(var(--k)*4px); border-radius:2px; background:var(--m40-line,var(--acc));}
+.m72e-lg i.band{height:calc(var(--k)*10px); opacity:.25;} .m72e-lg i.corr{height:calc(var(--k)*6px); background:var(--m72-up);} .m72e-lg i.wi{background:none; border-top:calc(var(--k)*3px) dashed var(--acc); height:0;}
+.m72e-lg i.bars{width:calc(var(--k)*10px); height:calc(var(--k)*10px); background:linear-gradient(90deg,var(--m72-up) 0 45%,transparent 45% 55%,var(--m72-dn) 55%);}
+.m72e-pst{display:flex; flex-direction:column; gap:0; margin-top:2px;}
+.m72e-pl{font-size:.84rem; font-weight:700; color:var(--ink);}
+.m72e-ps{touch-action:pan-y; -webkit-tap-highlight-color:transparent; cursor:pointer; -webkit-user-select:none; user-select:none;}
+.m72e-ps .trk{fill:var(--m40-card,#fff); stroke:var(--line,#ddd); stroke-width:1; vector-effect:non-scaling-stroke;}
+.m72e-ps .rng{fill:var(--m40-line,var(--acc)); opacity:.28;}
+.m72e-ps .tk{stroke:var(--muted); stroke-width:1.5; vector-effect:non-scaling-stroke;}
+.m72e-ps .m72-ax{font-size:calc(var(--k)*11.5px); fill:var(--muted);}
+.m72e-ps .m72e-h{cursor:grab; outline:0;} .m72e-ps .hh{fill:var(--acc); opacity:.2;} .m72e-ps .hk{fill:var(--m40-line,var(--acc)); stroke:var(--m40-card,#fff); stroke-width:3; vector-effect:non-scaling-stroke;}
+.m72e-ps .m72e-h:focus-visible .hh{opacity:.5;}
+.m72e-pv{font-size:calc(var(--k)*13px); font-weight:800; fill:var(--ink); font-family:var(--font-num,var(--font-body));}
+.m72e-ramp{display:flex; align-items:center; gap:calc(var(--k)*10px); min-height:calc(var(--k)*44px); padding:calc(var(--k)*6px) 2px; border:0; background:none; color:var(--ink); font:600 .86rem var(--font-body); text-align:left; cursor:pointer;}
+.m72e-ramp .bx{flex:none; width:calc(var(--k)*22px); height:calc(var(--k)*22px); border-radius:calc(var(--k)*7px); border:2px solid var(--muted); display:grid; place-items:center; color:var(--m40-card,#fff);}
+.m72e-ramp.on .bx{background:var(--m40-line,var(--acc)); border-color:var(--m40-line,var(--acc));}
+.m72e-yc .ev{stroke:var(--m72-up); stroke-width:1.2; stroke-dasharray:3 4; vector-effect:non-scaling-stroke;}
+.m72e-yc .evd{fill:var(--m40-card,#fff); stroke:var(--m72-up); stroke-width:3; vector-effect:non-scaling-stroke;}
+.m72e-yc .wi{fill:none; stroke:var(--acc); stroke-width:2.2; stroke-dasharray:6 5; vector-effect:non-scaling-stroke;}
+.m72e-yc .mn{fill:var(--m40-card,#fff); stroke:var(--m72-dn); stroke-width:3; vector-effect:non-scaling-stroke;}
+.m72e-yc .bar.up{fill:var(--m72-up);} .m72e-yc .bar.dn{fill:var(--m72-dn);}
+.m72e-yd{display:flex; flex-direction:column; gap:2px; padding:calc(var(--k)*10px) calc(var(--k)*12px); border-radius:var(--m72-r3,calc(var(--k)*12px)); background:var(--surface-2); font-size:.86rem; line-height:1.35;}
+.m72e-yd b{font-weight:700;} .m72e-yd span{color:var(--muted);} .m72e-yd.live{box-shadow:inset calc(var(--k)*3px) 0 0 var(--acc);}
+.m72e-warn{display:flex; gap:calc(var(--k)*8px); align-items:flex-start; margin:0; padding:calc(var(--k)*10px) calc(var(--k)*12px); border-radius:var(--m72-r3,calc(var(--k)*12px)); background:var(--m72-dn-w,#FBE4DA); color:var(--ink); font-size:.88rem; line-height:1.35;}
+.m72e-warn svg{flex:none; margin-top:2px; color:var(--m72-dn);}
+.m72e-wi{display:flex; flex-wrap:wrap; align-items:center; gap:calc(var(--k)*8px);}
+.m72e-wl{font-size:.84rem; font-weight:700; color:var(--ink); margin-right:2px;}
+.m72e-wc{min-height:calc(var(--k)*40px);} .m72e-wc.on{background:var(--m40-chip)!important; color:var(--m40-chip-ink)!important; border-color:var(--m40-chip)!important;}
+.m72e-wd{margin:0; font-size:.88rem; font-weight:700;} .m72e-wd.up{color:var(--m72-up);} .m72e-wd.dn{color:var(--m72-dn);}
+html.m72[data-lk] .m72-yr .m72-lg{display:none;}
+
+.m72-listen span .m72-vk{display:block; font-size:max(.74rem,8.25pt); font-weight:600; opacity:.85; margin-top:1px;}
+.m72-listen > span{display:flex; flex-direction:column; align-items:flex-start; line-height:1.15;}
 /* <</v44 css>> */
 
 
@@ -11950,7 +12005,7 @@ ru:{
   f35FxSum:(a,b,ch)=>'30 дней: '+a+' → '+b+' ('+ch+')', f35Min:'мин', f35Max:'макс', f35Src:'курс НБТ по дням',
   f35Week:n=>'На этой неделе: '+n+' из 7', f35Days:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
   f35My:'у вас', f35Mkt:'рынок',
-  f35Pay:n=>'окупится за '+n+' мес.', f35PayScale:'окупаемость · 2 года',
+  
   f35Cel:'Сделано! Так держать'
 },
 tg:{
@@ -11958,7 +12013,7 @@ tg:{
   f35FxSum:(a,b,ch)=>'30 рӯз: '+a+' → '+b+' ('+ch+')', f35Min:'камтарин', f35Max:'бештарин', f35Src:'қурби БМТ аз рӯи рӯзҳо',
   f35Week:n=>'Дар ин ҳафта: '+n+' аз 7', f35Days:['Дш','Сш','Чш','Пш','Ҷм','Шб','Яш'],
   f35My:'дар шумо', f35Mkt:'бозор',
-  f35Pay:n=>'дар '+n+' моҳ худро пӯшонад', f35PayScale:'бозгашти пул · 2 сол',
+  
   f35Cel:'Иҷро шуд! Офарин'
 },
 en:{
@@ -11966,7 +12021,7 @@ en:{
   f35FxSum:(a,b,ch)=>'30 days: '+a+' → '+b+' ('+ch+')', f35Min:'min', f35Max:'max', f35Src:'NBT rate by day',
   f35Week:n=>'This week: '+n+' of 7', f35Days:['Mo','Tu','We','Th','Fr','Sa','Su'],
   f35My:'yours', f35Mkt:'market',
-  f35Pay:n=>'pays back in '+n+' mo', f35PayScale:'payback · 2 years',
+  
   f35Cel:'Done! Keep it up'
 }};
 for(const k of ['ru','tg','en']) Object.assign(D[k],M35S[k]);
@@ -23044,9 +23099,7 @@ addEventListener('resize',()=>{ if(!hbOn()) return; clearTimeout(f35Mount._t); f
     let i=0; return h.replace(/<li>([\s\S]*?)<\/li>/g,(m0,inner)=>{ const x=a.find(z=>inner.includes(esc(z.t))); if(!x) return m0; const mx=Math.max(x.bars.my,x.bars.mk,1);
       return `<li class="f35-li">${inner}<div class="f35-vs" data-f35in="1"><div><small>${L.f35My}</small><span><i class="me" style="--w:${Math.round(x.bars.my/mx*100)}%"></i></span><b>${x.bars.my}%</b></div><div><small>${L.f35Mkt}</small><span><i style="--w:${Math.round(x.bars.mk/mx*100)}%"></i></span><b>${x.bars.mk}%</b></div></div></li>`; }); }catch(e){ return h; } }; }
 
-/* ---------- идеи: окупаемость полоской (шкала 2 года) ---------- */
-{ const _hi=hbIdeaHTML; hbIdeaHTML=function(x){ const h=_hi.apply(this,arguments); const m=+x.payback_months; if(!(m>0)) return h; const p=Math.min(1,m/24);
-    return h.replace(/(<p class="m">)/,`<div class="f35-pay" data-f35in="1" style="--p:${p.toFixed(3)}" aria-label="${esc(L.f35Pay(Math.round(m)))}"><span><i></i></span><small><em>0</em><em>${esc(L.f35PayScale)}</em></small></div>$1`); }; }
+/* v72.4: полоска «окупаемость · 2 года» заменена живым графиком «Окупаемость» (m72e) */
 /* кнопки идеи — в один ряд плитками: проверить · план · исследовать */
 { const _hi=hbIdeaHTML; hbIdeaHTML=function(x){ const h=_hi.apply(this,arguments); return h.replace(/(<div class="hb-ibs">[\s\S]*?)(<\/div>)(<button type="button" class="f34-res"[\s\S]*?<\/button>)(<\/div>\s*)$/,'$1$3$2$4'); }; }
 
@@ -32117,7 +32170,7 @@ function m72HeroHTML(t){ const T=m71T(), U=m72T(), fresh=hbFresh(), busy=hbState
     <div class="m71-st m72-hh-st">${st}${nx?`<small>${ico('clock',14)} ${esc(nx)}</small>`:''}${f34BellOk()?`<button type="button" data-m42no class="m71-bl f34-bell${f34BellOn()?' on':''}" data-f34bell="1" aria-pressed="${f34BellOn()}">${ico('bell',18)}<span>${T.bell}</span></button>`:''}</div>${busy?`<i class="m71-bar" aria-hidden="true"><i style="width:${Math.max(4,pct)}%"></i></i>`:''}
     <p class="m71-sum m72-hh-sum">${esc(t.summary)}</p>
     ${keys?`<div class="m72-key" role="group" aria-label="${esc(U.keyA)}">${keys}</div>`:''}
-    <div class="m72-act f34-hact"><button type="button" data-m42no class="m72-listen${f34Saying?' on':''}" data-f34say="1" aria-pressed="${f34Saying}">${ico(f34Saying?'close':'sound',22)}<span>${f34Saying?T.stop:U.listenAll}</span></button>
+    <div class="m72-act f34-hact"><button type="button" data-m42no class="m72-listen${f34Saying?' on':''}" data-f34say="1" aria-pressed="${f34Saying}">${ico(f34Saying?'close':'sound',22)}<span>${f34Saying?T.stop:U.listenAll}${f34Saying&&typeof m72eVk==='function'?`<small class="m72-vk">${esc(m72eVk())}</small>`:''}</span></button>
       <div class="m72-act2"><button type="button" data-m42no class="m72-ab" data-sifra="${esc(L.f34AskQ)}">${ico('chat',20)}<span>${T.ask}<i class="sr">${T.askS}</i></span></button><button type="button" data-m42no class="m72-ab" data-m71find="1">${ico('search',20)}<span>${T.find}</span></button><button type="button" data-m42no class="m72-ab" data-m71sv="1">${ico('star',20)}<span>${T.saved}</span>${nsv?`<em>${nsv}</em>`:''}</button></div></div></div>
     ${fxh||chart?`<div class="m72-fxc"><div class="m72-fxh"><h4>${ico('rate',18)} ${esc(U.fxT)}</h4></div>${fxh}<div id="f35-fxw">${chart}</div></div>`:''}</section>`; }
 try{ const _fh72=f34HeroHTML; f34HeroHTML=function(t){ try{ return m72HeroHTML(t); }catch(e){ console.error('m72 hero',e); return _fh72.apply(this,arguments); } }; }catch(e){}
@@ -32358,18 +32411,8 @@ function m72Ideas(root){ try{ const U=m72T(); (root||document).querySelectorAll(
 
 /* ---------- План: «Год вперёд» — деньги за 12 месяцев в трёх вариантах; кредиты, которые закончатся, перестают забирать платёж ---------- */
 function m72YearSt(){ const h=hbSt(); if(!h.yr72||typeof h.yr72!=='object'){ let rev=0, ex=0; try{ const sh=ensureShop(); for(let k=1;k<=30;k++){ const d=dkey(addDays(new Date(),-k)); rev+=sumOf(sh.sales.filter(e=>e.date===d)); ex+=sumOf(sh.exp.filter(e=>e.date===d)); } }catch(e){} h.yr72={rev:Math.round(rev/10)*10,exp:Math.round(ex/10)*10,auto:1}; } return h.yr72; }
-function m72YearCalc(s){ const ls=state.loans.filter(l=>!l.example).map(l=>{ const a=analyze(l), p=a.done?null:payoffSim(a.remaining,a.monthly,+l.rate||0); return p?{n:l.name,m:a.monthly,end:p.months}:null; }).filter(Boolean);
-  const run=k=>{ const v=[0]; let c=0; for(let m=1;m<=12;m++){ const pay=ls.reduce((t,l)=>t+(m<=l.end?l.m:0),0); c+=s.rev*k-s.exp-pay; v.push(Math.round(c)); } return v; };
-  const free=ls.filter(l=>l.end<12).sort((a,b)=>a.end-b.end)[0]; return {lo:run(.8),mid:run(1),hi:run(1.2),ls,free,pay:ls.reduce((t,l)=>t+l.m,0)}; }
-function m72YearHTML(){ const U=m72T(), s=m72YearSt(), c=m72YearCalc(s), xl=[]; for(let m=0;m<=12;m++) xl.push(m72Mon(m));
-  const ch=m72Chart({w:320,h:170,pb:24,series:[{v:c.mid,cls:'pri',area:true},{v:c.hi,cls:'ok',dash:true},{v:c.lo,cls:'bad',dash:true}],base:0,lines:[{v:0,cls:'zero'}],xl,label:U.yrA,tip:i=>xl[i]+' · '+U.yrTip(money(c.lo[i]),money(c.mid[i]),money(c.hi[i])),marks:c.free?[{i:c.free.end,v:c.mid[c.free.end],cls:'ok',t:U.yrFree(c.free.n)}]:[]});
-  const row=(k,st)=>`<div class="m72-fr"><label for="m72yr-${k}">${esc(U['yr_'+k])}</label><div class="m72-stp"><button type="button" class="m72-sb" data-yrs="${k}:${-st}" aria-label="${esc(U.less(U['yr_'+k]))}">${ico('minus',18)}</button><input id="m72yr-${k}" type="text" inputmode="decimal" autocomplete="off" data-yri="${k}" value="${esc(String(s[k]))}"><button type="button" class="m72-sb" data-yrs="${k}:${st}" aria-label="${esc(U.more(U['yr_'+k]))}">${ico('plus',18)}</button></div></div>`;
-  const end=c.mid[12], big=(end>=0?'+':'−')+money(Math.abs(end));
-  return `<section class="hb-card m72-w m72-yr ${end<0?'bad':''}" id="pl-s-yr"><div class="m72-wh"><h3>${ico('calendar',20)} ${esc(U.yrT)}</h3><p>${esc(s.auto&&(s.rev||s.exp)?U.yrLa:U.yrL)}</p></div>
-    <div class="m72-out" aria-live="polite"><b class="m72-big">${esc(big)}</b><span class="m72-sub">${esc(m72Dot(U.yrS(money(c.lo[12]),money(c.hi[12]),c.pay?money(c.pay):'')+(c.free?' '+U.yrFreeS(c.free.n,m72Mon(c.free.end),money(c.free.m)):'')))}</span></div>
-    <div class="m72-chw">${ch.html}</div><div class="m72-lg"><span><i class="s"></i>${esc(U.yrLg1)}</span><span><i class="ok"></i>${esc(U.yrLg2)}</span><span><i class="bad"></i>${esc(U.yrLg3)}</span></div><p class="m72-hint">${ico('sparkle',14)} ${esc(U.scrubHint)}</p>
-    <div class="m72-fin">${row('rev',s.rev>=20000?1000:500)}${row('exp',s.exp>=20000?1000:500)}</div>
-    <button type="button" class="btn btn-ghost btn-full m72-ask" data-sifra="${esc(U.yrQ(money(s.rev),money(s.exp),c.pay?money(c.pay):'0'))}">${ico('chat',18)} <span>${esc(U.yrAsk)}</span></button></section>`; }
+/* m72YearCalc и m72YearHTML — в m72e.js (v72.4: новый «Год вперёд») */
+let m72YearCalc=null, m72YearHTML=null;
 function m72YearMount(pane){ try{ if(!pane) return; const old=pane.querySelector('#pl-s-yr'); if(old&&!M72.yrDirty) return; M72.yrDirty=0; const at=pane.querySelector('#pl-s-plans')||pane.firstElementChild; if(!at) return; const foc=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.yri;
     if(old) old.outerHTML=m72YearHTML(); else at.insertAdjacentHTML('beforebegin',m72YearHTML()); const box=pane.querySelector('#pl-s-yr');
     box.addEventListener('click',e=>{ const t=e.target.closest('[data-yrs]'); if(!t) return; const s=m72YearSt(), [k,d]=t.dataset.yrs.split(':'); s[k]=Math.max(0,(+s[k]||0)+(+d)); s.auto=0; try{ persist(); }catch(x){} M72.yrDirty=1; m72YearMount(pane); const n=pane.querySelector(`[data-yrs="${t.dataset.yrs}"]`); if(n) n.focus({preventScroll:true}); });
@@ -32745,6 +32788,198 @@ try{ const _mz=renderMz; renderMz=function(){ const r=_mz.apply(this,arguments);
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.m72d-mz'); if(!b) return; M72D.mz=!M72D.mz; m72dMz(); if(M72D.mz){ const n=document.querySelectorAll('#mzBox .mz-it')[1]; if(n) n.querySelector('button')?.focus(); } });
 function m72dLookName(){ try{ const k=m59Pref(); return ({paper:L.m59P,glass:L.m59G,plain:L.m72Pl,night:L.m59N,sand:L.m72Sd,gold:L.m72Gd})[k]||''; }catch(e){ return ''; } }
 try{ const _mi=moreItems; moreItems=function(){ const a=_mi.apply(this,arguments); try{ const t=a.find(x=>x&&x.k==='theme'); const n=m72dLookName(); if(t&&n){ let s=n; try{ if(m59Auto()) s+=' · '+m72dT().auto; }catch(e){} t.s=s; } }catch(e){} return a; }; }catch(e){}
+/* v72.4: строки — «Окупаемость» у идей и новый «Год вперёд» */
+const M72ES={
+ru:{
+  pyT:'Окупаемость', pyCorrL:'срок окупаемости: от хорошего до осторожного', pyA:'Окупаемость идеи: коридор от осторожного до хорошего варианта и ваш вариант',
+  pyBig:m=>`Окупится на ${m}-м месяце`, pyNo:y=>`За ${y} года не окупится`, pyNow:'Окупится сразу',
+  pySub:(p,y,c)=>`при ${p} в месяц · через год ${y}`+(c?` · коридор ${c}`:''), pyCorr:(a,b)=>a===b?`${a} мес.`:`${a}–${b} мес.`, pyCorrInf:a=>`от ${a} мес.`,
+  pyLo:'осторожно', pyHi:'хорошо', pyYou:'ваш вариант', pyBand:'коридор', pyPer:'/мес', pyStrip:'Прибыль в месяц', pyStripA:'Прибыль в месяц — ведите пальцем',
+  pyRamp:'Раскачка: первые 2 месяца прибыль 50% и 75%', pyZero:'0', pyIn:'вложено', pyPlus:'в плюсе', pyMonth:m=>m?`${m}-й мес.`:'старт',
+  pyTip:(m,y,lo,hi)=>`${m}: ваш ${y} · коридор ${lo} … ${hi}`, pyMk:m=>`${m}-й мес.`, pyEnd:'через год', pyHint:'Ведите пальцем по графику и по полосе прибыли — всё пересчитывается сразу',
+  vkSrv:'живой голос', vkDev:'голос телефона', vkWait:'включается…', vkWhy:{limit:'Живой голос на сегодня закончился (дневной лимит сервера) — читает голос телефона', off:'Живой голос не подключён на сервере — читает голос телефона', key:'Сервер голоса не принял ключ — читает голос телефона', busy:'Сервис голоса занят — сейчас читает голос телефона', svc:'Сервис голоса не ответил — читает голос телефона', net:'Нет связи с сервером голоса — читает голос телефона', pref:'В настройках Сифры выбран голос телефона'},
+  yrBig:'через 12 месяцев', yrMin:(m,v)=>`самый трудный месяц — ${m}: ${v}`, yrMinOk:'ни в одном месяце не уходит в минус',
+  yrNet:(m,r,e,p,n)=>`${m}: выручка ${r} − расходы ${e}`+(p?` − кредиты ${p}`:'')+` = ${n}`, yrCum:v=>`накоплено ${v}`, yrRange:(lo,hi)=>`от ${lo} до ${hi}`,
+  yrNoRev:'Выручка не вписана — без неё прогноз показывает только платежи. Впишите выручку в месяц ниже.', yrNoRevB:'Только платежи по кредитам',
+  yrEv:n=>`«${n}» закрыт`, yrEvS:(n,m,v)=>`С ${m} «${n}» больше не забирает ${v} в месяц.`, yrWi:'Что если', yrWiA:'Что если — сравнить с вашим вариантом',
+  yrW1:'Выручка +10%', yrW2:'Расходы −10%', yrW3:'Без кредитов', yrWd:(v)=>`к концу года ${v} к вашему варианту`, yrBars:'По месяцам', yrBarsA:'Сколько остаётся каждый месяц',
+  yrLgBand:'выручка ±20%', yrLgWi:'что если', yrLgMain:'как сейчас'
+},
+tg:{
+  pyT:'Бозгашти пул', pyCorrL:'мӯҳлати бозгашт: аз хуб то эҳтиёткорона', pyA:'Бозгашти пули ғоя: долон аз варианти эҳтиёткорона то хуб ва варианти шумо',
+  pyBig:m=>`Дар моҳи ${m}-ум бармегардад`, pyNo:y=>`Дар ${y} сол барнамегардад`, pyNow:'Фавран бармегардад',
+  pySub:(p,y,c)=>`бо ${p} дар як моҳ · пас аз як сол ${y}`+(c?` · долон ${c}`:''), pyCorr:(a,b)=>a===b?`${a} моҳ`:`${a}–${b} моҳ`, pyCorrInf:a=>`аз ${a} моҳ`,
+  pyLo:'эҳтиёткорона', pyHi:'хуб', pyYou:'варианти шумо', pyBand:'долон', pyPer:'/моҳ', pyStrip:'Фоида дар як моҳ', pyStripA:'Фоида дар як моҳ — бо ангушт ҳаракат диҳед',
+  pyRamp:'Оғоз: 2 моҳи аввал фоида 50% ва 75%', pyZero:'0', pyIn:'гузошта', pyPlus:'дар фоида', pyMonth:m=>m?`моҳи ${m}`:'оғоз',
+  pyTip:(m,y,lo,hi)=>`${m}: шумо ${y} · долон ${lo} … ${hi}`, pyMk:m=>`моҳи ${m}`, pyEnd:'пас аз як сол', pyHint:'Бо ангушт дар график ва дар хати фоида ҳаракат диҳед — ҳама фавран ҳисоб мешавад',
+  vkSrv:'овози зинда', vkDev:'овози телефон', vkWait:'фаъол мешавад…', vkWhy:{limit:'Овози зинда барои имрӯз тамом шуд (ҳадди рӯзонаи сервер) — овози телефон мехонад', off:'Овози зинда дар сервер пайваст нест — овози телефон мехонад', key:'Сервери овоз калидро қабул накард — овози телефон мехонад', busy:'Хизмати овоз банд аст — ҳозир овози телефон мехонад', svc:'Хизмати овоз ҷавоб надод — овози телефон мехонад', net:'Бо сервери овоз алоқа нест — овози телефон мехонад', pref:'Дар танзимоти Сифра овози телефон интихоб шудааст'},
+  yrBig:'пас аз 12 моҳ', yrMin:(m,v)=>`моҳи душвортарин — ${m}: ${v}`, yrMinOk:'дар ягон моҳ ба минус намеравад',
+  yrNet:(m,r,e,p,n)=>`${m}: даромад ${r} − хароҷот ${e}`+(p?` − қарзҳо ${p}`:'')+` = ${n}`, yrCum:v=>`ҷамъ шуд ${v}`, yrRange:(lo,hi)=>`аз ${lo} то ${hi}`,
+  yrNoRev:'Даромад навишта нашудааст — бе он пешгӯӣ танҳо пардохтҳоро нишон медиҳад. Даромади моҳонаро дар поён нависед.', yrNoRevB:'Танҳо пардохтҳои қарз',
+  yrEv:n=>`«${n}» пӯшида шуд`, yrEvS:(n,m,v)=>`Аз ${m} «${n}» дигар ${v} дар як моҳ намегирад.`, yrWi:'Агар', yrWiA:'Агар — бо варианти шумо муқоиса',
+  yrW1:'Даромад +10%', yrW2:'Хароҷот −10%', yrW3:'Бе қарзҳо', yrWd:(v)=>`то охири сол ${v} нисбат ба варианти шумо`, yrBars:'Аз рӯи моҳҳо', yrBarsA:'Ҳар моҳ чӣ қадар мемонад',
+  yrLgBand:'даромад ±20%', yrLgWi:'агар', yrLgMain:'чун ҳоло'
+},
+en:{
+  pyT:'Payback', pyCorrL:'payback window: good to cautious', pyA:'Idea payback: corridor from the cautious to the good case, and your case',
+  pyBig:m=>`Pays back in month ${m}`, pyNo:y=>`Doesn’t pay back within ${y} years`, pyNow:'Pays back right away',
+  pySub:(p,y,c)=>`at ${p} a month · after a year ${y}`+(c?` · corridor ${c}`:''), pyCorr:(a,b)=>a===b?`${a} mo.`:`${a}–${b} mo.`, pyCorrInf:a=>`from ${a} mo.`,
+  pyLo:'cautious', pyHi:'good', pyYou:'your case', pyBand:'corridor', pyPer:'/mo', pyStrip:'Profit per month', pyStripA:'Profit per month — drag with your finger',
+  pyRamp:'Ramp-up: first 2 months at 50% and 75% profit', pyZero:'0', pyIn:'invested', pyPlus:'in profit', pyMonth:m=>m?`month ${m}`:'start',
+  pyTip:(m,y,lo,hi)=>`${m}: yours ${y} · corridor ${lo} … ${hi}`, pyMk:m=>`month ${m}`, pyEnd:'after a year', pyHint:'Drag along the chart and the profit strip — everything updates at once',
+  vkSrv:'natural voice', vkDev:'phone voice', vkWait:'starting…', vkWhy:{limit:'The natural voice has run out for today (server daily limit) — using the phone voice', off:'The natural voice isn’t set up on the server — using the phone voice', key:'The voice server rejected its key — using the phone voice', busy:'The voice service is busy — using the phone voice for now', svc:'The voice service didn’t answer — using the phone voice', net:'No connection to the voice server — using the phone voice', pref:'The phone voice is chosen in Sifra’s settings'},
+  yrBig:'after 12 months', yrMin:(m,v)=>`hardest month — ${m}: ${v}`, yrMinOk:'never goes below zero',
+  yrNet:(m,r,e,p,n)=>`${m}: revenue ${r} − costs ${e}`+(p?` − loans ${p}`:'')+` = ${n}`, yrCum:v=>`saved ${v}`, yrRange:(lo,hi)=>`from ${lo} to ${hi}`,
+  yrNoRev:'Revenue isn’t entered — without it the forecast only shows payments. Enter monthly revenue below.', yrNoRevB:'Loan payments only',
+  yrEv:n=>`“${n}” paid off`, yrEvS:(n,m,v)=>`From ${m} “${n}” no longer takes ${v} a month.`, yrWi:'What if', yrWiA:'What if — compare with your case',
+  yrW1:'Revenue +10%', yrW2:'Costs −10%', yrW3:'No loans', yrWd:(v)=>`${v} by year end vs your case`, yrBars:'By month', yrBarsA:'What is left each month',
+  yrLgBand:'revenue ±20%', yrLgWi:'what if', yrLgMain:'as now'
+}};
+/* =====================================================================================
+   v72.4: «Окупаемость» у идей и новый «Год вперёд»
+   Идея: коридор от осторожного до хорошего варианта, ваш вариант прибыли — пальцем по полосе, раскачка первых месяцев,
+   месяц окупаемости и итог за год — всё пересчитывается во время движения пальца.
+   «Год вперёд»: накопленные деньги по месяцам, коридор ±20% выручки, столбики «сколько осталось в месяц»,
+   закрытие кредитов, самый трудный месяц, «что если» с призрачной линией и разницей к концу года.
+   ===================================================================================== */
+const m72eT=()=>(typeof M72ES!=='undefined'&&(M72ES[lang]||M72ES.ru))||{};
+const M72E={};
+function m72eUs(v,sign){ const r=Math.round(v); return (r<0?'−':sign&&r>0?'+':'')+'$'+nf.format(Math.abs(r)); }
+function m72eNum(v,sign){ const r=Math.round(v); return (r<0?'−':sign&&r>0?'+':'')+nf.format(Math.abs(r)); }
+function m72eSm(v,sign){ const r=Math.round(v); return (r<0?'−':sign&&r>0?'+':'')+money(Math.abs(r)); }
+function m72eRound(v){ const a=Math.abs(v), st=a>=10000?500:a>=2000?100:a>=500?50:a>=100?10:5; return Math.round(v/st)*st; }
+function m72ePill(x,y,t,cls,W){ const w=Math.round(String(t).length*6.1+16), xx=Math.max(4,Math.min((W||320)-w-4,x-w/2)); return `<g class="m72e-pill ${cls||''}" aria-hidden="true"><rect x="${xx.toFixed(1)}" y="${(y-11).toFixed(1)}" width="${w}" height="20" rx="10"/><text x="${(xx+w/2).toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="middle">${esc(t)}</text></g>`; }
+
+/* ---------- окупаемость идеи ---------- */
+function m72ePayKey(x){ return String(x.title||'').slice(0,80); }
+function m72ePaySt(x){ const h=hbSt(); if(!h.pay72||typeof h.pay72!=='object') h.pay72={}; const k=m72ePayKey(x); let s=h.pay72[k];
+  const lo=Math.max(0,+x.profit_low_usd||0), hi=Math.max(lo,+x.profit_high_usd||0);
+  if(!s||typeof s!=='object'){ const est=+x.payback_months>0?(+x.start_usd)/(+x.payback_months):0; const p=est>0&&est>=lo&&est<=hi?est:(lo+hi)/2; s=h.pay72[k]={p:Math.max(5,m72eRound(p)),ramp:1}; } return s; }
+const m72eRampF=(m,ramp)=>ramp?(m===1?.5:m===2?.75:1):1;
+function m72eCum(st,p,ramp,n){ const v=[-st]; let c=-st; for(let m=1;m<=n;m++){ c+=p*m72eRampF(m,ramp); v.push(c); } return v; }
+function m72ePb(st,p,ramp){ if(!(p>0)) return null; if(st<=0) return 0; let c=-st; for(let m=1;m<=120;m++){ c+=p*m72eRampF(m,ramp); if(c>=0) return m; } return null; }
+function m72ePayGeo(x,s,Wd){ const st=Math.max(0,+x.start_usd||0), lo=Math.max(0,+x.profit_low_usd||0), hi=Math.max(lo,+x.profit_high_usd||0), ramp=!!s.ramp;
+  const bl=m72ePb(st,lo,ramp), bh=m72ePb(st,hi,ramp), N=Math.min(36,Math.max(12,bl?bl+2:0,bh?bh*2:0)), pMax=Math.max(10,m72eRound(Math.max(hi*1.4,lo*2,s.p*1.05)));
+  const Ls=m72eCum(st,lo,ramp,N), Hs=m72eCum(st,hi,ramp,N), Ys=m72eCum(st,s.p,ramp,N), pb=m72ePb(st,s.p,ramp), y12=m72eCum(st,s.p,ramp,12)[12];
+  const W=Math.round(Math.max(240,Math.min(380,Wd||300))), Ht=Math.round(Math.max(190,Math.min(230,W*.68))), gl=52, gr=12, gt=18, gb=26; let ymx=Math.max(0,Hs[N],Ys[N]), ymn=Math.min(-st,Ls[N],Ys[N]); const pad=(ymx-ymn)*.07||1; ymx+=pad; ymn-=pad*.4;
+  const X=m=>gl+m*(W-gl-gr)/N, Yv=v=>gt+(Ht-gt-gb)*(1-(v-ymn)/((ymx-ymn)||1));
+  return {st,lo,hi,ramp,bl,bh,N,pMax,Ls,Hs,Ys,pb,y12,W,Ht,gl,gr,gt,gb,X,Yv,ymx,ymn}; }
+function m72ePayChart(x,s,Wd){ const E=m72eT(), U=m72T(), g=m72ePayGeo(x,s,Wd), {X,Yv,N,W,Ht,gl,gr,gt,gb}=g, y0=Yv(0), r1=v=>v.toFixed(1);
+  const path=v=>v.map((y,i)=>(i?'L':'M')+r1(X(i))+' '+r1(Yv(y))).join(' ');
+  const band=path(g.Hs)+' '+g.Ls.map((y,i)=>'L'+r1(X(i))+' '+r1(Yv(y))).reverse().join(' ')+' Z';
+  let h=`<rect class="zu" x="${gl}" y="${gt}" width="${W-gl-gr}" height="${r1(Math.max(0,y0-gt))}"/><rect class="zd" x="${gl}" y="${r1(y0)}" width="${W-gl-gr}" height="${r1(Math.max(0,Ht-gb-y0))}"/>`;
+  if(y0-gt>30) h+=`<text class="m72-ax zl up" x="${W-gr-6}" y="${gt+13}" text-anchor="end">${esc(E.pyPlus)}</text>`;
+  if(Ht-gb-y0>30) h+=`<text class="m72-ax zl dn" x="${W-gr-6}" y="${Ht-gb-7}" text-anchor="end">${esc(E.pyIn)}</text>`;
+  h+=`<line class="z0" x1="${gl}" x2="${W-gr}" y1="${r1(y0)}" y2="${r1(y0)}"/><text class="m72-ax yl" x="${gl-6}" y="${r1(y0+4)}" text-anchor="end">0</text>`;
+  const ys=Yv(-g.st); if(Math.abs(ys-y0)>16) h+=`<text class="m72-ax yl" x="${gl-6}" y="${r1(Math.min(Ht-gb,ys+4))}" text-anchor="end">${esc(m72eUs(-g.st))}</text>`;
+  const top=Math.max(g.Hs[N],g.Ys[N]); if(top>0&&Math.abs(Yv(top)-y0)>18) h+=`<text class="m72-ax yl" x="${gl-6}" y="${r1(Math.max(gt+8,Yv(top)+4))}" text-anchor="end">${esc(m72eUs(top,true))}</text>`;
+  h+=`<path class="band" d="${band}"/><path class="lo" d="${path(g.Ls)}"/><path class="hi" d="${path(g.Hs)}"/>`;
+  if(g.bh!=null&&g.bh<=N) h+=`<line class="corr" x1="${r1(X(g.bh))}" x2="${r1(X(g.bl!=null&&g.bl<=N?g.bl:N))}" y1="${r1(y0)}" y2="${r1(y0)}"/>`;
+  h+=`<path class="you" d="${path(g.Ys)}"/>`;
+  if(g.pb!=null&&g.pb<=N&&g.pb>0){ h+=`<circle class="pbm" cx="${r1(X(g.pb))}" cy="${r1(y0)}" r="6"/>`+m72ePill(X(g.pb),Math.max(gt+10,y0-22),E.pyMk(g.pb),'acc',W); }
+  const ye=Yv(g.Ys[N]); h+=m72ePill(Math.min(W-gr-30,X(N)-26),ye<gt+30?ye+22:ye-20,m72eUs(g.Ys[N],true),g.Ys[N]>=0?'up':'dn',W);
+  const mid=Math.round(N/2); h+=[0,mid,N].map((m,j)=>`<text class="m72-ax" x="${r1(j===0?X(m):j===2?X(m):X(m))}" y="${Ht-7}" text-anchor="${j===0?'start':j===2?'end':'middle'}">${esc(m===0?E.pyMonth(0):U.pbM(m))}</text>`).join('');
+  const P=[]; for(let m=0;m<=N;m++) P.push([+r1(X(m)),+r1(Yv(g.Ys[m])),E.pyTip(E.pyMonth(m),m72eUs(g.Ys[m],true),m72eUs(g.Ls[m],true),m72eUs(g.Hs[m],true))]);
+  return `<svg class="m72-ch m72e-pc" viewBox="0 0 ${W} ${Ht}" role="img" tabindex="0" aria-label="${esc(E.pyA)}"${m69Pts(P)}>${h}</svg>`; }
+function m72ePsX(g,v){ const W=g.W||320; return 18+(Math.max(0,Math.min(g.pMax,v))/g.pMax)*(W-36); }
+function m72ePayStrip(g,s){ const E=m72eT(), xl=m72ePsX(g,g.lo), xh=m72ePsX(g,g.hi), xp=m72ePsX(g,s.p), near=xh-xl<120;
+  const W=g.W||320, lab=(x,t,anc)=>`<text class="m72-ax" x="${x.toFixed(1)}" y="64" text-anchor="${anc}">${esc(t)}</text>`;
+  const fit=(x,t,side)=>{ const w=String(t).length*6.4; let a=side<0?x-w:side>0?x:x-w/2; a=Math.max(4,Math.min(W-4-w,a)); return lab(a,t,'start'); }; /* подписи целиком в полосе, не за краем */
+  const tl=E.pyLo+' '+m72eUs(g.lo), th=E.pyHi+' '+m72eUs(g.hi), ll=fit(xl,tl,near?-1:0), lh=fit(xh,th,near?1:0);
+  return `<svg class="m72e-ps" viewBox="0 0 ${W} 72" data-pmax="${g.pMax}" data-w="${W}"><rect class="trk" x="18" y="30" width="${W-36}" height="8" rx="4"/><rect class="rng" x="${xl.toFixed(1)}" y="30" width="${Math.max(2,xh-xl).toFixed(1)}" height="8" rx="4"/>
+    <line class="tk" x1="${xl.toFixed(1)}" x2="${xl.toFixed(1)}" y1="26" y2="42"/><line class="tk" x1="${xh.toFixed(1)}" x2="${xh.toFixed(1)}" y1="26" y2="42"/>${ll}${lh}
+    <g class="m72e-h" tabindex="0" role="slider" aria-label="${esc(E.pyStripA)}" aria-valuemin="0" aria-valuemax="${g.pMax}" aria-valuenow="${Math.round(s.p)}" aria-valuetext="${esc(m72eUs(s.p)+E.pyPer)}" transform="translate(${xp.toFixed(1)} 34)"><circle class="hh" r="17"/><circle class="hk" r="9"/></g>
+    <text class="m72e-pv" x="${Math.max(44,Math.min(W-44,xp)).toFixed(1)}" y="15" text-anchor="middle">${esc(m72eUs(s.p)+E.pyPer)}</text></svg>`; }
+function m72ePayOut(x,s,g){ const E=m72eT(); const big=g.pb===0?E.pyNow:g.pb==null?E.pyNo(3):E.pyBig(g.pb);
+  const corr=g.bh!=null?(g.bl!=null?E.pyCorr(g.bh,g.bl):E.pyCorrInf(g.bh)):''; return {big,sub:E.pySub(m72eUs(s.p),m72eUs(g.y12,true),corr),good:g.pb!=null&&g.pb<=12}; }
+function m72ePayHTML(x,Wd){ const E=m72eT(), s=m72ePaySt(x), g=m72ePayGeo(x,s,Wd), o=m72ePayOut(x,s,g);
+  return `<div class="m72e-pay${o.good?'':' slow'}" data-m72pay="${esc(m72ePayKey(x))}"><div class="m72e-ph"><small>${esc(E.pyT)}</small><strong class="m72e-big" aria-live="polite">${esc(o.big)}</strong><span class="m72e-sub">${esc(o.sub)}</span></div>
+    <div class="m72e-pcw">${m72ePayChart(x,s,Wd)}</div>
+    <div class="m72e-lg"><span><i class="you"></i>${esc(E.pyYou)}</span><span><i class="band"></i>${esc(E.pyBand)}: ${esc(E.pyLo)} … ${esc(E.pyHi)}</span><span><i class="corr"></i>${esc(E.pyCorrL)}</span></div>
+    <div class="m72e-pst"><span class="m72e-pl">${esc(E.pyStrip)}</span>${m72ePayStrip(g,s)}</div>
+    <button type="button" class="m72e-ramp${s.ramp?' on':''}" aria-pressed="${!!s.ramp}" data-m72ramp="1"><span class="bx" aria-hidden="true">${s.ramp?ico('check',13):''}</span><span>${esc(E.pyRamp)}</span></button>
+    <p class="m72-hint">${ico('sparkle',14)} ${esc(E.pyHint)}</p></div>`; }
+function m72ePayUpd(box,live){ const x=box._x; if(!x) return; const E=m72eT(), s=m72ePaySt(x), g=m72ePayGeo(x,s,box._w), o=m72ePayOut(x,s,g);
+  box.querySelector('.m72e-big').textContent=o.big; box.querySelector('.m72e-sub').textContent=o.sub; box.classList.toggle('slow',!o.good);
+  box.querySelector('.m72e-pcw').innerHTML=m72ePayChart(x,s,box._w);
+  const sv=box.querySelector('.m72e-ps'); if(!sv) return; if(!live||+sv.dataset.pmax!==g.pMax&&!sv._drag){ sv.outerHTML=m72ePayStrip(g,s); m72ePayBind(box); return; }
+  const xp=m72ePsX({pMax:+sv.dataset.pmax,W:+sv.dataset.w||g.W},s.p), hd=sv.querySelector('.m72e-h'), pv=sv.querySelector('.m72e-pv'); hd.setAttribute('transform',`translate(${xp.toFixed(1)} 34)`); hd.setAttribute('aria-valuenow',Math.round(s.p)); hd.setAttribute('aria-valuetext',m72eUs(s.p)+E.pyPer);
+  pv.setAttribute('x',Math.max(44,Math.min((+sv.dataset.w||g.W)-44,xp)).toFixed(1)); pv.textContent=m72eUs(s.p)+E.pyPer; }
+function m72ePayBind(box){ const sv=box.querySelector('.m72e-ps'); if(!sv||sv._b) return; sv._b=1; let st=null;
+  const val=e=>{ const r=sv.getBoundingClientRect(), W=+sv.dataset.w||320, fx=(e.clientX-r.left)/r.width*W, pm=+sv.dataset.pmax||100; return Math.max(0,m72eRound((fx-18)/(W-36)*pm)); };
+  const set=(v,end)=>{ const s=m72ePaySt(box._x); s.p=Math.max(0,v); m72ePayUpd(box,!end); if(end){ try{ persist(); }catch(x){} } };
+  sv.addEventListener('pointerdown',e=>{ st={id:e.pointerId,x:e.clientX,y:e.clientY,on:!!(e.target.closest&&e.target.closest('.m72e-h'))}; if(st.on){ e.preventDefault(); try{ sv.setPointerCapture(e.pointerId); }catch(x){} sv._drag=1; } });
+  sv.addEventListener('pointermove',e=>{ if(!st||e.pointerId!==st.id) return; if(!sv._drag){ const dx=Math.abs(e.clientX-st.x), dy=Math.abs(e.clientY-st.y); if(dx<5||dx<dy) return; sv._drag=1; try{ sv.setPointerCapture(e.pointerId); }catch(x){} }
+    e.preventDefault(); const v=val(e); if(v!==M72E.lastV){ M72E.lastV=v; try{ m40Vib(); }catch(x){} } set(v,false); });
+  const fin=(e,cancel)=>{ if(!st||e.pointerId!==st.id) return; const moved=sv._drag; sv._drag=0; if(moved) set(val(e),true); else if(!cancel&&Math.abs(e.clientX-st.x)<6&&Math.abs(e.clientY-st.y)<6) set(val(e),true); st=null; m72ePayUpd(box,false); };
+  sv.addEventListener('pointerup',e=>fin(e,false)); sv.addEventListener('pointercancel',e=>fin(e,true));
+  sv.addEventListener('keydown',e=>{ if(!(e.target.closest&&e.target.closest('.m72e-h'))) return; const s=m72ePaySt(box._x), k=e.key; if(!['ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'].includes(k)) return; e.preventDefault();
+    const pm=+sv.dataset.pmax||100, stp=Math.max(5,m72eRound(pm/40)); let v=s.p; if(k==='ArrowLeft') v-=stp; else if(k==='ArrowRight') v+=stp; else if(k==='PageDown') v-=stp*5; else if(k==='PageUp') v+=stp*5; else if(k==='Home') v=0; else v=pm;
+    s.p=Math.max(0,Math.min(pm,v)); try{ persist(); }catch(x){} m72ePayUpd(box,false); const h=box.querySelector('.m72e-h'); if(h) h.focus({preventScroll:true}); }); }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-m72ramp]'); if(!b) return; const box=b.closest('.m72e-pay'); if(!box||!box._x) return; const s=m72ePaySt(box._x); s.ramp=s.ramp?0:1; try{ persist(); }catch(x){}
+  const w=document.createElement('div'); w.innerHTML=m72ePayHTML(box._x,box._w); const nb=w.firstElementChild; nb._x=box._x; nb._w=box._w; box.replaceWith(nb); m72ePayBind(nb); const r=nb.querySelector('[data-m72ramp]'); if(r) r.focus({preventScroll:true}); });
+try{ m72Ideas=function(root){ try{ (root||document).querySelectorAll('.hb-idea:not([data-m72pb])').forEach(a=>{ a.dataset.m72pb='1'; const h=a.querySelector('h5, .hb-ih b, b'); const x=h&&m72IdeaFind(h.textContent.replace(/\s+/g,' ').replace(/новое$/,'').trim()); if(!x) return;
+    const w=document.createElement('div'); w.innerHTML=m72ePayHTML(x); const el=w.firstElementChild; el._x=x; const old=a.querySelector('.f35-pay, .m72-pb'); if(old) old.replaceWith(el); else { const m=a.querySelector(':scope > p.m'); if(m) m.before(el); else { const ft=a.querySelector(':scope > .m71-cf'); if(ft) ft.before(el); else a.appendChild(el); } } const cw=el.querySelector('.m72e-pcw'); const W=cw?Math.round(cw.clientWidth):0; if(W>0&&Math.abs(W-300)>6){ el._w=W; m72ePayUpd(el,false); } m72ePayBind(el); }); }catch(e){ console.error('m72e pay',e); } }; }catch(e){}
+
+/* ---------- «Год вперёд» ---------- */
+function m72eYearCalc(s){ const ls=state.loans.filter(l=>!l.example).map(l=>{ const a=analyze(l), p=a.done?null:payoffSim(a.remaining,a.monthly,+l.rate||0); return p?{n:l.name,m:a.monthly,end:p.months}:null; }).filter(Boolean);
+  const payAt=m=>ls.reduce((t,l)=>t+(m<=l.end?l.m:0),0);
+  const run=(kr,ke,loans)=>{ const v=[0], net=[0]; let c=0; for(let m=1;m<=12;m++){ const n=s.rev*kr-s.exp*ke-(loans?payAt(m):0); c+=n; v.push(Math.round(c)); net.push(Math.round(n)); } return {v,net}; };
+  const mid=run(1,1,true), lo=run(.8,1,true), hi=run(1.2,1,true); let mi=1; for(let m=2;m<=12;m++) if(mid.v[m]<mid.v[mi]) mi=m;
+  const wi=s.wi==='rev'?run(1.1,1,true):s.wi==='exp'?run(1,.9,true):s.wi==='loans'?run(1,1,false):null;
+  const ev=ls.filter(l=>l.end<12).sort((a,b)=>a.end-b.end); return {mid,lo,hi,wi,ls,ev,mi,min:mid.v[mi],pay:payAt(1),payAt,noRev:!(s.rev>0)}; }
+const m72eMs=k=>{ const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+k); return MONTHS[lang].short[d.getMonth()]; };
+function m72eYearW(){ try{ const c=document.querySelector('#pl-s-yr .m72-chw'); if(c&&c.clientWidth>100) return c.clientWidth; const m=document.querySelector('#bpg-m'); return (m&&m.clientWidth>200?m.clientWidth:innerWidth)-56; }catch(e){ return 320; } }
+function m72eYearChart(s,c){ const E=m72eT(), W=Math.round(Math.max(250,Math.min(420,m72eYearW()))), Ht=232, gl=50, gr=12, gt=16, pb=150, bt=160, bb=200, r1=v=>v.toFixed(1);
+  const all=[...c.mid.v,...(c.noRev?[]:[...c.lo.v,...c.hi.v]),...(c.wi?c.wi.v:[]),0]; let ymx=Math.max(...all), ymn=Math.min(...all); const pad=(ymx-ymn)*.08||1; ymx+=pad; ymn-=pad;
+  const X=m=>gl+m*(W-gl-gr)/12, Yv=v=>gt+(pb-gt)*(1-(v-ymn)/((ymx-ymn)||1)), y0=Yv(0), path=v=>v.map((y,i)=>(i?'L':'M')+r1(X(i))+' '+r1(Yv(y))).join(' ');
+  let h=''; if(y0>gt&&y0<pb) h+=`<rect class="zd" x="${gl}" y="${r1(y0)}" width="${W-gl-gr}" height="${r1(pb-y0)}"/>`; else if(y0<=gt) h+=`<rect class="zd" x="${gl}" y="${gt}" width="${W-gl-gr}" height="${pb-gt}"/>`;
+  if(y0>=gt&&y0<=pb) h+=`<line class="z0" x1="${gl}" x2="${W-gr}" y1="${r1(y0)}" y2="${r1(y0)}"/><text class="m72-ax yl" x="${gl-6}" y="${r1(y0+4)}" text-anchor="end">0</text>`;
+  const tv=Math.max(...c.mid.v), bv=Math.min(...c.mid.v); if(tv>0&&Yv(tv)<y0-16) h+=`<text class="m72-ax yl" x="${gl-6}" y="${r1(Yv(tv)+4)}" text-anchor="end">${esc(m72eNum(tv,true))}</text>`;
+  if(bv<0&&Yv(bv)>y0+16) h+=`<text class="m72-ax yl" x="${gl-6}" y="${r1(Math.min(pb,Yv(bv)+4))}" text-anchor="end">${esc(m72eNum(bv))}</text>`;
+  if(!c.noRev) h+=`<path class="band" d="${path(c.hi.v)} ${c.lo.v.map((y,i)=>'L'+r1(X(i))+' '+r1(Yv(y))).reverse().join(' ')} Z"/>`;
+  c.ev.forEach(l=>{ const x=X(l.end); h+=`<line class="ev" x1="${r1(x)}" x2="${r1(x)}" y1="${gt}" y2="${pb}"/><circle class="evd" cx="${r1(x)}" cy="${r1(Yv(c.mid.v[l.end]))}" r="5"/>`; });
+  if(c.wi) h+=`<path class="wi" d="${path(c.wi.v)}"/>`;
+  h+=`<path class="you" d="${path(c.mid.v)}"/>`;
+  if(c.min<0){ const x=X(c.mi), y=Yv(c.min); h+=`<circle class="mn" cx="${r1(x)}" cy="${r1(y)}" r="6"/>`+m72ePill(x,Math.min(pb-6,y+22),m72eMs(c.mi)+' '+m72eNum(c.min),'dn',W); }
+  const ye=Yv(c.mid.v[12]); if(c.mi!==12||c.min>=0) h+=m72ePill(W-gr-36,ye<gt+26?ye+20:ye-18,m72eNum(c.mid.v[12],true),c.mid.v[12]>=0?'up':'dn',W);
+  /* столбики: сколько осталось в каждом месяце */
+  const nmx=Math.max(1,...c.mid.net.slice(1).map(Math.abs)), bm=(bt+bb)/2, bw=(W-gl-gr)/12*.62; h+=`<line class="bz" x1="${gl}" x2="${W-gr}" y1="${bm}" y2="${bm}"/><text class="m72-ax yl" x="${gl-6}" y="${bt+6}" text-anchor="end">+</text><text class="m72-ax yl" x="${gl-6}" y="${bb}" text-anchor="end">−</text><text class="m72-ax bl" x="${gl}" y="${bt-3}">${esc(E.yrBars)}</text>`;
+  for(let m=1;m<=12;m++){ const n=c.mid.net[m], hh=Math.max(1.5,Math.abs(n)/nmx*(bb-bt)/2), x=X(m)-bw/2; h+=`<rect class="bar ${n>=0?'up':'dn'}" x="${r1(x)}" y="${r1(n>=0?bm-hh:bm)}" width="${r1(bw)}" height="${r1(hh)}" rx="2"/>`; }
+  h+=[0,3,6,9,12].map((m,j)=>`<text class="m72-ax" x="${r1(X(m))}" y="${Ht-8}" text-anchor="${j===0?'start':j===4?'end':'middle'}">${esc(m72eMs(m))}</text>`).join('');
+  const P=[]; for(let m=0;m<=12;m++) P.push([+r1(X(m)),+r1(Yv(c.mid.v[m])),m===0?m72eT().yrCum(m72eSm(0)):m72eMs(m)+': '+m72eSm(c.mid.net[m],true)+' · '+E.yrCum(m72eSm(c.mid.v[m],true))]);
+  return `<svg class="m72-ch m72e-yc" viewBox="0 0 ${W} ${Ht}" role="img" tabindex="0" aria-label="${esc(m72T().yrA)}"${m69Pts(P)}>${h}</svg>`; }
+function m72eYearDet(s,c,m){ const E=m72eT(); if(m==null||m<1) m=c.min<0?c.mi:12; const p=c.payAt(m), n=c.mid.net[m];
+  return `<b>${esc(E.yrNet(m72Mon(m),m72eSm(s.rev),m72eSm(s.exp),p?m72eSm(p):'',m72eSm(n,true)))}</b><span>${esc(E.yrCum(m72eSm(c.mid.v[m],true))+(c.noRev?'':' · '+E.yrRange(m72eSm(c.lo.v[m],true),m72eSm(c.hi.v[m],true))))}</span>`; }
+m72YearCalc=function(s){ const c=m72eYearCalc(s); return {lo:c.lo.v,mid:c.mid.v,hi:c.hi.v,ls:c.ls,free:c.ev[0]||null,pay:c.pay}; };
+try{ m72YearHTML=function(){ const U=m72T(), E=m72eT(), s=m72YearSt(), c=m72eYearCalc(s), end=c.mid.v[12], big=m72eSm(end,true);
+  const row=(k,st)=>`<div class="m72-fr"><label for="m72yr-${k}">${esc(U['yr_'+k])}</label><div class="m72-stp"><button type="button" class="m72-sb" data-yrs="${k}:${-st}" aria-label="${esc(U.less(U['yr_'+k]))}">${ico('minus',18)}</button><input id="m72yr-${k}" type="text" inputmode="decimal" autocomplete="off" data-yri="${k}" value="${esc(String(s[k]))}"><button type="button" class="m72-sb" data-yrs="${k}:${st}" aria-label="${esc(U.more(U['yr_'+k]))}">${ico('plus',18)}</button></div></div>`;
+  const sub=[E.yrBig, c.min<0?E.yrMin(m72Mon(c.mi),m72eSm(c.min)):E.yrMinOk].join(' · ')+(c.ev[0]?' '+E.yrEvS(c.ev[0].n,m72Mon(c.ev[0].end+1),m72eSm(c.ev[0].m)):'');
+  const wd=c.wi?E.yrWd(m72eSm(c.wi.v[12]-end,true)):'';
+  const chip=(k,t)=>`<button type="button" class="chip m72e-wc${s.wi===k?' on':''}" aria-pressed="${s.wi===k}" data-yrw="${k}">${esc(t)}</button>`;
+  return `<section class="hb-card m72-w m72-yr ${end<0?'bad':''}" id="pl-s-yr"><div class="m72-wh"><h3>${ico('calendar',20)} ${esc(U.yrT)}</h3><p>${esc(s.auto&&(s.rev||s.exp)?U.yrLa:U.yrL)}</p></div>
+    ${c.noRev?`<p class="m72e-warn">${ico('info',16)} <span>${esc(E.yrNoRev)}</span></p>`:''}
+    <div class="m72-out" aria-live="polite"><b class="m72-big">${esc(big)}</b><span class="m72-sub">${esc(m72Dot(sub))}</span></div>
+    <div class="m72-chw">${m72eYearChart(s,c)}</div>
+    <div class="m72e-yd" aria-live="polite">${m72eYearDet(s,c)}</div>
+    <div class="m72e-lg"><span><i class="you"></i>${esc(E.yrLgMain)}</span>${c.noRev?'':`<span><i class="band"></i>${esc(E.yrLgBand)}</span>`}${c.wi?`<span><i class="wi"></i>${esc(E.yrLgWi)}</span>`:''}<span><i class="bars"></i>${esc(E.yrBarsA)}</span></div>
+    <div class="m72e-wi" role="group" aria-label="${esc(E.yrWiA)}"><span class="m72e-wl">${esc(E.yrWi)}</span>${chip('rev',E.yrW1)}${chip('exp',E.yrW2)}${c.ls.length?chip('loans',E.yrW3):''}</div>${wd?`<p class="m72e-wd ${c.wi.v[12]>=end?'up':'dn'}">${esc(wd)}</p>`:''}
+    <p class="m72-hint">${ico('sparkle',14)} ${esc(U.scrubHint)}</p>
+    <div class="m72-fin">${row('rev',s.rev>=20000?1000:500)}${row('exp',s.exp>=20000?1000:500)}</div>
+    <button type="button" class="btn btn-ghost btn-full m72-ask" data-sifra="${esc(U.yrQ(money(s.rev),money(s.exp),c.pay?money(c.pay):'0'))}">${ico('chat',18)} <span>${esc(U.yrAsk)}</span></button></section>`; }; }catch(e){}
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-yrw]'); if(!b) return; const box=b.closest('#pl-s-yr'), pane=box&&box.closest('[data-hbpane]'); if(!pane) return; const s=m72YearSt(), k=b.dataset.yrw; s.wi=s.wi===k?'':k; try{ persist(); }catch(x){}
+  M72.yrDirty=1; m72YearMount(pane); const n=pane.querySelector(`[data-yrw="${k}"]`); if(n) n.focus({preventScroll:true}); });
+document.addEventListener('m72scrub',e=>{ const sv=e.target; if(!sv||!sv.classList||!sv.classList.contains('m72e-yc')) return; const box=sv.closest('#pl-s-yr'), d=box&&box.querySelector('.m72e-yd'); if(!d) return; const s=m72YearSt(), c=m72eYearCalc(s), i=e.detail&&e.detail.i; d.innerHTML=m72eYearDet(s,c,i>0?i:null); d.classList.toggle('live',i>0); });
+
+/* ---------- голос: какой голос читает и почему не живой ---------- */
+M72E.vk=''; M72E.why=''; M72E.toastAt=0;
+function m72eVk(){ const E=m72eT(); return M72E.vk==='srv'?E.vkSrv:M72E.vk==='dev'?E.vkDev:E.vkWait; }
+try{ const _f=window.fetch; window.fetch=function(u,o){ const p=_f.apply(this,arguments); try{ if(typeof u==='string'&&u.indexOf('/api/mk/tts')>=0) p.then(r=>{ if(r.ok){ M72E.why=''; return; } M72E.why=r.status===429?'limit':r.status===503?'off':'svc'; r.clone().json().then(j=>{ const e=j&&j.error; if(e==='limit') M72E.why='limit'; else if(e==='key') M72E.why='key'; else if(e==='busy') M72E.why='busy'; else if(e==='nokey') M72E.why='off'; }).catch(()=>{}); },()=>{ M72E.why='net'; }); }catch(e){} return p; }; }catch(e){}
+const m72eVkDraw=()=>{ try{ if(f34Saying) hbHeroDraw(); }catch(e){} };
+try{ const _ss=sfSaySrv; sfSaySrv=function(){ M72E.vk='srv'; m72eVkDraw(); return _ss.apply(this,arguments); }; }catch(e){}
+try{ const _sd=sfSayDev; sfSayDev=function(){ M72E.vk='dev'; m72eVkDraw(); try{ const E=m72eT(), pref=sfPref('sf_voice_v1','')==='dev', why=pref?'pref':(sfCaps&&!sfCaps.tts?'off':M72E.why); if(why&&Date.now()-M72E.toastAt>5*60e3){ M72E.toastAt=Date.now(); toast(E.vkWhy[why]||E.vkWhy.svc); } }catch(e){} return _sd.apply(this,arguments); }; }catch(e){}
+/* «Слушать весь выпуск»: сперва узнать у сервера, есть ли живой голос (раньше, пока это не было известно, сразу читал голос телефона) */
+try{ const _fl=f34Listen; f34Listen=function(){ if(f34Saying||(sfCaps&&sfCaps.at&&Date.now()-sfCaps.at<6e5)) return _fl.apply(this,arguments); const self=this, a=arguments; M72E.vk=''; let done=false; const go=()=>{ if(done) return; done=true; _fl.apply(self,a); }; Promise.race([sfCapsLoad(),new Promise(r=>setTimeout(r,2500))]).then(go,go); }; }catch(e){}
 /* <</v44 js>> */
 /* ===================== Клики ===================== */
 document.addEventListener('click', e=>{
