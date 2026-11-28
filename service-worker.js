@@ -3,7 +3,7 @@
    если интернет медленный, сразу открывается сохранённая копия, а свежая
    версия докачивается в фоне и откроется в следующий раз.
    Для иконок/шрифтов — «сначала кэш» (быстро). */
-const CACHE='mira-v88';
+const CACHE='mira-v89';
 const MK_API='https://mira-1sq.pages.dev';
 const CORE = [
   './',
@@ -126,9 +126,14 @@ self.addEventListener('fetch', e => {
     e.respondWith((async () => {
       const cached = (await caches.match(key)) || (await caches.match(req));
       if (!cached) return net.catch(() => caches.match('./index.html'));
+      // v89: ждём не заголовки, а всю страницу целиком. Раньше при слабом интернете заголовки приходили быстро,
+      // сервис-воркер выбирал сеть — и белый экран стоял, пока докачивались 1,5 МБ (а при обрыве — навсегда).
+      // Теперь: не успела целиком за 2,5 с — открывается сохранённая копия, свежая докачивается в фоне
+      // и откроется при следующем запуске.
+      const full = net.then(r => (r && r.ok) ? r.clone().arrayBuffer().then(buf => new Response(buf, { status: r.status, statusText: r.statusText, headers: r.headers })) : null).catch(() => null);
       const slow = new Promise(r => setTimeout(() => r(null), 2500));
-      const res = await Promise.race([net.catch(() => null), slow]);
-      return (res && res.ok) ? res : cached;
+      const res = await Promise.race([full, slow]);
+      return res || cached;
     })());
     return;
   }
