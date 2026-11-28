@@ -7336,8 +7336,11 @@ html.m72[data-lk] .m72-hh .m71-bl{margin-left:auto; min-height:calc(var(--k)*44p
 html.m72[data-lk] .m72-hh .m71-bl.on{background:var(--m40-hero-ink)!important; color:var(--m40-hero)!important; border-color:transparent!important;}
 html.m72[data-lk] .m72-hh .m72-hh-sum{margin:0; font-size:1.06rem; line-height:1.5; font-weight:500; color:var(--m40-hero-ink); display:block!important; -webkit-line-clamp:unset!important; overflow:visible!important; max-height:none!important;}
 .m72-key{display:flex; flex-direction:column; gap:calc(var(--k)*6px);}
-.m72-k1{display:grid; grid-template-columns:calc(var(--k)*76px) minmax(0,1fr); align-items:center; gap:calc(var(--k)*12px); min-height:calc(var(--k)*56px); padding:calc(var(--k)*8px) calc(var(--k)*12px) calc(var(--k)*8px) calc(var(--k)*8px); border:0; border-radius:var(--m72-r2); background:var(--m40-hero-b2); color:var(--m40-hero-ink); text-align:left; font-family:var(--font-body); cursor:pointer;}
+.m72-k1{display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:calc(var(--k)*12px); min-height:calc(var(--k)*56px); padding:calc(var(--k)*8px) calc(var(--k)*12px) calc(var(--k)*8px) calc(var(--k)*8px); border:0; border-radius:var(--m72-r2); background:var(--m40-hero-b2); color:var(--m40-hero-ink); text-align:left; font-family:var(--font-body); cursor:pointer;}
 .m72-k1 b{display:grid; place-items:center; min-height:calc(var(--k)*40px); padding:0 calc(var(--k)*6px); border-radius:calc(var(--m72-r2) - calc(var(--k)*4px)); background:color-mix(in srgb,var(--m40-hero-ink) 12%,transparent); font-family:var(--font-num); font-size:1.02rem; font-weight:700; letter-spacing:-.01em; white-space:nowrap; font-variant-numeric:tabular-nums;}
+.m72-k1 > b{min-width:calc(var(--k)*76px); max-width:min(50%,calc(var(--k)*168px)); box-sizing:border-box; padding:calc(var(--k)*4px) calc(var(--k)*8px); line-height:1.1;}
+.m72-k1 > b i{display:block; font-style:normal; font-family:var(--font-body); font-size:max(.72rem,8.25pt); font-weight:600; letter-spacing:0; white-space:nowrap; text-align:center; opacity:.88; margin-top:2px;}
+.m72-k1 > b.t{white-space:normal; font-size:.86rem; text-align:center;}
 .m72-k1.good b{background:var(--m72-up-w); color:var(--m72-up);} .m72-k1.bad b{background:var(--m72-dn-w); color:var(--m72-dn);}
 html.m72[data-lk="paper"] .m72-k1.good b{background:#DDF3E9; color:#07573F;} html.m72[data-lk="paper"] .m72-k1.bad b{background:#FBE4DA; color:#8F2A0E;} html.m72[data-lk="paper"] .m72-k1 b{background:#FFFFFF; color:#0F1F1A;}
 .m72-k1 span{font-size:.92rem; line-height:1.3; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
@@ -7345,8 +7348,8 @@ html.m72[data-lk] .m72-hh .m72-act{display:flex!important; flex-direction:column
 .m72-listen{display:flex; align-items:center; justify-content:center; gap:calc(var(--k)*10px); width:100%; min-height:calc(var(--k)*58px); border:0; border-radius:var(--m72-rb); background:var(--m40-hero-b1); color:var(--m40-hero-b1-ink); font-family:var(--font-body); font-size:1.06rem; font-weight:700; cursor:pointer; transition:transform .1s;}
 .m72-listen:active{transform:scale(.98);} .m72-listen.on{background:var(--m40-hero-ink); color:var(--m40-hero);}
 .m72-act2{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:calc(var(--k)*8px);}
-.m72-ab{position:relative; display:flex; align-items:center; justify-content:center; gap:calc(var(--k)*7px); min-height:calc(var(--k)*48px); padding:0 calc(var(--k)*6px); border:0; border-radius:var(--m72-rb); background:var(--m40-hero-b2); color:var(--m40-hero-b2-ink); font-family:var(--font-body); font-size:.9rem; font-weight:700; cursor:pointer; min-width:0;}
-.m72-ab span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.m72-ab{position:relative; display:flex; flex-wrap:wrap; align-items:center; align-content:center; justify-content:center; gap:2px calc(var(--k)*7px); min-height:calc(var(--k)*48px); padding:calc(var(--k)*6px); border:0; border-radius:var(--m72-rb); background:var(--m40-hero-b2); color:var(--m40-hero-b2-ink); font-family:var(--font-body); font-size:.9rem; font-weight:700; cursor:pointer; min-width:0;}
+.m72-ab span{flex:0 0 auto; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center;} /* не помещается рядом со значком — подпись встаёт под него целиком, без «Спрос…» */
 .m72-ab em{font-style:normal; min-width:calc(var(--k)*20px); height:calc(var(--k)*20px); padding:0 calc(var(--k)*5px); border-radius:calc(var(--k)*999px); display:grid; place-items:center; background:var(--m40-hero-b1); color:var(--m40-hero-b1-ink); font-size:.84rem; font-weight:700;}
 .m72-hh .m71-bar{display:block; height:calc(var(--k)*4px); border-radius:calc(var(--k)*4px); background:var(--m40-hero-track); overflow:hidden;} .m72-hh .m71-bar > i{display:block; height:100%; background:var(--m40-hero-b1); border-radius:calc(var(--k)*4px); transition:width .4s;}
 /* курсы */
@@ -7653,6 +7656,12 @@ html.m72[data-lk] .m12-g{container-type:inline-size;}
 /* v72: тепловая карта дней — зона нажатия у каждого дня захватывает половину зазора вокруг (на 320 px ≈ 36 px вместо 31; WCAG 2.5.8 — не меньше 24 px) */
 html.m72[data-lk] .m40-hm button{position:relative;}
 html.m72[data-lk] .m40-hm button::after{content:""; position:absolute; inset:calc(var(--k)*-2.5px); border-radius:inherit;}
+/* v72.1: «Спросить · Поиск · Закладки» — на узком экране все три кнопки одинаково: значок сверху, подпись целиком под ним (раньше «Спрос…», «Закла…») */
+html.m72[data-lk] .m72-act{container-type:inline-size;}
+@container (max-width:370px){ html.m72[data-lk] .m72-ab{flex-direction:column; flex-wrap:nowrap; gap:calc(var(--k)*3px); min-height:calc(var(--k)*56px); padding:calc(var(--k)*6px) calc(var(--k)*4px);} html.m72[data-lk] .m72-ab span{white-space:normal; line-height:1.15;} }
+/* v72.1: три плашки — одной ширины (общая колонка через subgrid; где subgrid нет — как раньше, у каждой своя) */
+html.m72[data-lk] .m72-key{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:calc(var(--k)*12px); row-gap:calc(var(--k)*6px);}
+html.m72[data-lk] .m72-key > .m72-k1{grid-column:1 / -1; grid-template-columns:subgrid;}
 /* v72b: ползунок спрятан (остаётся для чтения с экрана через полосу-график и для старой логики) */
 input[type="range"].m72b-r{position:absolute!important; width:1px!important; height:1px!important; margin:-1px!important; padding:0!important; overflow:hidden!important; clip:rect(0 0 0 0)!important; clip-path:inset(50%)!important; border:0!important; opacity:0!important; pointer-events:none!important;}
 .m72b{position:relative; grid-column:1 / -1; display:block; margin:calc(var(--k)*6px) 0 2px; padding:calc(var(--k)*6px) 0 0; touch-action:pan-y; cursor:ew-resize; border-radius:var(--m72-r3,calc(var(--k)*14px)); outline:0; -webkit-user-select:none; user-select:none;}
@@ -32087,11 +32096,14 @@ try{ m72Boot(); }catch(e){}
 const M72_SEC_IC={brief:'zap',you:'goal',pulse:'stats',lens:'flow',outlook:'eye',cal:'cal',world:'globe',news:'pin',trends:'chart',goods:'tag',ideas:'bulb',tips:'sparkle',watch:'shield',wt68:'bell'};
 
 /* ---------- шапка выпуска: сводка целиком, три главных числа, большая кнопка «Слушать», курсы отдельной карточкой ---------- */
+/* число в плашке: само число крупно, пояснение («за неделю») — мелко под ним; раньше обрезалось до 12 знаков и вылезало на подпись */
+function m72KeyNum(v){ const s=hbTx(v,32).trim(), m=s.match(/^([+\-−–]?\s?[$€¥£₽]?\s?\d[\d\u00a0\u202f.,]*(?:\s?[–-]\s?\d[\d.,]*)?\s?(?:%|п\.\s?п\.|пп|pp|\$|€|₽|¥|с\.|сом\.?|×|x)?)\s*(.*)$/);
+  if(!m||!m[1].trim()) return `<b class="t">${esc(hbTx(s,18))}</b>`; return `<b>${esc(m[1].trim())}${m[2]?`<i>${esc(hbTx(m[2],22))}</i>`:''}</b>`; }
 function m72HeroHTML(t){ const T=m71T(), U=m72T(), fresh=hbFresh(), busy=hbState==='load'||hbState==='pend', ed=f34Ed(t), pr=busy&&hbProg&&hbProg.t?hbProg:null, pct=pr?Math.round(pr.d/pr.t*100):0;
   let nx=''; if(fresh&&t.next&&!busy){ try{ const nd=new Date(t.next), h=nd.getHours(); nx=L.f34Next(h<11?'am':h<17?'mid':'pm',nd.toDateString()===new Date().toDateString(),hbHM(t.next)); }catch(e){ nx=T.next(hbHM(t.next)); } }
   const nsv=m71SvList().length;
   const st=busy?`<span class="m71-pill busy" role="status">${esc(pr?L.f34Prog(pr.d,pr.t):L.hbUpdating)}</span>`:fresh?`<span class="m71-pill ok">${esc(T.fresh)}</span>`:`<span class="m71-pill old hb-old">${esc(T.stale)}</span>`;
-  const keys=(t.brief||[]).map((x,i)=>({x,i})).filter(o=>o.x.num).slice(0,3).map(o=>`<button type="button" data-m42no class="m72-k1 ${esc(o.x.tone||'neutral')}" data-m72key="${o.i}"><b>${esc(hbTx(o.x.num,12))}</b><span>${esc(hbTx(o.x.title,64))}</span></button>`).join('');
+  const keys=(t.brief||[]).map((x,i)=>({x,i})).filter(o=>o.x.num).slice(0,3).map(o=>`<button type="button" data-m42no class="m72-k1 ${esc(o.x.tone||'neutral')}" data-m72key="${o.i}">${m72KeyNum(o.x.num)}<span>${esc(hbTx(o.x.title,64))}</span></button>`).join('');
   let fxh=''; try{ fxh=m71TickHTML(t); }catch(e){}
   let chart=''; try{ chart=f35FxHTML(); }catch(e){}
   return `<section class="hb-hero f34h m72-hw${busy?' busy':''}"><div class="m72-hh">
