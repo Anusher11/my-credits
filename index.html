@@ -7807,6 +7807,203 @@ html.m72[data-lk] .m72-yr .m72-lg{display:none;}
 
 .m72-listen span .m72-vk{display:block; font-size:max(.74rem,8.25pt); font-weight:600; opacity:.85; margin-top:1px;}
 .m72-listen > span{display:flex; flex-direction:column; align-items:flex-start; line-height:1.15;}
+/* ===================== v73: новый каркас (260–268) — всё только вне простого режима ===================== */
+
+/* ---------- 261: строка Сифры над нижней панелью ---------- */
+.m73-bar{display:none;}
+html.m73:not([data-simple])[data-lk] .m73-bar{position:fixed; z-index:26; left:var(--m72-nav-g,calc(var(--k)*12px)); right:var(--m72-nav-g,calc(var(--k)*12px)); bottom:calc(calc(var(--k)*84px) + env(safe-area-inset-bottom,0px)); max-width:calc(var(--k)*560px); margin:0 auto; height:calc(var(--k)*50px); display:flex; align-items:center; gap:calc(var(--k)*4px); padding:0 calc(var(--k)*4px);
+  background:var(--m72-nav); border:var(--m72-nav-bd); border-radius:calc(var(--k)*999px); box-shadow:var(--m72-nav-sh); transition:bottom .22s cubic-bezier(.2,.75,.2,1);}
+html.m73:not([data-simple])[data-lk] .m73-bar[hidden]{display:none;}
+html.m73[data-lk="glass"] .m73-bar{-webkit-backdrop-filter:blur(calc(var(--k)*22px)) saturate(170%); backdrop-filter:blur(calc(var(--k)*22px)) saturate(170%);}
+.m73-bar button{border:0; background:none; color:var(--ink); font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;}
+.m73-bi{flex:none; width:calc(var(--k)*44px); height:calc(var(--k)*44px); border-radius:50%!important; display:grid; place-items:center; color:var(--m72-nav-ink)!important;}
+.m73-bi:active,.m73-bf:active{transform:scale(.96);}
+.m73-bf{flex:1; min-width:0; height:calc(var(--k)*40px); display:flex; align-items:center; gap:calc(var(--k)*8px); padding:0 calc(var(--k)*14px)!important; border-radius:calc(var(--k)*999px)!important; background:var(--surface-2)!important; color:var(--muted)!important; text-align:left;}
+.m73-bs{flex:none; display:grid; place-items:center; color:var(--brand);}
+.m73-bt{min-width:0; font-size:.95rem; font-weight:500; line-height:1.2; white-space:nowrap; overflow:hidden;}
+.m73-bar button:focus-visible{outline:2px solid var(--brand); outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){ .m73-bar{transition:none!important;} }
+
+/* лишнее теперь — в строке и в панели: «Сифра» и калькулятор в шапке, жёлтая «Записать», четыре круглые кнопки главной (по умолчанию) */
+html.m73:not([data-simple])[data-lk] header #bnSifra,html.m73:not([data-simple])[data-lk] header #calcTop{display:none!important;}
+html.m73:not([data-simple])[data-lk] #m10Plus.m10-plus{display:none!important;}
+html.m73.m73-def:not([data-simple])[data-lk] #view-today > #m38Act{display:none!important;}
+/* место снизу под панель и строку */
+html.m73:not([data-simple])[data-lk] .wrap{padding-bottom:calc(var(--m73-bot,calc(var(--k)*140px)) + calc(var(--k)*18px))!important;}
+
+/* нижняя панель: пять разделов, крупнее подписи */
+html.m73:not([data-simple])[data-lk] .bnav .bn-in > button .bl{font-size:9pt!important;}
+html.m73:not([data-simple])[data-lk] .bnav .bn-in > button .bi{width:calc(var(--k)*52px);}
+@media (max-width:21.5em){ html.m73:not([data-simple])[data-lk] .bnav .bn-in > button .bi{width:calc(var(--k)*42px);} html.m73:not([data-simple])[data-lk] .bnav .bn-in > button .bl{font-size:8.5pt!important;} }
+
+/* лист «Что нужно?» над прежним окном «Записать» */
+.m73-cmd{display:flex; flex-direction:column; gap:calc(var(--k)*8px); margin:2px 0 calc(var(--k)*14px);}
+.m73-in{display:flex; align-items:center; gap:calc(var(--k)*10px); min-height:calc(var(--k)*54px); padding:0 calc(var(--k)*14px); border-radius:var(--m72-rb,calc(var(--k)*16px)); background:var(--surface-2); border:1.5px solid var(--line); color:var(--brand); cursor:text;}
+.m73-in:focus-within{border-color:var(--brand); box-shadow:0 0 0 calc(var(--k)*3px) var(--brand-weak);}
+.m73-in input{flex:1; min-width:0; height:calc(var(--k)*50px); border:0!important; outline:0; background:none!important; box-shadow:none!important; padding:0!important; color:var(--ink); font:inherit; font-size:1rem;}
+.m73-in input:focus,.m73-in input:focus-visible{outline:none!important; box-shadow:none!important;}
+.m73-in input::placeholder{color:var(--muted); opacity:1;}
+.m73-res{display:flex; flex-direction:column; gap:calc(var(--k)*6px);}
+.m73-res:empty{display:none;}
+.m73-hint{margin:0; padding:0 calc(var(--k)*4px); font-size:.86rem; line-height:1.4; color:var(--muted);}
+.m73-rh{margin:calc(var(--k)*6px) calc(var(--k)*4px) 0; font-size:.84rem; font-weight:700; color:var(--muted);}
+.m73-r{display:flex; align-items:center; gap:calc(var(--k)*10px); width:100%; min-height:calc(var(--k)*50px); padding:calc(var(--k)*8px) calc(var(--k)*14px); border:0; border-radius:var(--m72-rb,calc(var(--k)*14px)); background:var(--surface-2); color:var(--ink); font:inherit; font-size:.95rem; font-weight:600; text-align:left; cursor:pointer;}
+.m73-r > svg{flex:none; color:var(--brand);}
+.m73-r > span{min-width:0; display:grid; gap:1px; overflow-wrap:anywhere;}
+.m73-r small{font-size:.82rem; font-weight:500; color:var(--muted);}
+.m73-r.pri{background:var(--acc); color:var(--acc-ink);}
+.m73-r.pri > svg{color:inherit;}
+.m73-r:active{transform:scale(.985);}
+
+/* ---------- 260: «Рынок» — вкладка: панель Mira внизу, вкладки раздела вверху, без «назад» и «закрыть» ---------- */
+html.m73.m73-hub .bnav,html.m73.m73-hub .m73-bar{z-index:47!important;}
+html.m73.m73-hub #bpg-back,html.m73.m73-hub #bpg-x{visibility:hidden; pointer-events:none;}
+html.m73.m73-hub #bpg-m{padding-bottom:calc(var(--m73-bot,calc(var(--k)*140px)) + calc(var(--k)*16px))!important;}
+html.m73.m73-hub:not([data-simple])[data-lk] .bp-main > .hb-tabs{position:sticky!important; top:calc(var(--k)*-16px)!important; bottom:auto!important; left:auto!important; right:auto!important; z-index:6; height:calc(var(--k)*52px); max-width:none; margin:calc(var(--k)*-16px) calc(var(--k)*-16px) calc(var(--k)*12px)!important; padding:0 calc(var(--k)*6px)!important;
+  border-radius:0!important; border:0!important; border-bottom:1px solid var(--line)!important; box-shadow:none!important; background:var(--m8-glass,var(--surface))!important;}
+html.m73.m73-hub:not([data-simple])[data-lk] .bp-main > .hb-tabs button{flex-direction:row!important; gap:calc(var(--k)*6px)!important; font-size:9.5pt!important; color:var(--muted)!important; position:relative;}
+html.m73.m73-hub:not([data-simple])[data-lk] .bp-main > .hb-tabs button svg{width:calc(var(--k)*18px); height:calc(var(--k)*18px); padding:0!important; background:none!important; box-shadow:none!important;}
+html.m73.m73-hub:not([data-simple])[data-lk] .bp-main > .hb-tabs button.on{color:var(--ink)!important;}
+html.m73.m73-hub:not([data-simple])[data-lk] .bp-main > .hb-tabs button.on::after{content:""; position:absolute; left:14%; right:14%; bottom:0; height:calc(var(--k)*3px); border-radius:calc(var(--k)*3px) calc(var(--k)*3px) 0 0; background:var(--brand);}
+@media (max-width:24em){ html.m73.m73-hub:not([data-simple])[data-lk] .bp-main > .hb-tabs button svg{display:none;} }
+
+/* ---------- 263: свёрнутые карточки главной — плитки по две, с числом ---------- */
+html.m73:not([data-simple])[data-lk] #view-today.m73-grid:not([hidden]){display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:calc(var(--k)*10px); align-items:stretch;}
+html.m73:not([data-simple])[data-lk] #view-today.m73-grid > *{grid-column:1 / -1; min-width:0;}
+html.m73:not([data-simple])[data-lk] #view-today.m73-grid > .m61-hd.m73-tile{grid-column:span 1; display:flex;}
+html.m73:not([data-simple])[data-lk] #view-today.m73-grid > .m61-hd.m73-tile.m73-solo{grid-column:1 / -1;}
+html.m73:not([data-simple])[data-lk] .m61-hd.m73-tile .m61-row{flex:1; height:auto; min-height:calc(var(--k)*104px); flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:calc(var(--k)*4px); padding:calc(var(--k)*12px) calc(var(--k)*14px)!important;}
+.m73-tl{display:flex; align-items:center; gap:calc(var(--k)*6px); width:100%; min-width:0; font-size:.84rem; font-weight:600; line-height:1.25; color:var(--muted);}
+.m73-tl > svg{flex:none; color:var(--brand);}
+.m73-tl > span{min-width:0;}
+.m73-tv{display:block; max-width:100%; margin-top:auto; font-family:var(--font-num); font-size:1.32rem; font-weight:700; line-height:1.15; letter-spacing:-.01em; font-variant-numeric:tabular-nums; color:var(--ink); overflow-wrap:anywhere;}
+.m73-tv.txt{font-family:var(--font-body); font-size:.98rem; font-weight:700; line-height:1.3; letter-spacing:0;}
+.m73-tv.bad{color:var(--danger);}
+.m73-ts{display:block; font-size:.82rem; line-height:1.3; color:var(--muted); overflow-wrap:anywhere;}
+.m73-solo .m61-row{min-height:calc(var(--k)*84px)!important;}
+
+/* ---------- 264: один факт — одно место ---------- */
+html.m73:not([data-simple])[data-lk] #moreView .m71-sum3{display:none!important;}
+html.m73:not([data-simple])[data-lk] .focus .fo-it.m73-dup{display:none!important;}
+
+/* ---------- «Рынок»: живые курсы ---------- */
+.m73-age{display:inline-flex; align-items:center; gap:calc(var(--k)*6px); margin-left:auto; font-size:.84rem; font-weight:600; color:var(--muted); white-space:nowrap;}
+.m73-age::before{content:""; width:calc(var(--k)*8px); height:calc(var(--k)*8px); border-radius:50%; background:var(--m72-up,#1F9D55); box-shadow:0 0 0 calc(var(--k)*3px) color-mix(in srgb,var(--m72-up,#1F9D55) 25%,transparent);}
+.m73-age.off::before{background:var(--muted); box-shadow:none;}
+@keyframes m73flash{0%{background:var(--acc-weak);} 100%{background:transparent;}}
+.m73-upd{animation:m73flash 1.6s ease-out;}
+@media (prefers-reduced-motion:reduce){ .m73-upd{animation:none;} .m73-age::before{box-shadow:none;} }
+
+/* ---------- «Рынок дня»: вкладки — шапка страницы, выпуск компактнее, разделы строкой ---------- */
+html.m73.m73-hub .bp-bar{display:none!important;}
+html.m73.m73-hub:not([data-simple])[data-lk] .bp-main > .hb-tabs{height:calc(calc(var(--k)*52px) + env(safe-area-inset-top,0px)); padding-top:env(safe-area-inset-top,0px)!important; background:var(--bg)!important;}
+html.m73.m73-hub #bpg-m{padding-top:calc(var(--k)*16px)!important;}
+/* 3 вида кнопок в шапке выпуска: главная (жёлтая), тоновые, текстовые */
+html.m73.m73-hub[data-lk] .m72-hh{gap:calc(var(--k)*10px); padding:calc(var(--k)*14px);}
+html.m73.m73-hub[data-lk] .m72-hh-ti b{font-size:1.32rem; margin-top:2px;}
+html.m73.m73-hub[data-lk] .m72-hh .m72-rf:not(.busy){width:calc(var(--k)*44px); padding:0!important; justify-content:center;}
+html.m73.m73-hub[data-lk] .m72-hh .m72-rf:not(.busy) .m71-rl{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+html.m73.m73-hub[data-lk] .m72-hh .m71-pill.ok{display:none;}
+html.m73.m73-hub[data-lk] .m72-hh .m72-hh-st{gap:calc(var(--k)*4px) calc(var(--k)*10px);}
+html.m73.m73-hub[data-lk] .m72-hh .m71-bl{min-height:calc(var(--k)*40px); padding:0 calc(var(--k)*12px); border:0!important; background:var(--m40-hero-b2)!important;}
+html.m73.m73-hub[data-lk] .m72-hh .m72-hh-sum{font-size:1rem; line-height:1.45;}
+html.m73.m73-hub[data-lk] .m72-k1{min-height:calc(var(--k)*48px); padding:calc(var(--k)*6px) calc(var(--k)*10px) calc(var(--k)*6px) calc(var(--k)*6px); gap:calc(var(--k)*10px);}
+html.m73.m73-hub[data-lk] .m72-k1 > b{min-height:calc(var(--k)*36px); min-width:calc(var(--k)*68px);}
+html.m73.m73-hub[data-lk] .m72-hh .m72-act{display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:calc(var(--k)*6px);}
+html.m73.m73-hub[data-lk] .m72-act2{display:contents;}
+html.m73.m73-hub[data-lk] .m72-listen,html.m73.m73-hub[data-lk] .m72-ab{min-height:calc(var(--k)*60px); flex-direction:column; gap:calc(var(--k)*3px); padding:calc(var(--k)*6px) 2px; font-size:.84rem; border-radius:var(--m72-r2);}
+html.m73.m73-hub[data-lk] .m72-listen > span,html.m73.m73-hub[data-lk] .m72-ab > span{white-space:nowrap; max-width:100%; overflow:hidden; line-height:1.15;}
+html.m73.m73-hub[data-lk] .m72-listen svg{width:calc(var(--k)*20px); height:calc(var(--k)*20px);}
+html.m73.m73-hub[data-lk] .m72-listen .m72-vk{display:none;}
+html.m73.m73-hub[data-lk] .m72-ab em{position:absolute; top:calc(var(--k)*4px); right:calc(var(--k)*6px);}
+/* курсы: «онлайн · обновлено …» рядом с заголовком */
+html.m73.m73-hub[data-lk] .m72-fxh{display:flex; align-items:center; flex-wrap:wrap; gap:calc(var(--k)*4px) calc(var(--k)*10px);}
+/* выпуски утро/день/вечер — одна строка */
+html.m73.m73-hub[data-lk] .m43-eb{padding:calc(var(--k)*10px)!important;}
+html.m73.m73-hub[data-lk] .m43-eb p{margin:calc(var(--k)*6px) 2px 0; font-size:.84rem; line-height:1.35;}
+/* разделы выпуска: заголовок и переключатель в одну строку; разделы — прокручиваемая строка-чипы, прилипает под вкладками */
+html.m73.m73-hub[data-lk] .m72-sh{margin:calc(var(--k)*14px) 2px calc(var(--k)*8px); flex-wrap:nowrap;}
+html.m73.m73-hub[data-lk] .m72-sh h4{font-size:1.06rem; white-space:nowrap; min-width:0;}
+html.m73.m73-hub[data-lk] .m72-sh .m71-vw{flex-direction:row!important; flex-wrap:nowrap; flex:none;}
+html.m73.m73-hub[data-lk] .m72-sh .m71-vw button{white-space:nowrap; padding:0 calc(var(--k)*10px);}
+html.m73.m73-hub[data-lk] .m72-one > .m72-secs{position:sticky; top:calc(calc(var(--k)*36px) + env(safe-area-inset-top,0px)); z-index:5; display:flex; gap:calc(var(--k)*6px); overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; margin:0 calc(var(--k)*-16px) calc(var(--k)*10px); padding:calc(var(--k)*8px) calc(var(--k)*16px); background:var(--bg); border-bottom:1px solid var(--line); scroll-padding-inline:calc(var(--k)*16px);}
+html.m73.m73-hub[data-lk] .m72-one > .m72-secs::-webkit-scrollbar{display:none;}
+html.m73.m73-hub[data-lk] .m72-secs > .m72-sec{flex:none; grid-column:auto; display:inline-flex; align-items:center; gap:calc(var(--k)*6px); min-height:calc(var(--k)*40px); height:calc(var(--k)*40px); padding:0 calc(var(--k)*12px) 0 calc(var(--k)*6px); border-radius:calc(var(--k)*999px); box-shadow:none; white-space:nowrap;}
+html.m73.m73-hub[data-lk] .m72-sec .i{width:calc(var(--k)*28px); height:calc(var(--k)*28px); border-radius:50%;}
+html.m73.m73-hub[data-lk] .m72-sec .i svg{width:calc(var(--k)*16px); height:calc(var(--k)*16px);}
+html.m73.m73-hub[data-lk] .m72-sec b{font-size:.9rem; overflow:visible;}
+html.m73.m73-hub[data-lk] .m72-sec small{display:none;}
+html.m73.m73-hub[data-lk] .m72-sec em{height:calc(var(--k)*22px); min-width:calc(var(--k)*22px); font-size:max(.78rem,8.25pt);}
+html.m73.m73-hub[data-lk] .m72-sec .nw{top:calc(var(--k)*4px); left:calc(var(--k)*26px);}
+/* заголовок открытого раздела: не прилипает (прилипают вкладки и строка разделов) */
+html.m73.m73-hub[data-lk] .m72-one > .m72-sw{position:relative; top:auto; margin:0 0 calc(var(--k)*10px); padding:calc(var(--k)*6px) calc(var(--k)*4px); background:none; border:0; grid-template-columns:calc(var(--k)*44px) minmax(0,1fr) calc(var(--k)*44px);}
+html.m73.m73-hub[data-lk] .m72-sw .m72-swg{display:none;}
+html.m73.m73-hub[data-lk] .m72-swt{text-align:left; padding-left:calc(var(--k)*4px);}
+html.m73.m73-hub[data-lk] .m72-swt b{font-size:1.12rem; white-space:normal;}
+html.m73.m73-hub[data-lk] .m72-sw > [data-m72sw="-1"]{order:3;}
+html.m73.m73-hub[data-lk] .m72-sw > .m72-swt{order:1;}
+html.m73.m73-hub[data-lk] .m72-sw > [data-m72sw="1"]{order:4;}
+html.m73.m73-hub[data-lk] .m72-one > .m72-sw{grid-template-columns:minmax(0,1fr) calc(var(--k)*44px) calc(var(--k)*44px);}
+/* в «Рынке» другие разделы панели не подсвечены */
+html.m73.m73-hub[data-lk] .bnav .bn-in > button.on:not([data-m72hub]){color:var(--m72-nav-ink)!important;}
+html.m73.m73-hub[data-lk] .bnav .bn-in > button.on:not([data-m72hub]) .bi{background:transparent!important; box-shadow:none!important;}
+html.m73.m73-hub[data-lk] .bnav .bn-in > button.on:not([data-m72hub]) .bl{font-weight:600!important;}
+
+/* ---------- 264–268 по всем разделам ---------- */
+/* «Рынок»: заголовок открытого раздела повторял заголовок карточки раздела — убран (выбор раздела — строка-чипы, «Дальше» — внизу) */
+html.m73.m73-hub[data-lk] .m72-one > .m72-sw{display:none!important;}
+@media (max-width:30em){ html.m73.m73-hub:not([data-simple])[data-lk] .bp-main > .hb-tabs button svg{display:none;} }
+html.m73.m73-hub[data-lk] .m72-sh h4 svg{display:none;}
+html.m73.m73-hub[data-lk] .m72-sh .m71-vw button{font-size:.86rem;}
+/* поиск в «Ещё» — теперь в строке Сифры (там же ищутся записи) */
+html.m73:not([data-simple])[data-lk] #moreView .mr-search{display:none!important;}
+.m73-dat{display:flex; flex-direction:column; gap:calc(var(--k)*4px);}
+.m73-dat .sr-g{display:none;}
+/* тексты без «…»: подписи плиток «Ещё» переносятся */
+html.m73:not([data-simple])[data-lk] #moreView .m7-li-t small{white-space:normal!important; overflow:visible!important; text-overflow:clip!important; -webkit-line-clamp:unset!important; display:block!important;}
+/* три вида кнопок: главная — заливка акцентом; второстепенная — тоновая; третья — текстом */
+html.m73:not([data-simple])[data-lk] .mz-btn.pri{background:var(--brand-weak)!important; color:var(--brand)!important; border:0!important;}
+html.m73:not([data-simple])[data-lk] .mz-btn:not(.pri){background:transparent!important; color:var(--brand)!important; border:0!important; padding-inline:calc(var(--k)*10px)!important;}
+html.m73:not([data-simple])[data-lk] .btn.sd-exp{background:var(--brand-weak)!important; color:var(--brand)!important; border:0!important;}
+html.m73:not([data-simple])[data-lk] #view-today :is(.simple-link,.m39-lnk){border:0!important; background:none!important; box-shadow:none!important; color:var(--brand)!important; font-weight:600!important; min-height:calc(var(--k)*44px);}
+html.m73[data-lk="night"]:not([data-simple]) .mz-btn.pri,html.m73[data-lk="night"]:not([data-simple]) .btn.sd-exp{color:var(--ink)!important;}
+/* узкие экраны и длинные слова (тоҷикӣ): подписи действий выпуска переносятся, без обрезки; ключевые новости — целиком */
+html.m73.m73-hub[data-lk] .m72-listen > span,html.m73.m73-hub[data-lk] .m72-ab > span{white-space:normal; text-align:center; overflow-wrap:anywhere; text-overflow:clip;}
+@media (max-width:25em){ html.m73.m73-hub[data-lk] .m72-listen,html.m73.m73-hub[data-lk] .m72-ab{font-size:max(.78rem,8.25pt); min-height:calc(var(--k)*64px);} }
+html.m73.m73-hub[data-lk] .m72-k1 span{display:block; -webkit-line-clamp:unset; overflow:visible;}
+
+/* ---------- 270: порядок кредитов — меню ---------- */
+.m73-sel{display:none;}
+html.m73:not([data-simple])[data-lk] #view-loans > #m54-sort.m73-so{display:none!important;}
+html.m73:not([data-simple])[data-lk] #view-loans > .m73-sel{order:3; position:relative; display:inline-flex; align-self:flex-start; align-items:center; gap:calc(var(--k)*6px); min-height:calc(var(--k)*44px); margin:0 0 calc(var(--k)*10px); padding:0 calc(var(--k)*34px) 0 calc(var(--k)*14px); border-radius:calc(var(--k)*999px); background:var(--surface-2); border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line)); color:var(--ink); font-size:.9rem; font-weight:700; cursor:pointer;}
+html.m73:not([data-simple])[data-lk] #view-loans > .m73-sel[hidden]{display:none!important;}
+.m73-sel > span{color:var(--muted); font-weight:600;}
+.m73-sel select{appearance:none; -webkit-appearance:none; border:0; background:transparent; color:inherit; font:inherit; padding:0; margin:0; min-height:calc(var(--k)*42px); cursor:pointer;}
+.m73-sel select:focus-visible{outline:none;}
+.m73-sel:focus-within{box-shadow:0 0 0 2px var(--brand);}
+.m73-sel > svg{position:absolute; right:calc(var(--k)*12px); top:50%; transform:translateY(-50%); pointer-events:none; color:var(--muted);}
+
+/* ---------- 271: движение только со смыслом — без постоянных пульсаций (состояния «слушаю/думаю/обновляю» остаются) ---------- */
+html.m73:not([data-simple]) .m11-path i.n,html.m73:not([data-simple]) .m40-plot .pu,html.m73:not([data-simple]) .m48-ch ol::after,html.m73:not([data-simple]) .m48-sp circle,html.m73:not([data-simple]) .m48-tr,html.m73:not([data-simple]) .m48-dot,html.m73:not([data-simple]) .m48-now,html.m73:not([data-simple]) .m48-ev.soon .m48-ed,html.m73:not([data-simple]) .m48-my circle,html.m73:not([data-simple]) .m49-here,html.m73:not([data-simple]) .m49-tk::before,html.m73:not([data-simple]) .m49-now .p,html.m73:not([data-simple]) .m49-go .m50-fan .pt,html.m73:not([data-simple]) .m54w .m54-bg::before,html.m73:not([data-simple]) .m54w .m54-bg::after{animation:none!important;}
+
+/* Сифра живёт в строке: круглая кнопка Сифры и переключатель «Сифра вверху» не нужны; непрочитанный ответ — точка на строке */
+html.m73:not([data-simple])[data-lk]:not(.bp-lock) #sfFab,html.m73.m73-hub:not([data-simple])[data-lk] #sfFab{display:none!important;}   /* на вложенных страницах без панели круг Сифры остаётся */
+html.m73:not([data-simple])[data-lk] .sheet .m60-sfrow{display:none!important;}
+.m73-bar.m56-new .m73-bs{position:relative;}
+.m73-bar.m56-new .m73-bs::after{content:""; position:absolute; top:calc(var(--k)*-3px); right:calc(var(--k)*-4px); width:calc(var(--k)*9px); height:calc(var(--k)*9px); border-radius:50%; background:var(--acc); box-shadow:0 0 0 2px var(--surface-2);}
+
+/* 260: вкладки «Магазина» — тонкой строкой сверху */
+html.m73:not([data-simple])[data-lk] .ssub{display:flex!important; gap:0!important; height:calc(var(--k)*48px); padding:0!important; margin:calc(var(--k)*6px) 0 calc(var(--k)*12px)!important; background:var(--bg)!important; border-bottom:1px solid var(--line)!important; box-shadow:none!important; border-radius:0!important;}
+html.m73:not([data-simple])[data-lk] .ssub button{flex:1 1 0; min-width:0; position:relative; flex-direction:row!important; justify-content:center; align-items:center; gap:calc(var(--k)*6px)!important; min-height:calc(var(--k)*48px)!important; height:calc(var(--k)*48px); padding:0 1px!important; border:0!important; border-radius:0!important; background:none!important; box-shadow:none!important; color:var(--muted)!important; font-family:var(--font-body)!important; font-size:.92rem!important; letter-spacing:-.01em; font-weight:700!important;}
+html.m73:not([data-simple])[data-lk] .ssub button span{font-size:1rem!important; display:inline-flex;}
+html.m73:not([data-simple])[data-lk] .ssub button span svg{width:calc(var(--k)*18px); height:calc(var(--k)*18px);}
+html.m73:not([data-simple])[data-lk] .ssub button.on{color:var(--ink)!important;}
+html.m73:not([data-simple])[data-lk] .ssub button.on::after{content:""; position:absolute; left:14%; right:14%; bottom:0; height:calc(var(--k)*3px); border-radius:calc(var(--k)*3px) calc(var(--k)*3px) 0 0; background:var(--brand);}
+html.m73:not([data-simple])[data-lk] .ssub em{top:calc(var(--k)*4px)!important; right:calc(var(--k)*4px)!important;}
+@media (max-width:24em){ html.m73:not([data-simple])[data-lk] .ssub button span{display:none!important;} }
+/* над строкой Сифры: всплывающие сообщения и нижние кнопки «Закупки» */
+html.m73:not([data-simple])[data-lk] .toast{bottom:calc(var(--m73-bot,calc(var(--k)*140px)) + calc(var(--k)*6px))!important;}
+html.m73:not([data-simple])[data-lk] .buyfab{bottom:calc(var(--m73-bot,calc(var(--k)*140px)) - calc(var(--k)*8px))!important; padding-bottom:calc(var(--k)*10px)!important;}
 /* <</v44 css>> */
 
 
@@ -32980,6 +33177,175 @@ try{ const _ss=sfSaySrv; sfSaySrv=function(){ M72E.vk='srv'; m72eVkDraw(); retur
 try{ const _sd=sfSayDev; sfSayDev=function(){ M72E.vk='dev'; m72eVkDraw(); try{ const E=m72eT(), pref=sfPref('sf_voice_v1','')==='dev', why=pref?'pref':(sfCaps&&!sfCaps.tts?'off':M72E.why); if(why&&Date.now()-M72E.toastAt>5*60e3){ M72E.toastAt=Date.now(); toast(E.vkWhy[why]||E.vkWhy.svc); } }catch(e){} return _sd.apply(this,arguments); }; }catch(e){}
 /* «Слушать весь выпуск»: сперва узнать у сервера, есть ли живой голос (раньше, пока это не было известно, сразу читал голос телефона) */
 try{ const _fl=f34Listen; f34Listen=function(){ if(f34Saying||(sfCaps&&sfCaps.at&&Date.now()-sfCaps.at<6e5)) return _fl.apply(this,arguments); const self=this, a=arguments; M72E.vk=''; let done=false; const go=()=>{ if(done) return; done=true; _fl.apply(self,a); }; Promise.race([sfCapsLoad(),new Promise(r=>setTimeout(r,2500))]).then(go,go); }; }catch(e){}
+/* v73: строки нового каркаса (строка Сифры, плитки, живые числа) */
+const M73S={
+ru:{
+  barPh:'Спросить, записать или найти…', barOpenA:'Строка Сифры: спросить, записать или найти', barMic:'Поговорить с Сифрой голосом', barCam:'Показать Сифре фото', barNew:'есть новый ответ Сифры',
+  cmdPh:'Например: продал на 3200 · аренда 1500 · когда платёж?', cmdInA:'Что нужно: вопрос, запись или поиск',
+  cmdRec:t=>'Записать с Сифрой: «'+t+'»', cmdAsk:t=>'Спросить Сифру: «'+t+'»', cmdSec:'Разделы', cmdNone:'Разделов с такими словами нет — спросите Сифру',
+  cmdHint:'Пишите как в сообщении: сумма — значит запись, вопрос — ответ Сифры, слово — раздел.',
+  liveOn:'онлайн', liveAgo:m=>m<1?'обновлено только что':'обновлено '+m+' мин назад', liveOff:t=>'без сети · данные на '+t,
+  tileOpen:t=>'Открыть: '+t, listen:'Слушать', cmdData:'В ваших записях', cmdT:'Что нужно?', cmdChat:'Поговорить с Сифрой'
+},
+tg:{
+  barPh:'Пурсед, нависед ё ёбед…', barOpenA:'Сатри Сифра: пурсидан, навиштан ё ёфтан', barMic:'Бо Сифра бо овоз гап задан', barCam:'Ба Сифра сурат нишон додан', barNew:'ҷавоби нави Сифра ҳаст',
+  cmdPh:'Масалан: 3200 фурӯхтам · иҷора 1500 · пардохт кай?', cmdInA:'Чӣ лозим: савол, навишт ё ҷустуҷӯ',
+  cmdRec:t=>'Бо Сифра навиштан: «'+t+'»', cmdAsk:t=>'Аз Сифра пурсидан: «'+t+'»', cmdSec:'Бахшҳо', cmdNone:'Бахш бо ин калимаҳо нест — аз Сифра пурсед',
+  cmdHint:'Мисли паём нависед: маблағ — навишт, савол — ҷавоби Сифра, калима — бахш.',
+  liveOn:'онлайн', liveAgo:m=>m<1?'ҳозир навсозӣ шуд':'навсозӣ '+m+' дақ. пеш', liveOff:t=>'бе интернет · маълумот то '+t,
+  tileOpen:t=>'Кушодан: '+t, listen:'Гӯш кардан', cmdData:'Дар сабтҳои шумо', cmdT:'Чӣ лозим?', cmdChat:'Бо Сифра гап задан'
+},
+en:{
+  barPh:'Ask, record or find…', barOpenA:'Sifra bar: ask, record or find', barMic:'Talk to Sifra by voice', barCam:'Show Sifra a photo', barNew:'Sifra has a new reply',
+  cmdPh:'e.g. sold 3200 · rent 1500 · when is my payment?', cmdInA:'What you need: a question, a record or a search',
+  cmdRec:t=>'Record with Sifra: “'+t+'”', cmdAsk:t=>'Ask Sifra: “'+t+'”', cmdSec:'Sections', cmdNone:'No sections with these words — ask Sifra',
+  cmdHint:'Write as in a message: an amount means a record, a question gets Sifra’s answer, a word opens a section.',
+  liveOn:'live', liveAgo:m=>m<1?'updated just now':'updated '+m+' min ago', liveOff:t=>'offline · data as of '+t,
+  tileOpen:t=>'Open: '+t, listen:'Listen', cmdData:'In your records', cmdT:'What do you need?', cmdChat:'Talk to Sifra'
+}};
+/* ===================== v73: новый каркас всего приложения (идеи 260–268) =====================
+   260 одна навигация: «Рынок» — обычная вкладка, нижняя панель Mira видна и в нём, вкладки раздела — сверху, без «назад» и «закрыть»;
+   261 строка Сифры внизу каждого экрана (спросить · записать · найти · голос · камера) вместо «Сифры» и калькулятора в шапке, жёлтой «Записать» и четырёх круглых кнопок;
+   262 «Сегодня» в два экрана: приветствие → главный платёж → 3 дела → плитки → «Mira заметила» → остальное (порядок по умолчанию; свой порядок человека не трогается);
+   263 плитки с числом вместо строк-«листков»; 264 один факт — одно место; 265–268 три вида кнопок, три веса карточек, значки с подписью, тексты без «…» (в m73.css);
+   плюс «Рынок дня»: компактная шапка выпуска, разделы строкой-чипами, живые курсы с отметкой времени. Всё отключается в простом режиме. */
+const M73={v:73, liveT:0, ageT:0, idx:null};
+const m73T=()=>M73S[lang]||M73S.ru;
+function m73On(){ try{ return !(typeof isSimple==='function'&&isSimple()); }catch(e){ return true; } }
+try{ document.documentElement.classList.add('m73'); }catch(e){}
+
+/* ---------- 261: строка Сифры ---------- */
+function m73Bar(){ try{ const T=m73T(); let b=document.getElementById('m73Bar');
+    if(!b){ b=document.createElement('div'); b.id='m73Bar'; b.className='m73-bar';
+      b.innerHTML='<button type="button" class="m73-bi" data-m73mic="1"></button><button type="button" class="m73-bf" data-m73cmd="1"><span class="m73-bs"></span><span class="m73-bt"></span></button><button type="button" class="m73-bi" data-m73cam="1"></button>';
+      document.body.appendChild(b); }
+    const k=lang; if(b.dataset.k!==k){ b.dataset.k=k; const mic=b.querySelector('[data-m73mic]'), cam=b.querySelector('[data-m73cam]'), f=b.querySelector('[data-m73cmd]');
+      mic.innerHTML=ico('mic',22); mic.setAttribute('aria-label',T.barMic); cam.innerHTML=ico('camera',22); cam.setAttribute('aria-label',T.barCam);
+      f.querySelector('.m73-bs').innerHTML=ico('search',18); f.querySelector('.m73-bt').textContent=T.barPh; f.setAttribute('aria-label',T.barOpenA); }
+    const f=document.getElementById('sfFab'); if(f&&!f._m73o){ f._m73o=1; const sync=()=>{ const n=f.classList.contains('m56-new'); b.classList.toggle('m56-new',n); const fb=b.querySelector('[data-m73cmd]'); if(fb) fb.setAttribute('aria-label',m73T().barOpenA+(n?' · '+m73T().barNew:'')); }; try{ new MutationObserver(sync).observe(f,{attributes:true,attributeFilter:['class']}); }catch(e){} sync(); }
+    m73BarPos(); }catch(e){ console.error('m73 bar',e); } }
+/* строка стоит над нижней панелью и едет вместе с ней (панель прячется при прокрутке) */
+function m73BarPos(){ try{ const b=document.getElementById('m73Bar'), nav=document.getElementById('bnav'), de=document.documentElement; if(!b) return;
+    let bot=12; if(nav&&getComputedStyle(nav).display!=='none'){ const r=nav.getBoundingClientRect(); if(r.height>0) bot=Math.max(8,Math.round(innerHeight-r.top+8)); }
+    const s=bot+'px'; if(b.style.bottom!==s) b.style.bottom=s; const tot=(bot+(b.offsetHeight||52)+10)+'px'; if(de.style.getPropertyValue('--m73-bot')!==tot) de.style.setProperty('--m73-bot',tot); }catch(e){} }
+{ let rq=0; const tick=()=>{ if(rq) return; rq=requestAnimationFrame(()=>{ rq=0; m73BarPos(); }); };
+  addEventListener('scroll',tick,{passive:true}); addEventListener('resize',tick); document.addEventListener('transitionend',e=>{ if(e.target&&e.target.closest&&e.target.closest('#bnav')) tick(); });
+  try{ visualViewport.addEventListener('resize',tick); }catch(e){} }
+
+/* лист «Что нужно?»: прежнее окно «Записать» (все виды записей остаются) + строка сверху для вопроса, записи словами и поиска разделов */
+function m73Index(){ if(M73.idx&&M73.idx.l===lang) return M73.idx.a; const a=[]; try{ const d=document.createElement('div'); d.innerHTML=m17MoreHTML(); const seen=new Set();
+    d.querySelectorAll('[data-mk]').forEach(b=>{ const k=b.getAttribute('data-mk'); if(!k||seen.has(k)) return; seen.add(k); const t=((b.querySelector('b')||b).textContent||'').replace(/\s+/g,' ').trim(), s=((b.querySelector('small')||{}).textContent||'').replace(/\s+/g,' ').trim(); if(t) a.push({k,t,s}); }); }catch(e){}
+  M73.idx={l:lang,a}; return a; }
+function m73Kind(q){ const s=q.trim().toLowerCase(); const ask=/\?$/.test(s)||/^(сколько|когда|почему|зачем|что|как|какой|какая|какие|где|куда|можно ли|стоит ли|чанд|кай|чаро|чӣ|чи|чӣ тавр|куҷо|how|when|why|what|where|which|should|can)\b/.test(s); return {ask, rec:!ask&&/\d/.test(s)}; }
+function m73Res(q){ const T=m73T(), box=document.getElementById('m73res'); if(!box) return; q=String(q||'').trim(); if(!q){ box.innerHTML=`<button type="button" class="m73-r" data-m73go="chat">${ico('chat',20)}<span>${esc(T.cmdChat)}</span></button><p class="m73-hint">${esc(T.cmdHint)}</p>`; return; }
+  const k=m73Kind(q), lo=q.toLowerCase(), hits=k.rec?[]:m73Index().filter(x=>(x.t+' '+x.s).toLowerCase().includes(lo)).slice(0,5);
+  const rec=`<button type="button" class="m73-r ${k.rec?'pri':''}" data-m73go="rec">${ico('plus',20)}<span>${esc(T.cmdRec(q))}</span></button>`, ask=`<button type="button" class="m73-r ${k.ask||(!k.rec&&!hits.length)?'pri':''}" data-m73go="ask">${ico('sparkle',20)}<span>${esc(T.cmdAsk(q))}</span></button>`;
+  let dat=''; try{ if(q.length>=2&&typeof searchHTML==='function'){ const h=searchHTML(q); if(h.includes('class="sr-r"')) dat=`<p class="m73-rh">${esc(T.cmdData)}</p><div class="m73-dat">${h}</div>`; } }catch(e){}
+  box.innerHTML=(k.rec?rec+ask:ask)+dat+(hits.length?`<p class="m73-rh">${esc(T.cmdSec)}</p>`+hits.map(x=>`<button type="button" class="m73-r" data-m73mk="${esc(x.k)}">${ico('next',18)}<span><b>${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</span></button>`).join(''):(!k.rec&&!k.ask&&!dat?`<p class="m73-rh">${esc(T.cmdNone)}</p>`:'')); }
+function m73Cmd(){ try{ m10PlusSheet(); }catch(e){ console.error('m73 cmd',e); return; } try{ const T=m73T(), h=sheet.querySelector('h3'); if(!h||sheet.querySelector('.m73-cmd')) return;
+    h.insertAdjacentHTML('afterend',`<div class="m73-cmd"><label class="m73-in">${ico('search',20)}<input id="m73q" type="text" enterkeyhint="go" autocomplete="off" aria-label="${esc(T.cmdInA)}" placeholder="${esc(T.cmdPh)}"></label><div class="m73-res" id="m73res" aria-live="polite"></div></div>`);
+    h.textContent=T.cmdT; sheet.classList.add('m73-cs'); m73Res(''); const i=document.getElementById('m73q');
+    i.addEventListener('input',()=>m73Res(i.value)); i.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); const f=sheet.querySelector('#m73res .m73-r'); if(f&&i.value.trim()) f.click(); } });
+    setTimeout(()=>{ try{ i.focus({preventScroll:true}); }catch(_){} },260); }catch(e){ console.error('m73 cmd',e); } }
+function m73Sf(q,after){ try{ if(typeof m8SheetOn==='function'&&m8SheetOn()) closeSheet(); }catch(e){} setTimeout(()=>{ try{ sifraOpen(q||undefined); if(after) setTimeout(after,380); }catch(e){} },q?160:120); }
+function m73OpenMk(k){ try{ closeSheet(); }catch(e){} try{ if(bpOpenNow()) bpHide(); }catch(e){} setTimeout(()=>{ try{ setTab('more'); }catch(e){} setTimeout(()=>{ const b=document.querySelector('#moreView [data-mk="'+k+'"]'); if(b) b.click(); },120); },120); }
+document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.target:null; if(!t) return;
+  if(t.closest('[data-m73cmd]')){ e.preventDefault(); m73Cmd(); return; }
+  if(t.closest('[data-m73mic]')){ e.preventDefault(); m73Sf('',()=>{ const b=document.getElementById('sf-talk'); if(b&&b.getAttribute('aria-pressed')!=='true') b.click(); }); return; }
+  if(t.closest('[data-m73cam]')){ e.preventDefault(); m73Sf('',()=>{ const b=sheet.querySelector('.sf-cam'); if(b) b.click(); }); return; }
+  const g=t.closest('[data-m73go]'); if(g){ e.preventDefault(); const i=document.getElementById('m73q'), q=i?i.value.trim():''; if(g.dataset.m73go==='chat') m73Sf(''); else if(q) m73Sf(q); return; }
+  const m=t.closest('[data-m73mk]'); if(m){ e.preventDefault(); m73OpenMk(m.getAttribute('data-m73mk')); return; } });
+
+/* ---------- 260: «Рынок» — вкладка, а не отдельный слой ---------- */
+function m73HubRoot(){ try{ const t=bpTop(); return !!(bpOpenNow()&&t&&t.name==='hub'&&BPG.stack.length===1); }catch(e){ return false; } }
+function m73HubSync(){ try{ const de=document.documentElement, on=m73On()&&m73HubRoot(); de.classList.toggle('m73-hub',on);
+    const hb=document.querySelector('#bnav [data-m72hub]'); if(hb){ hb.classList.toggle('on',on); hb.setAttribute('aria-selected',on?'true':'false'); if(on) hb.setAttribute('aria-current','page'); else hb.removeAttribute('aria-current'); }
+    if(BPG.el) BPG.el.setAttribute('aria-modal',on?'false':'true');
+    if(on){ m73HubDom(); m73LiveStart(); } else m73LiveStop();
+    m73BarPos(); }catch(e){} }
+try{ const _br73=bpRender; bpRender=function(){ const r=_br73.apply(this,arguments); try{ m73HubSync(); }catch(e){} return r; }; }catch(e){}
+try{ const _bh73=bpHide; bpHide=function(){ const r=_bh73.apply(this,arguments); try{ m73HubSync(); }catch(e){} return r; }; }catch(e){}
+/* нижняя панель поверх «Рынка»: другая вкладка закрывает «Рынок» и открывается; сам «Рынок» — наверх */
+document.addEventListener('click',e=>{ if(!document.documentElement.classList.contains('m73-hub')) return; const b=e.target&&e.target.closest&&e.target.closest('#bnav [data-tab], #bnav [data-m72hub]'); if(!b) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  if(b.dataset.m72hub){ const m=BPG.el&&BPG.el.querySelector('#bpg-m'); if(m) m.scrollTo({top:0,behavior:'smooth'}); return; }
+  const tab=b.dataset.tab; try{ bpClose(); }catch(x){ try{ bpHide(); }catch(_){} } setTimeout(()=>{ try{ setTab(tab); }catch(x){} },90); },true);
+
+/* живые курсы в «Рынке»: раз в 10 минут, пока открыт «Сегодня»; у курсов — отметка времени, без сети — «данные на …» */
+function m73Age(){ try{ const T=m73T(), m=BPG.el&&BPG.el.querySelector('#bpg-m'); if(!m) return; const h=m.querySelector('.m72-fxc .m72-fxh'); if(!h) return; let a=h.querySelector('.m73-age'); if(!a){ a=document.createElement('small'); a.className='m73-age'; a.setAttribute('aria-live','off'); h.appendChild(a); }
+    const r=(typeof rates==='function'&&rates())||null, t=(typeof hbToday==='function'&&hbToday())||null; let at=Math.max(+(r&&r.at)||0, t&&t.at?+new Date(t.at)||0:0); if(!at) at=Date.now();
+    const on=navigator.onLine!==false, mins=Math.max(0,Math.floor((Date.now()-at)/60000)), d=new Date(at), hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    const txt=on?T.liveOn+' · '+T.liveAgo(mins):T.liveOff(hm); if(a.textContent!==txt){ a.textContent=txt; } a.classList.toggle('off',!on); }catch(e){} }
+async function m73LiveTick(){ try{ if(!m73HubRoot()||((bpTop()||{}).tab&&bpTop().tab!=='today')||!navigator.onLine) { m73Age(); return; } if(typeof fetchRates!=='function') return;
+    const r=await fetchRates(true); if(r&&r.c&&BPG.el){ BPG.el.querySelectorAll('[data-m71tk]').forEach(b=>{ const C=b.dataset.m71tk, v=+r.c[C]; if(!(v>0)) return; const bb=b.querySelector('b'); if(!bb) return; const txt=fx(v,v<0.1?3:2)+' '; const cur=(bb.firstChild&&bb.firstChild.nodeType===3)?bb.firstChild.textContent:''; if(cur&&cur.trim()!==txt.trim()){ bb.firstChild.textContent=txt; b.classList.remove('m73-upd'); void b.offsetWidth; b.classList.add('m73-upd'); } }); }
+    m73Age(); }catch(e){ m73Age(); } }
+function m73LiveStart(){ m73Age(); if(!M73.ageT) M73.ageT=setInterval(m73Age,30000); if(!M73.liveT){ M73.liveT=setInterval(m73LiveTick,600000); setTimeout(m73LiveTick,1500); } }
+function m73LiveStop(){ if(M73.ageT){ clearInterval(M73.ageT); M73.ageT=0; } if(M73.liveT){ clearInterval(M73.liveT); M73.liveT=0; } }
+addEventListener('online',()=>{ if(M73.liveT) m73LiveTick(); else m73Age(); }); addEventListener('offline',m73Age);
+/* «Рынок» сверху вниз: вкладки раздела — первой строкой; «Слушать» — одной кнопкой в ряду действий; разделы выпуска — строкой-чипами */
+function m73HubDom(){ try{ if(!BPG.el) return; const m=BPG.el.querySelector('#bpg-m'); if(!m) return; const tabs=m.querySelector(':scope > .hb-tabs'); if(tabs&&m.firstElementChild!==tabs) m.prepend(tabs);
+    const ls=m.querySelector('.m72-listen > span'); if(ls&&!(typeof f34Saying!=='undefined'&&f34Saying)){ const tn=ls.firstChild; if(tn&&tn.nodeType===3&&tn.textContent!==m73T().listen){ ls.setAttribute('aria-label',tn.textContent); tn.textContent=m73T().listen; } }
+    m73Chip(m); }catch(e){ console.error('m73 hub',e); } }
+function m73Chip(m){ try{ const row=m.querySelector('[data-hbpane="today"] .m72-secs'), on=row&&row.querySelector('.m72-sec.on'); if(!on||row.scrollWidth<=row.clientWidth) return; const x=on.offsetLeft-(row.clientWidth-on.offsetWidth)/2; row.scrollTo({left:Math.max(0,x),behavior:f35Calm()?'auto':'smooth'}); }catch(e){} }
+function m73SecScroll(){ try{ const m=BPG.el.querySelector('#bpg-m'), pane=m.querySelector('[data-hbpane="today"]'); if(!pane) return; const id=m72SecCur().id, el=pane.querySelector('#hb-s-'+id)||pane.querySelector('.m72-sw'); if(!el||!el.offsetHeight) return;
+    const tabs=m.querySelector(':scope > .hb-tabs'), secs=pane.querySelector('.m72-secs'), off=(tabs?tabs.offsetHeight:0)+(secs&&getComputedStyle(secs).position==='sticky'?secs.offsetHeight:0)+8;
+    const y=el.getBoundingClientRect().top-m.getBoundingClientRect().top+m.scrollTop-off; m.scrollTo({top:Math.max(0,y),behavior:f35Calm()?'auto':'smooth'}); }catch(e){} }
+try{ const _ha73=hbAfter; hbAfter=function(root){ const r=_ha73.apply(this,arguments); try{ m73HubDom(); m73Age(); }catch(e){} return r; }; }catch(e){}
+try{ const _su73=m72SecUI; m72SecUI=function(pane){ const r=_su73.apply(this,arguments); try{ if(BPG.el) m73Chip(BPG.el.querySelector('#bpg-m')); }catch(e){} return r; }; }catch(e){}
+try{ const _ss73=m72SecShow; m72SecShow=function(sec,scroll){ const r=_ss73.apply(this,arguments); try{ if(scroll&&document.documentElement.classList.contains('m73-hub')) m73SecScroll(); }catch(e){} return r; }; }catch(e){}
+
+/* ---------- 262: порядок главной по умолчанию ---------- */
+const M73_ORD=['miraHello','m37Rc','miraCheck','miraNext','m38Act','focus','m8Prog','m40Fc','m38Bento','m10Box','miraMonth','mzBox','erBox','tripCard','dayTip','m64Card','.bk-slot','simpleBox','simpleLink','m61All','m39Link'];
+function m73Order(){ try{ const v=document.getElementById('view-today'), de=document.documentElement; if(!v) return; const def=m73On()&&typeof m39IsDef==='function'&&m39IsDef(); de.classList.toggle('m73-def',def); if(!def) return;
+    M73_ORD.forEach((id,i)=>{ const el=id[0]==='.'?v.querySelector(':scope > '+id):document.getElementById(id); if(el&&el.parentElement===v){ const o=String(i?10+i:1); if(el.style.order!==o) el.style.order=o; } }); }catch(e){} }
+try{ const _ab73=m39ApplyBlocks; m39ApplyBlocks=function(){ const r=_ab73.apply(this,arguments); try{ m73Order(); }catch(e){} return r; }; }catch(e){}
+
+/* ---------- 263: свёрнутые карточки — плитки с числом ---------- */
+function m73Split(id,s){ s=String(s||'').replace(/\s+/g,' ').trim(); if(!s) return {};
+  if(id==='m8Prog'){ const p=s.split('·').map(x=>x.trim()).filter(Boolean); return {big:p[0],sub:p.slice(1).join(' · ')}; }
+  const of=s.match(/^(.*?)(\d[\d   .,]*\s(?:из|аз|of)\s\d[\d   .,]*\s?[^\s·]*)(.*)$/i); if(of) return {big:of[2].trim(),sub:(of[1]+' '+of[3]).replace(/^[\s·:—–-]+|[\s·:—–-]+$/g,'').trim()};
+  const m=s.match(/[+\-−]?\d[\d   ]*(?:[.,]\d+)?\s?(?:с\.|сом\.?|смн|TJS|\$|€|₽|¥|USD)/);
+  if(m){ const big=m[0].trim(), sub=s.replace(m[0],' ').split('·')[0].replace(/^[\s:—–-]+|[\s:—–-]+$/g,'').trim(); return {big,sub,tone:/не хват|not enough|намерас|намерасад|кам аст/i.test(s)?'bad':''}; }
+  const p=s.split('·').map(x=>x.trim()).filter(Boolean); if(p.length>1) return {big:p[0],sub:p.slice(1).join(' · ')};
+  return {big:s,sub:'',txt:1}; }
+function m73Tiles(){ try{ const v=document.getElementById('view-today'); if(!v) return; const on=m73On(); v.classList.toggle('m73-grid',on);
+    v.querySelectorAll(':scope > .m61-hd').forEach(h=>{ const b=h.querySelector('.m61-row'), open=h.classList.contains('o'), tile=!!(on&&!open&&!h.hidden&&b); h.classList.toggle('m73-tile',tile); if(!tile) return;
+      const key=(h.dataset.k||'')+'|73'; if(h.dataset.m73k===key&&b.querySelector('.m73-tv')) return; h.dataset.m73k=key;
+      const id=h.dataset.m61for, t=((b.querySelector('.m61-tx b')||{}).textContent||'').trim(), s=((b.querySelector('.m61-tx small')||{}).textContent||'').trim(), p=m73Split(id,s), ic=(typeof M61_HOME!=='undefined'&&M61_HOME[id])?M61_HOME[id][0]:'doc';
+      b.innerHTML=`<span class="m73-tl">${ico(ic,16)}<span>${esc(t)}</span></span><b class="m73-tv${p.tone?' '+p.tone:''}${p.txt?' txt':''}">${esc(p.big||t)}</b>${p.sub?`<small class="m73-ts">${esc(p.sub)}</small>`:''}`; });
+    /* пары: идущие подряд плитки по две в ряд; последняя из нечётного ряда — во всю ширину */
+    const kids=[...v.children].map((c,i)=>({c,i,o:parseFloat(getComputedStyle(c).order)||0})).sort((a,b)=>a.o-b.o||a.i-b.i); let run=[];
+    const flush=()=>{ run.forEach((c,j)=>c.classList.toggle('m73-solo',run.length%2===1&&j===run.length-1)); run=[]; };
+    kids.forEach(({c})=>{ if(c.classList.contains('m73-tile')) run.push(c); else if(c.offsetHeight>0) flush(); }); flush();
+    m73Dedup(v); }catch(e){ console.error('m73 tiles',e); } }
+/* живые числа v61 (досчитывание и подсветка) — и в плитках */
+try{ M61_NUM.push(['#view-today > .m61-hd .m73-tv',e=>'tile:'+e.closest('.m61-hd').dataset.m61for],['#view-today > .m61-hd .m73-ts',e=>'tiles:'+e.closest('.m61-hd').dataset.m61for]); }catch(e){}
+try{ const _mh73=m61Home; m61Home=function(){ const r=_mh73.apply(this,arguments); try{ m73Tiles(); }catch(e){} return r; }; }catch(e){}
+
+/* ---------- 264: один факт — одно место ---------- */
+function m73Dedup(v){ try{ const fcTile=!!v.querySelector(':scope > .m61-hd.m73-tile[data-m61for="m40Fc"]:not([hidden])');
+    v.querySelectorAll('.focus .fo-it').forEach(it=>{ const dup=fcTile&&!!it.querySelector('[data-fc]'); if(it.classList.contains('m73-dup')!==dup) it.classList.toggle('m73-dup',dup); });
+    const f=v.querySelector('.focus'); if(f){ const n=f.querySelectorAll('.fo-it:not(.m73-dup)').length, c=f.querySelector('.fo-h .fo-n, .fo-h em, .fo-h b:last-child, .fo-h span:last-child'); if(c&&/^\d+$/.test(c.textContent.trim())){ if(!c.dataset.m73n) c.dataset.m73n=c.textContent.trim(); const want=String(fcTile?n:c.dataset.m73n); if(c.textContent.trim()!==want) c.textContent=want; } } }catch(e){} }
+
+/* ---------- 270: порядок кредитов — одно меню вместо ряда кнопок за краем экрана ---------- */
+function m73Sort(){ try{ const so=document.getElementById('m54-sort'); if(!so){ document.querySelectorAll('.m73-sel').forEach(w=>{ w.hidden=true; }); return; } const on=m73On(); so.classList.toggle('m73-so',on); if(!on) return;
+    const bs=[...so.querySelectorAll('[data-m54sort]')]; if(!bs.length) return; const cur=(bs.find(b=>b.classList.contains('on'))||bs[0]).dataset.m54sort;
+    let w=so.parentElement.querySelector(':scope > .m73-sel'); const key=lang+'|'+bs.map(b=>b.dataset.m54sort).join();
+    if(!w){ w=document.createElement('label'); w.className='m73-sel'; so.insertAdjacentElement('beforebegin',w); }
+    if(w.dataset.k!==key){ w.dataset.k=key; w.innerHTML=`<span>${esc(L.m54SortL)}</span><select data-m73sort="1">${bs.map(b=>`<option value="${esc(b.dataset.m54sort)}">${esc(b.textContent.trim())}</option>`).join('')}</select>${ico('down',16)}`; }
+    const s=w.querySelector('select'); if(s.value!==cur) s.value=cur; w.hidden=false; }catch(e){ console.error('m73 sort',e); } }
+document.addEventListener('change',e=>{ const s=e.target&&e.target.closest&&e.target.closest('[data-m73sort]'); if(!s) return; const b=document.querySelector('#m54-sort [data-m54sort="'+s.value+'"]'); if(b) b.click(); setTimeout(m73Sort,60); });
+
+/* ---------- запуск ---------- */
+function m73Boot(){ if(!m73On()){ const b=document.getElementById('m73Bar'); if(b) b.hidden=true; m73Sort(); document.documentElement.classList.remove('m73-hub','m73-def'); return; }
+  m73Bar(); const b=document.getElementById('m73Bar'); if(b&&b.hidden) b.hidden=false; m73HubSync(); m73Sort(); }
+/* перерисовка не двигает страницу: пока экран собирается заново, браузер не «цепляется» за исчезающие узлы (иначе после записи страница прыгала на сотни пикселей) */
+const M73A={t:0};
+function m73NoAnchor(){ try{ const de=document.documentElement; de.style.overflowAnchor='none'; clearTimeout(M73A.t); M73A.t=setTimeout(()=>{ try{ de.style.overflowAnchor=''; }catch(e){} },250); }catch(e){} }
+try{ const _r73=render; render=function(){ m73NoAnchor(); const r=_r73.apply(this,arguments); try{ m73Boot(); }catch(e){} return r; }; }catch(e){}
+try{ const _rt73=renderTabs; renderTabs=function(){ const r=_rt73.apply(this,arguments); try{ m73HubSync(); }catch(e){} return r; }; }catch(e){}
+try{ m73Boot(); }catch(e){}
+setTimeout(()=>{ try{ m73Boot(); m73Tiles(); }catch(e){} },400);
 /* <</v44 js>> */
 /* ===================== Клики ===================== */
 document.addEventListener('click', e=>{
