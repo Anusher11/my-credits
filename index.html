@@ -8744,6 +8744,18 @@ html.m73.m73-hub:not([data-simple])[data-lk] .bp-main > .hb-tabs button{flex:1 0
 .m90-sti{display:flex; flex-direction:column; align-items:flex-start; gap:1px; min-width:0; min-height:calc(var(--k)*56px); padding:calc(var(--k)*8px); border:0; border-radius:calc(var(--k)*12px); background:var(--surface-2); color:var(--ink); font:inherit; text-align:left; cursor:pointer;}
 .m90-sti small{font-size:max(.72rem,8.25pt); color:var(--muted); font-weight:700;} .m90-sti b{font-family:var(--font-num); font-size:.92rem; overflow-wrap:anywhere;} .m90-sti em{font-style:normal; font-size:max(.72rem,8.25pt); color:var(--muted); white-space:nowrap;}
 html.m72[data-lk] .m72-one > .m90-strip{order:0;}
+/* ===================== v91: «Сифра» в нижней панели ===================== */
+html.m91 #m73Bar.m91-sf{position:relative!important; left:auto!important; right:auto!important; bottom:auto!important; height:auto; max-width:none; margin:0; box-shadow:none; -webkit-touch-callout:none; user-select:none;}
+html.m91 #m73Bar.m91-sf .bi{color:var(--acc,var(--brand))!important; background:color-mix(in srgb,var(--acc,var(--brand)) 22%,transparent)!important; border-radius:calc(var(--k)*999px);}
+html.m91 #m73Bar.m91-sf .bl{font-weight:700!important;}
+html.m91 #m73Bar.m91-sf:active .bi{transform:scale(.94);}
+html.m91 #m73Bar.m91-sf[hidden]{display:none!important;}
+html.m91 #m73Bar.m56-new .m73-bs{position:relative;}
+html.m91 #m73Bar.m56-new .m73-bs::after{content:""; position:absolute; top:2px; right:calc(var(--k)*8px); width:calc(var(--k)*9px); height:calc(var(--k)*9px); border-radius:50%; background:var(--acc); box-shadow:0 0 0 2px var(--m72-nav,var(--surface));}
+.m91-qa{display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--k)*8px); margin-top:calc(var(--k)*10px);}
+.m91-q{display:flex; align-items:center; justify-content:center; gap:calc(var(--k)*8px); min-height:calc(var(--k)*48px); padding:0 calc(var(--k)*10px); border:1.5px solid var(--line); border-radius:calc(var(--k)*14px); background:var(--surface-2); color:var(--ink); font:inherit; font-weight:700; font-size:.92rem; cursor:pointer;}
+.m91-q svg{color:var(--brand); flex:none;} .m91-q span{min-width:0; overflow-wrap:anywhere;}
+.m91-tip{margin:calc(var(--k)*8px) 0 0; font-size:max(.78rem,8.25pt); line-height:1.35; color:var(--muted);}
 /* <</v44 css>> */
 
 
@@ -36596,6 +36608,39 @@ document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.targ
   const tv=t.closest('[data-m90tv]'); if(tv){ e.preventDefault(); try{ m85Open(tv.dataset.m90tv); }catch(x){} return; }
   const wt=t.closest('[data-m90wt]'); if(wt){ e.preventDefault(); m90Wt(wt,wt.dataset.m90wt); return; }
   if(t.closest('[data-m90bass]')){ e.preventDefault(); try{ hbTab('ideas'); setTimeout(()=>{ const b=document.getElementById('m87Bass'); if(b) b.scrollIntoView({block:'start'}); },120); }catch(x){} return; } },true);
+/* v91: «Сифра» — кнопка в нижней панели вместо отдельной строки над ней */
+const M91S={
+ru:{label:'Сифра', hold:'удерживайте — сразу голос', mic:'Сказать голосом', cam:'Снять камерой', tip:'Совет: удерживайте кнопку «Сифра» внизу — сразу включится голос.'},
+tg:{label:'Сифра', hold:'нигоҳ доред — дарҳол овоз', mic:'Бо овоз гуфтан', cam:'Бо камера гирифтан', tip:'Маслиҳат: тугмаи «Сифра»-ро дар поён нигоҳ доред — овоз дарҳол фаъол мешавад.'},
+en:{label:'Sifra', hold:'hold to speak', mic:'Speak', cam:'Use the camera', tip:'Tip: hold the “Sifra” button at the bottom to start talking right away.'}};
+/* ===================== v91: «Сифра» — в нижней панели =====================
+   Анушер (29.11): строка «Спросить, записать или найти» заняла низ экрана — переместить.
+   Теперь Сифра — кнопка в самой нижней панели (между «Кредитами» и «Магазином»): нажали — тот же лист «Что нужно?» (спросить, записать, найти,
+   плюс «Сказать голосом» и «Снять камерой»); удерживаете — сразу голос. Строка над панелью убрана: экрану возвращается ≈ 60 px.
+   Основание: нижняя панель — главные действия под большим пальцем (Material: bottom app bar; Hoober: 49% держат телефон одной рукой). */
+const M91={lpT:null,fired:false};
+function m91T(){ return M91S[lang]||M91S.ru; }
+function m91Bar(){ try{ const inn=document.querySelector('#bnav .bn-in'); let b=document.getElementById('m73Bar'); if(!inn) return;
+    if(b&&b.tagName!=='BUTTON'){ b.remove(); b=null; }
+    if(!b){ b=document.createElement('button'); b.type='button'; b.id='m73Bar'; b.className='m91-sf'; b.setAttribute('data-m73cmd','1'); b.innerHTML='<span class="bi m73-bs"></span><span class="bl"></span>'; }
+    const shop=inn.querySelector('[data-tab="shop"]'); if(b.parentElement!==inn||(shop&&b.nextElementSibling!==shop)){ if(shop) inn.insertBefore(b,shop); else inn.appendChild(b); }
+    if(b.dataset.k!==lang){ b.dataset.k=lang; b.querySelector('.bi').innerHTML=ico('sparkle',22); b.querySelector('.bl').textContent=m91T().label; }
+    const lab=()=>{ const T=m73T(), n=b.classList.contains('m56-new'); b.setAttribute('aria-label',T.barOpenA+(n?' · '+T.barNew:'')+' · '+m91T().hold); }; lab();
+    const f=document.getElementById('sfFab'); if(f&&!f._m91o){ f._m91o=1; const sync=()=>{ const bb=document.getElementById('m73Bar'); if(!bb) return; bb.classList.toggle('m56-new',f.classList.contains('m56-new')); lab(); }; try{ new MutationObserver(sync).observe(f,{attributes:true,attributeFilter:['class']}); }catch(e){} sync(); }
+    if(typeof m73On==='function'&&!m73On()) b.hidden=true;
+    m73BarPos(); }catch(e){ console.error('m91 bar',e); } }
+/* запас снизу для содержимого — только высота нижней панели */
+function m91Pos(){ try{ const nav=document.getElementById('bnav'), de=document.documentElement; let bot=12; if(nav&&getComputedStyle(nav).display!=='none'){ const r=nav.getBoundingClientRect(); if(r.height>0) bot=Math.max(12,Math.round(innerHeight-r.top+10)); } const v=bot+'px'; if(de.style.getPropertyValue('--m73-bot')!==v) de.style.setProperty('--m73-bot',v); }catch(e){} }
+try{ m73Bar=m91Bar; m73BarPos=m91Pos; }catch(e){}
+try{ document.documentElement.classList.add('m91'); if(typeof m73On!=='function'||m73On()) m91Bar(); else m91Pos(); }catch(e){}
+/* лист «Что нужно?»: голос и камера — прямо в нём */
+try{ const _c91=m73Cmd; m73Cmd=function(){ const r=_c91.apply(this,arguments); try{ const T=m91T(), c=sheet.querySelector('.m73-cmd'), i=c&&c.querySelector('.m73-in'); if(i&&!c.querySelector('.m91-qa')) i.insertAdjacentHTML('afterend',`<div class="m91-qa"><button type="button" class="m91-q" data-m73mic="1">${ico('mic',20)}<span>${esc(T.mic)}</span></button><button type="button" class="m91-q" data-m73cam="1">${ico('camera',20)}<span>${esc(T.cam)}</span></button></div><p class="m91-tip">${esc(T.tip)}</p>`); }catch(e){} return r; }; }catch(e){}
+/* удерживание кнопки «Сифра» — сразу голос */
+document.addEventListener('pointerdown',e=>{ const b=e.target&&e.target.closest&&e.target.closest('#m73Bar'); if(!b) return; M91.fired=false; clearTimeout(M91.lpT);
+  M91.lpT=setTimeout(()=>{ M91.fired=true; try{ if(navigator.vibrate) navigator.vibrate(15); }catch(x){} try{ m73Sf('',()=>{ const t=document.getElementById('sf-talk'); if(t&&t.getAttribute('aria-pressed')!=='true') t.click(); }); }catch(x){} },550); },true);
+['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(M91.lpT),true));
+document.addEventListener('click',e=>{ if(M91.fired&&e.target&&e.target.closest&&e.target.closest('#m73Bar')){ e.preventDefault(); e.stopImmediatePropagation(); M91.fired=false; } },true);
+document.addEventListener('contextmenu',e=>{ if(e.target&&e.target.closest&&e.target.closest('#m73Bar')) e.preventDefault(); },true);
 /* <</v44 js>> */
 /* ===================== Клики ===================== */
 document.addEventListener('click', e=>{
