@@ -8519,6 +8519,149 @@ html[data-simple] .m80-lay{display:none;}
 .m84-sh{border-radius:calc(var(--k)*16px); background:var(--surface-2); padding:2px calc(var(--k)*12px) calc(var(--k)*12px);} .m84-sh summary{min-height:calc(var(--k)*48px); display:flex; align-items:center; gap:calc(var(--k)*8px); font-weight:800; cursor:pointer;}
 .m84-fm{display:flex; flex-direction:column; gap:calc(var(--k)*10px);} .m84-fm .m78-h{margin:0;}
 .m84-fm input,.m84-fm select{background:var(--m40-card,var(--surface));}
+/* ===================== v85: «Живой рынок» ===================== */
+.m85{display:flex; flex-direction:column; gap:calc(var(--k)*10px); margin:0 0 calc(var(--k)*14px);}
+.m85-tape{border-radius:var(--m72-r2,calc(var(--k)*16px)); overflow:hidden; background:var(--m40-card,var(--surface)); border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line));}
+.m85-card{display:flex; flex-direction:column; gap:calc(var(--k)*10px); padding:calc(var(--k)*16px); border-radius:var(--m72-r,calc(var(--k)*20px)); background:var(--m40-card,var(--surface)); border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line)); box-shadow:var(--shadow); color:var(--ink); min-width:0;}
+.m85-card h4{margin:0; display:flex; align-items:center; gap:calc(var(--k)*10px); font-family:var(--m66-head); font-size:1.12rem;}
+.m85-card > .m74-mut{margin:0;}
+.m85-dot{width:calc(var(--k)*10px); height:calc(var(--k)*10px); border-radius:50%; background:var(--m72-up,#1F9D55); box-shadow:0 0 0 calc(var(--k)*4px) color-mix(in srgb,var(--m72-up,#1F9D55) 22%,transparent); flex:none;}
+.m85-b{display:flex; flex-direction:column; gap:calc(var(--k)*10px); min-width:0;}
+.m85-b .m78-h{margin:0;}
+.m85-vw{margin:0; display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:calc(var(--k)*4px);}
+.m85-vw button{min-width:0; white-space:normal; line-height:1.15; text-align:center;}
+@media (min-width:420px){ .m85-vw{grid-template-columns:repeat(4,minmax(0,1fr));} }
+.m85-tp .m79-ch,.m85-ra .m79-ch{flex:none;}
+.m85-mp{margin:0;}
+.m85-fr{position:relative; width:100%; max-width:100%; border-radius:var(--m72-r2,calc(var(--k)*16px)); overflow:hidden; background:var(--surface-2);}
+.m85-tape.m85-fr{background:var(--m40-card,var(--surface));}
+.m85-if{display:block; width:100%; height:100%; border:0; background:transparent;}
+.m85-ph{position:absolute; inset:0; display:grid; place-items:center; align-content:center; gap:calc(var(--k)*8px); color:var(--muted); font-size:.82rem;}
+.m85-ph2{position:relative; min-height:calc(var(--k)*120px);}
+.m85-fr > .m85-go{position:absolute; left:50%; top:42%; transform:translate(-50%,-50%);} .m85-sv{position:absolute; left:calc(var(--k)*12px); right:calc(var(--k)*12px); bottom:calc(var(--k)*12px); text-align:center; font-size:max(.78rem,8.25pt); color:var(--muted);}
+.m85-pk input{width:100%; box-sizing:border-box; min-height:calc(var(--k)*46px); padding:0 calc(var(--k)*14px); border-radius:var(--m72-rb,calc(var(--k)*14px)); border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink); font:inherit; font-size:.92rem;}
+.m85-tv{margin:0; font-size:max(.74rem,8.25pt); line-height:1.35; color:var(--muted);}
+.m85-b > .m80-q{align-self:flex-start;}
+/* кнопки «График: …» у новостей */
+.m85-cc{display:flex; flex-wrap:wrap; gap:calc(var(--k)*6px); margin-top:calc(var(--k)*8px);}
+.m85-c{display:inline-flex; align-items:center; gap:calc(var(--k)*6px); min-height:calc(var(--k)*40px); padding:0 calc(var(--k)*12px); border:0; border-radius:calc(var(--k)*999px); background:color-mix(in srgb,var(--brand) 14%,var(--surface-2)); color:var(--brand); font:inherit; font-size:.84rem; font-weight:700; cursor:pointer; max-width:100%; text-align:left;}
+.m85-c span{overflow-wrap:anywhere;}
+/* лист графика */
+.m85-sh{display:flex; flex-direction:column; gap:calc(var(--k)*10px); min-width:0;} .m85-sh > h3{margin:0; display:flex; align-items:center; gap:calc(var(--k)*8px);}
+.m85-adv{background:var(--m40-card,var(--surface));}
+.m85-act{display:flex; flex-wrap:wrap; gap:calc(var(--k)*8px);} .m85-act .m74-b.on{background:var(--brand); color:var(--surface);}
+.m85-you{padding:calc(var(--k)*12px); border-radius:calc(var(--k)*14px); background:var(--surface-2);} .m85-you b{font-size:.88rem;} .m85-you p{margin:calc(var(--k)*4px) 0 0; font-size:.9rem; line-height:1.4;}
+.m85-ta{border-radius:calc(var(--k)*14px); background:var(--surface-2); padding:2px calc(var(--k)*12px) calc(var(--k)*12px);} .m85-ta summary{min-height:calc(var(--k)*46px); display:flex; align-items:center; font-weight:800; cursor:pointer;} .m85-ta .m78-h{margin:0 0 calc(var(--k)*8px);}
+/* заголовок «Разделы выпуска» и переключатель: если тесно — переключатель переносится ниже, а не наезжает на текст */
+html.m73.m73-hub[data-lk] .m72-sh,.m72-sh{flex-wrap:wrap!important; row-gap:calc(var(--k)*8px);}
+html.m73.m73-hub[data-lk] .m72-sh h4{white-space:normal!important; flex:1 1 auto; min-width:0;}
+html.m73.m73-hub[data-lk] .m72-sh .m71-vw{margin-left:auto!important;}
+html[data-simple] .m85-tape{display:none;}
+/* место в «Сегодня»: сразу после строки выпусков (утро · день · вечер), до разделов */
+html.m72[data-lk] .m72-one > .m43-eb{order:-1;}
+html.m72[data-lk] .m72-one > .m85{order:0;}
+/* ===================== v86: «Сомони или доллар?» ===================== */
+.m86{display:flex; flex-direction:column; gap:calc(var(--k)*10px); margin:0 0 calc(var(--k)*14px); padding:calc(var(--k)*16px); border-radius:var(--m72-r,calc(var(--k)*20px)); background:var(--m40-card,var(--surface)); border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line)); box-shadow:var(--shadow); color:var(--ink); min-width:0;}
+.m86 h4{margin:0; display:flex; align-items:center; gap:calc(var(--k)*10px); font-family:var(--m66-head); font-size:1.12rem;}
+.m86 > .m74-mut,.m86 .br-h{margin:0;}
+.m86-m{margin:0; display:grid!important; grid-template-columns:1fr 1fr; gap:calc(var(--k)*4px);}
+.m86-m button{min-width:0; white-space:normal; line-height:1.15;}
+.m86-in{display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--k)*8px) calc(var(--k)*10px);}
+.m86-in .field{margin:0; min-width:0;} .m86-in label{font-size:.8rem; line-height:1.2;}
+.m86-in input,.m86-own input{width:100%; box-sizing:border-box;}
+.m86-sc .m79-ch{flex:none;}
+.m86-own{margin:0;}
+.m86-real{display:flex; align-items:center; gap:calc(var(--k)*10px); min-height:calc(var(--k)*44px); font-size:.9rem; cursor:pointer;} .m86-real input{width:calc(var(--k)*20px); height:calc(var(--k)*20px); accent-color:var(--brand);}
+.m86-out{display:flex; flex-direction:column; gap:calc(var(--k)*8px); min-width:0;}
+.m86-hd{padding:calc(var(--k)*12px) calc(var(--k)*14px); border-radius:calc(var(--k)*14px); background:var(--surface-2); font-size:.98rem; line-height:1.35;}
+.m86-hd.d{background:color-mix(in srgb,var(--m72-up,#1F9D55) 14%,var(--surface-2));} .m86-hd.s{background:color-mix(in srgb,var(--m72-dn,#C2410C) 12%,var(--surface-2));}
+.m86-fan{touch-action:pan-y; cursor:crosshair; border-radius:calc(var(--k)*14px); background:var(--surface-2); padding:calc(var(--k)*6px) calc(var(--k)*4px) 0;}
+.m86-svg{display:block; width:100%; height:auto; overflow:visible;}
+.m86-svg .b90{fill:color-mix(in srgb,var(--m72-dn,#C2410C) 16%,transparent);} .m86-svg .b50{fill:color-mix(in srgb,var(--m72-dn,#C2410C) 30%,transparent);}
+.m86-svg .md{fill:none; stroke:var(--m72-dn,#C2410C); stroke-width:2; stroke-dasharray:5 4; vector-effect:non-scaling-stroke;}
+.m86-svg .ln{fill:none; stroke:var(--brand); stroke-width:2.5; vector-effect:non-scaling-stroke;}
+.m86-svg .zu,.m86-svg .zd{fill:transparent;} .m86-svg.ln-loan .zu,.m86-svg.ln-save .zd{fill:color-mix(in srgb,var(--m72-dn,#C2410C) 6%,transparent);} .m86-svg.ln-loan .zd,.m86-svg.ln-save .zu{fill:color-mix(in srgb,var(--m72-up,#1F9D55) 7%,transparent);}
+.m86-svg .zt{font-size:calc(var(--k)*10px); font-weight:800; fill:var(--muted);}
+.m86-svg .cx{stroke:var(--ink); stroke-width:1; opacity:.5; vector-effect:non-scaling-stroke;}
+.m86-svg .tx{font-size:calc(var(--k)*10px); fill:var(--muted); font-weight:700;}
+.m86-lg{display:flex; flex-wrap:wrap; gap:calc(var(--k)*6px) calc(var(--k)*14px); font-size:max(.78rem,8.25pt); color:var(--muted);}
+.m86-lg span{display:inline-flex; align-items:center; gap:calc(var(--k)*6px);} .m86-lg span::before{content:""; width:calc(var(--k)*16px); height:0; border-top:calc(var(--k)*3px) solid var(--brand);}
+.m86-lg .d::before{border-top:2px dashed var(--m72-dn,#C2410C);} .m86-lg .b::before,.m86-lg .b2::before{height:calc(var(--k)*10px); border:0; border-radius:calc(var(--k)*3px); background:color-mix(in srgb,var(--m72-dn,#C2410C) 16%,transparent);} .m86-lg .b2::before{background:color-mix(in srgb,var(--m72-dn,#C2410C) 38%,transparent);}
+.m86-cur{margin:0; min-height:2.6em; font-size:.86rem; line-height:1.35; color:var(--muted);}
+.m86-nums p{margin:0 0 calc(var(--k)*4px); font-size:.92rem; line-height:1.4;}
+.m86-be{display:flex; gap:calc(var(--k)*8px); align-items:flex-start; margin:0; padding:calc(var(--k)*10px) calc(var(--k)*12px); border-radius:calc(var(--k)*12px); background:var(--surface-2); font-size:.9rem; line-height:1.35;} .m86-be svg{flex:none; margin-top:2px; color:var(--brand);}
+/* ===================== v87: «Отрасли онлайн» и «Прогноз тренда» ===================== */
+.m87{display:flex; flex-direction:column; gap:calc(var(--k)*10px); margin:0 0 calc(var(--k)*14px); padding:calc(var(--k)*16px); border-radius:var(--m72-r,calc(var(--k)*20px)); background:var(--m40-card,var(--surface)); border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line)); box-shadow:var(--shadow); color:var(--ink); min-width:0;}
+.m87 h4{margin:0; display:flex; align-items:center; gap:calc(var(--k)*10px); font-family:var(--m66-head); font-size:1.12rem;}
+.m87 > .m74-mut,.m87 .m78-src,.m87 > .m78-h{margin:0;}
+.m87-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:calc(var(--k)*8px);}
+.m87-tl{display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; min-height:calc(var(--k)*58px); padding:calc(var(--k)*10px) calc(var(--k)*12px); border:1.5px solid var(--line); border-radius:calc(var(--k)*14px); background:var(--surface-2); color:var(--ink); font:inherit; text-align:left; cursor:pointer; min-width:0;}
+.m87-tl b{font-size:.9rem; line-height:1.2; overflow-wrap:anywhere;} .m87-tl small{font-size:max(.74rem,8.25pt); font-weight:700; color:var(--brand);}
+.m87-tl.has{border-color:color-mix(in srgb,var(--brand) 40%,var(--line));}
+.m87-tl.on{background:var(--brand); border-color:var(--brand); color:var(--surface);} .m87-tl.on small{color:inherit; opacity:.85;}
+.m87-det{display:flex; flex-direction:column; gap:calc(var(--k)*8px); padding:calc(var(--k)*12px); border-radius:calc(var(--k)*16px); background:var(--surface-2); min-width:0;}
+.m87-det h5{margin:0; font-size:1rem;} .m87-det .m85-fr{background:var(--m40-card,var(--surface));}
+.m87-h{font-size:.88rem; margin-top:2px;}
+.m87-ls{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:calc(var(--k)*6px);} .m87-ls li{font-size:.9rem; line-height:1.35; overflow-wrap:anywhere;} .m87-ls em{font-style:normal; font-size:max(.72rem,8.25pt); font-weight:800; padding:2px calc(var(--k)*8px); margin-right:calc(var(--k)*4px); border-radius:calc(var(--k)*999px); background:color-mix(in srgb,var(--brand) 14%,transparent); color:var(--brand);}
+.m87-ask{align-self:flex-start;}
+.m87-tc .m79-ch{flex:none; max-width:78vw; overflow:hidden; text-overflow:ellipsis;}
+.m87-st{margin:0; font-size:.88rem; line-height:1.4; color:var(--muted);} .m87-st em{font-style:normal; font-weight:800; color:var(--ink);}
+.m87-ch{touch-action:pan-y; cursor:ew-resize; border-radius:calc(var(--k)*14px); background:var(--surface-2); padding:calc(var(--k)*8px) calc(var(--k)*4px) 0;}
+.m87-svg{display:block; width:100%; height:auto; overflow:visible;}
+.m87-svg .cF{fill:none; stroke:var(--brand); stroke-width:3; vector-effect:non-scaling-stroke;}
+.m87-svg .cf{fill:none; stroke:#D9962B; stroke-width:2; stroke-dasharray:5 4; vector-effect:non-scaling-stroke;}
+.m87-svg .lf{fill:color-mix(in srgb,#D9962B 24%,transparent);}
+.m87-svg line{stroke-width:1.5; vector-effect:non-scaling-stroke;} .m87-svg line.nw{stroke:var(--muted); stroke-dasharray:3 3;} .m87-svg line.pk{stroke:#D9962B;} .m87-svg line.ye{stroke:var(--ink);}
+.m87-svg .vt{font-size:calc(var(--k)*10px); font-weight:800; fill:var(--muted);} .m87-svg .vt.ye{fill:var(--ink);}
+.m87-svg .hd{fill:var(--m40-card,var(--surface)); stroke:var(--ink); stroke-width:3; vector-effect:non-scaling-stroke;}
+.m87-svg .tx{font-size:calc(var(--k)*10px); fill:var(--muted); font-weight:700;}
+.m87-lg{display:flex; flex-wrap:wrap; gap:calc(var(--k)*6px) calc(var(--k)*14px); font-size:max(.78rem,8.25pt); color:var(--muted);} .m87-lg span{display:inline-flex; align-items:center; gap:calc(var(--k)*6px);} .m87-lg span::before{content:""; width:calc(var(--k)*16px); border-top:calc(var(--k)*3px) solid var(--brand);} .m87-lg .f::before{border-top:2px dashed #D9962B;}
+.m87-out{display:flex; flex-direction:column; gap:calc(var(--k)*4px);} .m87-out p{margin:0; font-size:.92rem; line-height:1.4;}
+.m87-v{padding:calc(var(--k)*10px) calc(var(--k)*12px); border-radius:calc(var(--k)*12px); background:var(--surface-2);} .m87-v.good{background:color-mix(in srgb,var(--m72-up,#1F9D55) 14%,var(--surface-2));} .m87-v.late{background:color-mix(in srgb,var(--m72-dn,#C2410C) 12%,var(--surface-2));}
+.m87-opts{display:grid; grid-template-columns:1fr; gap:calc(var(--k)*8px);} .m87-o{display:flex; flex-direction:column; gap:calc(var(--k)*4px);} .m87-o small{font-size:max(.78rem,8.25pt); font-weight:700; color:var(--muted);} .m87-o .m74-seg{margin:0; display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr));} .m87-o .m74-seg button{min-width:0; white-space:normal;}
+/* ===================== v88: «Стресс-тест плана» ===================== */
+.m88{display:flex; flex-direction:column; gap:calc(var(--k)*10px); margin:0 0 calc(var(--k)*14px); padding:calc(var(--k)*16px); border-radius:var(--m72-r,calc(var(--k)*20px)); background:var(--m40-card,var(--surface)); border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line)); box-shadow:var(--shadow); color:var(--ink); min-width:0;}
+.m88 h4{margin:0; display:flex; align-items:center; gap:calc(var(--k)*10px); font-family:var(--m66-head); font-size:1.12rem;}
+.m88 > .m74-mut,.m88 .m78-src{margin:0;}
+.m88-base{margin:0; padding:calc(var(--k)*10px) calc(var(--k)*12px); border-radius:calc(var(--k)*12px); background:var(--surface-2); font-weight:700; font-size:.94rem;}
+.m88-ax{display:flex; justify-content:space-between; padding:0 2px; font-size:max(.74rem,8.25pt); font-weight:800; color:var(--muted); margin-left:calc(34% + calc(var(--k)*8px));}
+.m88-tor{display:flex; flex-direction:column; gap:calc(var(--k)*6px);}
+.m88-r{display:grid; grid-template-columns:34% minmax(0,1fr); grid-template-rows:auto auto; column-gap:calc(var(--k)*8px); align-items:center; width:100%; min-height:calc(var(--k)*48px); padding:calc(var(--k)*6px) calc(var(--k)*8px); border:1.5px solid transparent; border-radius:calc(var(--k)*12px); background:transparent; color:var(--ink); font:inherit; text-align:left; cursor:pointer;}
+.m88-r.on{border-color:var(--brand); background:var(--surface-2);}
+.m88-n{grid-row:1 / span 2; font-size:.84rem; font-weight:700; line-height:1.2; overflow-wrap:anywhere;} .m88-r.top .m88-n{color:var(--brand);}
+.m88-b{position:relative; height:calc(var(--k)*18px); border-radius:calc(var(--k)*6px); background:var(--surface-2);} .m88-r.on .m88-b{background:var(--m40-card,var(--surface));}
+.m88-b i{position:absolute; top:0; bottom:0;} .m88-b i.bad{background:var(--m72-dn,#C2410C); border-radius:calc(var(--k)*6px) 0 0 calc(var(--k)*6px);} .m88-b i.good{background:var(--m72-up,#1F9D55); border-radius:0 calc(var(--k)*6px) calc(var(--k)*6px) 0;}
+.m88-b em{position:absolute; top:calc(var(--k)*-3px); bottom:calc(var(--k)*-3px); width:2px; margin-left:-1px; background:var(--ink);}
+.m88-v{display:flex; justify-content:space-between; font-size:max(.72rem,8.25pt); font-weight:700; color:var(--muted); font-family:var(--font-num);}
+.m88-det{display:flex; flex-direction:column; gap:calc(var(--k)*8px); align-items:flex-start;} .m88-det .m78-h,.m88-dt{margin:0;} .m88-dt{font-size:.92rem; line-height:1.4;}
+.m88-top{display:flex; gap:calc(var(--k)*8px); align-items:flex-start; margin:0; padding:calc(var(--k)*10px) calc(var(--k)*12px); border-radius:calc(var(--k)*12px); background:color-mix(in srgb,var(--brand) 12%,var(--surface-2)); font-size:.92rem; line-height:1.35;} .m88-top svg{flex:none; margin-top:2px; color:var(--brand);}
+.m88-all{border-radius:calc(var(--k)*12px); background:var(--surface-2); padding:2px calc(var(--k)*12px);} .m88-all summary{min-height:calc(var(--k)*44px); display:flex; align-items:center; font-weight:800; cursor:pointer;} .m88-all p{margin:0 0 calc(var(--k)*10px); font-size:.9rem; line-height:1.4;}
+/* ===================== v89: «Тренажёр прогнозов» и «Карточки слов» ===================== */
+.m89{display:flex; flex-direction:column; gap:calc(var(--k)*10px); margin:0 0 calc(var(--k)*14px); padding:calc(var(--k)*16px); border-radius:var(--m72-r,calc(var(--k)*20px)); background:var(--m40-card,var(--surface)); border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line)); box-shadow:var(--shadow); color:var(--ink); min-width:0;}
+.m89 h4{margin:0; display:flex; align-items:center; gap:calc(var(--k)*10px); font-family:var(--m66-head); font-size:1.12rem;}
+.m89 > .m74-mut,.m89 .m78-src,.m89 > .m78-h{margin:0;}
+.m89-q{display:flex; flex-direction:column; gap:calc(var(--k)*6px); padding:calc(var(--k)*12px); border-radius:calc(var(--k)*14px); background:var(--surface-2);} .m89-q b{font-size:.95rem; line-height:1.35;} .m89-q > small{font-size:.8rem; color:var(--muted); line-height:1.35;}
+.m89-ps{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:calc(var(--k)*4px);}
+.m89-ps button{min-height:calc(var(--k)*44px); min-width:0; border:1.5px solid var(--line); border-radius:calc(var(--k)*12px); background:var(--m40-card,var(--surface)); color:var(--ink); font:inherit; font-weight:800; font-size:.86rem; cursor:pointer;}
+.m89-ps button.on{background:var(--brand); border-color:var(--brand); color:var(--surface);}
+.m89-ok{display:flex; align-items:center; gap:calc(var(--k)*6px); color:var(--brand)!important; font-weight:700;}
+.m89-sc{display:flex; flex-direction:column; gap:calc(var(--k)*4px); padding:calc(var(--k)*12px); border-radius:calc(var(--k)*14px); background:var(--surface-2); font-size:.92rem; line-height:1.4;} .m89-sc.good{background:color-mix(in srgb,var(--m72-up,#1F9D55) 14%,var(--surface-2));} .m89-sc.bad{background:color-mix(in srgb,var(--m72-dn,#C2410C) 12%,var(--surface-2));}
+.m89-calw{display:flex; flex-direction:column; gap:calc(var(--k)*6px);} .m89-calw .m78-h{margin:0;}
+.m89-cal{display:block; width:100%; max-width:calc(var(--k)*300px); height:auto; align-self:center; overflow:visible;}
+.m89-cal .fr{fill:var(--surface-2); stroke:var(--line);} .m89-cal .dg{stroke:var(--muted); stroke-dasharray:4 4; vector-effect:non-scaling-stroke;} .m89-cal .pt{fill:var(--brand); fill-opacity:.85; stroke:var(--m40-card,var(--surface)); stroke-width:2;} .m89-cal .tx{font-size:calc(var(--k)*10px); fill:var(--muted); font-weight:700;}
+.m89-hs{border-radius:calc(var(--k)*12px); background:var(--surface-2); padding:2px calc(var(--k)*12px);} .m89-hs summary{min-height:calc(var(--k)*44px); display:flex; align-items:center; font-weight:800; cursor:pointer;}
+.m89-hs ul{margin:0 0 calc(var(--k)*10px); padding:0; list-style:none; display:flex; flex-direction:column; gap:calc(var(--k)*6px);} .m89-hs li{display:flex; flex-wrap:wrap; justify-content:space-between; gap:calc(var(--k)*4px) calc(var(--k)*10px); font-size:.86rem;}
+.m89-hs em{font-style:normal; font-weight:700;} .m89-hs em.y{color:var(--m72-up,#1F9D55);} .m89-hs em.n{color:var(--m72-dn,#C2410C);} .m89-hs em.w{color:var(--muted);}
+.m89-tips{margin:0; padding-left:calc(var(--k)*20px); display:flex; flex-direction:column; gap:calc(var(--k)*4px); font-size:.86rem; line-height:1.35; color:var(--muted);}
+.m89-bx{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:calc(var(--k)*6px); align-items:end;}
+.m89-bx div{display:flex; flex-direction:column; align-items:center; gap:2px;} .m89-bx i{display:block; width:100%; border-radius:calc(var(--k)*8px) calc(var(--k)*8px) calc(var(--k)*4px) calc(var(--k)*4px); background:color-mix(in srgb,var(--brand) 30%,var(--surface-2));}
+.m89-bx b{font-size:.9rem;} .m89-bx small{font-size:max(.7rem,8.25pt); color:var(--muted); white-space:nowrap;}
+.m89-card{display:flex; flex-direction:column; gap:calc(var(--k)*8px); align-items:flex-start; padding:calc(var(--k)*16px); border-radius:calc(var(--k)*16px); background:var(--surface-2); border:1.5px solid var(--line);}
+.m89-card small{font-size:max(.78rem,8.25pt); color:var(--muted); font-weight:700;} .m89-term{font-family:var(--m66-head); font-size:1.3rem; line-height:1.2; overflow-wrap:anywhere;}
+.m89-card p{margin:0; font-size:.95rem; line-height:1.45;} .m89-card em{font-size:.86rem; color:var(--muted);}
+.m89-ans{display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--k)*8px); width:100%;} .m89-ans .m74-b{justify-content:center;} .m89-ans .yes{background:color-mix(in srgb,var(--m72-up,#1F9D55) 18%,var(--surface));} .m89-ans .no{background:color-mix(in srgb,var(--m72-dn,#C2410C) 14%,var(--surface));}
+.m89-dn{display:flex; align-items:center; gap:calc(var(--k)*8px); margin:0; font-weight:700; color:var(--brand);}
+.m89-last{margin:0; min-height:1.2em; font-size:.84rem; color:var(--muted);}
 /* <</v44 css>> */
 
 
@@ -35468,6 +35611,664 @@ document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.targ
 document.addEventListener('change',e=>{ const t=e.target; if(!t||!t.dataset) return; const S=m84St(); if(t.dataset.m84city!=null){ S.ci=+t.value; S.g=''; M84.goods=null; M84.board=null; persist(); m84Load(); return; }
   if(t.dataset.m84f==='cur'&&M84.board){ S.cur=t.value; persist(); m84LoadBoard(); } });
 document.addEventListener('pointermove',e=>{ const sv=e.target&&e.target.closest&&e.target.closest('.m84-tr svg'); if(!sv||!M84.board) return; const tr=M84.board.tr||[]; if(tr.length<2) return; const r=sv.getBoundingClientRect(), i=Math.max(0,Math.min(tr.length-1,Math.round((e.clientX-r.left)/r.width*(tr.length-1)))); if(M84.hov===i) return; M84.hov=i; const el=sheet.querySelector('.m84-tl'), x=tr[i], d=parseYmd(x.d); if(el) el.textContent=d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0')+': ≈ '+m84N(x.med)+' · '+m84T().people(x.n); });
+/* v85: «Живой рынок» в «Рынке дня» — живые графики по всем темам, календарь экономики, карта рынка, жизнь трендов */
+const M85S={
+ru:{
+  t:'Живой рынок', s:'Цены, курсы и ставки — онлайн, по всем темам: деньги, экономика, банки, ИИ и IT, медтех, торговля, крипто.',
+  views:{q:'Котировки',cal:'Календарь',map:'Карта рынка',news:'Новости онлайн'},
+  topics:{money:'Деньги',econ:'Экономика и ставки',bank:'Банки',ai:'ИИ и IT',med:'Медтех',trade:'Торговля и сырьё',world:'Мир',crypto:'Крипто',mine:'Мои'},
+  maps:{stocks:'Компании США по отраслям',crypto:'Криптовалюты'},
+  load:'Загружаю живые данные…', off:'Живые графики выключены', on:'Показать живые графики', offB:'Выключить живые графики', save:'Включён режим экономии трафика — графики покажу по нажатию (≈1–2 МБ).',
+  net:'Нет интернета — живые графики появятся, когда он будет.', old:'Живые графики заработают после обновления сервера Mira до v46.',
+  tv:'Данные и графики — TradingView; часть бирж — с задержкой. Открывая график, вы обращаетесь к TradingView, ваши записи туда не уходят.',
+  chart:'График', chartOf:n=>'График: '+n, tech:'Техническая оценка', techH:'Это сводка индикаторов TradingView, а не прогноз и не совет.', you:'Что это значит для вас', watch:'Поставить сторожа', addMine:'В «Мои»', inMine:'В «Моих»', rmMine:'Убрать из «Моих»',
+  mineE:'Добавьте инструменты: откройте любой график и нажмите «В „Мои“».', pick:'Выбрать инструмент', find:'Найти: нефть, золото, юань, Nvidia…',
+  youHas:(a,c)=>'У вас в '+c+': '+a+'.', youOwes:(a,c)=>'Долги и закупки в '+c+': '+a+'.', youUp:x=>'Курс вырастет на 1% — ваши деньги подорожают ≈ на '+x+'.', youDn:x=>'Курс вырастет на 1% — долги и закупки подорожают ≈ на '+x+'.', youOil:'Нефть дороже — дороже доставка и топливо: смотрите «Доставку» в выпуске.', youGen:'Прямо ваших денег это не касается — но меняет рынок вокруг.',
+  calH:'Важные события экономики: ставки, инфляция, работа. Время — ваше.', newsH:'Лента новостей рынков от TradingView — на языке источника.'
+},
+tg:{
+  t:'Бозори зинда', s:'Нархҳо, қурбҳо ва меъёрҳо — онлайн, аз рӯи ҳама мавзӯъҳо: пул, иқтисод, бонкҳо, ИИ ва IT, медтех, савдо, крипто.',
+  views:{q:'Нархномаҳо',cal:'Тақвим',map:'Харитаи бозор',news:'Хабарҳо онлайн'},
+  topics:{money:'Пул',econ:'Иқтисод ва меъёрҳо',bank:'Бонкҳо',ai:'ИИ ва IT',med:'Медтех',trade:'Савдо ва ашёи хом',world:'Ҷаҳон',crypto:'Крипто',mine:'Аз ман'},
+  maps:{stocks:'Ширкатҳои ИМА аз рӯи соҳаҳо',crypto:'Криптоасъорҳо'},
+  load:'Маълумоти зиндаро бор мекунам…', off:'Графикҳои зинда хомӯшанд', on:'Графикҳои зиндаро нишон додан', offB:'Графикҳои зиндаро хомӯш кардан', save:'Реҷаи сарфаи трафик фаъол аст — графикҳоро бо пахш нишон медиҳам (≈1–2 МБ).',
+  net:'Интернет нест — графикҳои зинда вақте пайдо мешаванд, ки интернет бошад.', old:'Графикҳои зинда баъди навсозии сервери Mira то v46 кор мекунанд.',
+  tv:'Маълумот ва графикҳо — TradingView; баъзе биржаҳо бо таъхир. Графикро кушода, шумо ба TradingView муроҷиат мекунед, сабтҳои шумо он ҷо намераванд.',
+  chart:'График', chartOf:n=>'График: '+n, tech:'Баҳои техникӣ', techH:'Ин хулосаи индикаторҳои TradingView аст, на пешгӯӣ ва на маслиҳат.', you:'Ин барои шумо чӣ маъно дорад', watch:'Посбон гузоштан', addMine:'Ба «Аз ман»', inMine:'Дар «Аз ман»', rmMine:'Аз «Аз ман» хориҷ кардан',
+  mineE:'Асбобҳо илова кунед: ҳар графикро кушоед ва «Ба „Аз ман“»-ро пахш кунед.', pick:'Асбоб интихоб кардан', find:'Ёфтан: нафт, тилло, юан, Nvidia…',
+  youHas:(a,c)=>'Шумо дар '+c+': '+a+'.', youOwes:(a,c)=>'Қарз ва харидҳо бо '+c+': '+a+'.', youUp:x=>'Қурб 1% боло равад — пули шумо ≈ '+x+' қиматтар мешавад.', youDn:x=>'Қурб 1% боло равад — қарз ва харидҳо ≈ '+x+' гаронтар мешаванд.', youOil:'Нафт гаронтар — расондан ва сӯзишворӣ гаронтар: «Расондан»-ро дар шумора бинед.', youGen:'Ба пули шумо мустақиман дахл надорад — вале бозори атрофро тағйир медиҳад.',
+  calH:'Ҳодисаҳои муҳими иқтисод: меъёрҳо, таваррум, кор. Вақт — аз шумо.', newsH:'Лентаи хабарҳои бозор аз TradingView — бо забони манбаъ.'
+},
+en:{
+  t:'Live market', s:'Prices, rates and yields — live, on every topic: money, economy, banks, AI and IT, medtech, trade, crypto.',
+  views:{q:'Quotes',cal:'Calendar',map:'Market map',news:'Live news'},
+  topics:{money:'Money',econ:'Economy and rates',bank:'Banks',ai:'AI and IT',med:'Medtech',trade:'Trade and commodities',world:'World',crypto:'Crypto',mine:'Mine'},
+  maps:{stocks:'US companies by sector',crypto:'Cryptocurrencies'},
+  load:'Loading live data…', off:'Live charts are off', on:'Show live charts', offB:'Turn live charts off', save:'Data Saver is on — charts load when you tap (≈1–2 MB).',
+  net:'No internet — live charts will appear when you’re online.', old:'Live charts will work after Mira’s server is updated to v46.',
+  tv:'Data and charts — TradingView; some exchanges are delayed. Opening a chart contacts TradingView; your records don’t go there.',
+  chart:'Chart', chartOf:n=>'Chart: '+n, tech:'Technical rating', techH:'A summary of TradingView indicators — not a forecast or advice.', you:'What it means for you', watch:'Set a watcher', addMine:'Add to “Mine”', inMine:'In “Mine”', rmMine:'Remove from “Mine”',
+  mineE:'Add instruments: open any chart and tap “Add to Mine”.', pick:'Pick an instrument', find:'Find: oil, gold, yuan, Nvidia…',
+  youHas:(a,c)=>'You hold in '+c+': '+a+'.', youOwes:(a,c)=>'Debts and purchases in '+c+': '+a+'.', youUp:x=>'If the rate rises 1%, your money gains ≈ '+x+'.', youDn:x=>'If the rate rises 1%, debts and purchases cost ≈ '+x+' more.', youOil:'Pricier oil means pricier delivery and fuel — see “Delivery” in the issue.', youGen:'It doesn’t touch your money directly, but it moves the market around you.',
+  calH:'Key economic events: rates, inflation, jobs. Times are yours.', newsH:'Market news feed from TradingView — in the source language.'
+}};
+/* ===================== v85: «Живой рынок» в «Рынке дня» =====================
+   1. Сверху «Сегодня» — живая лента котировок и карточка «Живой рынок» с четырьмя видами: котировки по темам
+      (деньги, экономика и ставки, банки, ИИ и IT, медтех, торговля и сырьё, мир, крипто, мои), календарь экономики,
+      карта рынка (компании США по отраслям, крипто), новости рынков онлайн. Виджеты TradingView (бесплатные, с их подписью)
+      работают на отдельной странице сервера Mira (/tv) — другой адрес, поэтому им не видны записи и память приложения.
+   2. У новостей выпуска — кнопки «График: …» по тому, о чём новость (нефть, юань, Nvidia, медтех…). График — живой,
+      с выбором периода; ниже — техническая оценка, «что это значит для вас», сторож, «в мои».
+   3. У трендов — «График» связанного рынка по области тренда (медтех → медицинские устройства, онлайн → Amazon…).
+   Трафик бережём: виджет грузится, когда виден; при «экономии трафика» — только по нажатию; всё можно выключить. */
+const M85_I=[ // символ, ru, tg, en, тема, слова в новостях
+ ['FX_IDC:USDTJS','Доллар → сомони','Доллар → сомонӣ','USD → TJS','money',/сомони|сомонӣ|somoni|\btjs\b/i],
+ ['FX_IDC:USDRUB','Доллар → рубль','Доллар → рубл','USD → RUB','money',/рубл|ruble|rouble/i],
+ ['FX_IDC:USDCNY','Доллар → юань','Доллар → юан','USD → CNY','money',/юан|yuan|\bcny\b|renminbi/i],
+ ['FX_IDC:USDKZT','Доллар → тенге','Доллар → тенге','USD → KZT','money',/тенге|tenge/i],
+ ['FX:EURUSD','Евро → доллар','Евро → доллар','EUR → USD','money',/(?:^|[^а-яё])евро(?:[^а-яё]|$)|\beuro\b|еврозон/i],
+ ['TVC:DXY','Индекс доллара','Индекси доллар','US Dollar Index','money',/индекс доллара|dollar index|\bdxy\b/i],
+ ['ECONOMICS:USINTR','Ставка ФРС','Меъёри ФРС','Fed funds rate','econ',/фрс|\bfed\b|federal reserve|ставк[аиу] сша/i],
+ ['TVC:US10Y','Доходность США, 10 лет','Даромаднокии ИМА, 10 сол','US 10-year yield','econ',/облигац|treasur|доходност/i],
+ ['ECONOMICS:USIRYY','Инфляция в США','Таваррум дар ИМА','US inflation','econ',/инфляц|inflation|\bcpi\b/i],
+ ['ECONOMICS:RUINTR','Ставка Банка России','Меъёри Бонки Русия','Bank of Russia rate','econ',/банк россии|цб рф|ключев[а-я]* ставк/i],
+ ['AMEX:XLF','Финансовый сектор США','Бахши молиявии ИМА','US financial sector','bank',/финансов[а-я]* сектор|financial sector|банки сша|us banks|мировы[еха] банк|global banks|\bbanks\b/i],
+ ['AMEX:KBE','Банки США','Бонкҳои ИМА','US banks','bank',/банки сша|us banks|regional bank/i],
+ ['NYSE:JPM','JPMorgan','JPMorgan','JPMorgan','bank',/jpmorgan/i],
+ ['NYSE:HSBC','HSBC','HSBC','HSBC','bank',/hsbc/i],
+ ['NYSE:V','Visa','Visa','Visa','bank',/visa inc|платёжн[а-я]* систем|payment network/i],
+ ['NASDAQ:NVDA','Nvidia','Nvidia','Nvidia','ai',/nvidia|нвидиа/i],
+ ['NASDAQ:MSFT','Microsoft','Microsoft','Microsoft','ai',/microsoft|майкрософт/i],
+ ['NASDAQ:GOOGL','Alphabet (Google)','Alphabet (Google)','Alphabet (Google)','ai',/google|гугл|alphabet|gemini/i],
+ ['SSE:000688','Китай: STAR 50 (технологии)','Чин: STAR 50 (технологияҳо)','China: STAR 50 (tech)','world',/(чип|полупроводник|технолог|chip|semiconductor)[^.]{0,60}(кита|china)|(кита|china)[^.]{0,60}(чип|полупроводник|технолог|chip|semiconductor)/i],
+ ['NASDAQ:SOX','Индекс чипов США','Индекси чипҳои ИМА','US semiconductor index','ai',/чип|полупроводник|semiconductor|\bchip/i,['SSE:000688']],
+ ['AMEX:XLK','Технологии США','Технологияҳои ИМА','US technology','ai',/(?:^|[^а-яё])ии(?:[^а-яё]|$)|искусственн[а-я]* интеллект|\bai\b|нейросет|технолог|\btech\b/i],
+ ['AMEX:IHI','Медицинские устройства','Дастгоҳҳои тиббӣ','Medical devices','med',/медтех|medtech|медицинск[а-я]* (устройств|оборудован|техник)|medical device/i],
+ ['AMEX:XLV','Здравоохранение США','Тандурустии ИМА','US healthcare','med',/здравоохранени[а-я]* сша|us healthcare|фармацевт|\bpharma|биотех|biotech/i],
+ ['NYSE:ISRG','Роботы-хирурги (Intuitive)','Роботҳои ҷарроҳ (Intuitive)','Surgical robots (Intuitive)','med',/робот[а-я]*-?хирург|intuitive surgical|da vinci/i],
+ ['NYSE:LLY','Eli Lilly','Eli Lilly','Eli Lilly','med',/lilly|оземпик|ozempic|ожирен|obesity/i],
+ ['TVC:UKOIL','Нефть Brent','Нафти Brent','Brent oil','trade',/brent|нефт|\boil\b|баррел/i],
+ ['TVC:GOLD','Золото','Тилло','Gold','trade',/золот|\bgold\b|тилло/i],
+ ['TVC:SILVER','Серебро','Нуқра','Silver','trade',/серебр|silver/i],
+ ['ICEUS:CT1!','Хлопок','Пахта','Cotton','trade',/хлопок|хлопк|cotton|пахта/i],
+ ['CBOT:ZW1!','Пшеница','Гандум','Wheat','trade',/пшениц|зерн|wheat|мука|муки|гандум/i],
+ ['COMEX:HG1!','Медь','Мис','Copper','trade',/(?:^|[^а-яё])мед(?:ь|и)(?:[^а-яё]|$)|copper/i],
+ ['AMEX:XRT','Розница США','Савдои чаканаи ИМА','US retail','trade',/розниц|ритейл|retail/i],
+ ['SSE:000001','Китай: Шанхай','Чин: Шанхай','China: Shanghai','world',/китай|шанха|china|chinese|пекин/i],
+ ['TVC:HSI','Гонконг','Гонконг','Hong Kong','world',/гонконг|hang seng|hong kong/i],
+ ['SP:SPX','S&P 500 (США)','S&P 500 (ИМА)','S&P 500 (US)','world',/s&p|уолл-?стрит|wall street|акци[ия] сша|us stocks/i],
+ ['TVC:DJI','Dow Jones','Dow Jones','Dow Jones','world',/\bdow\b|(?:^|[^а-яё])доу(?:[^а-яё]|$)|доу-джонс/i],
+ ['NASDAQ:NDX','Nasdaq 100','Nasdaq 100','Nasdaq 100','world',/nasdaq|насдак/i],
+ ['TVC:NI225','Япония: Nikkei','Ҷопон: Nikkei','Japan: Nikkei','world',/япони|nikkei|japan/i],
+ ['XETR:DAX','Германия: DAX','Олмон: DAX','Germany: DAX','world',/германи|\bdax\b|germany/i],
+ ['BITSTAMP:BTCUSD','Биткоин','Биткоин','Bitcoin','crypto',/биткоин|bitcoin|\bbtc\b/i],
+ ['BITSTAMP:ETHUSD','Эфир','Эфир','Ether','crypto',/эфириум|ethereum|\beth\b/i],
+ ['BINANCE:SOLUSDT','Solana','Solana','Solana','crypto',/solana/i],
+ ['OKX:TONUSDT','Toncoin','Toncoin','Toncoin','crypto',/toncoin|telegram open network/i],
+ ['AMEX:XLP','Товары первой необходимости','Молҳои зарурӣ','Consumer staples','trade',/продукт[а-я]* питани|food prices|продовольств/i],
+ ['AMEX:XLY','Потребительский сектор','Бахши истеъмолӣ','Consumer discretionary','trade',/потребител|consumer/i],
+ ['NASDAQ:AMZN','Amazon','Amazon','Amazon','ai',/amazon|амазон|маркетплейс|marketplace|онлайн-торгов/i]];
+const M85_TOP=['money','econ','bank','ai','med','trade','world','crypto','mine'];
+const M85_TAPE=['FX_IDC:USDTJS','FX_IDC:USDRUB','FX_IDC:USDCNY','TVC:UKOIL','TVC:GOLD','SP:SPX','NASDAQ:NVDA','BITSTAMP:BTCUSD'];
+const M85_AREA={medtech:'AMEX:IHI',tech:'AMEX:XLK',finance:'AMEX:XLF',food:'AMEX:XLP',fashion:'AMEX:XRT',consumer:'AMEX:XLY',online:'NASDAQ:AMZN',export:'TVC:DXY',other:'SP:SPX'};
+const M85={srv:null,ping:0,io:null,load:{}};
+function m85T(){ return M85S[lang]||M85S.ru; }
+function m85St(){ state.misc=state.misc||{}; let S=state.misc.lv85; if(!S||typeof S!=='object') S=state.misc.lv85={}; if(!M85_TOP.includes(S.topic)) S.topic='money'; if(!['q','cal','map','news'].includes(S.view)) S.view='q'; if(!['stocks','crypto'].includes(S.map)) S.map='stocks'; if(!Array.isArray(S.mine)) S.mine=[]; return S; }
+function m85I(sym){ return M85_I.find(x=>x[0]===sym)||null; }
+function m85Name(sym){ const x=m85I(sym); if(!x) return sym; return lang==='tg'?x[2]:lang==='en'?x[3]:x[1]; }
+function m85Loc(){ return lang==='en'?'en':'ru'; }
+/* цвет подложки и тема — от оформления Mira */
+function m85Hex(c){ const m=String(c||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/); if(!m) return null; if(m[4]!=null&&+m[4]<0.5) return null; return '#'+[m[1],m[2],m[3]].map(v=>(+v).toString(16).padStart(2,'0')).join(''); }
+function m85Bg(el){ let e=el; while(e&&e!==document.documentElement){ const h=m85Hex(getComputedStyle(e).backgroundColor); if(h) return h; e=e.parentElement; } return m85Hex(getComputedStyle(document.body).backgroundColor)||'#ffffff'; }
+function m85Dark(hex){ const n=parseInt(String(hex||'#fff').slice(1,7),16), r=(n>>16)&255, g=(n>>8)&255, b=n&255; return (0.2126*r+0.7152*g+0.0722*b)/255<0.45; }
+/* сервер: умеет ли /tv (v46) */
+async function m85Ping(){ if(M85.srv!=null||M85.ping) return; M85.ping=1; try{ const r=await fetch(API_BASE+'/api/mk/ping',{cache:'no-store'}); const j=await r.json(); M85.srv=!!(j&&j.tv); }catch(e){ M85.srv=navigator.onLine===false?null:false; } M85.ping=0; m85Draw(); }
+function m85Can(){ const S=m85St(); if(S.off) return 'off'; if(navigator.onLine===false) return 'net'; if(M85.srv===false) return 'old'; if(M85.srv==null) return 'wait'; return 'ok'; }
+function m85Save(){ try{ return !!(navigator.connection&&navigator.connection.saveData); }catch(e){ return false; } }
+/* настройки виджетов */
+function m85Cfg(w,o,dark){ const loc=m85Loc(), ct=dark?'dark':'light'; o=o||{};
+  if(w==='ticker-tape'){ const syms=[...new Set(m85St().mine.concat(M85_TAPE))].slice(0,14); return {symbols:syms.map(s=>({proName:s,title:m85Name(s)})),showSymbolLogo:true,isTransparent:true,displayMode:'adaptive',colorTheme:ct,locale:loc}; }
+  if(w==='market-overview'){ const t=o.topic, syms=t==='mine'?m85St().mine:M85_I.filter(x=>x[4]===t).map(x=>x[0]); return {colorTheme:ct,dateRange:'1M',showChart:true,locale:loc,width:'100%',height:'100%',largeChartUrl:'',isTransparent:true,showSymbolLogo:true,showFloatingTooltip:true,tabs:[{title:m85T().topics[t]||t,symbols:syms.slice(0,12).map(s=>({s,d:m85Name(s)})),originalTitle:m85T().topics[t]||t}]}; }
+  if(w==='advanced-chart') return {autosize:true,symbol:o.sym,interval:'D',timezone:'Asia/Dushanbe',theme:ct,style:'1',locale:loc,allow_symbol_change:true,calendar:false,hide_side_toolbar:true,withdateranges:true,support_host:'https://www.tradingview.com'};
+  if(w==='mini-symbol-overview') return {symbol:o.sym,width:'100%',height:'100%',locale:loc,dateRange:'1M',colorTheme:ct,isTransparent:true,autosize:true,largeChartUrl:'',chartOnly:false,noTimeScale:false};
+  if(w==='technical-analysis') return {interval:'1D',width:'100%',isTransparent:true,height:'100%',symbol:o.sym,showIntervalTabs:true,displayMode:'single',locale:loc,colorTheme:ct};
+  if(w==='events') return {colorTheme:ct,isTransparent:true,width:'100%',height:'100%',locale:loc,importanceFilter:'0,1',countryFilter:'us,eu,cn,ru,tr,kz,gb,jp'};
+  if(w==='stock-heatmap') return {exchanges:[],dataSource:'SPX500',grouping:'sector',blockSize:'market_cap_basic',blockColor:'change',locale:loc,symbolUrl:'',colorTheme:ct,hasTopBar:false,isDataSetEnabled:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false,width:'100%',height:'100%'};
+  if(w==='crypto-coins-heatmap') return {dataSource:'Crypto',blockSize:'market_cap_calc',blockColor:'change',locale:loc,symbolUrl:'',colorTheme:ct,hasTopBar:false,isDataSetEnabled:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false,width:'100%',height:'100%'};
+  if(w==='timeline') return {feedMode:'all_symbols',isTransparent:true,displayMode:'regular',width:'100%',height:'100%',colorTheme:ct,locale:loc};
+  return {}; }
+function m85Src(w,o,bg){ const dark=m85Dark(bg); return API_BASE+'/tv#'+encodeURIComponent(JSON.stringify({w,c:m85Cfg(w,o,dark),bg})); }
+/* рамка виджета: создаётся пустой, загружается, когда видна (или по нажатию при экономии трафика) */
+function m85FrameHTML(w,o,h,cls){ return `<div class="m85-fr ${cls||''}" data-m85fr="${esc(w)}" data-o="${esc(JSON.stringify(o||{}))}" style="height:${h}"><div class="m85-ph"><span class="m80-sp"></span><small>${esc(m85T().load)}</small></div></div>`; }
+function m85Fill(fr,force){ try{ if(!fr||fr.dataset.ld==='1') return; const can=m85Can(); if(can!=='ok') return; if(m85Save()&&!force&&!fr.dataset.go){ fr.innerHTML=`<button type="button" class="m74-b m85-go">${ico('chart',18)}<span>${esc(m85T().on)}</span></button><small class="m85-sv">${esc(m85T().save)}</small>`; return; }
+  const w=fr.dataset.m85fr, o=JSON.parse(fr.dataset.o||'{}'), bg=m85Bg(fr.parentElement||fr), f=document.createElement('iframe');
+  f.src=m85Src(w,o,bg); f.title=m85T().t+' · TradingView'; f.loading='lazy'; f.referrerPolicy='no-referrer'; f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox'); f.setAttribute('allow','fullscreen'); f.className='m85-if';
+  fr.dataset.ld='1'; fr.innerHTML=''; fr.appendChild(f); }catch(e){} }
+function m85Watch(root){ try{ const frs=(root||document).querySelectorAll('[data-m85fr]:not([data-ld="1"])'); if(!frs.length) return; if(!('IntersectionObserver' in window)){ frs.forEach(f=>m85Fill(f)); return; }
+  if(!M85.io) M85.io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ m85Fill(e.target); M85.io.unobserve(e.target); } }),{rootMargin:'200px 0px'});
+  frs.forEach(f=>M85.io.observe(f)); }catch(e){} }
+/* ---------- карточка «Живой рынок» ---------- */
+function m85BodyHTML(){ const T=m85T(), S=m85St(), can=m85Can();
+  if(can==='off') return `<p class="m78-h">${esc(T.off)}</p><button type="button" class="m74-b" data-m85on="1">${ico('chart',18)}<span>${esc(T.on)}</span></button>`;
+  if(can==='net') return `<p class="m78-h">${esc(T.net)}</p>`;
+  if(can==='old') return `<p class="m78-h">${esc(T.old)}</p>`;
+  if(can==='wait') return `<div class="m85-ph m85-ph2"><span class="m80-sp"></span></div>`;
+  const views=`<div class="m74-seg m85-vw" role="tablist">${Object.keys(T.views).map(v=>`<button type="button" role="tab" aria-selected="${S.view===v}" class="${S.view===v?'on':''}" data-m85v="${v}">${esc(T.views[v])}</button>`).join('')}</div>`;
+  let body='';
+  if(S.view==='q'){ body=`<div class="m80-kinds m85-tp" role="tablist">${M85_TOP.map(t=>`<button type="button" role="tab" aria-selected="${S.topic===t}" class="m79-ch${S.topic===t?' on':''}" data-m85t="${t}">${esc(T.topics[t])}${t==='mine'&&S.mine.length?' '+S.mine.length:''}</button>`).join('')}</div>`;
+    if(S.topic==='mine'&&!S.mine.length) body+=`<p class="m78-h">${esc(T.mineE)}</p>`; else body+=m85FrameHTML('market-overview',{topic:S.topic},'min(118vw,460px)','m85-ov');
+    body+=`<div class="m85-pk"><input type="search" list="m85dl" id="m85find" placeholder="${esc(T.find)}" aria-label="${esc(T.pick)}"><datalist id="m85dl">${M85_I.map(x=>`<option value="${esc(m85Name(x[0]))}">`).join('')}</datalist></div>`; }
+  else if(S.view==='cal') body=`<p class="m78-h">${esc(T.calH)}</p>`+m85FrameHTML('events',{},'min(130vw,520px)');
+  else if(S.view==='map') body=`<div class="m74-seg m85-mp">${['stocks','crypto'].map(m=>`<button type="button" class="${S.map===m?'on':''}" data-m85m="${m}">${esc(T.maps[m])}</button>`).join('')}</div>`+m85FrameHTML(S.map==='crypto'?'crypto-coins-heatmap':'stock-heatmap',{},'min(120vw,480px)');
+  else body=`<p class="m78-h">${esc(T.newsH)}</p>`+m85FrameHTML('timeline',{},'min(130vw,520px)');
+  return views+body+`<p class="m85-tv">${esc(T.tv)}</p><button type="button" class="m74-b m80-q" data-m85off="1">${ico('close',16)}<span>${esc(T.offB)}</span></button>`; }
+function m85HTML(){ const T=m85T(), can=m85Can(); return `<section class="m85" id="m85Live" aria-label="${esc(T.t)}">${can==='ok'?m85FrameHTML('ticker-tape',{},'76px','m85-tape'):''}<div class="m85-card"><h4><span class="m85-dot" aria-hidden="true"></span>${esc(T.t)}</h4><p class="m74-mut">${esc(T.s)}</p><div class="m85-b">${m85BodyHTML()}</div></div></section>`; }
+function m85Draw(){ try{ const m=document.getElementById('bpg-m'); if(!m) return; const p=m.querySelector('[data-hbpane="today"]'); if(!p||p.hidden) return; m85Ping(); let s=p.querySelector('#m85Live'); const key=[m85Can(),JSON.stringify(m85St()),lang,document.documentElement.dataset.lk||''].join('|');
+  if(s&&s.dataset.k===key){ m85Watch(s); return; } const h=m85HTML(); if(s) s.outerHTML=h; else { const eb=p.querySelector(':scope > .m43-eb'); if(eb) eb.insertAdjacentHTML('afterend',h); else p.insertAdjacentHTML('afterbegin',h); } s=p.querySelector('#m85Live'); if(s){ s.dataset.k=key; m85Watch(s); } m85Chips(m); }catch(e){} }
+try{ const _ha85=hbAfter; hbAfter=function(){ const r=_ha85.apply(this,arguments); try{ m85Draw(); const m=document.getElementById('bpg-m'); if(m) m85Chips(m); }catch(e){} return r; }; }catch(e){}
+try{ const _ht85=hbTab; hbTab=function(){ const r=_ht85.apply(this,arguments); try{ setTimeout(()=>{ m85Draw(); const m=document.getElementById('bpg-m'); if(m) m85Chips(m); },40); }catch(e){} return r; }; }catch(e){}
+window.addEventListener('online',()=>{ M85.srv=null; m85Draw(); }); window.addEventListener('offline',()=>m85Draw());
+/* ---------- кнопки «График: …» у новостей и трендов (тренд — ещё и связанный рынок по его области) ---------- */
+function m85Find(text){ const out=[]; for(const x of M85_I){ if(x[6]&&x[6].some(s=>out.includes(s))) continue; if(x[5]&&x[5].test(text)&&!out.includes(x[0])) out.push(x[0]); if(out.length>=2) break; } return out; }
+function m85Chips(root){ try{ if(m85Can()==='off') return; const T=m85T(); root.querySelectorAll('.f34-bi, .f32-nw, .hb-tc').forEach(el=>{ if(el.dataset.m85) return; el.dataset.m85='1'; const syms=m85Find(el.textContent||''); if(el.classList.contains('hb-tc')){ try{ const r=el.querySelector('[data-f34res^="t:"]'), i=r?+r.dataset.f34res.slice(2):-1, t=typeof hbToday==='function'?hbToday():null, x=t&&t.trends&&t.trends[i], sym=x&&M85_AREA[x.area||'other']; if(sym&&!syms.includes(sym)&&syms.length<2) syms.push(sym); }catch(e){} } if(!syms.length) return;
+    el.insertAdjacentHTML('beforeend',`<div class="m85-cc">${syms.map(s=>`<button type="button" class="m85-c" data-m85c="${esc(s)}">${ico('chart',16)}<span>${esc(T.chartOf(m85Name(s)))}</span></button>`).join('')}</div>`); }); }catch(e){} }
+/* ---------- лист графика ---------- */
+function m85Rate(c){ try{ if(typeof m74Rate==='function'){ const r=m74Rate(c); if(r>0) return r; } }catch(e){} try{ const t=typeof hbToday==='function'?hbToday():null, v=t&&t.fx&&+t.fx[String(c).toLowerCase()]; if(v>0) return v; }catch(e){} return null; }
+function m85You(sym){ const T=m85T(); try{ const cur={'FX_IDC:USDTJS':'USD','FX_IDC:USDRUB':'RUB','FX_IDC:USDCNY':'CNY','FX_IDC:USDKZT':'KZT','FX:EURUSD':'EUR','TVC:DXY':'USD'}[sym];
+    if(cur){ let has=0, owe=0; try{ (m70PkSt().list||[]).forEach(p=>{ if(p.cur===cur&&+p.amt>0) has+=+p.amt; }); }catch(e){}
+      try{ (state.loans||[]).forEach(l=>{ if(l.cur!==cur||(typeof m53Is==='function'&&!m53Is(l))) return; const a=analyze(l); if(a&&a.remaining>0) owe+=a.remaining/(+l.fx||1); }); }catch(e){}
+      try{ const act=new Set((state.trips||[]).filter(t=>!t.done).map(t=>t.id)); (state.tprods||[]).forEach(p=>{ if(p.cur!==cur||p.dec!=='buy'||!act.has(p.trip)||!(+p.price>0)) return; owe+=(+p.price)*(+p.qty>0?+p.qty:1); }); }catch(e){}
+      if(has>0||owe>0){ const out=[]; if(has>0) out.push(T.youHas(nf.format(Math.round(has)),cur)); if(owe>0) out.push(T.youOwes(nf.format(Math.round(owe)),cur)); const r=m85Rate(cur), net=has-owe;
+        if(r&&Math.abs(net)*r*0.01>=1){ const x=money(Math.abs(net)*r*0.01); out.push(net>0?T.youUp(x):T.youDn(x)); } return out.join(' '); } }
+    if(sym==='TVC:UKOIL') return T.youOil; }catch(e){} return T.youGen; }
+function m85Open(sym){ const T=m85T(), S=m85St(), mine=S.mine.includes(sym), nm=m85Name(sym);
+  openSheet(`<div class="m85-sh" data-m85sym="${esc(sym)}"><h3>${ico('chart',22)} ${esc(nm)}</h3>${m85Can()==='ok'?m85FrameHTML('advanced-chart',{sym},'min(68vh,520px)','m85-adv'):`<p class="m78-h">${esc(m85Can()==='net'?T.net:m85Can()==='old'?T.old:T.off)}</p>`}
+    <div class="m85-act"><button type="button" class="m74-b${mine?' on':''}" data-m85mine="${esc(sym)}">${ico(mine?'check':'plus',18)}<span>${esc(mine?T.inMine:T.addMine)}</span></button><button type="button" class="m74-b" data-m85wt="${esc(sym)}">${ico('eye',18)}<span>${esc(T.watch)}</span></button></div>
+    <div class="m85-you"><b>${esc(T.you)}</b><p>${esc(m85You(sym))}</p></div>
+    ${m85Can()==='ok'?`<details class="m85-ta"><summary>${esc(T.tech)}</summary><p class="m78-h">${esc(T.techH)}</p>${m85FrameHTML('technical-analysis',{sym},'420px')}</details>`:''}
+    <p class="m85-tv">${esc(T.tv)}</p></div>`); try{ sheet.classList.add('m85-big'); }catch(e){} setTimeout(()=>{ const fr=sheet.querySelector('.m85-adv'); if(fr) m85Fill(fr,true); },30); }
+document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.classList&&d.classList.contains('m85-ta')&&d.open){ const fr=d.querySelector('[data-m85fr]'); if(fr) m85Fill(fr,true); } },true);
+async function m85Wt(b,sym){ const T=m85T(), nm=m85Name(sym); try{ if(typeof m68Srv==='function'&&!m68Srv()){ toast(T.old); return; } b.disabled=true; const q=lang==='en'?'Watch “'+nm+'”: tell me if the price moves more than 5% in a week':lang==='tg'?'«'+nm+'»-ро назорат кун: агар нарх дар як ҳафта зиёда аз 5% тағйир ёбад, гӯй':'Следи за «'+nm+'»: скажи, если цена изменится больше чем на 5% за неделю';
+    const j=await m68WtCall({op:'add',q}); if(j&&j.error==='full'){ try{ toast(m74T().watchFull); }catch(x){} b.disabled=false; return; } if(typeof m68WtSet==='function'&&m68WtSet(j)) try{ m68WtDraw(); }catch(x){} b.classList.add('on'); }catch(e){ b.disabled=false; try{ toast(m68T().wtErr); }catch(x){} } }
+/* ---------- события ---------- */
+document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.target:null; if(!t) return; const S=m85St();
+  const c=t.closest('[data-m85c]'); if(c){ e.preventDefault(); e.stopPropagation(); m85Open(c.dataset.m85c); return; }
+  const v=t.closest('[data-m85v]'); if(v){ e.preventDefault(); S.view=v.dataset.m85v; persist(); m85Draw(); return; }
+  const tp=t.closest('[data-m85t]'); if(tp){ e.preventDefault(); S.topic=tp.dataset.m85t; persist(); m85Draw(); return; }
+  const mp=t.closest('[data-m85m]'); if(mp){ e.preventDefault(); S.map=mp.dataset.m85m; persist(); m85Draw(); return; }
+  if(t.closest('[data-m85off]')){ e.preventDefault(); S.off=1; persist(); m85Draw(); document.querySelectorAll('.m85-cc').forEach(x=>x.remove()); return; }
+  if(t.closest('[data-m85on]')){ e.preventDefault(); S.off=0; persist(); m85Draw(); return; }
+  const go=t.closest('.m85-go'); if(go){ e.preventDefault(); const fr=go.closest('[data-m85fr]'); if(fr){ fr.dataset.go='1'; m85Fill(fr,true); } return; }
+  const mi=t.closest('[data-m85mine]'); if(mi){ e.preventDefault(); const sym=mi.dataset.m85mine, T=m85T(); const i=S.mine.indexOf(sym); if(i>=0) S.mine.splice(i,1); else S.mine.unshift(sym); S.mine=S.mine.slice(0,12); persist(); const on=S.mine.includes(sym); mi.classList.toggle('on',on); mi.innerHTML=`${ico(on?'check':'plus',18)}<span>${esc(on?T.inMine:T.addMine)}</span>`; const l=document.getElementById('m85Live'); if(l) l.dataset.k=''; return; }
+  const wt=t.closest('[data-m85wt]'); if(wt){ e.preventDefault(); m85Wt(wt,wt.dataset.m85wt); return; } },true);
+document.addEventListener('change',e=>{ const t=e.target; if(!t||t.id!=='m85find') return; const v=String(t.value||'').trim().toLowerCase(); if(!v) return; const x=M85_I.find(i=>[i[1],i[2],i[3],i[0]].some(n=>String(n).toLowerCase()===v))||M85_I.find(i=>[i[1],i[2],i[3]].some(n=>String(n).toLowerCase().includes(v))); t.value=''; if(x) m85Open(x[0]); });
+/* v86: «Расчёт» → «Сомони или доллар?» — кредит и сбережения: сотни прогонов курса, веер исходов, точка равновесия */
+const M86S={
+ru:{
+  t:'Сомони или доллар?', s:'Кредит или сбережения: что выгоднее с учётом того, как может пойти курс. 1500 прогонов курса — веер: на сколько доллар выйдет дороже или дешевле сомони.',
+  m:{loan:'Взять кредит',save:'Отложить деньги'},
+  amt:'Сумма, сомони', n:'Срок, месяцев', rsL:'Ставка в сомони, % в год', rdL:'Ставка в долларах, % в год', rsS:'Вклад в сомони, % в год', rdS:'Вклад в долларах, % в год', spr:'Разница курсов покупки и продажи, %',
+  need:'Впишите ставки вашего банка по вкладам — и Mira сравнит.', noFx:'Нет курса доллара — откройте приложение с интернетом, и расчёт появится.',
+  sc:'Как пойдёт курс доллара к сомони', scN:{flat:'Сомони стабилен',hist:'Как раньше',weak:'Сомони −10% в год',own:'Свой прогноз'}, scHist:p=>'Как раньше ('+p+' в год)', own:'Доллар подорожает за год, %',
+  real:'В сегодняшних деньгах (минус инфляция)',
+  pay:(x)=>'платёж '+x+' в месяц', total:x=>'всего '+x,
+  loanS:(p,t)=>'В сомони: '+p+', '+t+'.', loanD:(p,now,mid,lo,hi)=>'В долларах: '+p+' в месяц (≈ '+now+' сейчас), всего — скорее всего '+mid+'; в 8 случаях из 10 — от '+lo+' до '+hi+'.',
+  saveS:(v)=>'Вклад в сомони: через срок — '+v+'.', saveD:(mid,lo,hi)=>'В долларах: скорее всего '+mid+'; в 8 случаях из 10 — от '+lo+' до '+hi+'.',
+  hL:{d:p=>'Кредит в долларах скорее дешевле: дороже сомонийного он выйдет лишь в '+p+'% прогонов.', s:p=>'Кредит в сомони надёжнее: долларовый выйдет дороже в '+p+'% прогонов.', e:p=>'Почти поровну: долларовый кредит выйдет дороже в '+p+'% прогонов.'},
+  hS:{d:p=>'Доллары скорее выгоднее: они обгонят вклад в сомони в '+p+'% прогонов.', s:p=>'Вклад в сомони скорее выгоднее: доллары обгонят его лишь в '+p+'% прогонов.', e:p=>'Почти поровну: доллары обгонят вклад в сомони в '+p+'% прогонов.'},
+  beL:g=>'Точка равновесия: если сомони будет дешеветь к доллару быстрее чем на '+g+' в год — кредит в сомони выгоднее.', beS:g=>'Точка равновесия: доллары выгоднее, только если сомони подешевеет больше чем на '+g+' в год.',
+  mis:'Зарабатываете в долларах — курс почти не страшен. Риск у того, кто берёт в долларах, а зарабатывает в сомони.',
+  cur:(m,a,b,lo,hi)=>'Месяц '+m+': в сомони — '+a+'; в долларах — скорее всего '+b+' (от '+lo+' до '+hi+').',
+  lgS:'0 — как в сомони', lgD:'доллар: скорее всего', lgB:'8 из 10 прогонов', lgB2:'5 из 10', zUpL:'доллар дороже', zDnL:'доллар дешевле', zUpS:'доллар выгоднее', zDnS:'сомони выгоднее',
+  mo:'мес.', tap:'Проведите по графику пальцем — покажу любой месяц.', chart:'График доллара онлайн', ask:'Спросить Сифру',
+  askQ:(m)=>m==='loan'?'Помоги решить: брать кредит в сомони или в долларах? Мои числа — в разделе «Сомони или доллар?».':'Помоги решить: держать сбережения в сомони или в долларах? Мои числа — в разделе «Сомони или доллар?».',
+  src:'Средние ставки по кредитам за январь–июнь 2026: в сомони 23,83%, в валюте 10,9% (НБТ, «Ховар», 20.07.2026) — впишите ставки своего банка. Инфляция — 4,1% за год (сентябрь 2026). Разброс курса — по истории курсов в Mira. Это расчёт, а не совет.'
+},
+tg:{
+  t:'Сомонӣ ё доллар?', s:'Қарз ё пасандоз: бо назардошти он ки қурб чӣ гуна рафта метавонад, чӣ фоиданоктар аст. 1500 даври қурб — бодбезак: доллар чӣ қадар аз сомонӣ гаронтар ё арзонтар мешавад.',
+  m:{loan:'Қарз гирифтан',save:'Пул ҷамъ кардан'},
+  amt:'Маблағ, сомонӣ', n:'Мӯҳлат, моҳ', rsL:'Фоиз бо сомонӣ, % дар сол', rdL:'Фоиз бо доллар, % дар сол', rsS:'Амонат бо сомонӣ, % дар сол', rdS:'Амонат бо доллар, % дар сол', spr:'Фарқи қурби харид ва фурӯш, %',
+  need:'Фоизҳои амонати бонки худро нависед — Mira муқоиса мекунад.', noFx:'Қурби доллар нест — барномаро бо интернет кушоед, ҳисоб пайдо мешавад.',
+  sc:'Қурби доллар ба сомонӣ чӣ гуна меравад', scN:{flat:'Сомонӣ устувор',hist:'Мисли пеш',weak:'Сомонӣ −10% дар сол',own:'Пешгӯии худ'}, scHist:p=>'Мисли пеш ('+p+' дар сол)', own:'Доллар дар як сол гарон мешавад, %',
+  real:'Бо пули имрӯза (бе таваррум)',
+  pay:(x)=>'пардохт '+x+' дар моҳ', total:x=>'ҳамагӣ '+x,
+  loanS:(p,t)=>'Бо сомонӣ: '+p+', '+t+'.', loanD:(p,now,mid,lo,hi)=>'Бо доллар: '+p+' дар моҳ (≈ '+now+' ҳоло), ҳамагӣ — эҳтимолан '+mid+'; дар 8 ҳолат аз 10 — аз '+lo+' то '+hi+'.',
+  saveS:(v)=>'Амонат бо сомонӣ: баъди мӯҳлат — '+v+'.', saveD:(mid,lo,hi)=>'Бо доллар: эҳтимолан '+mid+'; дар 8 ҳолат аз 10 — аз '+lo+' то '+hi+'.',
+  hL:{d:p=>'Қарзи долларӣ эҳтимолан арзонтар: танҳо дар '+p+'% даврҳо аз қарзи сомонӣ гаронтар мешавад.', s:p=>'Қарзи сомонӣ боэътимодтар: қарзи долларӣ дар '+p+'% даврҳо гаронтар мешавад.', e:p=>'Тақрибан баробар: қарзи долларӣ дар '+p+'% даврҳо гаронтар мешавад.'},
+  hS:{d:p=>'Доллар эҳтимолан фоиданоктар: дар '+p+'% даврҳо аз амонати сомонӣ пеш мегузарад.', s:p=>'Амонати сомонӣ эҳтимолан фоиданоктар: доллар танҳо дар '+p+'% даврҳо пеш мегузарад.', e:p=>'Тақрибан баробар: доллар дар '+p+'% даврҳо аз амонати сомонӣ пеш мегузарад.'},
+  beL:g=>'Нуқтаи мувозинат: агар сомонӣ нисбат ба доллар зиёда аз '+g+' дар сол арзон шавад — қарзи сомонӣ фоиданоктар.', beS:g=>'Нуқтаи мувозинат: доллар танҳо вақте фоиданоктар аст, ки сомонӣ зиёда аз '+g+' дар сол арзон шавад.',
+  mis:'Агар бо доллар кор кунед — қурб тақрибан хатар надорад. Хатар барои касест, ки бо доллар қарз мегирад ва бо сомонӣ кор мекунад.',
+  cur:(m,a,b,lo,hi)=>'Моҳи '+m+': бо сомонӣ — '+a+'; бо доллар — эҳтимолан '+b+' (аз '+lo+' то '+hi+').',
+  lgS:'0 — мисли сомонӣ', lgD:'доллар: эҳтимолан', lgB:'8 аз 10 давр', lgB2:'5 аз 10', zUpL:'доллар гаронтар', zDnL:'доллар арзонтар', zUpS:'доллар фоиданоктар', zDnS:'сомонӣ фоиданоктар',
+  mo:'моҳ', tap:'Ангуштро аз рӯи график гузаронед — ҳар моҳро нишон медиҳам.', chart:'Графики доллар онлайн', ask:'Аз Сифра пурсидан',
+  askQ:(m)=>m==='loan'?'Кӯмак кун: қарзро бо сомонӣ гирам ё бо доллар? Рақамҳои ман — дар бахши «Сомонӣ ё доллар?».':'Кӯмак кун: пасандозро бо сомонӣ нигоҳ дорам ё бо доллар? Рақамҳои ман — дар бахши «Сомонӣ ё доллар?».',
+  src:'Фоизи миёнаи қарзҳо барои январ–июни 2026: бо сомонӣ 23,83%, бо асъор 10,9% (БМТ, «Ховар», 20.07.2026) — фоизҳои бонки худро нависед. Таваррум — 4,1% дар сол (сентябри 2026). Тағйирёбии қурб — аз таърихи қурбҳо дар Mira. Ин ҳисоб аст, на маслиҳат.'
+},
+en:{
+  t:'Somoni or dollar?', s:'A loan or savings: which pays off once you account for where the exchange rate may go. 1,500 rate runs — a fan showing how much dearer or cheaper the dollar turns out than the somoni.',
+  m:{loan:'Take a loan',save:'Save money'},
+  amt:'Amount, somoni', n:'Term, months', rsL:'Somoni rate, % a year', rdL:'Dollar rate, % a year', rsS:'Somoni deposit, % a year', rdS:'Dollar deposit, % a year', spr:'Buy/sell exchange spread, %',
+  need:'Enter your bank’s deposit rates and Mira will compare.', noFx:'No dollar rate yet — open the app online and the calculation will appear.',
+  sc:'Where the dollar goes against the somoni', scN:{flat:'Somoni stable',hist:'As before',weak:'Somoni −10% a year',own:'My forecast'}, scHist:p=>'As before ('+p+' a year)', own:'Dollar gains in a year, %',
+  real:'In today’s money (minus inflation)',
+  pay:(x)=>'payment '+x+' a month', total:x=>'total '+x,
+  loanS:(p,t)=>'In somoni: '+p+', '+t+'.', loanD:(p,now,mid,lo,hi)=>'In dollars: '+p+' a month (≈ '+now+' now), total most likely '+mid+'; in 8 runs out of 10 — '+lo+' to '+hi+'.',
+  saveS:(v)=>'Somoni deposit at the end of the term: '+v+'.', saveD:(mid,lo,hi)=>'In dollars: most likely '+mid+'; in 8 runs out of 10 — '+lo+' to '+hi+'.',
+  hL:{d:p=>'The dollar loan is likely cheaper: it ends up dearer than the somoni loan in only '+p+'% of runs.', s:p=>'The somoni loan is safer: the dollar loan ends up dearer in '+p+'% of runs.', e:p=>'Nearly even: the dollar loan ends up dearer in '+p+'% of runs.'},
+  hS:{d:p=>'Dollars are likely better: they beat the somoni deposit in '+p+'% of runs.', s:p=>'The somoni deposit is likely better: dollars beat it in only '+p+'% of runs.', e:p=>'Nearly even: dollars beat the somoni deposit in '+p+'% of runs.'},
+  beL:g=>'Break-even: if the somoni loses more than '+g+' a year against the dollar, the somoni loan is better.', beS:g=>'Break-even: dollars win only if the somoni loses more than '+g+' a year.',
+  mis:'Earn in dollars? Then the rate barely matters. The risk is borrowing in dollars while earning in somoni.',
+  cur:(m,a,b,lo,hi)=>'Month '+m+': somoni — '+a+'; dollars — most likely '+b+' ('+lo+' to '+hi+').',
+  lgS:'0 — same as somoni', lgD:'dollar: most likely', lgB:'8 of 10 runs', lgB2:'5 of 10', zUpL:'dollar dearer', zDnL:'dollar cheaper', zUpS:'dollar better', zDnS:'somoni better',
+  mo:'mo', tap:'Slide a finger across the chart to see any month.', chart:'Live dollar chart', ask:'Ask Sifra',
+  askQ:(m)=>m==='loan'?'Help me decide: borrow in somoni or in dollars? My numbers are in “Somoni or dollar?”.':'Help me decide: keep savings in somoni or in dollars? My numbers are in “Somoni or dollar?”.',
+  src:'Average loan rates for January–June 2026: 23.83% in somoni, 10.9% in foreign currency (National Bank of Tajikistan via Khovar, 20.07.2026) — enter your own bank’s rates. Inflation: 4.1% a year (September 2026). Rate spread comes from Mira’s rate history. This is a calculation, not advice.'
+}};
+/* ===================== v86: «Расчёт» → «Сомони или доллар?» =====================
+   Кредит или сбережения в сомони против доллара. Курс доллара к сомони — не одно число, а 1500 прогонов
+   (разброс — по истории курсов в Mira, направление — сценарий на выбор). Итог — веер исходов (как веерные графики
+   Банка Англии): 8 из 10 прогонов, 5 из 10, середина; шанс, что доллар выйдет дороже; точка равновесия.
+   Проведите пальцем по графику — покажу любой месяц. Ставки по умолчанию — средние по стране (НБТ), их можно заменить. */
+const M86={c:null};
+const M86_INF=0.041; // годовая инфляция, сентябрь 2026
+const M86_DEF={loan:{amt:50000,n:12,rs:23.83,rd:10.9,spr:0},save:{amt:50000,n:12,rs:null,rd:null,spr:1}};
+function m86T(){ return M86S[lang]||M86S.ru; }
+function m86St(){ state.misc=state.misc||{}; let S=state.misc.bk86; if(!S||typeof S!=='object') S=state.misc.bk86={}; if(!['loan','save'].includes(S.m)) S.m='loan'; if(!['flat','hist','weak','own'].includes(S.sc)) S.sc='hist'; if(!S.v||typeof S.v!=='object') S.v={}; return S; }
+function m86V(k){ const S=m86St(), v=(S.v[S.m]||{})[k]; if(v!=null&&v!==''&&isFinite(+v)) return +v; return M86_DEF[S.m][k]; }
+function m86Rate(){ try{ if(typeof m85Rate==='function'){ const r=m85Rate('USD'); if(r>0) return r; } }catch(e){} try{ const r=usdRate(); if(r>0) return r; }catch(e){} return null; }
+/* разброс и направление курса по истории курсов в приложении */
+function m86Hist(){ try{ const s=typeof f35Series==='function'?f35Series('USD'):[]; if(s.length<15) return null; const t0=new Date(s[0].d), t1=new Date(s[s.length-1].d), yrs=(t1-t0)/(365.25*864e5); if(!(yrs>0.08)) return null;
+    const mu=Math.log(s[s.length-1].v/s[0].v)/yrs; let vv=0; for(let i=1;i<s.length;i++){ const dt=(new Date(s[i].d)-new Date(s[i-1].d))/(365.25*864e5); if(!(dt>0)) continue; vv+=Math.pow(Math.log(s[i].v/s[i-1].v)-mu*dt,2); }
+    return {mu:Math.max(-0.2,Math.min(0.3,mu)), sig:Math.max(0.02,Math.min(0.3,Math.sqrt(vv/yrs))), yrs}; }catch(e){ return null; } }
+function m86Sc(){ const S=m86St(); return S.sc==='hist'&&!m86Hist()?'flat':S.sc; }
+function m86Drift(){ const S=m86St(), h=m86Hist(); if(S.sc==='flat'||(S.sc==='hist'&&!h)) return 0; if(S.sc==='weak') return Math.log(1.10); if(S.sc==='own') return Math.log(1+Math.max(-50,Math.min(200,+S.own||0))/100); return h?h.mu:0; }
+function m86Ann(P,i,n){ return i>0?P*i/(1-Math.pow(1+i,-n)):P/n; }
+function m86Pct(a,q){ const k=(a.length-1)*q, i=Math.floor(k), f=k-i; return i+1<a.length?a[i]+(a[i+1]-a[i])*f:a[i]; }
+function m86Rnd(seed){ if(typeof hbRand==='function') return hbRand(seed); let a=seed>>>0; return ()=>{ a=(a*1664525+1013904223)>>>0; return a/4294967296; }; }
+function m86G(r){ if(typeof hbGauss==='function') return hbGauss(r); let u=0,v=0; while(!u) u=r(); while(!v) v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+/* расчёт: ряды по месяцам — линия «в сомони», перцентили «в долларах», шанс, точка равновесия */
+function m86Calc(){ const S=m86St(), r0=m86Rate(); if(!r0) return {err:'fx'}; const A=Math.max(100,m86V('amt')||0), n=Math.max(1,Math.min(60,Math.round(m86V('n')||12))), rs=m86V('rs'), rd=m86V('rd'), spr=Math.max(0,Math.min(10,m86V('spr')||0))/100;
+  if(rs==null||rd==null) return {err:'need'}; const h=m86Hist(), mu=m86Drift(), sig=h?h.sig:0.06, real=S.m==='save'&&!!S.real, dfl=k=>real?Math.pow(1+M86_INF,k/12):1;
+  const key=JSON.stringify([S.m,A,n,rs,rd,spr,mu.toFixed(5),sig.toFixed(5),real,r0]); if(M86.c&&M86.c.key===key) return M86.c;
+  let seed=2166136261; for(let i=0;i<key.length;i++){ seed^=key.charCodeAt(i); seed=Math.imul(seed,16777619); } const rnd=m86Rnd(seed), N=1500, dt=1/12;
+  const line=[], cols=[]; for(let k=0;k<=n;k++) cols.push([]);
+  let worse=0; const loan=S.m==='loan', is=rs/1200, id=rd/1200, Ps=m86Ann(A,is,n), Pd=m86Ann(A/r0,id,n), usd0=A/(r0*(1+spr/2));
+  for(let k=0;k<=n;k++) line.push(loan?Ps*k:A*Math.pow(1+is,k)/dfl(k));
+  for(let j=0;j<N;j++){ let lr=0, cum=0; cols[0].push(loan?0:usd0*r0*(1-spr/2));
+    for(let k=1;k<=n;k++){ lr+=mu*dt+sig*Math.sqrt(dt)*m86G(rnd); const rt=r0*Math.exp(lr);
+      if(loan){ cum+=Pd*rt; cols[k].push(cum); } else cols[k].push(usd0*Math.pow(1+id,k)*rt*(1-spr/2)/dfl(k)); }
+    const last=cols[n][cols[n].length-1]; if(loan?last>line[n]:last>line[n]) worse++; }
+  const P=cols.map(c=>{ c.sort((a,b)=>a-b); return {p10:m86Pct(c,0.1),p25:m86Pct(c,0.25),p50:m86Pct(c,0.5),p75:m86Pct(c,0.75),p90:m86Pct(c,0.9)}; });
+  /* точка равновесия: годовой рост доллара g, при котором варианты равны */
+  const tot=g=>{ if(loan){ let s=0; for(let k=1;k<=n;k++) s+=Pd*r0*Math.pow(1+g,k/12); return s-line[n]; } return usd0*Math.pow(1+id,n)*r0*Math.pow(1+g,n/12)*(1-spr/2)/dfl(n)-line[n]; };
+  let lo=-0.6, hi=3, be=null; if(tot(lo)*tot(hi)<0){ for(let i=0;i<60;i++){ const m=(lo+hi)/2; if(tot(lo)*tot(m)<=0) hi=m; else lo=m; } be=(lo+hi)/2; }
+  M86.c={key,A,n,rs,rd,r0,Ps,Pd,line,P,p:worse/N,be,mu,sig,hist:h,real,loan}; return M86.c; }
+function m86Pf(x){ return (x>=0?'+':'−')+new Intl.NumberFormat(lang==='en'?'en-US':'ru-RU',{maximumFractionDigits:1}).format(Math.abs(x*100))+'%'; }
+function m86Usd(v){ return '$'+new Intl.NumberFormat(lang==='en'?'en-US':'ru-RU',{maximumFractionDigits:v<100?2:0}).format(v); }
+/* веер исходов: на сколько доллар отличается от сомони (0 — так же, как в сомони) */
+function m86Diff(C){ return C.P.map((p,k)=>({p10:p.p10-C.line[k],p25:p.p25-C.line[k],p50:p.p50-C.line[k],p75:p.p75-C.line[k],p90:p.p90-C.line[k]})); }
+function m86FanSVG(C){ const T=m86T(), W=340, H=200, L0=8, R0=8, T0=12, B0=24, n=C.n, D=m86Diff(C), all=D.flatMap(p=>[p.p10,p.p90]).concat([0]); let y0=Math.min(...all), y1=Math.max(...all); if(y1-y0<1){ y1+=1; y0-=1; } const pad=(y1-y0)*0.08; y0-=pad; y1+=pad;
+  const X=k=>L0+(W-L0-R0)*k/n, Y=v=>T0+(H-T0-B0)*(1-(v-y0)/(y1-y0)), pl=f=>D.map((p,k)=>X(k).toFixed(1)+','+Y(f(p)).toFixed(1)).join(' ');
+  const band=(a,b)=>`${D.map((p,k)=>X(k).toFixed(1)+','+Y(p[a]).toFixed(1)).join(' ')} ${D.map((p,k)=>X(k).toFixed(1)+','+Y(p[b]).toFixed(1)).reverse().join(' ')}`;
+  const z=Y(0), up=C.loan?T.zUpL:T.zUpS, dn=C.loan?T.zDnL:T.zDnS;
+  const ticks=[0,Math.round(n/2),n].filter((v,i,a)=>a.indexOf(v)===i).map(k=>`<text class="tx" x="${X(k).toFixed(1)}" y="${H-6}" text-anchor="${k===0?'start':k===n?'end':'middle'}">${k} ${esc(T.mo)}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="m86-svg ${C.loan?'ln-loan':'ln-save'}" role="img" aria-label="${esc(T.t)}"><rect class="zu" x="${L0}" y="${T0}" width="${W-L0-R0}" height="${Math.max(0,z-T0).toFixed(1)}"/><rect class="zd" x="${L0}" y="${z.toFixed(1)}" width="${W-L0-R0}" height="${Math.max(0,H-B0-z).toFixed(1)}"/>
+    ${z-T0>16?`<text class="zt" x="${W-R0-4}" y="${T0+12}" text-anchor="end">${esc(up)}</text>`:''}${H-B0-z>16?`<text class="zt" x="${W-R0-4}" y="${H-B0-5}" text-anchor="end">${esc(dn)}</text>`:''}
+    <polygon class="b90" points="${band('p10','p90')}"/><polygon class="b50" points="${band('p25','p75')}"/><line class="ln" x1="${L0}" x2="${W-R0}" y1="${z.toFixed(1)}" y2="${z.toFixed(1)}"/><polyline class="md" points="${pl(p=>p.p50)}"/><line class="cx" x1="0" x2="0" y1="${T0}" y2="${H-B0}" hidden/>${ticks}</svg>`; }
+function m86Dot(x){ return String(x).replace(/\.\.(?=\s|$|;|,)/g,'.'); }
+function m86OutHTML(){ const T=m86T(), S=m86St(), C=m86Calc();
+  if(C.err==='fx') return `<p class="m78-h">${esc(T.noFx)}</p>`; if(C.err==='need') return `<p class="m78-h m86-need">${esc(T.need)}</p>`;
+  const pc=Math.round(C.p*100), H=C.loan?T.hL:T.hS, side=C.loan?(pc<35?'d':pc>65?'s':'e'):(pc>65?'d':pc<35?'s':'e'), last=C.P[C.n];
+  let nums=''; if(C.loan){ const tS=C.line[C.n]; nums=`<p>${esc(m86Dot(T.loanS(T.pay(money(C.Ps)),T.total(money(tS)))))}</p><p>${esc(m86Dot(T.loanD(m86Usd(C.Pd),money(C.Pd*C.r0),money(last.p50),money(last.p10),money(last.p90))))}</p>`; }
+  else nums=`<p>${esc(m86Dot(T.saveS(money(C.line[C.n]))))}</p><p>${esc(m86Dot(T.saveD(money(last.p50),money(last.p10),money(last.p90))))}</p>`;
+  const be=C.be!=null?`<p class="m86-be">${ico('goal',16)}<span>${esc((C.loan?T.beL:T.beS)(m86Pf(C.be).replace('+','')))}</span></p>`:'';
+  return `<div class="m86-hd ${side}"><b>${esc(H[side](pc))}</b></div>
+    <div class="m86-fan" data-m86fan="1">${m86FanSVG(C)}</div>
+    <div class="m86-lg"><span class="s">${esc(T.lgS)}</span><span class="d">${esc(T.lgD)}</span><span class="b">${esc(T.lgB)}</span><span class="b2">${esc(T.lgB2)}</span></div>
+    <p class="m86-cur" aria-live="polite">${esc(T.tap)}</p>
+    <div class="m86-nums">${nums}</div>${be}${C.loan?`<p class="m78-h">${esc(T.mis)}</p>`:''}`; }
+function m86HTML(){ const T=m86T(), S=m86St(), h=m86Hist(), v=k=>{ const x=m86V(k); return x==null?'':String(x); };
+  const fld=(k,lab,step)=>`<div class="field n"><label for="m86-${k}">${esc(lab)}</label><input id="m86-${k}" type="number" inputmode="decimal" min="0" step="${step||'any'}" value="${esc(v(k))}" data-m86f="${k}"></div>`;
+  const scs=(h?['hist','flat','weak','own']:['flat','weak','own']).map(k=>`<button type="button" class="m79-ch${m86Sc()===k?' on':''}" aria-pressed="${m86Sc()===k}" data-m86sc="${k}">${esc(k==='hist'&&h?T.scHist(m86Pf(Math.exp(h.mu)-1)):T.scN[k])}</button>`).join('');
+  return `<section class="m86 m74-card" id="m86Bk"><h4>${ico('money',20)} ${esc(T.t)}</h4><p class="m74-mut">${esc(T.s)}</p>
+    <div class="m74-seg m86-m" role="tablist">${['loan','save'].map(m=>`<button type="button" role="tab" aria-selected="${S.m===m}" class="${S.m===m?'on':''}" data-m86m="${m}">${esc(T.m[m])}</button>`).join('')}</div>
+    <div class="m86-in">${fld('amt',T.amt,'100')}${fld('n',T.n,'1')}${fld('rs',S.m==='loan'?T.rsL:T.rsS,'0.1')}${fld('rd',S.m==='loan'?T.rdL:T.rdS,'0.1')}${S.m==='save'?fld('spr',T.spr,'0.1'):''}</div>
+    <div class="br-h">${esc(T.sc)}</div><div class="m80-kinds m86-sc">${scs}</div>
+    ${m86Sc()==='own'?`<div class="field n m86-own"><label for="m86-own">${esc(T.own)}</label><input id="m86-own" type="number" inputmode="decimal" step="0.5" value="${esc(S.own!=null?String(S.own):'5')}" data-m86own="1"></div>`:''}
+    ${S.m==='save'?`<label class="m86-real"><input type="checkbox" data-m86real="1"${S.real?' checked':''}> <span>${esc(T.real)}</span></label>`:''}
+    <div class="m86-out">${m86OutHTML()}</div>
+    <div class="m85-act"><button type="button" class="m74-b" data-m86chart="1">${ico('chart',18)}<span>${esc(T.chart)}</span></button><button type="button" class="m74-b" data-m86ask="1">${ico('chat',18)}<span>${esc(T.ask)}</span></button></div>
+    <p class="m78-src">${esc(T.src)}</p></section>`; }
+function m86Draw(root){ try{ const m=root&&root.closest?root.closest('#bpg-m')||document.getElementById('bpg-m'):document.getElementById('bpg-m'); if(!m) return; const cp=m.querySelector('[data-hbpane="calc"]'); if(!cp||cp.hidden) return;
+    let s=cp.querySelector('#m86Bk'); const anchor=cp.querySelector('#m78F')||cp.querySelector('#hb-s-fm');
+    if(!s){ if(anchor) anchor.insertAdjacentHTML('afterend',m86HTML()); else cp.insertAdjacentHTML('afterbegin',m86HTML()); } else if(anchor&&anchor.nextElementSibling!==s) anchor.after(s); }catch(e){} }
+function m86Out(){ const o=document.querySelector('#m86Bk .m86-out'); if(o) o.innerHTML=m86OutHTML(); }
+function m86Re(){ const s=document.getElementById('m86Bk'); if(s){ s.outerHTML=m86HTML(); } }
+try{ const _ha86=hbAfter; hbAfter=function(root){ const r=_ha86.apply(this,arguments); try{ m86Draw(root); }catch(e){} return r; }; }catch(e){}
+try{ const _ht86=hbTab; hbTab=function(){ const r=_ht86.apply(this,arguments); try{ setTimeout(()=>m86Draw(),40); }catch(e){} return r; }; }catch(e){}
+/* палец по вееру: показать месяц */
+function m86Cursor(fan,clientX){ const C=M86.c, T=m86T(); if(!C||!C.P) return; const svg=fan.querySelector('svg'); if(!svg) return; const r=svg.getBoundingClientRect(), W=340, L0=8, R0=8, x=(clientX-r.left)/r.width*W, k=Math.max(0,Math.min(C.n,Math.round((x-L0)/(W-L0-R0)*C.n))), X=L0+(W-L0-R0)*k/C.n;
+  const ln=svg.querySelector('.cx'); if(ln){ ln.removeAttribute('hidden'); ln.setAttribute('x1',X.toFixed(1)); ln.setAttribute('x2',X.toFixed(1)); }
+  const p=C.P[k], out=fan.parentElement.querySelector('.m86-cur'); if(out) out.textContent=m86Dot(T.cur(k,money(C.line[k]),money(p.p50),money(p.p10),money(p.p90))); }
+document.addEventListener('pointerdown',e=>{ const f=e.target&&e.target.closest&&e.target.closest('[data-m86fan]'); if(!f) return; M86.drag=f; m86Cursor(f,e.clientX); });
+document.addEventListener('pointermove',e=>{ if(M86.drag) m86Cursor(M86.drag,e.clientX); });
+document.addEventListener('pointerup',()=>{ M86.drag=null; }); document.addEventListener('pointercancel',()=>{ M86.drag=null; });
+document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.target:null; if(!t||!t.closest('#m86Bk')) return; const S=m86St();
+  const m=t.closest('[data-m86m]'); if(m){ e.preventDefault(); S.m=m.dataset.m86m; persist(); m86Re(); return; }
+  const sc=t.closest('[data-m86sc]'); if(sc){ e.preventDefault(); S.sc=sc.dataset.m86sc; persist(); m86Re(); return; }
+  if(t.closest('[data-m86chart]')){ e.preventDefault(); if(typeof m85Open==='function') m85Open('FX_IDC:USDTJS'); return; }
+  if(t.closest('[data-m86ask]')){ e.preventDefault(); try{ sfAsk(m86T().askQ(S.m)); }catch(x){} return; } },true);
+document.addEventListener('input',e=>{ const t=e.target; if(!t||!t.closest||!t.closest('#m86Bk')) return; const S=m86St();
+  if(t.dataset.m86f){ (S.v[S.m]=S.v[S.m]||{})[t.dataset.m86f]=t.value; persist(); clearTimeout(M86.t); M86.t=setTimeout(m86Out,250); return; }
+  if(t.dataset.m86own){ S.own=t.value; persist(); clearTimeout(M86.t); M86.t=setTimeout(m86Out,250); return; } });
+document.addEventListener('change',e=>{ const t=e.target; if(!t||!t.dataset||!t.dataset.m86real) return; m86St().real=!!t.checked; persist(); m86Out(); });
+/* v87: «Идеи» → «Отрасли онлайн» (все виды бизнеса: живой график, что о ней в выпуске, идеи) и «Прогноз тренда» (кривая Басса: окно входа) */
+const M87S={
+ru:{
+  sT:'Отрасли онлайн', sS:'Все виды бизнеса в одном месте: живой график отрасли, что о ней сегодня в выпуске и какие идеи к ней подходят.',
+  sec:{bank:'Банки и финансы',ai:'ИИ и IT',med:'Медтех и здоровье',retail:'Торговля и розница',online:'Онлайн-продажи',food:'Еда и агро',fashion:'Одежда и мода',energy:'Энергия и топливо',build:'Стройка и недвижимость',logi:'Логистика',travel:'Туризм',metal:'Золото и металлы',fx:'Валюта и экспорт',crypto:'Крипто'},
+  inIssue:n=>n?('в выпуске: '+n):'', mkt:'Рынок отрасли онлайн', mktOf:n=>'Чем живёт рынок: '+n, today:'Сегодня в выпуске', none:'Сегодня в выпуске об этой отрасли ничего — смотрите график и спросите Сифру.',
+  ideas:'Идеи к этой отрасли', askF:n=>'Прогноз по отрасли «'+n+'»: что будет в ближайшие 3–6 месяцев и где заработать небольшому бизнесу в Таджикистане?', ask:'Спросить Сифру: прогноз', open:'График',
+  part:{brief:'Главное',world:'Мир',news:'Новости',trends:'Тренды',tips:'Советы',ideas:'Идеи'},
+  bT:'Прогноз тренда', bS:'Каждый тренд проходит путь: сначала немногие, потом все, потом спад. Модель Басса показывает, где тренд сейчас и сколько рынка ещё впереди. Двигайте «Вы входите» — увидите, что успеете взять.',
+  F:'сколько людей уже с трендом', f:'новые покупатели в месяц', now:'сейчас', you:'вы входите', peak:'пик спроса',
+  left:p=>'Ещё впереди: '+p+' будущих покупателей.', toPeak:m=>m>0?('До пика спроса: ≈ '+m+' мес.'):m<0?('Пик спроса прошёл ≈ '+(-m)+' мес. назад.'):'Пик спроса — сейчас.', enter:m=>m>0?('Если войдёте через '+m+' мес.'):'Если войдёте сейчас',
+  verdict:{early:'Ранний вход: дешевле реклама и меньше конкурентов, но спрос ещё надо разогреть.',good:'Хорошее окно: спрос растёт быстрее всего — успевайте.',late:'Поздно: спрос на пике или падает — входите, только если вы дешевле или лучше других.'},
+  speed:'Скорость тренда', sp:{slow:'Медленный',mid:'Обычный',fast:'Быстрый'}, wom:'Сарафанное радио', wq:{lo:'Слабое',mid:'Обычное',hi:'Сильное'},
+  drag:'Перетащите «Вы входите» по графику.', mo:'мес.', stage:{seed:'Зарождается',rise:'Растёт',peak:'На пике',fade:'Уходит'},
+  src:'Модель Басса: p — внешнее влияние (реклама), q — сарафанное радио; средние значения p≈0,03 и q≈0,38 (Mahajan, Muller, Bass, 1995). Этап тренда — из выпуска Сифры, скорость — по области. Это оценка, а не гарантия.'
+},
+tg:{
+  sT:'Соҳаҳо онлайн', sS:'Ҳамаи навъҳои тиҷорат дар як ҷо: графики зиндаи соҳа, имрӯз дар шумора дар бораи он чӣ гуфта шуд ва кадом ғояҳо мувофиқанд.',
+  sec:{bank:'Бонкҳо ва молия',ai:'ИИ ва IT',med:'Медтех ва саломатӣ',retail:'Савдо ва чакана',online:'Фурӯши онлайн',food:'Хӯрок ва аграрӣ',fashion:'Либос ва мӯд',energy:'Энергия ва сӯзишворӣ',build:'Сохтмон ва амвол',logi:'Логистика',travel:'Сайёҳӣ',metal:'Тилло ва металлҳо',fx:'Асъор ва содирот',crypto:'Крипто'},
+  inIssue:n=>n?('дар шумора: '+n):'', mkt:'Бозори соҳа онлайн', mktOf:n=>'Бозор чӣ гуна аст: '+n, today:'Имрӯз дар шумора', none:'Имрӯз дар шумора дар бораи ин соҳа чизе нест — графикро бинед ва аз Сифра пурсед.',
+  ideas:'Ғояҳо барои ин соҳа', askF:n=>'Пешгӯӣ барои соҳаи «'+n+'»: дар 3–6 моҳи наздик чӣ мешавад ва тиҷорати хурд дар Тоҷикистон дар куҷо фоида ёфта метавонад?', ask:'Аз Сифра пурсидан: пешгӯӣ', open:'График',
+  part:{brief:'Асосӣ',world:'Ҷаҳон',news:'Хабарҳо',trends:'Трендҳо',tips:'Маслиҳатҳо',ideas:'Ғояҳо'},
+  bT:'Пешгӯии тренд', bS:'Ҳар тренд роҳ мегузарад: аввал каме, баъд ҳама, баъд коҳиш. Модели Басс нишон медиҳад, ки тренд ҳоло куҷост ва чӣ қадар бозор ҳанӯз пеш аст. «Шумо ворид мешавед»-ро ҳаракат диҳед.',
+  F:'чанд нафар аллакай бо тренд', f:'харидорони нав дар моҳ', now:'ҳоло', you:'шумо ворид мешавед', peak:'авҷи талабот',
+  left:p=>'Ҳанӯз пеш: '+p+' харидорони оянда.', toPeak:m=>m>0?('То авҷи талабот: ≈ '+m+' моҳ.'):m<0?('Авҷи талабот ≈ '+(-m)+' моҳ пеш гузашт.'):'Авҷи талабот — ҳоло.', enter:m=>m>0?('Агар баъди '+m+' моҳ ворид шавед'):'Агар ҳоло ворид шавед',
+  verdict:{early:'Вуруди барвақт: реклама арзонтар ва рақибон камтар, вале талаботро ҳанӯз гарм кардан лозим.',good:'Равзанаи хуб: талабот аз ҳама тезтар меафзояд — шитоб кунед.',late:'Дер: талабот дар авҷ аст ё паст мешавад — танҳо агар аз дигарон арзонтар ё беҳтар бошед.'},
+  speed:'Суръати тренд', sp:{slow:'Суст',mid:'Муқаррарӣ',fast:'Тез'}, wom:'Радиои даҳонакӣ', wq:{lo:'Суст',mid:'Муқаррарӣ',hi:'Қавӣ'},
+  drag:'«Шумо ворид мешавед»-ро аз рӯи график кашед.', mo:'моҳ', stage:{seed:'Пайдо мешавад',rise:'Меафзояд',peak:'Дар авҷ',fade:'Меравад'},
+  src:'Модели Басс: p — таъсири берунӣ (реклама), q — радиои даҳонакӣ; қиматҳои миёна p≈0,03 ва q≈0,38 (Mahajan, Muller, Bass, 1995). Марҳилаи тренд — аз шумораи Сифра, суръат — аз рӯи соҳа. Ин баҳо аст, на кафолат.'
+},
+en:{
+  sT:'Industries live', sS:'Every kind of business in one place: a live industry chart, what today’s issue says about it and which ideas fit.',
+  sec:{bank:'Banks and finance',ai:'AI and IT',med:'Medtech and health',retail:'Retail and trade',online:'Online sales',food:'Food and agri',fashion:'Clothing and fashion',energy:'Energy and fuel',build:'Construction and property',logi:'Logistics',travel:'Tourism',metal:'Gold and metals',fx:'Currency and export',crypto:'Crypto'},
+  inIssue:n=>n?('in the issue: '+n):'', mkt:'Industry market, live', mktOf:n=>'How the market is doing: '+n, today:'In today’s issue', none:'Nothing about this industry in today’s issue — check the chart and ask Sifra.',
+  ideas:'Ideas for this industry', askF:n=>'Forecast for “'+n+'”: what happens in the next 3–6 months and where can a small business in Tajikistan earn?', ask:'Ask Sifra for a forecast', open:'Chart',
+  part:{brief:'Top',world:'World',news:'News',trends:'Trends',tips:'Tips',ideas:'Ideas'},
+  bT:'Trend forecast', bS:'Every trend follows a path: a few people first, then everyone, then decline. The Bass model shows where a trend is now and how much of the market is still ahead. Drag “You enter” to see what you can still capture.',
+  F:'share already on board', f:'new buyers per month', now:'now', you:'you enter', peak:'demand peak',
+  left:p=>'Still ahead: '+p+' of future buyers.', toPeak:m=>m>0?('To the demand peak: ≈ '+m+' mo.'):m<0?('The demand peak passed ≈ '+(-m)+' mo. ago.'):'The demand peak is now.', enter:m=>m>0?('If you enter in '+m+' mo.'):'If you enter now',
+  verdict:{early:'Early entry: cheaper ads and fewer rivals, but demand still needs warming up.',good:'Good window: demand is growing fastest — move now.',late:'Late: demand is peaking or falling — enter only if you are cheaper or better than others.'},
+  speed:'Trend speed', sp:{slow:'Slow',mid:'Normal',fast:'Fast'}, wom:'Word of mouth', wq:{lo:'Weak',mid:'Normal',hi:'Strong'},
+  drag:'Drag “You enter” along the chart.', mo:'mo', stage:{seed:'Emerging',rise:'Rising',peak:'At the peak',fade:'Fading'},
+  src:'Bass model: p is external influence (ads), q is word of mouth; average values p≈0.03 and q≈0.38 (Mahajan, Muller, Bass, 1995). The trend stage comes from Sifra’s issue, speed from its area. An estimate, not a guarantee.'
+}};
+/* ===================== v87: «Идеи» → «Отрасли онлайн» и «Прогноз тренда» =====================
+   1. «Отрасли онлайн» — 14 отраслей (банки, ИИ и IT, медтех, торговля, онлайн, еда, мода, энергия, стройка, логистика,
+      туризм, металлы, валюта, крипто): сколько о каждой сегодня в выпуске; нажали — живой график рынка отрасли
+      (TradingView через страницу сервера /tv), что о ней в выпуске, идеи к ней и «Спросить Сифру: прогноз».
+   2. «Прогноз тренда» — кривая Басса для каждого тренда выпуска: сколько людей уже с трендом, новые покупатели в месяц,
+      «сейчас», «пик спроса» и ручка «Вы входите»: сколько рынка ещё впереди и сколько месяцев до пика. */
+const M87_SEC=[ // ключ, символ рынка, слова в выпуске
+ ['bank','AMEX:XLF',/банк|кредит|ставк|вклад|депозит|финанс|платеж|платёж|перевод|(?:^|[^а-яё])qr|bank|loan|deposit|fintech/i],
+ ['ai','AMEX:XLK',/(?:^|[^а-яё])ии(?:[^а-яё]|$)|искусствен|нейросет|(?:^|[^a-z])ai(?:[^a-z]|$)|(?:^|[^a-z])it(?:[^a-z]|$)|айти|софт|программ|чип|полупровод|nvidia|робот|бот(?:ы|ов|ами)?(?:[^а-яё]|$)|software/i],
+ ['med','AMEX:IHI',/медтех|медиц|здоров|аптек|клиник|анализ|телемед|лекарств|health|pharm|clinic/i],
+ ['retail','AMEX:XRT',/торгов|розниц|магазин|покупател|retail|(?:^|[^a-z])shop/i],
+ ['online','NASDAQ:AMZN',/онлайн|интернет|маркетплейс|e-?commerce|телефон|online/i],
+ ['food','AMEX:XLP',/(?:^|[^а-яё])ед[аыу](?:[^а-яё]|$)|продукт|кафе|ресторан|сухофрукт|фрукт|овощ|мук[аи]|пшениц|зерн|агро|food|grain|wheat/i],
+ ['fashion','BME:ITX',/одежд|(?:^|[^а-яё])мод[аыне]|обув|текстил|хлоп|fashion|cloth|cotton/i],
+ ['energy','AMEX:XLE',/нефт|бензин|топлив|дизел|(?:^|[^а-яё])газ|электр|энерг|(?:^|[^a-z])oil|fuel|energy/i],
+ ['build','AMEX:XHB',/строй|стройк|недвиж|аренд|квартир|цемент|ремонт|construct|real estate|(?:^|[^a-z])rent/i],
+ ['logi','AMEX:IYT',/логист|перевоз|контейнер|груз|фрахт|доставк|(?:^|[^а-яё])порт|танкер|пролив|shipping|freight|logist/i],
+ ['travel','AMEX:JETS',/туриз|турист|авиа|гостиниц|отел|travel|touris|airline/i],
+ ['metal','TVC:GOLD',/золот|серебр|металл|(?:^|[^a-z])gold|silver|copper/i],
+ ['fx','FX_IDC:USDTJS',/экспорт|импорт|курс|валют|доллар|юан|рубл|сомони|export|import|currenc/i],
+ ['crypto','BITSTAMP:BTCUSD',/крипт|биткоин|bitcoin|crypto|токен/i]];
+/* имена новых рыночных символов для листа графика (без участия в поиске новостей) */
+try{ [['AMEX:XLE','Энергетика США','Энергетикаи ИМА','US energy'],['AMEX:XHB','Стройка жилья США','Сохтмони манзил дар ИМА','US homebuilders'],['AMEX:IYT','Транспорт и логистика США','Нақлиёт ва логистикаи ИМА','US transport'],['AMEX:JETS','Авиакомпании мира','Ширкатҳои ҳавопаймоӣ','Airlines'],['BME:ITX','Inditex (Zara)','Inditex (Zara)','Inditex (Zara)']].forEach(x=>{ if(typeof M85_I!=='undefined'&&!M85_I.some(i=>i[0]===x[0])) M85_I.push([x[0],x[1],x[2],x[3],'x',null]); }); }catch(e){}
+const M87={};
+function m87T(){ return M87S[lang]||M87S.ru; }
+function m87St(){ state.misc=state.misc||{}; let S=state.misc.ix87; if(!S||typeof S!=='object') S=state.misc.ix87={}; if(!M87_SEC.some(x=>x[0]===S.sec)) S.sec=null; if(!['slow','mid','fast',null,undefined].includes(S.sp)) S.sp=null; if(!['lo','mid','hi',null,undefined].includes(S.wq)) S.wq=null; return S; }
+/* ---------- что в выпуске об отрасли ---------- */
+function m87Items(t){ const out=[]; if(!t) return out; const add=(part,a,f)=>(a||[]).forEach((x,i)=>{ if(x&&x.title) out.push({part,i,title:x.title,text:[x.title,x.what,x.why,x.text,x.act,x.why_now,x.first_step,x.where].filter(Boolean).join(' ')}); });
+  add('brief',t.brief); add('world',t.world); add('news',t.news); add('trends',t.trends); add('tips',t.tips); add('ideas',t.ideas); return out; }
+function m87Match(key,items){ const s=M87_SEC.find(x=>x[0]===key); if(!s) return []; return items.filter(x=>s[2].test(x.text)); }
+function m87SecHTML(){ const T=m87T(), S=m87St(), t=typeof hbToday==='function'?hbToday():null, items=m87Items(t);
+  const tiles=M87_SEC.map(([k])=>{ const n=m87Match(k,items).length; return `<button type="button" class="m87-tl${S.sec===k?' on':''}${n?' has':''}" data-m87s="${k}" aria-pressed="${S.sec===k}"><b>${esc(T.sec[k])}</b>${n?`<small>${esc(T.inIssue(n))}</small>`:''}</button>`; }).join('');
+  let det=''; if(S.sec){ const s=M87_SEC.find(x=>x[0]===S.sec), nm=T.sec[S.sec], hit=m87Match(S.sec,items), can=typeof m85Can==='function'?m85Can():'old';
+    const chart=can==='ok'?m85FrameHTML('mini-symbol-overview',{sym:s[1]},'200px','m87-mini'):`<p class="m78-h">${esc(can==='net'?m85T().net:can==='off'?m85T().off:can==='wait'?m85T().load:m85T().old)}</p>`;
+    const news=hit.filter(x=>x.part!=='ideas'), ideas=hit.filter(x=>x.part==='ideas');
+    det=`<div class="m87-det" id="m87Det"><h5>${esc(T.mktOf(nm))}</h5>${chart}<div class="m85-act"><button type="button" class="m74-b" data-m85c="${esc(s[1])}">${ico('chart',18)}<span>${esc(T.open+': '+(typeof m85Name==='function'?m85Name(s[1]):s[1]))}</span></button></div>
+      <b class="m87-h">${esc(T.today)}</b>${news.length?`<ul class="m87-ls">${news.slice(0,6).map(x=>`<li><em>${esc(T.part[x.part]||x.part)}</em> ${esc(x.title)}</li>`).join('')}</ul>`:`<p class="m78-h">${esc(T.none)}</p>`}
+      ${ideas.length?`<b class="m87-h">${esc(T.ideas)}</b><ul class="m87-ls">${ideas.slice(0,4).map(x=>`<li>${ico('bulb',14)} ${esc(x.title)}</li>`).join('')}</ul>`:''}
+      <button type="button" class="m74-b m87-ask" data-m87ask="${S.sec}">${ico('chat',18)}<span>${esc(T.ask)}</span></button></div>`; }
+  return `<section class="m87 m87-s" id="m87Sec"><h4>${ico('globe',20)} ${esc(T.sT)}</h4><p class="m74-mut">${esc(T.sS)}</p><div class="m87-grid">${tiles}</div>${det}</section>`; }
+/* ---------- кривая Басса ---------- */
+const M87_P=0.03, M87_Q={lo:0.25,mid:0.38,hi:0.5}, M87_SP={slow:1.2,mid:2,fast:3}, M87_F={seed:0.03,rise:0.2,peak:null,fade:0.8};
+function m87BF(t,p,q){ const e=Math.exp(-(p+q)*t); return (1-e)/(1+(q/p)*e); }
+function m87Bf(t,p,q){ const e=Math.exp(-(p+q)*t); return Math.pow(p+q,2)/p*e/Math.pow(1+(q/p)*e,2); }
+function m87BInv(F,p,q){ F=Math.max(0.001,Math.min(0.995,F)); return -Math.log((1-F)/(1+(q/p)*F))/(p+q); }
+function m87Stage(x){ if(x&&M87_F.hasOwnProperty(x.stage)) return x.stage; if(x&&x.dir==='down') return 'fade'; return (+(x&&x.power)||2)<=1?'seed':'rise'; }
+function m87Speed(x){ const a=x&&x.area; return ['tech','online','fashion'].includes(a)?'fast':['consumer','food'].includes(a)?'mid':'slow'; }
+function m87Model(){ const S=m87St(), t=typeof hbToday==='function'?hbToday():null, a=(t&&t.trends||[]).filter(x=>x&&x.title); if(!a.length) return null; const i=Math.max(0,Math.min(a.length-1,+S.bi||0)), x=a[i];
+  const sp=S.sp||m87Speed(x), wq=S.wq||((+x.power||2)>=3?'hi':(+x.power||2)<=1?'lo':'mid'), p=M87_P, q=M87_Q[wq], st=m87Stage(x), tPk=Math.log(q/p)/(p+q), Fs=st==='peak'?(q-p)/(2*q):M87_F[st], tN=m87BInv(Fs,p,q), k=12/M87_SP[sp];
+  const tEnd=Math.max(tPk*2.1,tN+tPk*0.6), maxE=Math.max(1,Math.round((tEnd-tN)*k)), eM=Math.max(0,Math.min(maxE,Math.round(+S.em||0))), tE=tN+eM/k;
+  return {a,i,x,sp,wq,p,q,st,tPk,tN,tE,eM,k,tEnd,maxE,FE:m87BF(tE,p,q)}; }
+function m87BSVG(M){ const T=m87T(), W=340, H=180, L0=10, R0=10, T0=18, B0=26, X=t=>L0+(W-L0-R0)*t/M.tEnd, Yf=v=>T0+(H-T0-B0)*(1-v);
+  const fm=m87Bf(M.tPk,M.p,M.q); let pF='', pf=''; for(let j=0;j<=80;j++){ const t=M.tEnd*j/80; pF+=(j?'L':'M')+X(t).toFixed(1)+','+Yf(m87BF(t,M.p,M.q)).toFixed(1); pf+=(j?'L':'M')+X(t).toFixed(1)+','+Yf(m87Bf(t,M.p,M.q)/fm*0.92).toFixed(1); }
+  const left=`M${X(M.tE).toFixed(1)},${Yf(0).toFixed(1)}`+Array.from({length:41},(_,j)=>{ const t=M.tE+(M.tEnd-M.tE)*j/40; return 'L'+X(t).toFixed(1)+','+Yf(m87Bf(t,M.p,M.q)/fm*0.92).toFixed(1); }).join('')+`L${X(M.tEnd).toFixed(1)},${Yf(0).toFixed(1)}Z`;
+  const vl=(t,c,lab,anchor)=>`<line class="${c}" x1="${X(t).toFixed(1)}" x2="${X(t).toFixed(1)}" y1="${T0-6}" y2="${H-B0}"/><text class="vt ${c}" x="${X(t).toFixed(1)}" y="${T0-8}" text-anchor="${anchor||'middle'}">${esc(lab)}</text>`;
+  const nearPk=Math.abs(X(M.tPk)-X(M.tN))<46, nearE=Math.abs(X(M.tE)-X(M.tN))<46||Math.abs(X(M.tE)-X(M.tPk))<46;
+  return `<svg viewBox="0 0 ${W} ${H}" class="m87-svg" role="img" aria-label="${esc(T.bT)}"><path class="lf" d="${left}"/><path class="cf" d="${pf}"/><path class="cF" d="${pF}"/>${vl(M.tN,'nw',T.now,'end')}${nearPk?'':vl(M.tPk,'pk',T.peak)}${vl(M.tE,'ye',nearE?'':T.you,'start')}<circle class="hd" cx="${X(M.tE).toFixed(1)}" cy="${Yf(m87BF(M.tE,M.p,M.q)).toFixed(1)}" r="9"/><text class="tx" x="${L0}" y="${H-8}">−${Math.round(M.tN*M.k)} ${esc(T.mo)}</text><text class="tx" x="${W-R0}" y="${H-8}" text-anchor="end">+${Math.round((M.tEnd-M.tN)*M.k)} ${esc(T.mo)}</text></svg>`; }
+function m87BOut(M){ const T=m87T(), pk=Math.round((M.tPk-M.tE)*M.k), v=M.FE<0.1?'early':M.FE<=0.47?'good':'late';
+  return `<p class="m87-en"><b>${esc(T.enter(M.eM))}</b></p><p>${esc(T.left(Math.round((1-M.FE)*100)+'%'))} ${esc(T.toPeak(pk))}</p><p class="m87-v ${v}">${esc(T.verdict[v])}</p>`; }
+function m87BHTML(){ const T=m87T(), S=m87St(), M=m87Model(); if(!M) return '';
+  const chips=M.a.map((x,i)=>`<button type="button" class="m79-ch${i===M.i?' on':''}" aria-pressed="${i===M.i}" data-m87b="${i}">${esc(x.title)}</button>`).join('');
+  const seg=(k,vals,lab,cur)=>`<div class="m87-o"><small>${esc(lab)}</small><div class="m74-seg">${vals.map(v=>`<button type="button" class="${cur===v?'on':''}" aria-pressed="${cur===v}" data-m87${k}="${v}">${esc((k==='sp'?T.sp:T.wq)[v])}</button>`).join('')}</div></div>`;
+  return `<section class="m87 m87-b" id="m87Bass"><h4>${ico('stats',20)} ${esc(T.bT)}</h4><p class="m74-mut">${esc(T.bS)}</p><div class="m80-kinds m87-tc">${chips}</div>
+    <p class="m87-st"><em>${esc(T.stage[M.st])}</em> · ${esc(M.x.why||'')}</p>
+    <div class="m87-ch" data-m87drag="1">${m87BSVG(M)}</div><div class="m87-lg"><span class="F">${esc(T.F)}</span><span class="f">${esc(T.f)}</span></div><p class="m78-h">${esc(T.drag)}</p>
+    <div class="m87-out" aria-live="polite">${m87BOut(M)}</div>
+    <div class="m87-opts">${seg('sp',['slow','mid','fast'],T.speed,M.sp)}${seg('wq',['lo','mid','hi'],T.wom,M.wq)}</div><p class="m78-src">${esc(T.src)}</p></section>`; }
+/* ---------- вставка во вкладку «Идеи» ---------- */
+function m87Draw(root){ try{ const m=document.getElementById('bpg-m'); if(!m) return; const ip=m.querySelector('[data-hbpane="ideas"]'); if(!ip||ip.hidden) return; if(typeof m85Ping==='function'&&typeof M85!=='undefined'&&M85.srv==null&&!M85.ping){ Promise.resolve(m85Ping()).then(()=>{ M87.k=''; m87Draw(); }); }
+    const key=[JSON.stringify(m87St()),lang,typeof m85Can==='function'?m85Can():'',(typeof hbToday==='function'&&hbToday()||{}).at||''].join('|'); let s=ip.querySelector('#m87Sec'), b=ip.querySelector('#m87Bass');
+    if(s&&b&&M87.k===key){ if(typeof m85Watch==='function') m85Watch(s); return; }
+    const anchor=ip.querySelector('#m80Card')||ip.querySelector('#m78Q'); const html=m87SecHTML()+m87BHTML();
+    if(s) s.remove(); if(b) b.remove(); if(anchor) anchor.insertAdjacentHTML('afterend',html); else ip.insertAdjacentHTML('afterbegin',html); M87.k=key; s=ip.querySelector('#m87Sec'); if(s&&typeof m85Watch==='function') m85Watch(s); }catch(e){} }
+function m87BRe(){ const b=document.getElementById('m87Bass'); if(b){ b.outerHTML=m87BHTML(); M87.k=''; } }
+try{ const _ha87=hbAfter; hbAfter=function(){ const r=_ha87.apply(this,arguments); try{ M87.k=''; m87Draw(); }catch(e){} return r; }; }catch(e){}
+try{ const _ht87=hbTab; hbTab=function(){ const r=_ht87.apply(this,arguments); try{ setTimeout(()=>m87Draw(),40); }catch(e){} return r; }; }catch(e){}
+/* ручка «Вы входите» */
+function m87Drag(el,clientX){ const M=m87Model(); if(!M) return; const svg=el.querySelector('svg'); if(!svg) return; const r=svg.getBoundingClientRect(), W=340, L0=10, R0=10, x=(clientX-r.left)/r.width*W, t=(x-L0)/(W-L0-R0)*M.tEnd, em=Math.max(0,Math.min(M.maxE,Math.round((t-M.tN)*M.k)));
+  if(em===M.eM) return; m87St().em=em; const M2=m87Model(); el.innerHTML=m87BSVG(M2); const o=el.parentElement.querySelector('.m87-out'); if(o) o.innerHTML=m87BOut(M2); }
+document.addEventListener('pointerdown',e=>{ const f=e.target&&e.target.closest&&e.target.closest('[data-m87drag]'); if(!f) return; M87.drag=f; m87Drag(f,e.clientX); });
+document.addEventListener('pointermove',e=>{ if(M87.drag) m87Drag(M87.drag,e.clientX); });
+document.addEventListener('pointerup',()=>{ if(M87.drag){ M87.drag=null; try{ persist(); }catch(e){} } }); document.addEventListener('pointercancel',()=>{ M87.drag=null; });
+document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.target:null; if(!t) return; const S=m87St();
+  const sc=t.closest('[data-m87s]'); if(sc){ e.preventDefault(); S.sec=S.sec===sc.dataset.m87s?null:sc.dataset.m87s; persist(); M87.k=''; m87Draw(); const d=document.getElementById('m87Det'); if(d&&d.scrollIntoView) d.scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
+  const ak=t.closest('[data-m87ask]'); if(ak){ e.preventDefault(); try{ sfAsk(m87T().askF(m87T().sec[ak.dataset.m87ask])); }catch(x){} return; }
+  const bi=t.closest('[data-m87b]'); if(bi){ e.preventDefault(); S.bi=+bi.dataset.m87b; S.em=0; S.sp=null; S.wq=null; persist(); m87BRe(); return; }
+  const sp=t.closest('[data-m87sp]'); if(sp){ e.preventDefault(); S.sp=sp.dataset.m87sp; S.em=0; persist(); m87BRe(); return; }
+  const wq=t.closest('[data-m87wq]'); if(wq){ e.preventDefault(); S.wq=wq.dataset.m87wq; S.em=0; persist(); m87BRe(); return; } },true);
+/* v88: «План» → «Стресс-тест плана»: торнадо-диаграмма — что сильнее всего двигает итог */
+const M88S={
+ru:{
+  t:'Стресс-тест плана', s:'Что сильнее всего двигает ваш итог? Mira по очереди меняет каждое условие — продажи, наценку, закупку, расходы, распродажу — и показывает, на сколько сдвинутся деньги. Самое длинное — проверять первым.',
+  base:(h,v)=>'Ваш план («Расчёт»): через '+h+' — '+v+'.', f:{sales:'Продажи в месяц',mk:'Наценка',buy:'Цена закупки',cost:'Расходы магазина',full:'Продано по полной цене'},
+  lo:{sales:'−25%',mk:'−15%',buy:'+10%',cost:'+20%',full:'−15 п.'}, hi:{sales:'+25%',mk:'+15%',buy:'−10%',cost:'−20%',full:'+15 п.'},
+  top:n=>'Сильнее всего на итог влияет «'+n+'» — с этого и начните: проверьте на малой партии, договоритесь, подстрахуйтесь.',
+  row:(n,lo,hi,vl,vh,base)=>'«'+n+'»: если хуже ('+lo+') — '+vl+', если лучше ('+hi+') — '+vh+' вместо '+base+'.',
+  zero:n=>'Не влияет: '+n+' — в плане это 0. Если такие расходы есть, впишите их, иначе итог выйдет лучше, чем будет.', worse:'хуже', better:'лучше', allBad:'Если всё плохое случится разом', allBadV:(v,p)=>'Через срок — '+v+' ('+p+' к плану).', allBadL:'Всё плохое разом — проверить',
+  tap:'Нажмите на строку — расскажу подробно.', toCalc:'Изменить план в «Расчёте»', ask:'Спросить Сифру, как подстраховаться',
+  askQ:(n)=>'В моём плане сильнее всего на итог влияет «'+n+'». Как мне подстраховаться от этого риска?',
+  src:'Метод — анализ чувствительности «торнадо»: по очереди меняем одно условие, остальные — как в плане; полосы — от самого сильного к слабому. Расчёт — модель «Расчёта» Mira. Это оценка, а не обещание.'
+},
+tg:{
+  t:'Санҷиши стресси нақша', s:'Чӣ бештар ба натиҷаи шумо таъсир мерасонад? Mira ҳар шартро навбат ба навбат тағйир медиҳад — фурӯш, нархафзоӣ, харид, хароҷот, фурӯши бо нархи пурра — ва нишон медиҳад, ки пул чӣ қадар ҷойиваз мешавад. Дарозтаринро аввал санҷед.',
+  base:(h,v)=>'Нақшаи шумо («Ҳисоб»): баъди '+h+' — '+v+'.', f:{sales:'Фурӯш дар моҳ',mk:'Нархафзоӣ',buy:'Нархи харид',cost:'Хароҷоти мағоза',full:'Бо нархи пурра фурӯхта шуд'},
+  lo:{sales:'−25%',mk:'−15%',buy:'+10%',cost:'+20%',full:'−15 б.'}, hi:{sales:'+25%',mk:'+15%',buy:'−10%',cost:'−20%',full:'+15 б.'},
+  top:n=>'Бештар аз ҳама ба натиҷа «'+n+'» таъсир мерасонад — аз ҳамин оғоз кунед: бо партияи хурд санҷед, гуфтушунид кунед, худро суғурта кунед.',
+  row:(n,lo,hi,vl,vh,base)=>'«'+n+'»: агар бадтар ('+lo+') — '+vl+', агар беҳтар ('+hi+') — '+vh+' ба ҷои '+base+'.',
+  zero:n=>'Таъсир надорад: '+n+' — дар нақша 0. Агар чунин хароҷот бошад, нависед, вагарна натиҷа беҳтар аз воқеӣ мебарояд.', worse:'бадтар', better:'беҳтар', allBad:'Агар ҳамаи бадиҳо якбора рӯй диҳанд', allBadV:(v,p)=>'Баъди мӯҳлат — '+v+' ('+p+' нисбат ба нақша).', allBadL:'Ҳамаи бадиҳо якбора — санҷидан',
+  tap:'Ба сатр пахш кунед — муфассал мегӯям.', toCalc:'Нақшаро дар «Ҳисоб» тағйир додан', ask:'Аз Сифра пурсидан, чӣ тавр худро суғурта кунам',
+  askQ:(n)=>'Дар нақшаи ман бештар аз ҳама ба натиҷа «'+n+'» таъсир мерасонад. Чӣ тавр аз ин хатар худро суғурта кунам?',
+  src:'Усул — таҳлили ҳассосият «торнадо»: як шартро тағйир медиҳем, боқӣ — мисли нақша; рахҳо — аз қавитарин то сусттарин. Ҳисоб — модели «Ҳисоб»-и Mira. Ин баҳо аст, на ваъда.'
+},
+en:{
+  t:'Plan stress test', s:'What moves your result the most? Mira changes each condition in turn — sales, markup, purchase price, costs, full-price sell-through — and shows how far your money moves. The longest bar is what to check first.',
+  base:(h,v)=>'Your plan (“Calculate”): after '+h+' — '+v+'.', f:{sales:'Sales per month',mk:'Markup',buy:'Purchase price',cost:'Shop costs',full:'Sold at full price'},
+  lo:{sales:'−25%',mk:'−15%',buy:'+10%',cost:'+20%',full:'−15 pt'}, hi:{sales:'+25%',mk:'+15%',buy:'−10%',cost:'−20%',full:'+15 pt'},
+  top:n=>'“'+n+'” moves your result the most — start there: test it on a small batch, negotiate, hedge.',
+  row:(n,lo,hi,vl,vh,base)=>'“'+n+'”: if worse ('+lo+') — '+vl+', if better ('+hi+') — '+vh+' instead of '+base+'.',
+  zero:n=>'No effect: '+n+' — it is 0 in the plan. If you have such costs, enter them, or the result will look better than it will be.', worse:'worse', better:'better', allBad:'If everything bad happens at once', allBadV:(v,p)=>'At the end — '+v+' ('+p+' vs plan).', allBadL:'Everything bad at once — check',
+  tap:'Tap a row for details.', toCalc:'Change the plan in “Calculate”', ask:'Ask Sifra how to hedge',
+  askQ:(n)=>'In my plan, “'+n+'” moves the result the most. How can I hedge this risk?',
+  src:'Method: “tornado” sensitivity analysis — change one condition at a time, keep the rest as planned; bars sorted from strongest to weakest. Numbers come from Mira’s “Calculate” model. An estimate, not a promise.'
+}};
+/* ===================== v88: «План» → «Стресс-тест плана» =====================
+   Торнадо-диаграмма (анализ чувствительности): берём план из «Расчёта» (деньги, товар, страна, срок) и по очереди
+   меняем одно условие — продажи ±25%, наценку ±15%, цену закупки ±10%, расходы ±20%, долю по полной цене ±15 п. —
+   остальное как в плане. Полосы — от самой длинной: что сильнее всего двигает итог. Плюс «всё плохое разом». */
+const M88={c:null};
+const M88_F=['sales','mk','buy','cost','full'];
+function m88T(){ return M88S[lang]||M88S.ru; }
+function m88Plan(){ const h=hbSt(), C=h.calc, cap=+C.cap>0?+C.cap:Math.round(ivCapUSD()||20000), cat=(IV_CATS.includes(C.cat)||(typeof m67CatOk==='function'&&m67CatOk(C.cat)))?C.cat:(ivP().cat||'kids'), c=IV_C.includes(C.c)?C.c:'CN', re=[100,70,50].includes(+C.re)?+C.re:100, h0=Math.round(+C.h), H=h0>=1&&h0<=120?h0:12;
+  const S0b=ivCapMUSD(), mk0=ivDef(cat).mk[Math.max(0,IV_C.indexOf(c))], O=hbOpts(C,S0b.v,mk0), reE=O.re!=null?1:re/100, capE=Math.max(100,cap-O.setup); return {cap,cat,c,reE,H,capE,O}; }
+function m88Run(pl,mod){ const P=ivP(), keep=P.full; let out=null; const o=Object.assign({},pl.O,{only:'ex'});
+  try{ if(mod.S) o.S=(pl.O.S||0)*mod.S; if(mod.mk) o.mkF=(pl.O.mkF||1)*mod.mk; if(mod.dp) o.sc=Object.assign({},pl.O.sc||{},{dp:((pl.O.sc&&pl.O.sc.dp)||1)*mod.dp}); if(mod.cost) o.costF=(pl.O.costF||1)*mod.cost;
+    if(mod.full!=null){ const b=P.full!=null&&P.full!==''?+P.full:75; P.full=Math.max(30,Math.min(95,b+mod.full)); }
+    out=hbSim(pl.capE,pl.cat,pl.c,pl.reE,pl.H,0,o).ex.end; }finally{ P.full=keep; if(keep===undefined) delete P.full; } return out; }
+const M88_M={sales:[{S:0.75},{S:1.25}],mk:[{mk:0.85},{mk:1.15}],buy:[{dp:1.10},{dp:0.90}],cost:[{cost:1.2},{cost:0.8}],full:[{full:-15},{full:15}]};
+function m88Calc(){ const pl=m88Plan(), key=JSON.stringify([pl.cap,pl.cat,pl.c,pl.reE,pl.H,pl.O.S,pl.O.mkF,pl.O.costF,pl.O.costAdd,pl.O.sc,ivP().full,typeof usdRate==='function'?usdRate():0]); if(M88.c&&M88.c.key===key) return M88.c;
+  const base=m88Run(pl,{}), rows=M88_F.map(k=>{ const lo=m88Run(pl,M88_M[k][0]), hi=m88Run(pl,M88_M[k][1]); return {k,lo,hi,w:Math.abs(hi-lo)}; }).sort((a,b)=>b.w-a.w), zero=rows.filter(r=>r.w<Math.max(1,Math.abs(base)*0.001)).map(r=>r.k);
+  const all=m88Run(pl,{S:0.75,mk:0.85,dp:1.10,cost:1.2,full:-15}); M88.c={key,pl,base,rows:rows.filter(r=>!zero.includes(r.k)),zero,all}; return M88.c; }
+function m88Pct(v,b){ const p=b?(v-b)/Math.abs(b)*100:0; return (p>=0?'+':'−')+Math.round(Math.abs(p))+'%'; }
+function m88U(v){ return typeof ivUsd==='function'?ivUsd(v):Math.round(v)+' $'; }
+function m88TorHTML(C){ const T=m88T(), vals=C.rows.flatMap(r=>[r.lo,r.hi]).concat([C.base]); let mn=Math.min(...vals), mx=Math.max(...vals); if(mx-mn<1){ mx+=1; mn-=1; } const X=v=>((v-mn)/(mx-mn)*100), b=X(C.base), S=m88St();
+  return `<div class="m88-tor" role="list">${C.rows.map((r,i)=>{ const a=Math.min(r.lo,r.hi,C.base), z=Math.max(r.lo,r.hi,C.base);
+    return `<button type="button" role="listitem" class="m88-r${S.sel===r.k?' on':''}${i===0?' top':''}" data-m88r="${r.k}" aria-pressed="${S.sel===r.k}"><span class="m88-n">${esc(T.f[r.k])}</span><span class="m88-b"><i class="bad" style="left:${X(a).toFixed(1)}%;width:${Math.max(0.5,b-X(a)).toFixed(1)}%"></i><i class="good" style="left:${b.toFixed(1)}%;width:${Math.max(0.5,X(z)-b).toFixed(1)}%"></i><em style="left:${b.toFixed(1)}%"></em></span><span class="m88-v"><small>${esc(m88Pct(Math.min(r.lo,r.hi),C.base))}</small><small>${esc(m88Pct(Math.max(r.lo,r.hi),C.base))}</small></span></button>`; }).join('')}</div>`; }
+function m88St(){ state.misc=state.misc||{}; let S=state.misc.st88; if(!S||typeof S!=='object') S=state.misc.st88={}; if(!M88_F.includes(S.sel)) S.sel=null; return S; }
+function m88DetHTML(C){ const T=m88T(), S=m88St(); if(!S.sel) return `<p class="m78-h">${esc(T.tap)}</p>`; const r=C.rows.find(x=>x.k===S.sel); if(!r) return '';
+  return `<p class="m88-dt">${esc(T.row(T.f[r.k],T.lo[r.k],T.hi[r.k],m88U(r.lo),m88U(r.hi),m88U(C.base)))}</p><button type="button" class="m74-b" data-m88ask="${r.k}">${ico('chat',18)}<span>${esc(T.ask)}</span></button>`; }
+function m88HTML(){ const T=m88T(); let C=null; try{ C=m88Calc(); }catch(e){ C=null; } if(!C||!isFinite(C.base)) return '';
+  const top=C.rows[0]; if(!top) return '';
+  return `<section class="m88" id="m88St"><h4>${ico('warn',20)} ${esc(T.t)}</h4><p class="m74-mut">${esc(T.s)}</p>
+    <p class="m88-base">${esc(T.base(bpMoLab(C.pl.H),m88U(C.base)))}</p>
+    <div class="m88-ax"><span>${esc(T.worse)}</span><span>${esc(T.better)}</span></div>${m88TorHTML(C)}
+    ${C.zero.length?`<p class="m78-h">${esc(T.zero(C.zero.map(k=>T.f[k]).join(', ')))}</p>`:''}<div class="m88-det" aria-live="polite">${m88DetHTML(C)}</div>
+    <p class="m88-top">${ico('goal',16)}<span>${esc(T.top(T.f[top.k]))}</span></p>
+    <details class="m88-all"><summary>${esc(T.allBadL)}</summary><p><b>${esc(T.allBad)}</b> (${esc(M88_F.map(k=>T.f[k]+' '+T.lo[k]).join(', '))}). ${esc(T.allBadV(m88U(C.all),m88Pct(C.all,C.base)))}</p></details>
+    <div class="m85-act"><button type="button" class="m74-b" data-m88calc="1">${ico('calc',18)}<span>${esc(T.toCalc)}</span></button></div>
+    <p class="m78-src">${esc(T.src)}</p></section>`; }
+function m88Draw(){ try{ const m=document.getElementById('bpg-m'); if(!m) return; const pp=m.querySelector('[data-hbpane="plan"]'); if(!pp||pp.hidden) return; const h=m88HTML(); let s=pp.querySelector('#m88St');
+    if(!h){ if(s) s.remove(); return; } if(s){ if(s.dataset.k!==M88.c.key+'|'+lang+'|'+m88St().sel){ s.outerHTML=h; s=pp.querySelector('#m88St'); } } else { const a=pp.querySelector('#m82S'); if(a) a.insertAdjacentHTML('afterend',h); else pp.insertAdjacentHTML('afterbegin',h); s=pp.querySelector('#m88St'); } if(s) s.dataset.k=M88.c.key+'|'+lang+'|'+m88St().sel; }catch(e){} }
+try{ const _ha88=hbAfter; hbAfter=function(){ const r=_ha88.apply(this,arguments); try{ m88Draw(); }catch(e){} return r; }; }catch(e){}
+try{ const _ht88=hbTab; hbTab=function(){ const r=_ht88.apply(this,arguments); try{ setTimeout(()=>m88Draw(),40); }catch(e){} return r; }; }catch(e){}
+document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.target:null; if(!t||!t.closest('#m88St')) return; const S=m88St();
+  const r=t.closest('[data-m88r]'); if(r){ e.preventDefault(); S.sel=S.sel===r.dataset.m88r?null:r.dataset.m88r; persist(); const s=document.getElementById('m88St'); if(s){ s.querySelectorAll('[data-m88r]').forEach(b=>{ const on=b.dataset.m88r===S.sel; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); const d=s.querySelector('.m88-det'); if(d) d.innerHTML=m88DetHTML(m88Calc()); s.dataset.k=M88.c.key+'|'+lang+'|'+S.sel; } return; }
+  const a=t.closest('[data-m88ask]'); if(a){ e.preventDefault(); try{ sfAsk(m88T().askQ(m88T().f[a.dataset.m88ask])); }catch(x){} return; }
+  if(t.closest('[data-m88calc]')){ e.preventDefault(); try{ hbTab('calc'); const m=document.getElementById('bpg-m'), x=m&&m.querySelector('.hb-in'); if(x) setTimeout(()=>x.scrollIntoView({block:'start'}),80); }catch(x){} return; } },true);
+/* v89: «Учиться» → «Тренажёр прогнозов» (счёт Бриера, калибровка) и «Карточки слов» (коробки Лейтнера) */
+const M89S={
+ru:{
+  fT:'Тренажёр прогнозов', fS:'Каждый день — три вопроса о курсах на завтра. Отвечайте вероятностью, а не «да/нет». Завтра Mira сама проверит по курсу и посчитает счёт Бриера: так тренировались суперпрогнозисты.',
+  q:(c,v)=>'Завтра '+c+' к сомони будет выше, чем сегодня ('+v+')?', cur:{USD:'доллар',CNY:'юань',RUB:'рубль'},
+  pY:'Шанс «да»', base:(c,p,n)=>'Внешний взгляд: за последние '+n+' дней '+c+' рос в '+p+'% дней.', baseN:'Истории курса пока мало — начните с 50% и двигайтесь понемногу.',
+  saved:'Записано. Завтра проверю.', wait:'Ждёт проверки', yes:'Вырос', no:'Не вырос', got:(b)=>'счёт '+b,
+  score:(b,n)=>'Ваш счёт Бриера: '+b+' по '+n+' прогнозам. Чем меньше, тем лучше; монетка (всегда 50%) — 0,25.', better:'Лучше монетки — прогнозы с толком.', worse:'Пока хуже монетки — смелее опирайтесь на внешний взгляд и меньше крайностей.',
+  cal:'Калибровка', calS:'Точки на диагонали — честные вероятности: из ваших «70%» сбывается ≈ 7 из 10.', calX:'ваш шанс', calY:'сбылось',
+  hist:'Прошлые прогнозы', none:'Ответьте на вопросы — завтра появятся первые результаты.', noFx:'Нет курсов — откройте приложение с интернетом.',
+  tips:['Начинайте с внешнего взгляда: как часто такое бывало раньше.','Меняйте мнение понемногу, когда появляются новости.','Избегайте 0% и 100% — мир редко бывает так уверен.'],
+  src:'Счёт Бриера — средний квадрат ошибки вероятности. Тренировка вероятностного мышления и внешнего взгляда улучшала точность прогнозов в Good Judgment Project (Tetlock, Mellers и др.). Курсы — из Mira.',
+  lT:'Карточки слов', lS:'Слова из «Учёбы дня» — по системе коробок Лейтнера: знакомые слова повторяются реже, трудные — чаще. Пять минут в день — и слова останутся надолго.',
+  box:'Коробка', due:n=>'К повторению сегодня: '+n, dueNone:'На сегодня всё — следующие слова завтра.', empty:'Слова появятся, когда вы откроете «Учёбу дня»: раздел «Слова дня» попадёт в карточки.',
+  show:'Показать значение', know:'Знал', dont:'Не знал', next:i=>'Следующий раз: '+i, inDays:n=>n===1?'завтра':'через '+n+' дн.', left:n=>'Осталось: '+n,
+  lSrc:'Метод — коробки Лейтнера (1972) и интервальное повторение: занятия, разнесённые во времени, запоминаются лучше, чем подряд (Cepeda и др., 2006).'
+},
+tg:{
+  fT:'Машқи пешгӯиҳо', fS:'Ҳар рӯз — се савол дар бораи қурбҳои фардо. Бо эҳтимолият ҷавоб диҳед, на «ҳа/не». Фардо Mira худаш аз рӯи қурб месанҷад ва холи Бриерро ҳисоб мекунад: суперпешгӯиҳо ҳамин тавр машқ мекарданд.',
+  q:(c,v)=>'Фардо '+c+' нисбат ба сомонӣ аз имрӯза ('+v+') баландтар мешавад?', cur:{USD:'доллар',CNY:'юан',RUB:'рубл'},
+  pY:'Эҳтимоли «ҳа»', base:(c,p,n)=>'Нигоҳи берунӣ: дар '+n+' рӯзи охир '+c+' дар '+p+'% рӯзҳо баланд шуд.', baseN:'Таърихи қурб ҳанӯз кам аст — аз 50% оғоз кунед ва оҳиста тағйир диҳед.',
+  saved:'Сабт шуд. Фардо месанҷам.', wait:'Интизори санҷиш', yes:'Баланд шуд', no:'Баланд нашуд', got:(b)=>'хол '+b,
+  score:(b,n)=>'Холи Бриери шумо: '+b+' аз рӯи '+n+' пешгӯӣ. Камтар — беҳтар; танга (ҳамеша 50%) — 0,25.', better:'Аз танга беҳтар — пешгӯиҳо бо маъно.', worse:'Ҳоло аз танга бадтар — ба нигоҳи берунӣ бештар такя кунед ва аз ҳадди ниҳоӣ дурӣ ҷӯед.',
+  cal:'Калибровка', calS:'Нуқтаҳо дар диагонал — эҳтимолиятҳои ростқавл: аз «70%»-и шумо ≈ 7 аз 10 амалӣ мешавад.', calX:'эҳтимоли шумо', calY:'амалӣ шуд',
+  hist:'Пешгӯиҳои гузашта', none:'Ба саволҳо ҷавоб диҳед — фардо натиҷаҳои аввал пайдо мешаванд.', noFx:'Қурбҳо нестанд — барномаро бо интернет кушоед.',
+  tips:['Аз нигоҳи берунӣ оғоз кунед: пештар чунин чанд вақт рӯй медод.','Бо пайдо шудани хабарҳо фикратонро оҳиста тағйир диҳед.','Аз 0% ва 100% дурӣ ҷӯед — ҷаҳон кам чунин боварӣ дорад.'],
+  src:'Холи Бриер — квадрати миёнаи хатои эҳтимолият. Машқи тафаккури эҳтимолӣ ва нигоҳи берунӣ дақиқии пешгӯиҳоро дар Good Judgment Project беҳтар кард (Tetlock, Mellers ва дигарон). Қурбҳо — аз Mira.',
+  lT:'Кортҳои калимаҳо', lS:'Калимаҳо аз «Омӯзиши рӯз» — бо системаи қуттиҳои Лейтнер: калимаҳои шинос камтар, душвор бештар такрор мешаванд. Панҷ дақиқа дар рӯз — ва калимаҳо дер дар хотир мемонанд.',
+  box:'Қуттӣ', due:n=>'Барои такрор имрӯз: '+n, dueNone:'Барои имрӯз тамом — калимаҳои навбатӣ фардо.', empty:'Калимаҳо вақте пайдо мешаванд, ки «Омӯзиши рӯз»-ро кушоед: бахши «Калимаҳои рӯз» ба кортҳо медарояд.',
+  show:'Маъноро нишон додан', know:'Медонистам', dont:'Намедонистам', next:i=>'Дафъаи оянда: '+i, inDays:n=>n===1?'фардо':'баъди '+n+' рӯз', left:n=>'Монд: '+n,
+  lSrc:'Усул — қуттиҳои Лейтнер (1972) ва такрори фосилавӣ: машғулиятҳои дар вақт тақсимшуда беҳтар аз пайдарпай дар хотир мемонанд (Cepeda ва дигарон, 2006).'
+},
+en:{
+  fT:'Forecast trainer', fS:'Three questions a day about tomorrow’s rates. Answer with a probability, not yes/no. Tomorrow Mira checks the rate itself and computes your Brier score — the way superforecasters trained.',
+  q:(c,v)=>'Will the '+c+' be higher against the somoni tomorrow than today ('+v+')?', cur:{USD:'dollar',CNY:'yuan',RUB:'ruble'},
+  pY:'Chance of “yes”', base:(c,p,n)=>'Outside view: over the last '+n+' days the '+c+' rose on '+p+'% of days.', baseN:'Not much rate history yet — start at 50% and move in small steps.',
+  saved:'Saved. I’ll check tomorrow.', wait:'Awaiting check', yes:'Rose', no:'Didn’t rise', got:(b)=>'score '+b,
+  score:(b,n)=>'Your Brier score: '+b+' over '+n+' forecasts. Lower is better; a coin (always 50%) scores 0.25.', better:'Better than a coin — your forecasts carry signal.', worse:'Worse than a coin for now — lean on the outside view and avoid extremes.',
+  cal:'Calibration', calS:'Dots on the diagonal mean honest probabilities: of your “70%” calls, about 7 in 10 come true.', calX:'your chance', calY:'came true',
+  hist:'Past forecasts', none:'Answer the questions — first results appear tomorrow.', noFx:'No rates yet — open the app online.',
+  tips:['Start from the outside view: how often has this happened before.','Update in small steps as news arrives.','Avoid 0% and 100% — the world is rarely that certain.'],
+  src:'The Brier score is the mean squared error of a probability. Training in probabilistic reasoning and the outside view improved accuracy in the Good Judgment Project (Tetlock, Mellers et al.). Rates come from Mira.',
+  lT:'Word cards', lS:'Words from “Learning of the day” in Leitner boxes: familiar words come back less often, hard ones more often. Five minutes a day keeps them for good.',
+  box:'Box', due:n=>'Due today: '+n, dueNone:'All done for today — more words tomorrow.', empty:'Words appear once you open “Learning of the day”: its “Words of the day” go into the cards.',
+  show:'Show meaning', know:'Knew it', dont:'Didn’t know', next:i=>'Next time: '+i, inDays:n=>n===1?'tomorrow':'in '+n+' days', left:n=>'Left: '+n,
+  lSrc:'Method: Leitner boxes (1972) and spaced repetition — study spread out over time is remembered better than massed study (Cepeda et al., 2006).'
+}};
+/* ===================== v89: «Учиться» → «Тренажёр прогнозов» и «Карточки слов» =====================
+   1. Тренажёр прогнозов: каждый день три вопроса — вырастет ли завтра доллар, юань, рубль к сомони. Ответ — вероятность
+      (10–90%). На следующий день Mira сама проверяет по курсу и считает счёт Бриера; график калибровки показывает,
+      честны ли ваши проценты. Подсказка «внешний взгляд» — как часто курс рос раньше (по истории курсов).
+   2. Карточки слов: все слова из «Учёбы дня» (библиотека «Слова») — в пяти коробках Лейтнера: знал → в следующую
+      коробку и реже (1, 2, 4, 8, 16 дней), не знал → в первую, завтра снова. */
+const M89={}, M89_CUR=['USD','CNY','RUB'], M89_P=[0.1,0.3,0.5,0.7,0.9], M89_I=[1,2,4,8,16];
+function m89T(){ return M89S[lang]||M89S.ru; }
+function m89Fs(){ state.misc=state.misc||{}; let S=state.misc.fc89; if(!S||typeof S!=='object') S=state.misc.fc89={}; if(!Array.isArray(S.q)) S.q=[]; return S; }
+function m89Fmt(v){ return new Intl.NumberFormat(lang==='en'?'en-US':'ru-RU',{maximumFractionDigits:v<1?4:v<20?3:2}).format(v); }
+function m89B(x){ return new Intl.NumberFormat(lang==='en'?'en-US':'ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}).format(x); }
+/* курс после дня прогноза: из истории курсов (по дням) или из свежих курсов */
+function m89After(cur,day){ try{ const pts=(typeof f35Fx!=='undefined'&&f35Fx&&f35Fx.pts)||[]; const p=pts.find(x=>x.d>day&&x.c&&+x.c[cur]>0); if(p) return +p.c[cur]; }catch(e){} try{ const r=rates(); if(r&&r.day&&r.day>day&&r.c&&+r.c[cur]>0) return +r.c[cur]; }catch(e){} return null; }
+function m89Resolve(){ const S=m89Fs(), td=dkey(); let ch=false; const n0=S.q.length; S.q=S.q.filter(q=>!(q.day<td&&q.p==null)); if(S.q.length!==n0) ch=true; S.q.forEach(q=>{ if(q.out!=null||q.day>=td) return; const r1=m89After(q.cur,q.day); if(r1!=null){ q.r1=r1; q.out=r1>q.r0*(1+1e-9)?1:0; ch=true; } }); if(S.q.length>200) S.q=S.q.slice(-200); if(ch) M89.dirty=1; return ch; }
+function m89Today(){ const S=m89Fs(), td=dkey(); let ch=false; M89_CUR.forEach(c=>{ if(S.q.some(q=>q.day===td&&q.cur===c)) return; const r=typeof rateOf==='function'?rateOf(c):null; if(r>0){ S.q.push({day:td,cur:c,r0:+r,p:null,out:null}); ch=true; } }); if(ch) M89.dirty=1; return S.q.filter(q=>q.day===td); }
+function m89Base(cur){ try{ const s=typeof f35Series==='function'?f35Series(cur).slice(-31):[]; if(s.length<6) return null; let up=0; for(let i=1;i<s.length;i++) if(s[i].v>s[i-1].v) up++; return {p:Math.round(up/(s.length-1)*100), n:s.length-1}; }catch(e){ return null; } }
+function m89Score(){ const r=m89Fs().q.filter(q=>q.out!=null&&q.p!=null); if(!r.length) return null; return {b:r.reduce((a,q)=>a+Math.pow(q.p-q.out,2),0)/r.length, n:r.length, r}; }
+function m89CalSVG(r){ const T=m89T(), W=220, H=170, L0=30, B0=26, T0=8, R0=8, X=p=>L0+(W-L0-R0)*p, Y=p=>T0+(H-T0-B0)*(1-p);
+  const bins=M89_P.map(p=>{ const a=r.filter(q=>Math.abs(q.p-p)<0.01); return {p,n:a.length,f:a.length?a.reduce((s,q)=>s+q.out,0)/a.length:null}; }).filter(b=>b.n);
+  return `<svg viewBox="0 0 ${W} ${H}" class="m89-cal" role="img" aria-label="${esc(T.cal)}"><rect class="fr" x="${L0}" y="${T0}" width="${W-L0-R0}" height="${H-T0-B0}"/><line class="dg" x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}"/>${bins.map(b=>`<circle class="pt" cx="${X(b.p).toFixed(1)}" cy="${Y(b.f).toFixed(1)}" r="${(4+Math.min(8,b.n*1.5)).toFixed(1)}"><title>${Math.round(b.p*100)}% → ${Math.round(b.f*100)}% (${b.n})</title></circle>`).join('')}
+    <text class="tx" x="${X(0)}" y="${H-10}">0%</text><text class="tx" x="${X(1)}" y="${H-10}" text-anchor="end">100%</text><text class="tx" x="${(X(0)+X(1))/2}" y="${H-10}" text-anchor="middle">${esc(T.calX)}</text><text class="tx" x="${L0-4}" y="${Y(1)+8}" text-anchor="end">100%</text><text class="tx" x="${L0-4}" y="${Y(0)}" text-anchor="end">0</text></svg>`; }
+function m89FcHTML(){ const T=m89T(); m89Resolve(); const today=m89Today();
+  const qs=today.length?today.map(q=>{ const b=m89Base(q.cur), cn=T.cur[q.cur]; return `<div class="m89-q" data-m89q="${q.cur}"><b>${esc(T.q(cn,m89Fmt(q.r0)))}</b><small>${esc(b?T.base(cn,b.p,b.n):T.baseN)}</small><div class="m89-ps" role="group" aria-label="${esc(T.pY)}">${M89_P.map(p=>`<button type="button" class="${q.p!=null&&Math.abs(q.p-p)<0.01?'on':''}" aria-pressed="${q.p!=null&&Math.abs(q.p-p)<0.01}" data-m89p="${p}">${Math.round(p*100)}%</button>`).join('')}</div>${q.p!=null?`<small class="m89-ok">${ico('check',14)} ${esc(T.saved)}</small>`:''}</div>`; }).join(''):`<p class="m78-h">${esc(T.noFx)}</p>`;
+  const sc=m89Score(); let res='';
+  if(sc){ const good=sc.b<0.25; res=`<div class="m89-sc ${good?'good':'bad'}"><b>${esc(T.score(m89B(sc.b),sc.n))}</b><span>${esc(good?T.better:T.worse)}</span></div>${sc.n>=3?`<div class="m89-calw"><b>${esc(T.cal)}</b><p class="m78-h">${esc(T.calS)}</p>${m89CalSVG(sc.r)}</div>`:''}`; }
+  const past=m89Fs().q.filter(q=>q.day<dkey()&&q.p!=null).slice(-6).reverse();
+  const hist=past.length?`<details class="m89-hs"><summary>${esc(T.hist)}</summary><ul>${past.map(q=>`<li><span>${esc(q.day.slice(8,10)+'.'+q.day.slice(5,7))} · ${esc(T.cur[q.cur])} · ${Math.round(q.p*100)}%</span><em class="${q.out==null?'w':q.out?'y':'n'}">${esc(q.out==null?T.wait:(q.out?T.yes:T.no)+' · '+T.got(m89B(Math.pow(q.p-q.out,2))))}</em></li>`).join('')}</ul></details>`:(sc?'':`<p class="m78-h">${esc(T.none)}</p>`);
+  return `<section class="m89 m89-f" id="m89Fc"><h4>${ico('goal',20)} ${esc(T.fT)}</h4><p class="m74-mut">${esc(T.fS)}</p>${qs}${res}${hist}<ul class="m89-tips">${T.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="m78-src">${esc(T.src)}</p></section>`; }
+/* ---------- карточки слов ---------- */
+function m89Ls(){ state.misc=state.misc||{}; let S=state.misc.lt89; if(!S||typeof S!=='object') S=state.misc.lt89={}; if(!S.c||typeof S.c!=='object') S.c={}; return S; }
+function m89Deck(){ const out=[], seen=new Set(); try{ const pre='hb_lib_'+lang+'_'; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!k||k.indexOf(pre)!==0) continue; let o=null; try{ o=JSON.parse(localStorage.getItem(k)||'null'); }catch(e){} (o&&Array.isArray(o.terms)?o.terms:[]).forEach(x=>{ if(!x||!x.term||!x.meaning) return; const key=String(x.term).trim().toLowerCase(); if(seen.has(key)) return; seen.add(key); out.push({key,term:x.term,meaning:x.meaning,example:x.example||''}); }); } }catch(e){} return out; }
+function m89Due(){ const S=m89Ls(), td=dkey(); return m89Deck().filter(x=>{ const c=S.c[x.key]; return !c||!c.due||c.due<=td; }); }
+function m89LtHTML(){ const T=m89T(), S=m89Ls(), deck=m89Deck();
+  if(!deck.length) return `<section class="m89 m89-l" id="m89Lt"><h4>${ico('doc',20)} ${esc(T.lT)}</h4><p class="m74-mut">${esc(T.lS)}</p><p class="m78-h">${esc(T.empty)}</p><p class="m78-src">${esc(T.lSrc)}</p></section>`;
+  const due=m89Due(), cnt=[0,0,0,0,0]; deck.forEach(x=>{ const c=S.c[x.key]; cnt[Math.max(1,Math.min(5,(c&&c.b)||1))-1]++; });
+  const boxes=`<div class="m89-bx">${cnt.map((n,i)=>`<div><i style="height:${Math.round(8+n/Math.max(1,deck.length)*44)}px"></i><b>${n}</b><small>${esc(T.box)} ${i+1}</small></div>`).join('')}</div>`;
+  let card=`<p class="m89-dn">${ico('check',16)} ${esc(T.dueNone)}</p>`;
+  if(due.length){ const x=due[0], open=S.show===x.key; card=`<div class="m89-card${open?' open':''}" data-m89k="${esc(x.key)}"><small>${esc(T.due(due.length))}</small><b class="m89-term">${esc(x.term)}</b>${open?`<p>${esc(x.meaning)}</p>${x.example?`<em>${esc(x.example)}</em>`:''}<div class="m89-ans"><button type="button" class="m74-b no" data-m89a="0">${ico('close',16)}<span>${esc(T.dont)}</span></button><button type="button" class="m74-b yes" data-m89a="1">${ico('check',16)}<span>${esc(T.know)}</span></button></div>`:`<button type="button" class="m74-b" data-m89show="1">${ico('eye',16)}<span>${esc(T.show)}</span></button>`}</div>`; }
+  return `<section class="m89 m89-l" id="m89Lt"><h4>${ico('doc',20)} ${esc(T.lT)}</h4><p class="m74-mut">${esc(T.lS)}</p>${boxes}${card}<p class="m89-last" aria-live="polite">${esc(M89.last||'')}</p><p class="m78-src">${esc(T.lSrc)}</p></section>`; }
+/* ---------- вставка во вкладку «Учиться» ---------- */
+function m89Draw(){ try{ const m=document.getElementById('bpg-m'); if(!m) return; const lp=m.querySelector('[data-hbpane="learn"]'); if(!lp||lp.hidden) return; const h=m89FcHTML()+m89LtHTML(); if(M89.dirty){ M89.dirty=0; try{ persist(); }catch(e){} }
+    const f=lp.querySelector('#m89Fc'), l=lp.querySelector('#m89Lt'); if(f&&l&&M89.k===h) return; if(f) f.remove(); if(l) l.remove(); const a=lp.querySelector('#m72Path'); if(a) a.insertAdjacentHTML('afterend',h); else lp.insertAdjacentHTML('afterbegin',h); M89.k=h; }catch(e){} }
+function m89Re(id){ const s=document.getElementById(id); if(!s) return; s.outerHTML=id==='m89Fc'?m89FcHTML():m89LtHTML(); M89.k=''; }
+try{ const _ha89=hbAfter; hbAfter=function(){ const r=_ha89.apply(this,arguments); try{ M89.k=''; m89Draw(); }catch(e){} return r; }; }catch(e){}
+try{ const _ht89=hbTab; hbTab=function(){ const r=_ht89.apply(this,arguments); try{ setTimeout(()=>m89Draw(),40); }catch(e){} return r; }; }catch(e){}
+document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.target:null; if(!t) return;
+  const pb=t.closest('#m89Fc [data-m89p]'); if(pb){ e.preventDefault(); const cur=pb.closest('[data-m89q]').dataset.m89q, q=m89Fs().q.find(x=>x.day===dkey()&&x.cur===cur); if(q){ q.p=+pb.dataset.m89p; persist(); m89Re('m89Fc'); } return; }
+  if(t.closest('#m89Lt [data-m89show]')){ e.preventDefault(); const k=t.closest('[data-m89k]').dataset.m89k; m89Ls().show=k; persist(); m89Re('m89Lt'); return; }
+  const an=t.closest('#m89Lt [data-m89a]'); if(an){ e.preventDefault(); const T=m89T(), S=m89Ls(), k=an.closest('[data-m89k]').dataset.m89k, c=S.c[k]||{b:1}, ok=an.dataset.m89a==='1';
+    c.b=ok?Math.min(5,(c.b||1)+1):1; const iv=ok?M89_I[c.b-1]:1; c.due=dkey(addDays(today0(),iv)); S.c[k]=c; S.show=null; M89.last=T.next(T.inDays(iv)); persist(); m89Re('m89Lt'); return; } },true);
 /* <</v44 js>> */
 /* ===================== Клики ===================== */
 document.addEventListener('click', e=>{
