@@ -34236,7 +34236,7 @@ async function m74Watch(b){ const T=m74T(), c=b.dataset.m74wt, cs=T.cs[c]||c; if
 /* ---------- плитка на главной: «Рынок и ваши деньги» — только если есть деньги в валюте; ведёт в «Рынок» к карте ---------- */
 function m74Home(){ try{ const v=document.getElementById('view-today'); if(!v) return; let t=document.getElementById('m74Home'); const T=m74T();
     const on=typeof m73On==='function'&&m73On()&&document.documentElement.classList.contains('m73-def'), ex=on?m74Exp():[];
-    if(!on||!ex.length||!m74Ser('USD').length){ if(t){ t.hidden=true; t.classList.remove('m73-tile','m73-solo'); } if(on&&ex.length&&!m74Ser('USD').length&&typeof f35FxLoad==='function'&&!M74.hl){ M74.hl=1; f35FxLoad().then(()=>{ M74.hl=0; m74Home(); try{ m73Tiles(); }catch(e){} }).catch(()=>{ M74.hl=0; }); } return; }
+    if(!on||!ex.length||!m74Ser('USD').length){ if(t){ t.hidden=true; t.classList.remove('m73-tile','m73-solo'); } if(on&&ex.length&&!m74Ser('USD').length&&typeof f35FxLoad==='function'&&!M74.hl&&Date.now()-(M74.hlAt||0)>600e3){ M74.hl=1; M74.hlAt=Date.now(); f35FxLoad().then(()=>{ M74.hl=0; if(m74Ser('USD').length){ m74Home(); try{ m73Tiles(); }catch(e){} } }).catch(()=>{ M74.hl=0; }); } return; } /* v90: без сети и без истории курсов не перезапрашиваем по кругу — раньше это зацикливало страницу */
     const f=ex.map(e=>m74Eff(e,7)), tot=Math.round(f.reduce((a,x)=>a+(x?x.cost:0),0)), top=ex.map((e,i)=>({e,f:f[i]})).filter(o=>o.f).sort((a,b)=>Math.abs(b.f.cost)-Math.abs(a.f.cost))[0];
     if(!t){ t=document.createElement('button'); t.type='button'; t.id='m74Home'; t.className='m74-ht'; t.setAttribute('data-m74home','1'); v.appendChild(t); }
     t.style.order='20'; t.hidden=false; t.classList.add('m73-tile');
