@@ -6928,6 +6928,9 @@ html.m70-hide body>*{filter:blur(calc(var(--k)*18px))!important;}
 .m71-bl{margin-left:auto;display:inline-flex!important;align-items:center;gap:calc(var(--k)*5px);border:1px solid rgba(255,255,255,.28)!important;background:transparent!important;color:inherit!important;border-radius:calc(var(--k)*999px)!important;padding:calc(var(--k)*4px) calc(var(--k)*10px)!important;min-height:calc(var(--k)*32px)!important;width:auto!important;font:inherit;font-size:.8rem!important;font-weight:700;cursor:pointer;}
 .m71-bl.on{background:#fff!important;color:var(--brand-ink,var(--info))!important;}
 .m71-lx > h4 .m71-lv, .m71-lx > h4 .m71-lv svg{color:var(--muted)!important;fill:currentColor;}
+
+/* v93.1: «с 27.11» — с какого дня считано изменение курса (в выходные НБТ курс не меняет) */
+.m71-tk1 em .m71-sn{display:block; font-style:normal; font-weight:600; font-size:max(.74rem,8.25pt); opacity:.8; margin-top:1px;}
 /* <<m72 looks>> */
 /* ================== v72: пять оформлений, заданных заново ==================
    paper «Сосна»   — спокойный светлый: хвойный зелёный и шафран, мягкие белые карточки, тёмная парящая панель.
@@ -32391,7 +32394,7 @@ ru:{
   findPh:'Найти в выпуске: юань, карго, Эсхата…', findN:n=>n?`Найдено: ${n}`:'Ничего не нашлось — попробуйте другое слово', findX:'Закрыть поиск',
   fu:['Что это значит для меня?','Почему так?','Что будет дальше?','Объясни проще'], fuQ:(q,t)=>`${q} — про новость «${t}»`,
   pull:'Потяните, чтобы обновить', pullGo:'Отпустите — обновлю', pullBusy:'Обновляю выпуск…',
-  tkA:'Курсы к сомони: нажмите — график за 30 дней', 
+  tkA:'Курсы к сомони: нажмите — график за 30 дней', since:d=>'с '+d, 
   vwA:'Как показывать выпуск', vwS:'По разделам', vwF:'Всё подряд',
   /* Ещё */
   mHi:['Доброй ночи','Доброе утро','Добрый день','Добрый вечер'], mSub:'Всё, что не поместилось на главном — по делу',
@@ -32412,7 +32415,7 @@ tg:{
   findPh:'Дар нашр ёфтан: юан, карго, Эсхата…', findN:n=>n?`Ёфт шуд: ${n}`:'Чизе ёфт нашуд — калимаи дигарро санҷед', findX:'Пӯшидани ҷустуҷӯ',
   fu:['Ин барои ман чӣ маъно дорад?','Чаро ин тавр?','Баъд чӣ мешавад?','Соддатар фаҳмон'], fuQ:(q,t)=>`${q} — дар бораи хабари «${t}»`,
   pull:'Кашед, то нав шавад', pullGo:'Раҳо кунед — нав мекунам', pullBusy:'Нашрро нав мекунам…',
-  tkA:'Қурб ба сомонӣ: пахш кунед — графики 30 рӯз', 
+  tkA:'Қурб ба сомонӣ: пахш кунед — графики 30 рӯз', since:d=>'аз '+d, 
   vwA:'Шумораро чӣ тавр нишон додан', vwS:'Аз рӯи бахшҳо', vwF:'Ҳама паиҳам',
   mHi:['Шаби хуш','Субҳ ба хайр','Рӯз ба хайр','Шом ба хайр'], mSub:'Ҳар чизе, ки дар саҳифаи асосӣ ҷой нашуд — ба кор',
   mSum:'Хулоса', mPay:'Пардохти наздиктарин', mPayNo:'Пардохт нест', mCash:'Пул', mBk:'Нусхаи маълумот',
@@ -32432,7 +32435,7 @@ en:{
   findPh:'Search the issue: yuan, cargo, Eskhata…', findN:n=>n?`Found: ${n}`:'Nothing found — try another word', findX:'Close search',
   fu:['What does it mean for me?','Why is this happening?','What happens next?','Explain it simply'], fuQ:(q,t)=>`${q} — about the story “${t}”`,
   pull:'Pull to refresh', pullGo:'Release to refresh', pullBusy:'Refreshing the issue…',
-  tkA:'Rates to somoni: tap for a 30-day chart', 
+  tkA:'Rates to somoni: tap for a 30-day chart', since:d=>'since '+d, 
   vwA:'How to show the issue', vwS:'By section', vwF:'All in a row',
   mHi:['Good night','Good morning','Good afternoon','Good evening'], mSub:'Everything that didn’t fit on the home screen',
   mSum:'Summary', mPay:'Next payment', mPayNo:'No payments', mCash:'Money', mBk:'Data backup',
@@ -32454,8 +32457,11 @@ const m71Full=()=>lsGet('m71full')==='1';   /* v72: «Всё подряд» (1) 
 /* ---------- шапка выпуска ---------- */
 function m71Spark(cur){ let s=[]; try{ s=f35Series(cur); }catch(e){} if(s.length<5) return ''; s=s.slice(-30); const v=s.map(x=>x.v), mn=Math.min(...v), mx=Math.max(...v), W=64, H=20;
   const d=v.map((y,i)=>(i?'L':'M')+(1+i/(v.length-1)*(W-2)).toFixed(1)+','+(H-2-(y-mn)/((mx-mn)||1)*(H-4)).toFixed(1)).join(' '); return `<svg class="m71-sp" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}"/></svg>`; }
-function m71TickHTML(t){ const T=m71T(); const tiles=F34_FX.filter(([k])=>+(t.fx||{})[k]>0).map(([k,s])=>{ const v=+t.fx[k], c=f34Chg(t,k), C=k.toUpperCase();
-    return `<button type="button" data-m42no class="m71-tk1 ${c>0?'up':c<0?'dn':''}${typeof f35Cur!=='undefined'&&f35Cur===C?' on':''}" data-m71tk="${C}"><span class="c">1 ${esc(s)} =</span> <b>${fx(v,v<0.1?3:2)} <small>${L.hbSom}</small></b> ${c!=null?`<em>${c>0?'▲':c<0?'▼':'·'} ${f34Pct(c)}</em>`:''}${m71Spark(C)}</button>`; }).join('');
+/* v93.1: в выходные и праздники НБТ курс не меняет — вместо «0,00%» показываем изменение с последнего дня, когда курс был другим (по ряду НБТ за 60 дней) */
+function m71Since(t,C,v){ try{ const s=f35Series(C), td=String(t.day||dkey()); for(let i=s.length-1;i>=0;i--){ const p=s[i]; if(String(p.d)>=td) continue; if(p.v>0&&Math.abs(p.v-v)/v>=0.00005) return {c:(v-p.v)/p.v*100,d:String(p.d)}; } }catch(e){} return null; }
+function m71TickHTML(t){ const T=m71T(); const tiles=F34_FX.filter(([k])=>+(t.fx||{})[k]>0).map(([k,s])=>{ const v=+t.fx[k], C=k.toUpperCase(); let c=f34Chg(t,k), sn='';
+    if(!c){ const o=m71Since(t,C,v); if(o&&Math.abs(o.c)>=0.005){ c=o.c; sn=T.since?T.since(o.d.slice(8,10)+'.'+o.d.slice(5,7)):''; } }
+    return `<button type="button" data-m42no class="m71-tk1 ${c>0?'up':c<0?'dn':''}${typeof f35Cur!=='undefined'&&f35Cur===C?' on':''}" data-m71tk="${C}"><span class="c">1 ${esc(s)} =</span> <b>${fx(v,v<0.1?3:2)} <small>${L.hbSom}</small></b> ${c!=null?`<em>${c>0?'▲':c<0?'▼':'·'} ${f34Pct(c)}${sn?`<i class="m71-sn">${esc(sn)}</i>`:''}</em>`:''}${m71Spark(C)}</button>`; }).join('');
   return tiles?`<div class="hb-fx m71-fxw"><div class="m71-tk" role="group" aria-label="${esc(T.tkA)}">${tiles}</div>${t.fxs?`<small class="m71-fxs f32-fxs">${esc(L.f32FxSrc(t.fxs))}</small>`:''}</div>`:''; }
 function m71SvList(){ const h=hbSt(); if(!Array.isArray(h.sv71)) h.sv71=[]; return h.sv71; }
 function m71HeroHTML(t){ const T=m71T(), fresh=hbFresh(), busy=hbState==='load'||hbState==='pend', ed=f34Ed(t), pr=busy&&hbProg&&hbProg.t?hbProg:null, pct=pr?Math.round(pr.d/pr.t*100):0;
@@ -36004,7 +36010,7 @@ ru:{
   econ:{tj_infl:'Инфляция в Таджикистане',nbt_rate:'Ставка НБТ',fed_rate:'Ставка ФРС (США)',ecb_rate:'Ставка ЕЦБ',ru_rate:'Ставка Банка России',cn_gdp:'Рост экономики Китая',remit:'Переводы мигрантов, к прошлому году'},
   biz:{trade:'Торговля',online:'Онлайн',service:'Услуги',food:'Еда',production:'Производство',medtech:'Медтех',it:'IT',export:'Экспорт'},
   of:(d,m)=>'Прогноз от '+d+' · '+m, wait:'Сифра собирает прогноз: ищет свежие данные НБТ, ФРС, МВФ, рынков… Обычно 2–5 минут — можно уйти, прогноз сохранится.', waitOld:'Пока собирается новый — показан прошлый прогноз.',
-  stale:'Это прошлый прогноз — новый собирается.', old:'Прогнозы заработают после обновления сервера Mira до v47.', net:'Нет интернета — показан сохранённый прогноз.', nokey:'На сервере не задан ключ Сифры.', limit:'Сегодня прогноз уже собирали несколько раз — показан последний.', err:'Не получилось собрать прогноз. Попробуйте позже.', none:'Прогноза ещё нет.', get:'Собрать прогноз', retry:'Попробовать ещё раз',
+  stale:'Это прошлый прогноз — новый собирается.', old:'Прогнозы заработают после обновления сервера Mira до v47.', net:'Нет интернета — показан сохранённый прогноз.', nokey:'На сервере не задан ключ Сифры.', limit:'Сегодня прогноз уже собирали несколько раз — показан последний.', err:'Не получилось собрать прогноз. Попробуйте позже.', drop:'Связь прервалась, пока Сифра собирала прогноз. Mira проверит снова через 20 секунд — держите вкладку открытой.', errW:r=>'Не получилось собрать прогноз: '+r+'. Попробуйте позже.', limitNo:'Сегодня попытки собрать прогноз закончились. Завтра Mira соберёт новый.', whyE:{key:'ключ Сифры на сервере не подошёл',model:'модель недоступна этому ключу',rate:'исчерпан лимит запросов к модели — лучше через час',bad:'модель отклонила запрос',busy:'модель перегружена',slow:'модель не ответила вовремя',empty:'Сифра нашла данные, но не успела оформить прогноз',long:'ответ не поместился в лимит',net:'связь с сервером прервалась',srv:'сбой на сервере'}, none:'Прогноза ещё нет.', get:'Собрать прогноз', retry:'Попробовать ещё раз',
   mid:'скорее всего', band:'8 из 10', in:n=>'через '+n, now:'сейчас', live:'онлайн', conf:['','низкая','средняя','высокая'], confL:'Уверенность',
   why:'Почему', drv:'Главные силы', sig:'Что покажет, что прогноз ошибается', act:'Что делать', src:'Источник', you:'Для вас', chart:'Живой график', watch:'Поставить сторожа на прогноз',
   cur:(m,mid,lo,hi)=>(m?'Через '+m+' мес.: ':'Сейчас: ')+mid+(lo!=null?' · 8 из 10: '+lo+' – '+hi:''), tap:'Проведите пальцем по графику — покажу любой месяц.',
@@ -36029,7 +36035,7 @@ tg:{
   econ:{tj_infl:'Таваррум дар Тоҷикистон',nbt_rate:'Меъёри БМТ',fed_rate:'Меъёри ФРС (ИМА)',ecb_rate:'Меъёри БМА',ru_rate:'Меъёри Бонки Русия',cn_gdp:'Рушди иқтисоди Чин',remit:'Интиқоли муҳоҷирон, нисбат ба соли гузашта'},
   biz:{trade:'Савдо',online:'Онлайн',service:'Хизматрасонӣ',food:'Хӯрок',production:'Истеҳсолот',medtech:'Медтех',it:'IT',export:'Содирот'},
   of:(d,m)=>'Пешгӯӣ аз '+d+' · '+m, wait:'Сифра пешгӯӣ ҷамъ мекунад: маълумоти тозаи БМТ, ФРС, ХБА ва бозорҳоро меҷӯяд… Одатан 2–5 дақиқа — метавонед биравед, пешгӯӣ нигоҳ дошта мешавад.', waitOld:'То ҷамъ шудани нав — пешгӯии гузашта.',
-  stale:'Ин пешгӯии гузашта аст — нав ҷамъ мешавад.', old:'Пешгӯиҳо баъди навсозии сервери Mira то v47 кор мекунанд.', net:'Интернет нест — пешгӯии нигоҳдошта.', nokey:'Дар сервер калиди Сифра нест.', limit:'Имрӯз пешгӯӣ якчанд бор ҷамъ шуд — охиринаш нишон дода шуд.', err:'Пешгӯӣ ҷамъ нашуд. Баъдтар кӯшиш кунед.', none:'Ҳоло пешгӯӣ нест.', get:'Ҷамъ кардани пешгӯӣ', retry:'Боз кӯшиш кардан',
+  stale:'Ин пешгӯии гузашта аст — нав ҷамъ мешавад.', old:'Пешгӯиҳо баъди навсозии сервери Mira то v47 кор мекунанд.', net:'Интернет нест — пешгӯии нигоҳдошта.', nokey:'Дар сервер калиди Сифра нест.', limit:'Имрӯз пешгӯӣ якчанд бор ҷамъ шуд — охиринаш нишон дода шуд.', err:'Пешгӯӣ ҷамъ нашуд. Баъдтар кӯшиш кунед.', drop:'Ҳангоми ҷамъ кардани пешгӯӣ алоқа канда шуд. Mira баъди 20 сония боз месанҷад — ин бахшро кушода нигоҳ доред.', errW:r=>'Пешгӯӣ ҷамъ нашуд: '+r+'. Баъдтар кӯшиш кунед.', limitNo:'Имрӯз кӯшишҳои ҷамъ кардани пешгӯӣ тамом шуданд. Пагоҳ Mira пешгӯии нав ҷамъ мекунад.', whyE:{key:'калиди Сифра дар сервер мувофиқ наомад',model:'модел барои ин калид дастрас нест',rate:'маҳдудияти дархостҳо ба модел тамом шуд — беҳтар баъди як соат',bad:'модел дархостро рад кард',busy:'модел серкор аст',slow:'модел сари вақт ҷавоб надод',empty:'Сифра маълумот ёфт, вале пешгӯиро ба охир нарасонд',long:'ҷавоб ба маҳдудият нагунҷид',net:'алоқа бо сервер канда шуд',srv:'хатогӣ дар сервер'}, none:'Ҳоло пешгӯӣ нест.', get:'Ҷамъ кардани пешгӯӣ', retry:'Боз кӯшиш кардан',
   mid:'эҳтимолан', band:'8 аз 10', in:n=>'баъди '+n, now:'ҳоло', live:'онлайн', conf:['','паст','миёна','баланд'], confL:'Боварӣ',
   why:'Чаро', drv:'Қувваҳои асосӣ', sig:'Чӣ нишон медиҳад, ки пешгӯӣ хато аст', act:'Чӣ бояд кард', src:'Манбаъ', you:'Барои шумо', chart:'Графики зинда', watch:'Посбон гузоштан ба пешгӯӣ',
   cur:(m,mid,lo,hi)=>(m?'Баъди '+m+' моҳ: ':'Ҳоло: ')+mid+(lo!=null?' · 8 аз 10: '+lo+' – '+hi:''), tap:'Ангуштро аз рӯи график гузаронед — ҳар моҳро нишон медиҳам.',
@@ -36054,7 +36060,7 @@ en:{
   econ:{tj_infl:'Inflation in Tajikistan',nbt_rate:'National Bank rate',fed_rate:'Fed rate (US)',ecb_rate:'ECB rate',ru_rate:'Bank of Russia rate',cn_gdp:'China’s growth',remit:'Migrant remittances, vs last year'},
   biz:{trade:'Trade',online:'Online',service:'Services',food:'Food',production:'Manufacturing',medtech:'Medtech',it:'IT',export:'Export'},
   of:(d,m)=>'Forecast of '+d+' · '+m, wait:'Sifra is building the forecast: searching fresh data from the National Bank, the Fed, the IMF, markets… Usually 2–5 minutes — you can leave, it will be saved.', waitOld:'Showing the previous forecast while the new one is built.',
-  stale:'This is the previous forecast — a new one is being built.', old:'Forecasts will work after Mira’s server is updated to v47.', net:'No internet — showing the saved forecast.', nokey:'Sifra’s key is not set on the server.', limit:'The forecast was built several times today — showing the latest.', err:'Couldn’t build the forecast. Try later.', none:'No forecast yet.', get:'Build the forecast', retry:'Try again',
+  stale:'This is the previous forecast — a new one is being built.', old:'Forecasts will work after Mira’s server is updated to v47.', net:'No internet — showing the saved forecast.', nokey:'Sifra’s key is not set on the server.', limit:'The forecast was built several times today — showing the latest.', err:'Couldn’t build the forecast. Try later.', drop:'The connection dropped while Sifra was building the forecast. Mira will check again in 20 seconds — keep this tab open.', errW:r=>'Couldn’t build the forecast: '+r+'. Try later.', limitNo:'Today’s attempts to build the forecast are used up. Mira will build a new one tomorrow.', whyE:{key:'the Sifra key on the server was rejected',model:'the model isn’t available to this key',rate:'the model’s request limit is used up — try in an hour',bad:'the model rejected the request',busy:'the model is overloaded',slow:'the model didn’t answer in time',empty:'Sifra found the data but didn’t finish the forecast',long:'the answer didn’t fit the limit',net:'the connection to the server dropped',srv:'server error'}, none:'No forecast yet.', get:'Build the forecast', retry:'Try again',
   mid:'most likely', band:'8 in 10', in:n=>'in '+n, now:'now', live:'live', conf:['','low','medium','high'], confL:'Confidence',
   why:'Why', drv:'Main forces', sig:'What would show the forecast is wrong', act:'What to do', src:'Source', you:'For you', chart:'Live chart', watch:'Set a watcher on the forecast',
   cur:(m,mid,lo,hi)=>(m?'In '+m+' mo: ':'Now: ')+mid+(lo!=null?' · 8 in 10: '+lo+' – '+hi:''), tap:'Slide a finger across the chart to see any month.',
@@ -36090,19 +36096,21 @@ try{ const _hp90=hbPaneHTML; hbPaneHTML=function(k){ return k==='fc'?m90PaneHTML
 /* ---------- данные ---------- */
 function m90Local(){ try{ const o=JSON.parse(localStorage.getItem('m90fc_'+lang)||'null'); return o&&o.fc?o:null; }catch(e){ return null; } }
 function m90Keep(o){ try{ localStorage.setItem('m90fc_'+lang,JSON.stringify(o)); }catch(e){} }
-async function m90Ping(){ if(M90.srv!=null) return M90.srv; try{ const r=await fetch(API_BASE+'/api/mk/ping',{cache:'no-store'}); const j=await r.json(); M90.srv=!!(j&&j.fc); }catch(e){ M90.srv=null; } return M90.srv; }
+/* v93.1: причина сбоя словами — по ответу сервера (код ошибки и статус модели) */
+function m90Why(w){ const W=m90T().whyE||{}, s=+w.s||0; const k=w.e==='ai'?(s===401||s===403?'key':s===404?'model':s===429?'rate':s===400?'bad':s>=500?'busy':'slow'):['empty','long','net','srv'].includes(w.e)?w.e:'srv'; return (W[k]||W.srv||'')+(s?' ('+s+')':''); }
+async function m90Ping(){ if(M90.srv===true||(M90.srv===false&&Date.now()-(M90.pt||0)<30e3)) return M90.srv; M90.pt=Date.now(); try{ const r=await fetch(API_BASE+'/api/mk/ping',{cache:'no-store'}); const j=await r.json(); M90.srv=!!(j&&j.fc); }catch(e){ M90.srv=null; } return M90.srv; }
 function m90Track(o){ try{ const S=m90St(); for(const x of (o.fc.money||[])){ if(!M90_CUR[x.key]||!x.h||!x.h.m1) continue; if(S.h.some(e=>e.day===o.day&&e.key===x.key)) continue; S.h.push({day:o.day,key:x.key,now:x.now,lo:x.h.m1.lo,mid:x.h.m1.mid,hi:x.h.m1.hi}); } if(S.h.length>150) S.h=S.h.slice(-150); persist(); }catch(e){} }
 async function m90Load(force){ if(M90.busy) return; if(M90.dl!==lang){ M90.dl=lang; M90.d=m90Local(); M90.st=''; } const today=typeof hbDay==='function'?hbDay():dkey();
   if(M90.d&&M90.d.day===today&&!M90.d.stale&&!force){ M90.st=''; m90Draw(); return; }
   if(navigator.onLine===false){ M90.st='net'; m90Draw(); return; }
   const ok=await m90Ping(); if(ok===false){ M90.st='old'; m90Draw(); return; } if(ok==null){ M90.st=navigator.onLine===false?'net':'err'; m90Draw(); return; }
   M90.busy=true; M90.st='wait'; m90Draw();
-  try{ const r=await fetch(API_BASE+'/api/mk/fc',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:mkId(),lang})}); const t=await r.text(); let j=null; try{ j=JSON.parse(String(t).trim()); }catch(e){}
+  try{ const r=await fetch(API_BASE+'/api/mk/fc',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:mkId(),lang})}); const t=await r.text(); let j=null; try{ j=JSON.parse(String(t).trim()); }catch(e){} if(!j) throw new Error('drop'); M90.drop=0;
     const older=x=>x&&x.fc&&(!M90.d||String(M90.d.day||'')<=String(x.day||''));
-    if(j&&j.fc&&!j.error&&!j.pending){ M90.d=j; delete M90.d.stale; m90Keep(j); m90Track(j); M90.st=''; M90.polls=0; }
+    if(j&&j.fc&&!j.error&&!j.pending){ M90.d=j; delete M90.d.stale; m90Keep(j); m90Track(j); M90.st=''; M90.polls=0; M90.why=null; }
     else if(j&&j.pending){ if(older(j.last)) M90.d=Object.assign({},j.last,{stale:true}); M90.st='pend'; m90Poll(); }
-    else { if(older(j&&j.last)&&!M90.d) M90.d=Object.assign({},j.last,{stale:true}); M90.st=j&&j.error==='nokey'?'nokey':j&&j.error==='limit'?'limit':'err'; } }
-  catch(e){ M90.st=navigator.onLine===false?'net':'err'; }
+    else { if(older(j&&j.last)&&!M90.d) M90.d=Object.assign({},j.last,{stale:true}); M90.st=j&&j.error==='nokey'?'nokey':j&&j.error==='limit'?'limit':'err'; M90.why={e:String(j&&j.error||'srv'),s:+(j&&j.status)||0}; } }
+  catch(e){ /* v93.1: связь оборвалась посреди сборки (телефон уснул, сеть мигнула) — не «ошибка», а проверить снова через 20 с */ if(navigator.onLine===false) M90.st='net'; else { M90.st='pend'; M90.drop=1; M90.why={e:'net'}; m90Poll(); } }
   M90.busy=false; m90Draw(); try{ m90Strip(); }catch(e){} }
 function m90Poll(){ clearTimeout(M90.poll); M90.polls++; if(M90.polls>45) return; M90.poll=setTimeout(()=>{ const p=document.querySelector('[data-hbpane="fc"]'); if(!p||p.hidden||document.hidden){ m90Poll(); return; } m90Load(true); },20000); }
 /* ---------- числа ---------- */
@@ -36189,9 +36197,9 @@ function m90CalHTML(f){ const T=m90T(), t0=new Date(dkey()+'T00:00:00');
   return `<ul class="m90-cal">${(f.watch||[]).map(w=>{ const n=Math.round((new Date(w.date+'T00:00:00')-t0)/864e5); return `<li class="${n<0?'past':''}"><span class="d"><b>${esc(m90Day(w.date).slice(0,5))}</b><small>${esc(T.days(n))}</small></span><span><b>${esc(w.what)}</b>${w.why?`<small>${esc(w.why)}</small>`:''}</span></li>`; }).join('')}</ul>`; }
 /* ---------- вкладка ---------- */
 function m90BodyHTML(){ const T=m90T(), S=m90St(); if(M90.dl!==lang){ M90.dl=lang; M90.d=m90Local(); }
-  const d=M90.d, f=d&&d.fc, st=M90.st, msg=st==='wait'?T.wait:st==='pend'?(f?T.waitOld:T.wait):st==='old'?T.old:st==='net'?T.net:st==='nokey'?T.nokey:st==='limit'?T.limit:st==='err'?T.err:(d&&d.stale?T.stale:'');
+  const d=M90.d, f=d&&d.fc, st=M90.st, msg=st==='wait'?T.wait:st==='pend'?(M90.drop&&T.drop?T.drop:f?T.waitOld:T.wait):st==='old'?T.old:st==='net'?T.net:st==='nokey'?T.nokey:st==='limit'?(f||!T.limitNo?T.limit:T.limitNo):st==='err'?(M90.why&&T.errW?T.errW(m90Why(M90.why)):T.err):(d&&d.stale?T.stale:'');
   const stat=msg?`<p class="m90-st ${st==='wait'||st==='pend'?'busy':''}">${st==='wait'||st==='pend'?'<span class="m80-sp"></span>':ico('info',16)}<span>${esc(msg)}</span></p>`:'';
-  const btn=(!f||st==='err')&&!M90.busy&&st!=='old'&&st!=='wait'&&st!=='pend'?`<button type="button" class="m74-b m90-go" data-m90get="1">${ico('chart',18)}<span>${esc(f||st==='err'?T.retry:T.get)}</span></button>`:'';
+  const btn=(!f||st==='err')&&!M90.busy&&st!=='old'&&st!=='wait'&&st!=='pend'&&st!=='limit'?`<button type="button" class="m74-b m90-go" data-m90get="1">${ico('chart',18)}<span>${esc(f||st==='err'?T.retry:T.get)}</span></button>`:'';
   const head=`<section class="m90-hd"><h3>${ico('chart',22)} ${esc(T.t)}</h3><p class="m74-mut">${esc(T.s)}</p>${d?`<small class="m90-of">${esc(T.of(m90Day(d.day),m90Model(d.model)))}</small>`:''}${stat}${btn}</section>`;
   if(!f) return head+(st===''&&!M90.busy?`<p class="m78-h">${esc(T.none)}</p>`:'');
   const hz=`<div class="m74-seg m90-hz" role="group" aria-label="${esc(T.hzL)}">${M90_HZ.map(k=>`<button type="button" class="${S.hz===k?'on':''}" aria-pressed="${S.hz===k}" data-m90hz="${k}">${esc(T.hz[k])}</button>`).join('')}</div>`;
@@ -36205,6 +36213,8 @@ function m90Draw(){ const el=document.getElementById('m90'); if(el) el.innerHTML
 function m90Kick(){ const p=document.querySelector('[data-hbpane="fc"]'); if(!p||p.hidden) return; if(!document.getElementById('m90')) p.insertAdjacentHTML('afterbegin',m90PaneHTML()); if(!M90.started){ M90.started=1; m90Load(); } }
 try{ const _ha90=hbAfter; hbAfter=function(){ const r=_ha90.apply(this,arguments); try{ m90Kick(); }catch(e){} return r; }; }catch(e){}
 try{ const _ht90=hbTab; hbTab=function(){ const r=_ht90.apply(this,arguments); try{ setTimeout(m90Kick,40); }catch(e){} return r; }; }catch(e){}
+/* v93.1: вернулись в приложение (например, после загрузки сервера или ключа) — если прогнозы ждали новый сервер или ключ Сифры, проверяем снова */
+document.addEventListener('visibilitychange',()=>{ try{ if(document.hidden||!(M90.st==='old'||M90.st==='nokey')) return; const p=document.querySelector('[data-hbpane="fc"]'); if(p&&!p.hidden) m90Load(true); }catch(e){} });
 window.addEventListener('online',()=>{ M90.srv=null; const p=document.querySelector('[data-hbpane="fc"]'); if(p&&!p.hidden) m90Load(); });
 /* ---------- строка «Прогноз Сифры» в «Сегодня» (сразу под «Живым рынком») ---------- */
 function m90StripHTML(){ const T=m90T(); if(M90.dl!==lang){ M90.dl=lang; M90.d=m90Local(); } const f=M90.d&&M90.d.fc;
@@ -36378,13 +36388,13 @@ const M93S={
    • данные — с сервера Mira v48: Frankfurter (112 центробанков) + официальный курс НБТ для сомони, CoinGecko, FRED; крипта вживую — Coinbase;
      всё сохраняется на телефоне и работает без сети.
    Акции и сектора — по-прежнему TradingView (права на биржевые данные у бирж). */
-const M93={d:{},p:{},srv:null,ping:0,ws:null,wsT:0,live:{},liveT:0,ch:null,chF:null,hm:{},tick:0,last:{}};
+const M93={d:{},p:{},srv:null,ping:0,bad:new Set(),ws:null,wsT:0,live:{},liveT:0,ch:null,chF:null,hm:{},tick:0,last:{}};
 const M93_FX=['USD','EUR','RUB','CNY','KZT','UZS','TRY','KGS','AED','GBP','JPY','CHF','INR','XAU'];
 const M93_W={USD:10,EUR:8,RUB:8,CNY:7,XAU:6,KZT:4,GBP:4,JPY:4,UZS:3,TRY:3,KGS:3,AED:3,CHF:3,INR:3};
 const M93_BASES=['TJS','USD','EUR','RUB','CNY','KZT'];
 const M93_RS=['1w','1m','3m','1y','5y','max'], M93_DAYS={'1w':7,'1m':30,'3m':91,'1y':365,'5y':1826,max:1e6};
 const M93_ECO=['DGS10','DGS2','DFF','CPI','UNRATE','DCOILBRENTEU','DTWEXBGS','T10Y2Y'];
-const M93_CB={bitcoin:'BTC-USD',ethereum:'ETH-USD',solana:'SOL-USD',ripple:'XRP-USD',dogecoin:'DOGE-USD',cardano:'ADA-USD',litecoin:'LTC-USD',chainlink:'LINK-USD','avalanche-2':'AVAX-USD',polkadot:'DOT-USD','bitcoin-cash':'BCH-USD','shiba-inu':'SHIB-USD',stellar:'XLM-USD',uniswap:'UNI-USD',near:'NEAR-USD','internet-computer':'ICP-USD',aptos:'APT-USD',sui:'SUI-USD','usd-coin':'USDC-USD'};
+const M93_CB={bitcoin:'BTC-USD',ethereum:'ETH-USD',solana:'SOL-USD',ripple:'XRP-USD',dogecoin:'DOGE-USD',cardano:'ADA-USD',litecoin:'LTC-USD',chainlink:'LINK-USD','avalanche-2':'AVAX-USD',polkadot:'DOT-USD','bitcoin-cash':'BCH-USD','shiba-inu':'SHIB-USD',stellar:'XLM-USD',uniswap:'UNI-USD',near:'NEAR-USD','internet-computer':'ICP-USD',aptos:'APT-USD',sui:'SUI-USD'};
 const M93_FCK={USD:'usd',EUR:'eur',RUB:'rub',CNY:'cny'};
 function m93T(){ return M93S[lang]||M93S.ru; }
 function m93St(){ state.misc=state.misc||{}; let S=state.misc.ch93; if(!S||typeof S!=='object') S=state.misc.ch93={};
@@ -36409,8 +36419,9 @@ function m93Get(path,key,ttl,force){ const now=Date.now(); let c=M93.d[key]||m93
   M93.p[key]=(async()=>{ try{ const r=await fetch(API_BASE+'/api/mk/'+path,{cache:'no-store'}); let j=null; try{ j=await r.json(); }catch(e){}
       if(r.ok&&j&&!j.error){ const o={t:Date.now(),j}; M93.d[key]=o; m93Lru(key); m93Ls(key,o); return j; } return c?Object.assign({},c.j,{stale:1}):(j||null); }
     catch(e){ return c?Object.assign({},c.j,{stale:1}):null; } finally{ delete M93.p[key]; } })(); return M93.p[key]; }
-function m93Ping(){ if(M93.srv||M93.ping) return; M93.ping=1; const k=m93Ls('srv'); if(k&&k.v>=48) M93.srv=k;
-  fetch(API_BASE+'/api/mk/ping',{cache:'no-store'}).then(r=>r.json()).then(j=>{ if(j&&j.v){ M93.srv={v:+j.v,fred:!!j.fred,fx2:!!j.fx2}; m93Ls('srv',M93.srv); try{ const lv=document.getElementById('m85Live'); if(lv) lv.dataset.k=''; m85Draw(); }catch(e){} m93Render(); } }).catch(()=>{}).finally(()=>{ M93.ping=0; }); }
+/* v93.1: сервер перепроверяется — пока он старый или без ключа FRED, не чаще раза в 30 с (при открытии раздела и возвращении в приложение), иначе раз в 10 минут; перерисовка — только если ответ изменился */
+function m93Ping(){ const s=M93.srv; if(M93.ping||(s&&Date.now()-(M93.pingT||0)<(s.v>=48&&s.fx2&&s.fred?600e3:30e3))) return; M93.ping=1; M93.pingT=Date.now(); if(!s){ const k=m93Ls('srv'); if(k&&k.v>=48) M93.srv=k; } const was=M93.srv;
+  fetch(API_BASE+'/api/mk/ping',{cache:'no-store'}).then(r=>r.json()).then(j=>{ if(j&&j.v){ M93.srv={v:+j.v,fred:!!j.fred,fx2:!!j.fx2}; m93Ls('srv',M93.srv); if(was&&was.v===M93.srv.v&&was.fred===M93.srv.fred&&was.fx2===M93.srv.fx2) return; try{ const lv=document.getElementById('m85Live'); if(lv) lv.dataset.k=''; m85Draw(); }catch(e){} m93Render(); } }).catch(()=>{}).finally(()=>{ M93.ping=0; }); }
 function m93Use(){ const s=M93.srv||m93Ls('srv'); return !!(s&&s.v>=48&&s.fx2); }
 const M93_R2={'1w':'1m','1m':'1m','3m':'3m','1y':'1y','5y':'5y',max:'max'};
 function m93Fx(r,f){ const rr=M93_R2[r]; return m93Get('fx2?r='+rr,'fx_'+rr,rr==='5y'||rr==='max'?12*3600e3:20*60e3,f); }
@@ -36651,10 +36662,11 @@ function m93Fill(){ const el=m93El(); if(!el) return; const T=m93T(), S=m93St(),
   const why=el.querySelector('.m93-why ul'); if(why){ const w=m93Why(g,k); why.innerHTML=w.length?w.map(x=>`<li><button type="button" class="m93-lk" data-m93news="${x.i}">${esc(x.t)}</button>${x.s?` <small>${esc(x.s)}</small>`:''}</li>`).join(''):`<li class="flat">${esc(T.whyNone)}</li>`; } }
 /* ---------- вживую: крипта через Coinbase, остальное — обновление с сервера ---------- */
 function m93CgShown(){ const el=m93El(); if(!el||!m93Vis()) return false; const S=m93St(); return el.dataset.v==='map'?S.hm==='cg':S.g==='cg'; }
-function m93WsOn(){ if(M93.ws||!('WebSocket' in window)||navigator.onLine===false) return; const m=M93.d.cgm&&M93.d.cgm.j, ids=m&&m.coins?m.coins.map(c=>M93_CB[c.id]).filter(Boolean):Object.values(M93_CB).slice(0,10); if(!ids.length) return;
+function m93WsOn(){ if(M93.ws||!('WebSocket' in window)||navigator.onLine===false) return; const m=M93.d.cgm&&M93.d.cgm.j, ids=(m&&m.coins?m.coins.map(c=>M93_CB[c.id]).filter(Boolean):Object.values(M93_CB).slice(0,10)).filter(i=>!M93.bad.has(i)).slice(0,20); if(!ids.length) return;
   let ws; try{ ws=new WebSocket('wss://ws-feed.exchange.coinbase.com'); }catch(e){ return; } M93.ws=ws;
-  ws.onopen=()=>{ try{ ws.send(JSON.stringify({type:'subscribe',product_ids:ids.slice(0,20),channels:['ticker']})); }catch(e){} };
-  ws.onmessage=e=>{ let x; try{ x=JSON.parse(e.data); }catch(z){ return; } if(!x||x.type!=='ticker'||!x.product_id) return; const p=+x.price, o=+x.open_24h; if(!(p>0)) return; M93.live[x.product_id]={p,o:o>0?o:null,t:Date.now()}; m93LiveSoon(); };
+  const sub=l=>{ try{ ws.send(JSON.stringify({type:'subscribe',product_ids:l,channels:['ticker']})); }catch(e){} }; ws.onopen=()=>sub(ids);
+  ws.onmessage=e=>{ let x; try{ x=JSON.parse(e.data); }catch(z){ return; } if(x&&x.type==='error'){ /* биржа не знает какую-то пару — убираем её и подписываемся снова; не понять какую — только BTC/ETH/SOL */ const bad=String(x.reason||'')+' '+String(x.message||''), m=bad.match(/[A-Z0-9]{2,10}-USD/g); if(m){ m.forEach(i=>M93.bad.add(i)); const ok=ids.filter(i=>!M93.bad.has(i)); if(ok.length) sub(ok); } else if(!ws.m93s){ ws.m93s=1; sub(['BTC-USD','ETH-USD','SOL-USD']); } return; }
+    if(!x||x.type!=='ticker'||!x.product_id) return; const p=+x.price, o=+x.open_24h; if(!(p>0)) return; M93.live[x.product_id]={p,o:o>0?o:null,t:Date.now()}; m93LiveSoon(); };
   ws.onclose=()=>{ if(M93.ws===ws) M93.ws=null; clearTimeout(M93.wsT); if(m93CgShown()) M93.wsT=setTimeout(m93WsOn,8000); }; ws.onerror=()=>{ try{ ws.close(); }catch(z){} }; }
 function m93WsOff(){ clearTimeout(M93.wsT); const ws=M93.ws; M93.ws=null; if(ws){ try{ ws.onclose=null; ws.close(); }catch(e){} } }
 function m93LiveSoon(){ if(M93.liveT) return; M93.liveT=setTimeout(()=>{ M93.liveT=0; m93LiveApply(); },1000); }
@@ -36672,7 +36684,7 @@ function m93Tick(){ if(document.hidden||!m93Vis()){ m93WsOff(); return; } m93Liv
   if((v==='map'&&S.hm==='fx')||(v!=='map'&&S.g==='fx')){ if(due('fx_1m',10*60e3)) m93Fx('1m',true).then(()=>m93Fill()); }
   if(((v==='map'&&S.hm==='cg')||(v!=='map'&&S.g==='cg'))&&!M93.ws&&due('cgm',90e3)) m93CgM(true).then(()=>m93Fill()); }
 setInterval(()=>{ try{ m93Tick(); }catch(e){} },20000);
-document.addEventListener('visibilitychange',()=>{ try{ if(document.hidden) m93WsOff(); else m93LiveCtl(); }catch(e){} });
+document.addEventListener('visibilitychange',()=>{ try{ if(document.hidden) m93WsOff(); else { m93LiveCtl(); if(M93.srv) m93Ping(); } }catch(e){} });
 /* ---------- сторож на уровень ---------- */
 function m93Cur(){ const s=m93Main(); const L=s[s.length-1]; return L?+L[L.length-1]:null; }
 function m93AlSheet(){ const T=m93T(), S=m93St(), g=S.g, k=S.sel[g], v=m93Cur(); if(v==null) return; const nm=m93Name(g,k);
@@ -36704,7 +36716,7 @@ document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.targ
   if((b=t.closest('[data-m93tile]'))){ const [g,k]=b.dataset.m93tile.split(':'); S.g=g; S.sel[g]=k; S.cmp=[]; if(g==='cg'&&['5y','max'].includes(S.r)) S.r='1y'; M93.scr=0; m93Save(); const S85=m85St(); S85.view='q'; try{ persist(); }catch(x){} try{ m85Draw(); }catch(x){} setTimeout(()=>{ m93Render(true); const h=m93El()&&m93El().querySelector('.m93-hero'); if(h) h.scrollIntoView({behavior:'smooth',block:'start'}); },30); return; }
   if((b=t.closest('[data-m93tt]'))){ const S85=m85St(); S85.topic=b.dataset.m93tt; try{ persist(); }catch(x){} const el=m93El(); if(el){ el.dataset.k=''; m93Render(); } return; }
   if((b=t.closest('[data-m93news]'))){ try{ const i=+b.dataset.m93news; const it=document.querySelectorAll('#hb-s-brief .m48-it')[i]; if(it) it.scrollIntoView({behavior:'smooth',block:'center'}); }catch(x){} return; }
-  if(t.closest('[data-m93ask]')){ const g=S.g, k=S.sel[g], s=m93Main(), st=m93Stats(s); if(!st) return; const unit=m93Unit(S), f=x=>m93Fmt(x)+(unit==='%'?'%':''); try{ sifraOpen(T.askQ(m93Name(g,k)+(g==='fx'?' ('+T.inB+' '+T.bases[S.base]+')':''),T.rA[S.r],f(st.first),f(st.last),m93Pct(st.chg),f(st.hi),f(st.lo))); }catch(x){} return; }
+  if(t.closest('[data-m93ask]')){ const g=S.g, k=S.sel[g], s=m93Main(), unit=m93Unit(S), pp=unit==='%', st=m93Stats(s,pp); if(!st) return; const f=x=>m93Fmt(x)+(pp?'%':''); try{ sifraOpen(T.askQ(m93Name(g,k)+(g==='fx'?' ('+T.inB+' '+T.bases[S.base]+')':''),T.rA[S.r],f(st.first),f(st.last),pp?m93Pp(st.chg):m93Pct(st.chg),f(st.hi),f(st.lo))); }catch(x){} return; }
   if(t.closest('[data-m93al]')){ m93AlSheet(); return; }
   if((b=t.closest('[data-m93alo]'))){ b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); return; }
   if(t.closest('[data-m93als]')){ const v=+String((sheet.querySelector('#m93alv')||{}).value||'').replace(',','.'); if(!(v>0)&&S.g!=='eco') return; const o=(sheet.querySelector('[data-m93alo].on')||{}).dataset; S.al.push({id:Date.now().toString(36),g:S.g,k:S.sel[S.g],b:S.base,o:o&&o.m93alo==='dn'?'dn':'up',v,at:Date.now()}); m93Save(); try{ closeSheet(); }catch(x){} toast(T.alOk); try{ if(typeof Notification!=='undefined'&&Notification.permission==='default') Notification.requestPermission().catch(()=>{}); }catch(x){} return; }
