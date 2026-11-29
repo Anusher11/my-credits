@@ -96,12 +96,10 @@ iv=setInterval(tick,1000);})();</script>
   .strat-first-tag{font-family:var(--font-num); font-weight:700; font-size:max(.68rem,8.25pt); color:var(--brand-ink); background:var(--surface); padding:calc(var(--k)*3px) calc(var(--k)*8px); border-radius:calc(var(--k)*99px); flex:none;}
   .strat-amt{font-family:var(--font-num); font-weight:700; font-variant-numeric:tabular-nums; font-size:.88rem; flex:none;}
   .strat-hint{font-size:max(.78rem,8.25pt); color:var(--muted); margin-top:calc(var(--k)*10px);}
-  .seg.seg4{flex-wrap:wrap;} .seg.seg4 button{flex:1 1 calc(50% - calc(var(--k)*4px));}
 
   .ring{position:relative; flex:none; width:calc(var(--k)*84px); height:calc(var(--k)*84px);}
   .ring svg{width:100%; height:100%; transform:rotate(-90deg); display:block;}
   .ring circle{fill:none; stroke-width:5;}
-  .ring-track{stroke:color-mix(in srgb, var(--brand) 18%, transparent);}
   .ring-fill{stroke:var(--brand); stroke-linecap:round; transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1);}
   .ring-num{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:1px; font-family:var(--font-num); font-variant-numeric:tabular-nums; color:var(--ink);}
   .ring-num b{font-weight:800; font-size:1.35rem; line-height:1;} .ring-num i{font-style:normal; font-weight:700; font-size:max(.66rem,8.25pt); color:var(--muted); margin-top:calc(var(--k)*4px);}
@@ -277,7 +275,6 @@ iv=setInterval(tick,1000);})();</script>
   .dy-row input::-webkit-outer-spin-button, .dy-row input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
   .dy-row input[type=number]{-moz-appearance:textfield; appearance:textfield;}
   .dy-row input::placeholder{color:var(--muted); opacity:.35; font-weight:600;}
-  .dy-h{font-size:max(.74rem,8.25pt); font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin:0 2px calc(var(--k)*8px);}
   .dy-tot{display:flex; gap:calc(var(--k)*10px); margin-top:calc(var(--k)*12px);}
   .dy-tot > div{flex:1; background:var(--surface-2); border-radius:calc(var(--k)*12px); padding:calc(var(--k)*10px) calc(var(--k)*12px);}
   .dy-tot small{display:block; font-size:max(.74rem,8.25pt); color:var(--muted); font-weight:700;}
@@ -334,10 +331,6 @@ iv=setInterval(tick,1000);})();</script>
   .pf-btns{display:flex; gap:calc(var(--k)*8px); flex-wrap:wrap; justify-content:center;}
   .pf-btns .btn{padding:calc(var(--k)*9px) calc(var(--k)*14px); font-size:.86rem; width:auto;}
   @media (max-width:380px){ #addTop{display:none;} .title{font-size:1.12rem;} .hbtns{gap:calc(var(--k)*5px);} .icon-btn{width:calc(var(--k)*37px); height:calc(var(--k)*37px);} .me-ava{width:calc(var(--k)*38px); height:calc(var(--k)*38px);} }
-  /* Вкладки */
-  .tabbar{position:sticky; top:0; z-index:30; display:flex; gap:calc(var(--k)*4px); background:var(--surface-2); border:1px solid var(--line); padding:calc(var(--k)*4px); border-radius:calc(var(--k)*15px); margin:0 0 calc(var(--k)*18px); box-shadow:var(--shadow);}
-  .tabbar button{flex:1; border:none; background:transparent; padding:calc(var(--k)*10px) calc(var(--k)*4px); border-radius:calc(var(--k)*11px); font-weight:800; font-size:.88rem; color:var(--muted); font-family:inherit; white-space:nowrap; cursor:pointer;}
-  .tabbar button.on{background:var(--surface); color:var(--ink); box-shadow:0 1px calc(var(--k)*3px) rgba(0,0,0,.1);}
   .view[hidden], .be-note[hidden]{display:none !important;}
   .view-h{font-size:.86rem; color:var(--muted); font-weight:600; margin:calc(var(--k)*-8px) 2px calc(var(--k)*14px); line-height:1.5;}
   /* Дневник магазина */
@@ -353,13 +346,6 @@ iv=setInterval(tick,1000);})();</script>
   .sh-row > span{color:var(--muted); font-weight:600;}
   .sh-row > b{font-family:var(--font-num); font-weight:800;}
   .sh-row.pos > b{color:var(--brand-ink);} .sh-row.neg > b{color:#C0392B;}
-  .sh-btns{display:flex; gap:calc(var(--k)*9px); margin-top:calc(var(--k)*14px);}
-  .sh-btns button{flex:1; border:1.5px solid var(--line); background:var(--surface-2); border-radius:calc(var(--k)*13px); padding:calc(var(--k)*12px) calc(var(--k)*8px); font-weight:800; font-size:.9rem; color:var(--ink); font-family:inherit;}
-  .sh-btns button.pri{background:var(--brand); color:#fff; border-color:var(--brand);}
-  .sh-btns button:active{transform:scale(.97)}
-  .sh-ask{display:flex; align-items:center; gap:calc(var(--k)*10px); background:var(--brand-weak); border-radius:calc(var(--k)*13px); padding:calc(var(--k)*10px) calc(var(--k)*12px); margin-top:calc(var(--k)*12px); font-size:.85rem; color:var(--brand-ink); font-weight:700;}
-  .sh-ask button{margin-left:auto; flex:none; background:var(--brand); color:#fff; border:none; border-radius:calc(var(--k)*10px); padding:calc(var(--k)*8px) calc(var(--k)*13px); font-weight:800; font-family:inherit; font-size:.82rem;}
-  .sh-list{margin-top:calc(var(--k)*13px); border-top:1px solid var(--line); padding-top:calc(var(--k)*7px);}
   .sh-it{display:flex; align-items:center; gap:calc(var(--k)*10px); padding:calc(var(--k)*7px) 0; font-size:.9rem;}
   .sh-it .d{color:var(--muted); font-size:max(.78rem,8.25pt); font-weight:700; min-width:calc(var(--k)*42px); font-family:var(--font-num);}
   .sh-it .n{flex:1; min-width:0; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
@@ -497,7 +483,7 @@ iv=setInterval(tick,1000);})();</script>
   .tools{display:grid; grid-template-columns:repeat(3,1fr); gap:calc(var(--k)*9px); margin-bottom:calc(var(--k)*6px);}
   .tool{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:calc(var(--k)*5px); background:var(--surface); border:1px solid var(--line); border-radius:calc(var(--k)*15px); padding:calc(var(--k)*12px) calc(var(--k)*6px); box-shadow:var(--shadow); color:var(--ink); min-height:calc(var(--k)*84px);}
   .tool span{font-size:1.45rem;} .tool b{font-size:max(.74rem,8.25pt); font-weight:700; text-align:center; line-height:1.25;}
-  #chRem:not(:empty){margin-top:calc(var(--k)*14px);} #breakeven{display:block;} #view-plan #breakeven{margin-top:calc(var(--k)*22px);}
+  #chRem:not(:empty){margin-top:calc(var(--k)*14px);} #breakeven{display:block;}
   .cals{display:flex; flex-direction:column; gap:calc(var(--k)*8px); margin-bottom:calc(var(--k)*6px);}
   .cal{background:var(--surface-2); border:1px solid var(--line); border-radius:calc(var(--k)*14px); overflow:hidden;}
   .cal summary{list-style:none; display:flex; align-items:center; gap:calc(var(--k)*10px); padding:calc(var(--k)*11px) calc(var(--k)*12px); cursor:pointer;}
@@ -509,9 +495,7 @@ iv=setInterval(tick,1000);})();</script>
   .cal-n{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;} .cal-d{color:var(--muted); font-size:max(.78rem,8.25pt);} .cal-r b{font-family:var(--font-num);}
   .rep-nav{display:flex; align-items:center; justify-content:space-between; margin:calc(var(--k)*-4px) 0 calc(var(--k)*12px);} .rep-nav b{font-family:var(--font-num); font-size:1.05rem;} .rep-nav .icon-btn[disabled]{opacity:.35;}
   .rtab{width:100%; border-collapse:collapse; font-size:.82rem; margin:calc(var(--k)*4px) 0 calc(var(--k)*10px);} .rtab th{text-align:left; color:var(--muted); font-weight:600; padding:calc(var(--k)*6px) calc(var(--k)*4px); border-bottom:1px solid var(--line);} .rtab td{padding:calc(var(--k)*7px) calc(var(--k)*4px); border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums;}
-  .seg.seg3 button{font-size:.82rem; padding:calc(var(--k)*10px) calc(var(--k)*4px);}
   .seg7{flex-wrap:wrap;} .seg7 button{flex:1 1 calc(33.3% - calc(var(--k)*6px)); font-size:.84rem; padding:calc(var(--k)*10px) calc(var(--k)*4px);}
-  .lt-ta{font-family:var(--font-body); font-size:.86rem; word-break:normal; white-space:pre-wrap; min-height:calc(var(--k)*260px);}
   .verdict{border-radius:calc(var(--k)*13px); padding:calc(var(--k)*11px) calc(var(--k)*13px); margin:calc(var(--k)*4px) 0 calc(var(--k)*12px); display:flex; flex-direction:column; gap:calc(var(--k)*3px); background:var(--surface-2);}
   .verdict b{font-family:var(--font-num);} .verdict span{font-size:.86rem; color:var(--ink);}
   .verdict.z-ok{background:var(--brand-weak);} .verdict.z-mid{background:var(--warn-weak);} .verdict.z-bad{background:var(--danger-weak);}
@@ -530,7 +514,6 @@ iv=setInterval(tick,1000);})();</script>
     #printArea h1{font-size:18pt; margin:0 0 12pt;} #printArea .calc-out{border:1px solid #999; border-radius:calc(var(--k)*6px); padding:2px calc(var(--k)*10px); margin:0 0 12pt;}
     #printArea .co-row{display:flex; justify-content:space-between; padding:5pt 0; border-top:1px solid #ddd;} #printArea .co-row:first-child{border-top:none;}
     #printArea .rtab{width:100%; border-collapse:collapse;} #printArea .rtab th,#printArea .rtab td{border:1px solid #bbb; padding:4pt; text-align:left;}
-    #printArea .lt-print{white-space:pre-wrap; font-family:'Times New Roman',serif; font-size:13pt; line-height:1.5;}
   }
 
   /* ===== v6: цветовые роли — зелёный «приходит», тёплый «уходит», фиолетовый «копим» ===== */
@@ -711,7 +694,7 @@ iv=setInterval(tick,1000);})();</script>
   .goals{display:flex; flex-direction:column; gap:calc(var(--k)*9px);}
   .goal{display:flex; align-items:center; gap:calc(var(--k)*13px); width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:calc(var(--k)*17px); padding:calc(var(--k)*12px) calc(var(--k)*14px); box-shadow:var(--shadow); color:var(--ink); font-family:inherit; cursor:pointer;}
   .goal.done{border-color:var(--gold); background:color-mix(in srgb,var(--gold) 8%,var(--surface));}
-  .goal .ring-fill{stroke:var(--save);} .goal .ring-track{stroke:color-mix(in srgb,var(--save) 18%,transparent);}
+  .goal .ring-fill{stroke:var(--save);}
   .gl-m{display:flex; flex-direction:column; min-width:0;} .gl-m b{font-size:1rem;} .gl-m span{font-family:var(--font-num); font-weight:700; font-size:.9rem;} .gl-m small{color:var(--muted); font-size:.8rem; margin-top:2px;}
   .gl-head{display:flex; align-items:center; gap:calc(var(--k)*14px); margin-bottom:calc(var(--k)*14px);}
   .icpick{display:flex; flex-wrap:wrap; gap:calc(var(--k)*7px); margin-bottom:calc(var(--k)*14px);}
@@ -762,7 +745,6 @@ iv=setInterval(tick,1000);})();</script>
   .abc-r em{font-style:normal; font-family:var(--font-num); font-weight:800; font-size:max(.76rem,8.25pt); border-radius:calc(var(--k)*7px); text-align:center; padding:2px 0; color:#fff;}
   .abc-n{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700;}
   .abc-b{height:calc(var(--k)*9px); border-radius:calc(var(--k)*99px); background:var(--track); overflow:hidden;} .abc-b i{display:block; height:100%; border-radius:calc(var(--k)*99px);}
-  .gA{background:var(--brand);} .gB{background:var(--gold);} .gC{background:var(--muted);}
   .mcd-img{width:100%; border-radius:calc(var(--k)*16px); box-shadow:var(--shadow-lg); margin:calc(var(--k)*6px) 0 calc(var(--k)*4px); display:block;}
   .tools{grid-template-columns:repeat(3,1fr);}
 
@@ -799,8 +781,7 @@ iv=setInterval(tick,1000);})();</script>
   .badges{display:grid; grid-template-columns:repeat(3,1fr); gap:calc(var(--k)*8px);}
   .badge{display:flex; flex-direction:column; align-items:center; text-align:center; gap:calc(var(--k)*3px); padding:calc(var(--k)*12px) calc(var(--k)*6px); border-radius:calc(var(--k)*15px); background:var(--surface-2); border:1px solid var(--line); opacity:.55; filter:grayscale(.8);}
   .badge span{font-size:1.7rem;} .badge b{font-size:max(.74rem,8.25pt); line-height:1.2;} .badge small{font-size:max(.7rem,8.25pt); color:var(--muted); font-family:var(--font-num); font-weight:700;}
-  .badge.got{opacity:1; filter:none; background:color-mix(in srgb,var(--gold) 12%,var(--surface)); border-color:color-mix(in srgb,var(--gold) 35%,var(--line));}
-  .bg-new{display:flex; justify-content:center; gap:calc(var(--k)*8px); font-size:3.4rem; margin:calc(var(--k)*6px) 0 calc(var(--k)*4px); animation:pop .5s ease;} @keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+  .badge.got{opacity:1; filter:none; background:color-mix(in srgb,var(--gold) 12%,var(--surface)); border-color:color-mix(in srgb,var(--gold) 35%,var(--line));} @keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
 
   /* прогноз 30 дней */
   .fcc{display:flex; align-items:center; gap:calc(var(--k)*12px); width:100%; text-align:left; border-radius:calc(var(--k)*16px); padding:calc(var(--k)*12px) calc(var(--k)*14px); border:1px solid var(--line); background:var(--surface); color:var(--ink); font-family:inherit; cursor:pointer; box-shadow:var(--shadow); margin:calc(var(--k)*4px) 0 calc(var(--k)*14px);}
@@ -984,12 +965,6 @@ iv=setInterval(tick,1000);})();</script>
   .wh-more{border:1px solid var(--line); border-radius:calc(var(--k)*14px); padding:2px calc(var(--k)*13px); margin:calc(var(--k)*8px) 0; background:var(--surface-2);}
   .wh-more summary{cursor:pointer; font-weight:800; padding:calc(var(--k)*10px) 0; list-style:none;} .wh-more summary::-webkit-details-marker{display:none;}
   .wh-more ul{margin:0 0 calc(var(--k)*10px); padding-left:calc(var(--k)*18px); font-size:.86rem; line-height:1.5;} .wh-more li{margin-bottom:calc(var(--k)*6px);}
-  /* ---- помощники закупки ---- */
-  .btools{margin:-2px 0 calc(var(--k)*12px); border:1px solid var(--line); border-radius:calc(var(--k)*16px); background:var(--surface); box-shadow:var(--shadow);}
-  .btools summary{cursor:pointer; font-weight:800; padding:calc(var(--k)*11px) calc(var(--k)*14px); list-style:none;} .btools summary::-webkit-details-marker{display:none;}
-  .btgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:calc(var(--k)*7px); padding:0 calc(var(--k)*10px) calc(var(--k)*12px);}
-  .btgrid button{display:flex; flex-direction:column; align-items:center; gap:calc(var(--k)*3px); padding:calc(var(--k)*10px) calc(var(--k)*4px); border:1px solid var(--line); border-radius:calc(var(--k)*13px); background:var(--surface-2); color:var(--ink); cursor:pointer; min-width:0;}
-  .btgrid button span{font-size:1.35rem;} .btgrid button small{font-size:max(.72rem,8.25pt); font-weight:800; text-align:center; line-height:1.2;}
   /* ---- куда вложить ---- */
   .iv-res{display:grid; gap:calc(var(--k)*9px); margin:calc(var(--k)*6px) 0 calc(var(--k)*12px);}
   .iv-o{border:1px solid var(--line); border-radius:calc(var(--k)*16px); padding:calc(var(--k)*11px) calc(var(--k)*13px); background:var(--surface); box-shadow:var(--shadow);}
@@ -1000,9 +975,6 @@ iv=setInterval(tick,1000);})();</script>
   .iv-tag{display:inline-block; border-radius:calc(var(--k)*99px); padding:calc(var(--k)*3px) calc(var(--k)*9px); font-size:max(.76rem,8.25pt); font-weight:800; margin-top:calc(var(--k)*4px);}
   .iv-tag.in{background:color-mix(in srgb,#E0631A 14%,var(--surface)); color:#B4470B;} .iv-tag.ok{background:var(--surface-2);} .iv-tag.off{background:var(--surface-2); color:var(--muted);}
   .iv-cy{border:1px dashed var(--line); border-radius:calc(var(--k)*16px); padding:calc(var(--k)*10px) calc(var(--k)*13px); margin-bottom:calc(var(--k)*8px);} .iv-cy h4{margin:2px 0 calc(var(--k)*8px); font-size:.95rem;}
-  .iv-cr{display:flex; gap:calc(var(--k)*10px); align-items:center; padding:calc(var(--k)*6px) 0; border-bottom:1px solid var(--line);} .iv-cr:last-of-type{border-bottom:0;}
-  .iv-cr > span{width:calc(var(--k)*26px); height:calc(var(--k)*26px); border-radius:50%; background:var(--brand); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.8rem; flex:none;}
-  .iv-cr b{display:block; font-family:var(--font-num); font-size:.9rem;} .iv-cr small{color:var(--muted); font-size:max(.76rem,8.25pt);}
   .iv-mt{width:100%; border-collapse:collapse; font-size:.84rem;} .iv-mt th{font-weight:800; text-align:center; padding:calc(var(--k)*4px);} .iv-mt td{padding:calc(var(--k)*6px) calc(var(--k)*4px); border-top:1px solid var(--line);}
   .iv-mt td:not(:first-child){text-align:center;} .iv-mt td b{display:block;} .iv-mt td small{color:var(--muted); font-size:max(.7rem,8.25pt);} .iv-mt td.p b{color:var(--brand);} .iv-mt td.n b{color:var(--danger);}
   .iv-mt tr{cursor:pointer;} .iv-mt tr.on td{background:color-mix(in srgb,var(--brand) 8%,var(--surface));}
@@ -1492,7 +1464,6 @@ iv=setInterval(tick,1000);})();</script>
   @keyframes sfBar{0%,100%{transform:scaleY(.55);} 50%{transform:scaleY(1);}}
   .sf-ts{font-weight:800; font-size:1.02rem; text-align:center; min-height:1.5em;}
   .sf-th{color:var(--muted); font-size:.92rem; text-align:center; min-height:1.4em; max-width:100%; overflow-wrap:anywhere;}
-  .sf-trow{display:flex; align-items:center; gap:calc(var(--k)*8px); flex-wrap:wrap; justify-content:center;}
   .sf-vl{display:flex; align-items:center; gap:calc(var(--k)*6px); font-weight:700; font-size:.88rem; color:var(--muted);}
   .sf-vl select{font:inherit; font-size:.9rem; padding:calc(var(--k)*7px) calc(var(--k)*8px); border-radius:calc(var(--k)*10px); border:1.5px solid var(--line); background:var(--surface); color:var(--ink); max-width:calc(var(--k)*190px);}
   .sf-vtip{font-size:.8rem; color:var(--muted); text-align:center; margin:0; max-width:calc(var(--k)*320px); line-height:1.4;}
@@ -1570,8 +1541,6 @@ iv=setInterval(tick,1000);})();</script>
   .m10-tip.m10-card{background:#FFF4DC; border-color:transparent;} :root[data-theme="dark"] .m10-tip.m10-card{background:var(--surface-2);}
   .m10-tip .sf-ava svg{width:calc(var(--k)*36px); height:calc(var(--k)*36px);} .m10-tt{flex:1;} .m10-tt b,.m10-money b{display:block; font-size:.95rem;} .m10-tt small,.m10-money small{display:block; font-size:.84rem; color:var(--muted); font-weight:600; line-height:1.35; margin-top:2px;}
   .m10-go{font-size:1.5rem; color:var(--muted); line-height:1;}
-  .m10-money.m10-card{margin:calc(var(--k)*4px) 0 calc(var(--k)*16px);}
-  .m10-mi{width:calc(var(--k)*40px); height:calc(var(--k)*40px); border-radius:calc(var(--k)*14px); display:grid; place-items:center; background:var(--brand-weak); color:var(--brand-ink); flex:none;} .m10-mi svg{width:calc(var(--k)*22px); height:calc(var(--k)*22px);} .m10-money > span:nth-child(2){flex:1;}
   .m10-tip:focus-visible,.m10-money:focus-visible{outline:calc(var(--k)*3px) solid var(--brand); outline-offset:2px;}
   /* обычный калькулятор */
   .m10-cd{background:var(--surface-2); border-radius:calc(var(--k)*18px); padding:calc(var(--k)*12px) calc(var(--k)*16px); text-align:right; margin:calc(var(--k)*10px) 0 calc(var(--k)*10px); min-height:calc(var(--k)*84px); display:flex; flex-direction:column; justify-content:flex-end;}
@@ -1583,11 +1552,6 @@ iv=setInterval(tick,1000);})();</script>
   .m10-keys button:active{transform:scale(.96);} .m10-keys button:focus-visible{outline:calc(var(--k)*3px) solid var(--brand); outline-offset:2px;}
   /* запас под клавиатуру телефона, чтобы окно можно было прокрутить выше неё */
   .overlay.open .sheet::after{content:''; display:block; height:var(--m10kb,0px);}
-  /* раскладка выручки, правила, серия без просрочек */
-  .m10-sp{display:flex; align-items:center; gap:calc(var(--k)*12px); background:var(--surface-2); border-radius:calc(var(--k)*18px); padding:calc(var(--k)*12px) calc(var(--k)*14px); margin-bottom:calc(var(--k)*8px);}
-  .m10-sp label{flex:1; min-width:0;} .m10-sp b{display:block; font-size:.98rem;} .m10-sp small{display:block; font-size:.8rem; color:var(--muted); font-weight:600; line-height:1.35; margin-top:2px;}
-  .m10-sp input{width:calc(var(--k)*112px); flex:none; text-align:right; font:inherit; font-weight:800; font-size:1.15rem; padding:calc(var(--k)*10px) calc(var(--k)*12px); border-radius:calc(var(--k)*14px); border:1.5px solid var(--line); background:var(--surface); color:var(--ink); font-variant-numeric:tabular-nums;}
-  .m10-sp input:focus{outline:calc(var(--k)*3px) solid var(--brand); outline-offset:1px;}
   .m10-lbl{display:flex; justify-content:space-between; align-items:center; gap:calc(var(--k)*8px);}
   .m10-streak{font-size:max(.74rem,8.25pt); font-weight:800; color:var(--m-leaf,#0E7D5A); background:var(--m-leaf-weak,#E3F3EC); padding:calc(var(--k)*3px) calc(var(--k)*9px); border-radius:calc(var(--k)*999px); white-space:nowrap;}
   .m10-rules b{display:block; font-size:1.05rem;} .m10-rules small{display:block; color:var(--muted); font-weight:600; font-size:.84rem; line-height:1.4; margin-top:2px;}
@@ -1674,7 +1638,6 @@ iv=setInterval(tick,1000);})();</script>
   .m12-st{display:flex; align-items:flex-start; justify-content:space-between; gap:calc(var(--k)*10px);}
   .m12-st small{display:block; font-size:.84rem; font-weight:800; color:var(--muted);}
   .m12-st b{display:block; font-size:2rem; font-weight:800; letter-spacing:-.5px; line-height:1.15; font-variant-numeric:tabular-nums;}
-  .m12-pill{flex:none; background:var(--m-leaf-weak); color:var(--m-leaf); font-weight:800; font-size:.8rem; padding:calc(var(--k)*6px) calc(var(--k)*11px); border-radius:calc(var(--k)*99px); white-space:nowrap;}
   .m12-stack{display:flex; gap:calc(var(--k)*3px); height:calc(var(--k)*14px); margin-top:calc(var(--k)*14px);} .m12-stack i{display:block; min-width:calc(var(--k)*6px); border-radius:calc(var(--k)*7px);}
   .m12-leg{display:flex; flex-wrap:wrap; gap:calc(var(--k)*6px) calc(var(--k)*16px); margin-top:calc(var(--k)*9px); font-size:.84rem; font-weight:700;}
   .m12-leg span{display:inline-flex; align-items:center; gap:calc(var(--k)*6px);} .m12-leg i{width:calc(var(--k)*10px); height:calc(var(--k)*10px); border-radius:calc(var(--k)*3px); flex:none;} .m12-leg em{font-style:normal; color:var(--muted);} .m12-leg b{font-variant-numeric:tabular-nums;}
@@ -1809,10 +1772,6 @@ iv=setInterval(tick,1000);})();</script>
   .iv2-sc.mid{background:var(--m-leaf-weak);} .iv2-sch{font-size:max(.78rem,8.25pt) !important; color:var(--muted);}
   .iv2-real{display:flex; gap:calc(var(--k)*8px); align-items:flex-start; margin-top:calc(var(--k)*10px) !important; padding-top:calc(var(--k)*10px); border-top:1px solid var(--line); font-size:.84rem !important;} .iv2-real svg{flex:none; margin-top:2px; color:var(--muted);}
   .iv2-real.hi{color:#7A4B00;} .iv2-real.hi svg{color:#B4531F;} :root[data-theme="dark"] .iv2-real.hi{color:#FFD98A;}
-  .iv2-bars{position:relative; display:flex; align-items:flex-end; gap:calc(var(--k)*4px); height:calc(var(--k)*72px); margin:calc(var(--k)*4px) 0 calc(var(--k)*10px); padding:0 2px;}
-  .iv2-bars span{flex:1; height:100%; display:flex; align-items:flex-end; min-width:0;} .iv2-bars b{display:block; width:100%; border-radius:calc(var(--k)*5px) calc(var(--k)*5px) 2px 2px; background:color-mix(in srgb,var(--m11-go,#12B886) 38%,var(--surface));} .iv2-bars b.ok{background:var(--m11-go,#12B886);}
-  .iv2-bars .t{position:absolute; left:0; right:0; height:0; border-top:2px dashed var(--m-sun,#FFC83D);}
-  .iv-cr.more{padding:2px 0 2px calc(var(--k)*36px);} .iv2-home{display:flex; align-items:center; gap:calc(var(--k)*6px); margin:calc(var(--k)*8px) 0 0; font-size:.86rem;} .iv2-home svg{flex:none;}
   .iv-cy h4{display:flex; align-items:center; gap:calc(var(--k)*8px); flex-wrap:wrap;}
   #iv-send{width:100%; justify-content:center; gap:calc(var(--k)*8px);}
   details.iv2-min{padding:0 calc(var(--k)*13px);} details.iv2-min summary{display:flex; align-items:center; gap:calc(var(--k)*8px); min-height:calc(var(--k)*56px); cursor:pointer; list-style:none; flex-wrap:wrap; padding:calc(var(--k)*8px) 0;} details.iv2-min summary::-webkit-details-marker{display:none;}
@@ -1888,7 +1847,6 @@ iv=setInterval(tick,1000);})();</script>
   .gp-need,.gp-rate,.gp-all{display:flex; gap:calc(var(--k)*8px); align-items:flex-start; margin:calc(var(--k)*10px) 0 0; font-size:.88rem; line-height:1.45;} .gp-need svg,.gp-rate svg,.gp-all svg{flex:none; margin-top:2px;}
   .gp-need{font-weight:700;} .gp-need.ok{color:var(--m-leaf);} .gp-need.bad{color:var(--warn,#B4531F);}
   .gp-rate{font-size:.82rem; color:var(--muted);} .gp-rate.red{padding:calc(var(--k)*10px) calc(var(--k)*12px); border-radius:calc(var(--k)*12px); background:#FFF4D6; color:#7A4B00;} :root[data-theme="dark"] .gp-rate.red{background:var(--m8-sun-weak,#3A2F14); color:#FFD98A;}
-  .gp-ask{width:100%; margin-top:calc(var(--k)*10px); min-height:calc(var(--k)*44px); text-align:center;}
   .gp-fast{display:flex; align-items:center; gap:calc(var(--k)*8px); width:100%; min-height:calc(var(--k)*48px); margin:calc(var(--k)*12px) 0 0; padding:calc(var(--k)*10px) calc(var(--k)*12px); border:1.5px dashed var(--brand); border-radius:calc(var(--k)*14px); background:transparent; color:var(--ink); font:inherit; text-align:left; cursor:pointer;}
   .gp-fast svg{flex:none; color:var(--m-leaf);} .gp-fast span{flex:1; font-size:.84rem; font-weight:700; line-height:1.35;} .gp-fast b{font-size:.82rem; color:var(--brand-ink); white-space:nowrap;}
   .gp-how{margin-top:calc(var(--k)*12px);} .gp-how p{margin:0 0 calc(var(--k)*8px); font-size:.82rem; line-height:1.5; color:var(--muted);}
@@ -2011,8 +1969,7 @@ iv=setInterval(tick,1000);})();</script>
   .er-dh small{display:block; font-size:max(.78rem,8.25pt); font-weight:800; color:var(--muted);} .er-dh b{display:block; font-size:1.06rem; line-height:1.25;}
   .er-deal p{margin:0 0 calc(var(--k)*10px); font-size:.92rem; line-height:1.5;} .er-deal .er-est{font-weight:700; color:var(--m-leaf);} .er-deal .er-why{font-size:.8rem; color:var(--muted);}
   .er-deal>.btn+.btn{margin-top:calc(var(--k)*8px);} .er-deal .sheet-row{margin-top:calc(var(--k)*8px);} .er-deal .sheet-row .btn{margin-top:0;}
-  .er-tools{margin:0 0 calc(var(--k)*14px);} .er-tool{cursor:pointer; border-left:0; border-right:0; border-bottom:0;} .er-tools .er-tool:first-child{border-top:0;}
-  .er-asked{margin:0 0 calc(var(--k)*14px);} .er-asked h4,.er-h4{margin:0 0 calc(var(--k)*4px); font-size:.95rem; font-weight:800;} .er-asked p{margin:0 0 calc(var(--k)*4px); font-size:.82rem; color:var(--muted);} .er-asked .er-row{grid-template-columns:minmax(0,1fr) auto;}
+  .er-tools{margin:0 0 calc(var(--k)*14px);} .er-tool{cursor:pointer; border-left:0; border-right:0; border-bottom:0;} .er-tools .er-tool:first-child{border-top:0;} .er-asked h4,.er-h4{margin:0 0 calc(var(--k)*4px); font-size:.95rem; font-weight:800;}
   /* проверка: один вопрос на экран, два больших ответа */
   .er-prog{height:calc(var(--k)*6px); border-radius:calc(var(--k)*99px); background:var(--surface-2); overflow:hidden; margin:0 0 calc(var(--k)*14px);} .er-prog i{display:block; height:100%; border-radius:calc(var(--k)*99px); background:var(--brand);}
   .er-qn{margin:0 0 calc(var(--k)*6px); font-size:.8rem; font-weight:800; color:var(--muted);} .er-q{margin:0 0 calc(var(--k)*18px); min-height:5.4em; font-size:1.14rem; font-weight:700; line-height:1.4;}
@@ -3349,10 +3306,6 @@ html.m36 .c29-ei{width:calc(var(--k)*40px); height:calc(var(--k)*40px); border-r
 
 /* ---------- общие стили новых графиков ---------- */
 .m36-sc,.m36-wf,.m36-gt{background:var(--surface); border-radius:calc(var(--k)*22px); padding:calc(var(--k)*16px); box-shadow:var(--shadow); margin:calc(var(--k)*14px) 0 0;}
-.m36-h{display:flex; align-items:center; justify-content:space-between; gap:calc(var(--k)*8px); flex-wrap:wrap;}
-.m36-h>b{display:flex; align-items:center; gap:calc(var(--k)*7px); font-size:1rem;} .m36-h>b svg{color:var(--brand);}
-.m36-chip{font-style:normal; font-weight:800; font-size:.8rem; padding:calc(var(--k)*5px) calc(var(--k)*10px); border-radius:calc(var(--k)*99px); background:var(--surface-2); color:var(--muted); white-space:nowrap;}
-.m36-chip small{font-weight:700; opacity:.8;} .m36-chip.up{background:color-mix(in srgb,var(--brand) 14%,var(--surface)); color:var(--brand-ink);} .m36-chip.down{background:var(--m-clay-weak,#FCEBE6); color:var(--m-clay,#D9472F);}
 .m36-cap{margin:calc(var(--k)*10px) 0 calc(var(--k)*6px); min-height:2.6em;} .m36-cap b{display:block; font-size:1.06rem; font-variant-numeric:tabular-nums;} .m36-cap small{display:block; color:var(--muted); font-weight:600; font-size:.84rem;}
 .m36-plot{position:relative; touch-action:pan-y; -webkit-user-select:none; user-select:none; cursor:pointer; border-radius:calc(var(--k)*12px); outline:none;}
 .m36-plot:focus-visible{box-shadow:0 0 0 calc(var(--k)*3px) var(--brand);}
@@ -3365,9 +3318,6 @@ html.m36 .c29-ei{width:calc(var(--k)*40px); height:calc(var(--k)*40px); border-r
 .m36-b.td.z i{height:calc(var(--k)*6px)!important; background:transparent; border:1.5px dashed color-mix(in srgb,var(--brand) 60%,transparent);}
 .m36-b.sel i{background:var(--m-sun,#F5B52E)!important;} .m36-b.sel small{color:var(--ink);}
 .m36-plot:has(.sel) .m36-b:not(.sel) i{filter:saturate(.6) opacity(.7);}
-.m36-avg{position:absolute; left:0; right:0; border-top:2px dashed color-mix(in srgb,var(--ink) 35%,transparent); pointer-events:none;}
-.m36-leg{display:flex; align-items:center; gap:calc(var(--k)*6px); flex-wrap:wrap; margin:calc(var(--k)*10px) 0 0; font-size:max(.78rem,8.25pt); color:var(--muted); font-weight:700;}
-.m36-leg i{display:inline-block; width:calc(var(--k)*12px); height:calc(var(--k)*12px); border-radius:calc(var(--k)*4px);} .m36-leg i.pv{background:var(--track,#E4EBE5);}
 /* календарь продаж */
 .m36-hm-g{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:calc(var(--k)*5px);}
 .m36-hm-g .hd{font-size:max(.66rem,8.25pt); font-weight:800; color:var(--muted); text-align:center; padding-bottom:2px;}
@@ -3383,9 +3333,6 @@ html.m36 .c29-ei{width:calc(var(--k)*40px); height:calc(var(--k)*40px); border-r
 .m36-hm-g .c.e{background-image:repeating-linear-gradient(135deg,transparent 0 calc(var(--k)*5px),color-mix(in srgb,var(--line) 80%,transparent) calc(var(--k)*5px) calc(var(--k)*6px));}
 .m36-hm-g .c.td{box-shadow:inset 0 0 0 calc(var(--k)*2.5px) var(--ink);}
 .m36-hm-g .c.sel{background:var(--m-sun,#F5B52E)!important; color:#1B1405!important; transform:scale(1.06);}
-.m36-leg.hm span{margin:0 2px;} .m36-leg.hm i.e{margin-left:calc(var(--k)*10px);}
-.m36-ins{display:flex; align-items:center; gap:calc(var(--k)*6px); margin:calc(var(--k)*10px) 0 0; font-weight:800; font-size:.88rem;} .m36-ins svg{color:var(--m-sun,#F5B52E);}
-.m36-tip{margin:calc(var(--k)*8px) 0 0; font-size:.82rem; color:var(--muted); line-height:1.4;}
 /* водопад */
 .m36-wf-p{position:relative; display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:calc(var(--k)*8px); height:calc(var(--k)*150px); margin-top:calc(var(--k)*14px);}
 .m36-wf-p .wc{position:relative;}
@@ -3399,21 +3346,8 @@ html.m36 .c29-ei{width:calc(var(--k)*40px); height:calc(var(--k)*40px); border-r
 .m36-wf-p .wb.k-neg,.m36-wf-l .k-neg i{background:var(--danger,#CF3F28);}
 .m36-wf-p .wb.k-rev,.m36-wf-p .wb.res{transform-origin:bottom;}
 .m36-wf-p .wl{position:absolute; left:100%; width:calc(var(--k)*8px); border-top:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent);}
-.m36-wf-x{display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:calc(var(--k)*8px); margin-top:calc(var(--k)*6px);}
-.m36-wf-x span{font-size:max(.64rem,8.25pt); font-weight:800; color:var(--muted); text-align:center; line-height:1.15; overflow-wrap:anywhere;}
-.m36-wf-l{list-style:none; margin:calc(var(--k)*12px) 0 0; padding:0; display:grid; gap:2px;}
-.m36-wf-l li{display:flex; align-items:center; gap:calc(var(--k)*9px); padding:calc(var(--k)*7px) 0; border-top:1px solid var(--line); font-weight:700; font-size:.9rem;}
-.m36-wf-l li i{width:calc(var(--k)*10px); height:calc(var(--k)*10px); border-radius:calc(var(--k)*3px); flex:none;} .m36-wf-l li b{margin-left:auto; font-variant-numeric:tabular-nums;}
-.m36-wf-n{margin:calc(var(--k)*10px) 0 0; font-weight:800; font-size:.9rem;} .m36-wf-n.ok{color:var(--brand-ink);} .m36-wf-n.bad{color:var(--danger,#CF3F28);}
-/* шкала закрытия кредитов (диаграмма Ганта) */
-.m36-gt-r{display:grid; grid-template-columns:calc(var(--k)*76px) 1fr; align-items:center; gap:calc(var(--k)*10px); padding:calc(var(--k)*8px) 0; border-top:1px solid var(--line);}
-.m36-h+.m36-gt-r{border-top:0;}
-.m36-gt-n{font-weight:800; font-size:.86rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .m36-gt-t{position:relative; height:calc(var(--k)*26px); border-radius:calc(var(--k)*8px); background:var(--surface-2);}
 .m36-gt-t i{position:absolute; left:0; top:0; bottom:0; border-radius:calc(var(--k)*8px); transform-origin:left; display:flex; align-items:center; justify-content:flex-end; padding:0 calc(var(--k)*7px); color:#fff; font-style:normal; font-weight:800; font-size:max(.7rem,8.25pt); white-space:nowrap; min-width:calc(var(--k)*12px);}
-.m36-gt-ax{display:grid; grid-template-columns:calc(var(--k)*76px) 1fr; gap:calc(var(--k)*10px); margin-top:calc(var(--k)*4px);} .m36-gt-ax div{position:relative; height:calc(var(--k)*16px); font-size:max(.64rem,8.25pt); font-weight:800; color:var(--muted);}
-.m36-gt-ax div span{position:absolute; top:0; transform:translateX(-50%); white-space:nowrap;} .m36-gt-ax div span:first-child{transform:none;} .m36-gt-ax div span:last-child{transform:translateX(-100%);}
-.m36-gt-s{margin:calc(var(--k)*10px) 0 0; display:flex; flex-direction:column; gap:calc(var(--k)*6px);} .m36-gt-s p{margin:0; display:flex; align-items:center; gap:calc(var(--k)*8px); font-size:.86rem; font-weight:700;} .m36-gt-s p b{color:var(--brand-ink);} .m36-gt-s svg{color:var(--brand); flex:none;}
 /* серия записей в дневнике магазина */
 .m36-fire-l{display:flex; align-items:center; gap:calc(var(--k)*8px); flex-wrap:wrap; margin:-2px 0 calc(var(--k)*12px); font-size:.84rem; font-weight:700; color:var(--muted);}
 .m36-fire{display:inline-flex; align-items:center; gap:calc(var(--k)*5px); font-style:normal; font-weight:800; font-size:max(.78rem,8.25pt); padding:calc(var(--k)*4px) calc(var(--k)*10px); border-radius:calc(var(--k)*99px); background:color-mix(in srgb,var(--m-sun,#F5B52E) 22%,var(--surface)); color:#7A4C00;}
@@ -3498,10 +3432,6 @@ html.m37-lock,html.m37-lock body{overflow:hidden;} html.m37-lock .sf-fab{display
 .m37-wk i,.m37-wd i{display:block; width:100%; border-radius:calc(var(--k)*10px) calc(var(--k)*10px) calc(var(--k)*4px) calc(var(--k)*4px); background:rgba(255,255,255,.88); transform-origin:bottom;}
 .m37-wk span.f i{background:rgba(255,255,255,.25);} .m37-wk em{font-style:normal; font-size:max(.72rem,8.25pt); font-weight:800; opacity:.9;} .m37-wk small,.m37-wd small{font-size:max(.72rem,8.25pt); font-weight:800; opacity:.8;}
 .m37-wd{height:calc(var(--k)*120px);} .m37-wd i{background:rgba(27,20,5,.28);} .m37-wd span.b i{background:#1B1405;}
-.m37-ring{position:relative; width:calc(var(--k)*170px); height:calc(var(--k)*170px);} .m37-ring svg{width:100%; height:100%; transform:rotate(-90deg);}
-.m37-ring circle{fill:none; stroke-width:12; stroke-linecap:round;} .m37-ring .t{stroke:rgba(255,255,255,.18);} .m37-ring .v{stroke:#F5B52E; stroke-dasharray:var(--c); stroke-dashoffset:var(--c); transition:stroke-dashoffset 1.1s cubic-bezier(.2,.75,.2,1) .25s;}
-.m37-s.on .m37-ring .v{stroke-dashoffset:var(--o);}
-.m37-ring b{position:absolute; inset:0; display:grid; place-items:center; font-size:2.3rem; font-weight:800;}
 .m37-ls{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:calc(var(--k)*10px);} .m37-ls li{display:flex; align-items:center; gap:calc(var(--k)*10px); font-size:1.02rem; font-weight:700;} .m37-ls svg{color:#F5B52E; flex:none;}
 .m37-dots{display:grid; grid-template-columns:repeat(7,calc(var(--k)*26px)); gap:calc(var(--k)*9px); margin-top:calc(var(--k)*8px);}
 .m37-dots span{width:calc(var(--k)*26px); height:calc(var(--k)*26px); border-radius:50%;} .m37-dots .y{background:#fff;} .m37-dots .n{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);} .m37-dots .f{background:rgba(255,255,255,.1);}
@@ -3559,8 +3489,7 @@ html.m37-lock,html.m37-lock body{overflow:hidden;} html.m37-lock .sf-fab{display
 .m37-fm{display:block; margin-top:calc(var(--k)*8px); color:var(--brand-ink); font-weight:800; font-size:.88rem;}
 
 @media (prefers-reduced-motion:reduce){
-  .m37-s.on .a,.m37-s.on :is(.m37-wk,.m37-wd) i,.m37-s.on .m37-dots span,.m37-s.on .m37-pl i,.m37-fcs .ln,.m37-snack{animation:none!important;}
-  .m37-ring .v{transition:none;} .m37-st{transition:none;}
+  .m37-s.on .a,.m37-s.on :is(.m37-wk,.m37-wd) i,.m37-s.on .m37-dots span,.m37-s.on .m37-pl i,.m37-fcs .ln,.m37-snack{animation:none!important;} .m37-st{transition:none;}
 }
 
 /* v38: в итогах — полоса вместо кольца */
@@ -4063,9 +3992,6 @@ html.m40[data-sk] .bnav button .bi svg,html.m40[data-sk] .bnav button.on .bi svg
 .m41-mo .m40-h h2 .mi,.m41-gt .m40-h h2 .mi{color:var(--c5);}
 .m41-gt .m40-h h2 .mi{color:var(--c3);}
 .m41-sp{font-size:.84rem; color:var(--muted); font-weight:600;}
-.m40-plot .m41-it{fill:var(--danger); opacity:.38;}
-.m40-plot .m41-it.on{opacity:.9;}
-.m40-leg i.m41-li{background:var(--danger); opacity:.6;}
 .m41-mo .m8-drop{margin:0;}
 
 .m41-gt{margin:0 0 calc(var(--k)*16px);}
@@ -4873,7 +4799,6 @@ html.m48-live .m50-wb i,html.m48-live .m49-go .m50-sn .mb i,html.m48-live .m49-g
 .m50-wf .bad{color:var(--danger);} .m50-wf .good{color:var(--m-leaf,var(--brand));}
 .m50-dti{display:flex; gap:calc(var(--k)*5px); align-items:flex-start; font-size:.8rem; color:var(--muted); margin:0 0 calc(var(--k)*8px)!important;} .m50-dti.bad{color:var(--danger); font-weight:700;}
 .m50-way .btn{min-height:calc(var(--k)*40px); padding:calc(var(--k)*6px) calc(var(--k)*14px);}
-.m50-uf{margin-top:calc(var(--k)*10px); width:100%; justify-content:center;}
 .m50-hint{display:flex; gap:calc(var(--k)*6px); font-size:.84rem; color:var(--muted); margin:calc(var(--k)*10px) 0 0!important;}
 .m50-nos #m44L,.m50-nos section.m44-cd:has(#m44W){display:none;}
 /* команда */
@@ -5234,13 +5159,7 @@ html .sheet.m52:has(.sf-head), html.m40[data-sk] .sheet.m52:has(.sf-head){width:
 
 /* приветствие */
 .sheet.m52 .sf-hello.m52-hi{background:none; padding:calc(var(--k)*6px) 2px 0; border-radius:0; line-height:1.4;}
-.m52-hi-t{margin:0; font-size:1.36rem; font-weight:800; line-height:1.2; letter-spacing:-.01em; text-wrap:balance;}
-.m52-hi-s{margin:calc(var(--k)*8px) 0 0; color:var(--muted); font-size:.92rem; font-weight:600; max-width:44ch;}
 .m52-cap{margin:calc(var(--k)*18px) 0 calc(var(--k)*8px); font-size:.82rem; font-weight:800; color:var(--muted);}
-.m52-now{display:grid; gap:calc(var(--k)*8px);}
-.m52-now button{display:flex; align-items:center; gap:calc(var(--k)*10px); width:100%; text-align:left; border:1px solid color-mix(in srgb,var(--brand) 24%,var(--line)); background:var(--surface); color:var(--ink); border-radius:calc(var(--k)*16px); padding:calc(var(--k)*12px) calc(var(--k)*12px) calc(var(--k)*12px) calc(var(--k)*10px); min-height:calc(var(--k)*52px); font:inherit; cursor:pointer;}
-.m52-now button span{flex:none; width:calc(var(--k)*30px); height:calc(var(--k)*30px); border-radius:50%; display:grid; place-items:center; background:var(--brand-weak); color:var(--brand-ink);}
-.m52-now button b{flex:1; min-width:0; font-size:.97rem; line-height:1.3;} .m52-now button>svg{flex:none; color:var(--muted);}
 .m52-grid{display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--k)*8px);}
 .m52-grid button{display:flex; flex-direction:column; align-items:flex-start; gap:calc(var(--k)*4px); text-align:left; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:calc(var(--k)*16px); padding:calc(var(--k)*12px); font:inherit; cursor:pointer; min-width:0;}
 .m52-grid button span{width:calc(var(--k)*36px); height:calc(var(--k)*36px); border-radius:calc(var(--k)*12px); display:grid; place-items:center; background:var(--surface-2); color:var(--brand-ink); margin-bottom:2px;}
@@ -7449,8 +7368,7 @@ svg[data-m69pts]{touch-action:pan-y; cursor:crosshair; -webkit-user-select:none;
 .m72-chw{position:relative; margin:0 calc(var(--k)*-4px);}
 .m72-ch{display:block; width:100%; height:auto; overflow:visible; color:var(--m40-line);}
 .m72-cl{fill:none; stroke:var(--m40-line); stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke;}
-.m72-cl.dash{stroke-dasharray:5 5; stroke-width:2;}
-.m72-cl.mut{stroke:var(--muted); opacity:.75;} .m72-cl.ok{stroke:var(--m72-up);} .m72-cl.bad{stroke:var(--m72-dn);}
+.m72-cl.dash{stroke-dasharray:5 5; stroke-width:2;} .m72-cl.ok{stroke:var(--m72-up);} .m72-cl.bad{stroke:var(--m72-dn);}
 .m72-ca{fill:var(--m40-area); opacity:.14; stroke:none;}
 .m72-ch-h{stroke:var(--line); stroke-width:1.5; vector-effect:non-scaling-stroke;}
 .m72-ch-h.need{stroke:var(--m72-dn); stroke-dasharray:6 4;} .m72-ch-h.zero{stroke:var(--muted); stroke-dasharray:2 4;}
@@ -7460,13 +7378,8 @@ svg[data-m69pts]{touch-action:pan-y; cursor:crosshair; -webkit-user-select:none;
 .m72-hd{cursor:grab; outline:0;}
 .m72-hd .m72-hh2{fill:var(--acc); opacity:.2;}
 .m72-hd .m72-hk{fill:var(--m40-line); stroke:var(--m40-card); stroke-width:3;} .m72-hd .m72-hk.acc{fill:var(--acc);}
-.m72-hd .m72-ha{fill:none; stroke:var(--m40-card); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
 .m72-hd:focus-visible .m72-hh2{opacity:.45;}
 .m72-hint{margin:calc(var(--k)*-4px) 0 0; display:flex; align-items:center; gap:calc(var(--k)*6px); font-size:.84rem; color:var(--muted);}
-.m72-row{display:grid; grid-template-columns:calc(var(--k)*52px) minmax(0,1fr) calc(var(--k)*52px); align-items:center; gap:calc(var(--k)*8px);}
-.m72-row .m72-st{min-height:calc(var(--k)*48px)!important; width:calc(var(--k)*52px); padding:0!important;}
-.m72-stl{text-align:center; font-size:.94rem; font-weight:700; font-variant-numeric:tabular-nums;}
-.m72-wc{margin:0!important;}
 .m72-lg{display:flex; flex-wrap:wrap; gap:calc(var(--k)*6px) calc(var(--k)*14px); font-size:.84rem; color:var(--muted);}
 .m72-lg span{display:inline-flex; align-items:center; gap:calc(var(--k)*6px);}
 .m72-lg i{width:calc(var(--k)*18px); height:0; border-top:calc(var(--k)*3px) solid var(--m40-line); border-radius:2px;} .m72-lg i.d{border-top-style:dashed;} .m72-lg i.n{border-top:2px dashed var(--m72-dn);} .m72-lg i.ok{border-top:2px dashed var(--m72-up);} .m72-lg i.bad{border-top:2px dashed var(--m72-dn);}
@@ -7485,8 +7398,6 @@ html.m72[data-lk] .m72-ask{min-height:calc(var(--k)*48px);}
 .m72-fmb .trk{fill:var(--surface-2);} .m72-fmb .cost{fill:var(--m72-fill-l);} .m72-fmb .prof{fill:var(--m40-line);} .m72-fmb .prof.neg{fill:var(--m72-dn);}
 .m72-wf .b{fill:var(--m40-bar);} .m72-wf .b.rev{fill:var(--m40-line);} .m72-wf .b.neg{fill:var(--m72-fill-l);} .m72-wf .b.ok{fill:var(--m72-up);} .m72-wf .b.bad{fill:var(--m72-dn);}
 .m72-pb{margin-top:calc(var(--k)*10px); padding:calc(var(--k)*12px) calc(var(--k)*12px) calc(var(--k)*6px); border-radius:var(--m72-r2); background:var(--surface-2);}
-.m72-pbh{display:flex; flex-direction:column; gap:2px; margin-bottom:calc(var(--k)*4px);}
-.m72-pbh strong{font-size:.92rem; font-weight:700;} .m72-pbh small{font-size:.84rem; color:var(--muted);}
 html.m72[data-lk="plain"] .m72-stp input{border-width:0 0 2px; border-radius:0; border-color:#111111; background:transparent;}
 html.m72[data-lk="sand"] .m72-big{font-family:var(--font-num);}
 @media (prefers-reduced-motion:reduce){ .m72-sb:active,.m72-sec:active,.m72-listen:active{transform:none;} }
@@ -7663,7 +7574,6 @@ html.m72[data-lk] .m72-key > .m72-k1{grid-column:1 / -1; grid-template-columns:s
 svg[data-m69pts],svg.m72-fmb,.m72b{-webkit-tap-highlight-color:transparent;}
 svg[data-m69pts]:focus:not(:focus-visible),svg.m72-fmb:focus:not(:focus-visible){outline:none;}
 .m72-fmb tspan.up{fill:var(--m72-up);} .m72-fmb tspan.dn{fill:var(--m72-dn);}
-.m72-ch .m72-mk.mut{fill:var(--m40-card); stroke:var(--muted); stroke-width:2.5;} .m72-ch .m72-ax.mut{fill:var(--muted);}
 /* v72.4: «включено» у «Слушать» и «Сообщать» — текст сплошным цветом. В «Стекле» и «Золоте» фон шапки — градиент, а градиент не может быть цветом текста:
    текст становился тёмным на тёмном, кнопка выглядела пустым пятном */
 html.m72{--m72-hero-inv:var(--m40-hero);} html.m72[data-lk="glass"]{--m72-hero-inv:#FFFFFF;} html.m72[data-lk="gold"]{--m72-hero-inv:#F6D27A;}
@@ -7810,19 +7720,8 @@ html.m72[data-lk] .m72-yr .m72-lg{display:none;}
 /* ===================== v73: новый каркас (260–268) — всё только вне простого режима ===================== */
 
 /* ---------- 261: строка Сифры над нижней панелью ---------- */
-.m73-bar{display:none;}
-html.m73:not([data-simple])[data-lk] .m73-bar{position:fixed; z-index:26; left:var(--m72-nav-g,calc(var(--k)*12px)); right:var(--m72-nav-g,calc(var(--k)*12px)); bottom:calc(calc(var(--k)*84px) + env(safe-area-inset-bottom,0px)); max-width:calc(var(--k)*560px); margin:0 auto; height:calc(var(--k)*50px); display:flex; align-items:center; gap:calc(var(--k)*4px); padding:0 calc(var(--k)*4px);
-  background:var(--m72-nav); border:var(--m72-nav-bd); border-radius:calc(var(--k)*999px); box-shadow:var(--m72-nav-sh); transition:bottom .22s cubic-bezier(.2,.75,.2,1);}
-html.m73:not([data-simple])[data-lk] .m73-bar[hidden]{display:none;}
-html.m73[data-lk="glass"] .m73-bar{-webkit-backdrop-filter:blur(calc(var(--k)*22px)) saturate(170%); backdrop-filter:blur(calc(var(--k)*22px)) saturate(170%);}
-.m73-bar button{border:0; background:none; color:var(--ink); font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;}
-.m73-bi{flex:none; width:calc(var(--k)*44px); height:calc(var(--k)*44px); border-radius:50%!important; display:grid; place-items:center; color:var(--m72-nav-ink)!important;}
-.m73-bi:active,.m73-bf:active{transform:scale(.96);}
-.m73-bf{flex:1; min-width:0; height:calc(var(--k)*40px); display:flex; align-items:center; gap:calc(var(--k)*8px); padding:0 calc(var(--k)*14px)!important; border-radius:calc(var(--k)*999px)!important; background:var(--surface-2)!important; color:var(--muted)!important; text-align:left;}
 .m73-bs{flex:none; display:grid; place-items:center; color:var(--brand);}
-.m73-bt{min-width:0; font-size:.95rem; font-weight:500; line-height:1.2; white-space:nowrap; overflow:hidden;}
-.m73-bar button:focus-visible{outline:2px solid var(--brand); outline-offset:2px;}
-@media (prefers-reduced-motion:reduce){ .m73-bar{transition:none!important;} }
+@media (prefers-reduced-motion:reduce){ }
 
 /* лишнее теперь — в строке и в панели: «Сифра» и калькулятор в шапке, жёлтая «Записать», четыре круглые кнопки главной (по умолчанию) */
 html.m73:not([data-simple])[data-lk] header #bnSifra,html.m73:not([data-simple])[data-lk] header #calcTop{display:none!important;}
@@ -7989,8 +7888,6 @@ html.m73:not([data-simple]) .m11-path i.n,html.m73:not([data-simple]) .m40-plot 
 /* Сифра живёт в строке: круглая кнопка Сифры и переключатель «Сифра вверху» не нужны; непрочитанный ответ — точка на строке */
 html.m73:not([data-simple])[data-lk]:not(.bp-lock) #sfFab,html.m73.m73-hub:not([data-simple])[data-lk] #sfFab{display:none!important;}   /* на вложенных страницах без панели круг Сифры остаётся */
 html.m73:not([data-simple])[data-lk] .sheet .m60-sfrow{display:none!important;}
-.m73-bar.m56-new .m73-bs{position:relative;}
-.m73-bar.m56-new .m73-bs::after{content:""; position:absolute; top:calc(var(--k)*-3px); right:calc(var(--k)*-4px); width:calc(var(--k)*9px); height:calc(var(--k)*9px); border-radius:50%; background:var(--acc); box-shadow:0 0 0 2px var(--surface-2);}
 
 /* 260: вкладки «Магазина» — тонкой строкой сверху */
 html.m73:not([data-simple])[data-lk] .ssub{display:flex!important; gap:0!important; height:calc(var(--k)*48px); padding:0!important; margin:calc(var(--k)*6px) 0 calc(var(--k)*12px)!important; background:var(--bg)!important; border-bottom:1px solid var(--line)!important; box-shadow:none!important; border-radius:0!important;}
@@ -8383,7 +8280,8 @@ html[data-simple] .m80-lay{display:none;}
 .m81-fl{font-size:.82rem; font-weight:700; color:var(--muted);}
 .m81-ft{position:relative; height:calc(var(--k)*14px); border-radius:calc(var(--k)*7px); background:color-mix(in srgb,var(--line) 70%,transparent); overflow:visible;}
 .m81-ft i{display:block; height:100%; border-radius:calc(var(--k)*7px); background:var(--brand); transition:width .5s ease;}
-.m81-fw .m81-ft i{background:var(--acc);} .m81-fp .m81-ft i{background:color-mix(in srgb,var(--brand) 55%,var(--acc));}
+/* v92: строки воронки — «m81-fr fw» и «m81-fr fp» (раньше селектор .m81-fw не совпадал ни с чем, и все полосы были одного цвета) */
+.m81-fr.fw .m81-ft i{background:var(--acc,var(--brand));} .m81-fr.fp .m81-ft i{background:color-mix(in srgb,var(--brand) 55%,var(--acc,var(--brand)));}
 .m81-mk{position:absolute; top:calc(var(--k)*-4px); bottom:calc(var(--k)*-4px); width:2px; margin-left:-1px; background:var(--ink); border-radius:1px;}
 .m81-fn{font-family:var(--font-num); font-weight:800; font-size:.95rem; white-space:nowrap; text-align:right;} .m81-fn small{font-weight:600; color:var(--muted); font-size:max(.78rem,8.25pt);}
 @media (prefers-reduced-motion:reduce){ .m81-ft i{transition:none;} }
@@ -8756,6 +8654,12 @@ html.m91 #m73Bar.m56-new .m73-bs::after{content:""; position:absolute; top:2px; 
 .m91-q{display:flex; align-items:center; justify-content:center; gap:calc(var(--k)*8px); min-height:calc(var(--k)*48px); padding:0 calc(var(--k)*10px); border:1.5px solid var(--line); border-radius:calc(var(--k)*14px); background:var(--surface-2); color:var(--ink); font:inherit; font-weight:700; font-size:.92rem; cursor:pointer;}
 .m91-q svg{color:var(--brand); flex:none;} .m91-q span{min-width:0; overflow-wrap:anywhere;}
 .m91-tip{margin:calc(var(--k)*8px) 0 0; font-size:max(.78rem,8.25pt); line-height:1.35; color:var(--muted);}
+/* v92: серые заготовки «загружается» мерцают прозрачностью — это делает видеокарта. Раньше по ним бежал градиент (background-position),
+   браузер перерисовывал их каждый кадр: 12 полосок в «Рынке», пока нет выпуска, занимали ≈ 10 % процессора компьютера (на телефоне — до половины).
+   Мерцание идёт ≈ 30 секунд, потом заготовка просто серая. При «меньше движения» — без мерцания. */
+@keyframes m92pulse{0%,100%{opacity:1;}50%{opacity:.45;}}
+.hb-skel i,.m33-busy,.m61-sk i,.m61-skl i,.m70-sk i,.m74-sk{background-size:100% 100%!important; background-position:0 0!important; animation:m92pulse 1.6s ease-in-out 18!important;}
+@media (prefers-reduced-motion:reduce){ .hb-skel i,.m33-busy,.m61-sk i,.m61-skl i,.m70-sk i,.m74-sk{animation:none!important;} }
 /* <</v44 css>> */
 
 
@@ -14038,22 +13942,6 @@ function loadLocal(){ try{const r=localStorage.getItem(LKEY); if(r) return JSON.
 let saveWarned=false;
 function persist(){ if(window.__noPersist) return; try{ prevSnap=localStorage.getItem(LKEY); }catch(e){} try{ localStorage.setItem(LKEY, JSON.stringify({loans:state.loans,payments:state.payments,gold:state.gold,shop:state.shop,profile:state.profile,envTx:state.envTx,sup:state.sup,stock:state.stock,planB:state.planB,misc:state.misc,...Object.fromEntries(V6C.map(k=>[k,state[k]])),dayx:state.dayx})); }catch(e){ if(!saveWarned){ saveWarned=true; try{ toast(L.saveFail); }catch(_){} } } try{ afterPersist(); }catch(e){} }
 
-const CUR={ USD:'10.7', RUB:'0.12', EUR:'11.5' };
-
-function examples(){ return [
-  {id:'ex1', name:'Коммерцбанк',  short:'КБ', color:'#0E7C86', note:'Потребительский', total:30000, paid:21000, monthly:2600, dueDay:10, rate:18, example:true},
-  {id:'ex2', name:'Банк Эсхата',  short:'Э',  color:'#1E8A50', note:'Под залог золота',total:12000, paid:3600,  monthly:1200, dueDay:25, rate:22, gold:10, example:true},
-  {id:'ex3', name:'Спитамен Банк', short:'С', color:'#2E5BBE', note:'',                total:8000,  paid:8000,  monthly:1000, dueDay:5,  rate:16, example:true},
-  {id:'ex4', name:'ICB',           short:'IC',color:'#8A2433', note:'Карта',           total:15000, paid:4500,  monthly:1500, dueDay:18, rate:15, example:true},
-]; }
-function monthsAgo(n, day){ const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()-n); d.setDate(day); return d.toISOString().slice(0,10); }
-function examplePayments(){ return [
-  {id:'p1',loanId:'ex1',amount:2600,date:monthsAgo(5,10)},{id:'p2',loanId:'ex2',amount:1200,date:monthsAgo(5,25)},{id:'p3',loanId:'ex4',amount:1500,date:monthsAgo(5,18)},
-  {id:'p4',loanId:'ex1',amount:2600,date:monthsAgo(4,10)},{id:'p5',loanId:'ex3',amount:1000,date:monthsAgo(4,5)},
-  {id:'p6',loanId:'ex1',amount:2600,date:monthsAgo(3,10)},{id:'p7',loanId:'ex2',amount:1200,date:monthsAgo(3,25)},{id:'p8',loanId:'ex4',amount:1500,date:monthsAgo(3,18)},
-  {id:'p9',loanId:'ex1',amount:2600,date:monthsAgo(2,10)},{id:'p10',loanId:'ex3',amount:1000,date:monthsAgo(2,5)},
-  {id:'p11',loanId:'ex1',amount:2600,date:monthsAgo(1,10)},{id:'p12',loanId:'ex4',amount:1500,date:monthsAgo(1,18)},
-]; }
 
 const cached=loadLocal();
 const state = cached ? {loans:cached.loans||[], payments:cached.payments||[], gold:cached.gold||null, shop:cached.shop||{exp:[],sales:[]}, profile:cached.profile||null}
@@ -14125,21 +14013,12 @@ function analyze(loan){
   return {total,paid,remaining,pct,done,monthly,due,days,monthsLeft,interestLeft,urg,overdue,check,per,amt,amtFull,part,lastAmt};
 }
 
-const RC=2*Math.PI*20;
-function ringHTML(pct,cls){ pct=Math.max(0,Math.min(100,Math.round(pct))); const off=RC*(1-pct/100);
-  return `<div class="ring ${cls||''}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-track" cx="24" cy="24" r="20"></circle><circle class="ring-fill" cx="24" cy="24" r="20" stroke-dasharray="${RC.toFixed(2)}" stroke-dashoffset="${RC.toFixed(2)}" data-off="${off.toFixed(2)}"></circle></svg><div class="ring-num"><b>${pct}</b><i>%</i></div></div>`; }
+function ringHTML(){}
 function animateRings(root){ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
   (root||document).querySelectorAll('.ring-fill').forEach(el=>{ const off=el.getAttribute('data-off'); if(red){el.style.strokeDashoffset=off;return;} requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.strokeDashoffset=off;})); }); }
 function encouragement(pct,has){ const e=L.enc; if(!has)return e.start; if(pct>=100)return e.p100; if(pct>=80)return e.p80; if(pct>=50)return e.p50; if(pct>=20)return e.p20; return e.p0; }
 
-function celebrate(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const c=document.createElement('canvas'); Object.assign(c.style,{position:'fixed',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:95}); document.body.appendChild(c);
-  const ctx=c.getContext('2d'),DPR=Math.min(2,devicePixelRatio||1); c.width=innerWidth*DPR; c.height=innerHeight*DPR;
-  const cols=['#11805A','#2FB27E','#E08A2B','#5B6CF0','#E0557B','#2E8BE0'],ps=[];
-  for(let i=0;i<90;i++) ps.push({x:innerWidth/2*DPR,y:innerHeight*0.3*DPR,vx:(Math.random()-0.5)*9*DPR,vy:(Math.random()*-9-4)*DPR,g:0.28*DPR,r:(4+Math.random()*5)*DPR,rot:Math.random()*6,vr:(Math.random()-0.5)*0.4,col:cols[i%cols.length]});
-  const s=performance.now(); (function f(t){ const el=t-s; ctx.clearRect(0,0,c.width,c.height);
-    for(const p of ps){ p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr; ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=Math.max(0,1-el/1600);ctx.fillStyle=p.col;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6);ctx.restore(); }
-    if(el<1600)requestAnimationFrame(f); else c.remove(); })(s); }
+function celebrate(){}
 
 /* ===================== Отрисовка ===================== */
 const $ = s => document.querySelector(s);
@@ -14218,14 +14097,7 @@ function renderClosed(list){
 function renderExampleNote(){ $('#exampleNote').innerHTML=state.loans.some(l=>l.example)?`<div class="example-note"><span>${L.examplesShown}</span><button id="clearEx">${L.clearExamples}</button><button data-bk="pick">${L.bkRestoreShort}</button></div>`:''; }
 function renderSync(){ $('#syncLine').innerHTML=`<div class="sync"><span class="dot"></span>${L.storedOnPhone}</div>`; }
 
-function buildChart(pts){
-  const W=320,H=120,padT=10,padB=20,padX=8; const xs=pts.map(p=>p.ts),xmin=Math.min(...xs),xmax=Math.max(...xs),ymax=Math.max(...pts.map(p=>p.y),1),Yb=H-padB;
-  const X=ts=>xmax===xmin?W/2:padX+(ts-xmin)/(xmax-xmin)*(W-2*padX), Y=v=>padT+(1-v/ymax)*(Yb-padT);
-  const line=pts.map((p,i)=>`${i?'L':'M'}${X(p.ts).toFixed(1)},${Y(p.y).toFixed(1)}`).join(' ');
-  const area=`${line} L${X(xmax).toFixed(1)},${Yb} L${X(xmin).toFixed(1)},${Yb} Z`, last=pts[pts.length-1];
-  const firstLabel=MONTHS[lang].short[new Date(xmin).getMonth()];
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="chart"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--brand)" stop-opacity="0.22"></stop><stop offset="1" stop-color="var(--brand)" stop-opacity="0"></stop></linearGradient></defs><line class="gl" x1="${padX}" y1="${Yb}" x2="${W-padX}" y2="${Yb}"></line><path d="${area}" fill="url(#g1)"></path><path class="line" d="${line}"></path><circle class="dot" cx="${X(last.ts).toFixed(1)}" cy="${Y(last.y).toFixed(1)}" r="4"></circle><text x="${padX}" y="${H-6}">${firstLabel}</text><text x="${W-padX}" y="${H-6}" text-anchor="end">${L.now}</text></svg>`;
-}
+function buildChart(){}
 function renderDynamics(list){
   const box=$('#dynamics'); if(!list.length){box.innerHTML='';return;}
   const totalRem=list.reduce((s,x)=>s+x.a.remaining,0), pays=[...state.payments].sort((a,b)=>a.date.localeCompare(b.date));
@@ -14726,17 +14598,7 @@ async function pushEnable(){
   mirrorForSW();
   return await pushRegister(true);
 }
-async function pushRegister(force){
-  if(DEMO) return false; const ps=pushSt(); if(!ps.on) return false;
-  try{
-    const reg=await swReg(); if(!reg) return false;
-    let sub=null; try{ sub=await pushSub(reg); }catch(e){} if(!sub){ const p2=pushSt(); p2.ok=false; pushSave(p2); return false; }
-    const body={id:mkId(), sub:sub.toJSON(), items:dueItems(), ev:!!ps.ev, wk:ps.wk!==false, ra:raList().filter(a=>a.on).map(a=>({c:a.c,op:a.op,v:a.v}))};
-    const h=hashPin(API_BASE+JSON.stringify(body)), p1=pushSt(); if(!force && p1.h===h && p1.ok) return true;
-    const r=await fetch(API_BASE+'/api/mk/reg',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
-    const ok=r.ok; const p2=pushSt(); p2.h=ok?h:''; p2.ok=ok; p2.at=Date.now(); pushSave(p2); return ok;
-  }catch(e){ const p2=pushSt(); p2.ok=false; pushSave(p2); return false; }
-}
+function pushRegister(){}
 async function pushDisable(){
   const ps=pushSt(); ps.on=false; ps.h=''; pushSave(ps);
   try{ await fetch(API_BASE+'/api/mk/unreg',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:mkId()})}); }catch(e){}
@@ -15066,22 +14928,7 @@ async function ctrSheet(loan,res,err){
     persist(); render(); toast(L.ctrApplied(on.length)); detailSheet(loan); };
 }
 function reconNote(loan){ const r=loan.recon; if(!r||!r.d) return L.rcnNever; const days=-daysUntil(parseYmd(r.d)); return days>90?L.rcnOld(fmtDate(parseYmd(r.d))):L.rcnLast(fmtDate(parseYmd(r.d))); }
-function reconSheet(loan){
-  const a=analyze(loan), mine=Math.round(a.remaining);
-  openSheet(`<h3>🏦 ${L.rcnT}</h3><p class="lead">${esc(loan.name)}</p><p class="note" style="margin-top:-4px">${L.rcnHow}</p>
-    <div class="field n"><label for="rcn-v">${L.rcnBank}</label><input id="rcn-v" type="number" inputmode="numeric" min="0" placeholder="${mine}"></div>
-    <div class="rc-box"><div class="co-row"><span>${L.rcnMine}</span><b>${money(mine)}</b></div><div class="co-row"><span>${L.rcnDiff}</span><b id="rcn-d">—</b></div></div>
-    <p class="note" id="rcn-n"></p><div class="err" id="rcn-e"></div>
-    <div class="sheet-row"><button class="btn btn-ghost" data-close>${L.cancel}</button><button class="btn btn-primary" id="rcn-s">${L.rcnSave}</button></div>`);
-  const inp=$('#rcn-v');
-  const upd=()=>{ const raw=inp.value.trim(), v=Math.round(+raw); if(raw===''||!(v>=0)){ $('#rcn-d').textContent='—'; $('#rcn-n').textContent=''; return; }
-    const d=v-mine; $('#rcn-d').textContent=d===0?L.rcnSame:(d>0?'+':'−')+money(Math.abs(d)); $('#rcn-n').textContent=d===0?L.rcnOk:d>0?L.rcnMore:L.rcnLess; };
-  inp.addEventListener('input',upd); inp.focus();
-  $('#rcn-s').onclick=()=>{ const raw=inp.value.trim(), v=Math.round(+raw); if(raw===''||!(v>=0)) return showErr($('#rcn-e'),L.rcnErr);
-    const d=v-mine, tot=+loan.total||0;
-    if(v<=tot) loan.paid=tot-v; else { loan.total=(+loan.paid||0)+v; }
-    loan.recon={d:ymd(new Date()),diff:d,bank:v}; persist(); closeSheet(); render(); toast(d===0?L.rcnOk:L.rcnDone(money(v))); };
-}
+function reconSheet(){}
 function schedSheet(loan){
   const s=schedOf(loan), pt=curPt(loan);
   const rows=s?s.map(e=>{ const i=mIdx(parseYmd(e.d)), paid=pt!=null&&i<=pt; return `<div class="sc-row ${paid?'paid':''}"><span class="sc-d">${paid?'✓ ':''}${fmtShort(parseYmd(e.d))} ${parseYmd(e.d).getFullYear()}</span><span class="sc-a">${money(e.a)}</span>${e.i!=null?`<span class="sc-i">${L.schedPI(money(e.p||0),money(e.i||0))}</span>`:''}</div>`; }).join(''):'';
@@ -15220,15 +15067,7 @@ function envSheet(e){
 }
 
 /* после записи дня: «если — то» — отложить на платежи */
-function piggyPrompt(){
-  const pp=piggyPlan(activeList()); if(!(pp.perDay>0)||!pp.next) return false;
-  openSheet(`<h3>${L.daySaved}</h3><p class="lead">${L.ppAsk(money(pp.perDay),esc(pp.next.name),fmtDate(pp.next.due))}</p>
-    <div class="calc-out"><div class="co-row"><span>${L.ppBal}</span><b>${money(pp.bal)}</b></div><div class="co-row"><span>${L.ppNeed}</span><b>${money(pp.total)}</b></div></div>
-    <div class="field n"><label>${L.envAmount}</label><input id="pp-a" type="number" inputmode="numeric" min="0" value="${pp.perDay}"></div>
-    <div class="sheet-row"><button class="btn btn-ghost" data-close>${L.ppLater}</button><button class="btn btn-primary" id="pp-yes">🐷 ${L.ppDone}</button></div>`);
-  $('#pp-yes').onclick=()=>{ const v=Math.round(+$('#pp-a').value); if(v>0){ envAdd('loan',v,L.ppFromRev); persist(); render(); toast(L.envPutDone(money(v))); } closeSheet(); };
-  return true;
-}
+function piggyPrompt(){}
 
 /* ---- план Б ---- */
 function planBDefaults(){ return L.planBItems.map((t,i)=>({id:'d'+i,t,done:false})); }
@@ -15516,7 +15355,7 @@ function maybeFreshStart(){ if(DEMO) return false;
     <button class="btn btn-primary btn-full" data-close style="margin-top:12px">${L.fsGo}</button>`);
 }
 /* вид: крупный шрифт и контраст */
-function applyLook(){ const sc=+lsGet('fscale_v1')||1; document.documentElement.style.fontSize=(16*sc)+'px'; document.documentElement.toggleAttribute('data-hc', lsGet('hc_v1')==='1'); }
+function applyLook(){}
 
 /* ---- настройки: напоминания, семья, вид (внутри окна «Данные и безопасность») ---- */
 function settingsBlocks(){
@@ -15676,7 +15515,7 @@ function maybeWhatsNew(){ if(lsGet('wn_v8')==='1'||DEMO) return false; const saw
   openSheet(`<h3>✨ ${L.wnTitle}</h3><p class="lead">${saw7?L.wnLead8:L.wnLead7}</p><div class="wn">${items.map(x=>`<div class="wn-it"><span>${x[0]}</span><div><b>${x[1]}</b><p>${x[2]}</p></div></div>`).join('')}</div><button class="btn btn-primary btn-full" data-close style="margin-top:10px">${L.wnGo}</button>`); return true; }
 
 /* ---- праздники и сезон: когда готовить товар ---- */
-function hijri(d){ try{ const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d); const g=t=>+String((p.find(x=>x.type===t)||{}).value||'').replace(/\D/g,''); return {d:g('day'),m:g('month')}; }catch(e){ return null; } }
+function hijri(d){ try{ const k=d.getFullYear()*512+d.getMonth()*32+d.getDate(), c=hijri.c||(hijri.c=new Map()); if(c.has(k)) return c.get(k); const p=(hijri.f||(hijri.f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}))).formatToParts(d); const g=t=>+String((p.find(x=>x.type===t)||{}).value||'').replace(/\D/g,''); const r={d:g('day'),m:g('month')}; if(c.size>4000) c.clear(); c.set(k,r); return r; }catch(e){ return null; } }
 function islamicDates(from,days){ const out=[]; const d=new Date(from); for(let i=0;i<days;i++){ const h=hijri(d); if(!h) break; if(h.m===9&&h.d===1) out.push({k:'ramadan',d:new Date(d)}); if(h.m===10&&h.d===1) out.push({k:'fitr',d:new Date(d)}); if(h.m===12&&h.d===10) out.push({k:'adha',d:new Date(d)}); d.setDate(d.getDate()+1); } return out; }
 let holCache=null;
 function holidays(){
@@ -16165,7 +16004,6 @@ const HCATS=['food','kids','clothes','health','transport','phone','gifts','bills
 function hcName(c){ return L['hc_'+c]||L.hc_other; }
 function hcIc(c){ const n=hcName(c), i=n.indexOf(' '); return i>0?n.slice(0,i):'•'; }
 function hcLb(c){ const n=hcName(c), i=n.indexOf(' '); return i>0?n.slice(i+1):n; }
-const monSum=(arr,mk,f)=>arr.filter(x=>String(x[f||'d']).slice(0,7)===mk).reduce((s,x)=>s+(+x.sum||+x.a||+x.amount||0),0);
 
 function renderMoney(list){
   const box=$('#moneyTop'); if(!box) return;
@@ -17171,7 +17009,7 @@ function tripHTML(){
     ${state.vendors.length?`<button class="btn btn-ghost btn-full" data-tdir="1" style="margin-top:10px">📒 ${L.trDir} (${state.vendors.length})</button>`:''}${pastTripsHTML(past)}`;
   return tripMainHTML(tr)+`<button class="btn btn-ghost btn-full" data-tdir="1" style="margin-top:18px">📒 ${L.trDir} (${state.vendors.length})</button><button class="link-btn" data-tnew="1" style="margin-top:12px">+ ${L.trNew}</button>`+pastTripsHTML(past);
 }
-function pastTripsHTML(past){ if(!past.length) return ''; return `<div class="section-h" style="margin-top:22px"><h2>${L.trPast}</h2></div><div class="cards">${past.map(t=>{ const tt=tripTotals(t); return `<div class="card" role="button" tabindex="0" data-topen="${esc(t.id)}"><span class="ava gold">${(TCOUNTRY[t.country]||TCOUNTRY.XX).f}</span><div class="c-main"><div class="c-top"><span class="c-name">${esc(t.name)}</span><span class="c-rem">${money(tt.all)}</span></div><div class="c-sub"><span>${t.from?fmtShort(parseYmd(t.from)):''}${t.to?' – '+fmtShort(parseYmd(t.to)):''} · ${tripVendors(t).length} ${L.trShopsW} · ${tripProds(t).length} ${L.trProdsW}</span></div></div></div>`; }).join('')}</div>`; }
+function pastTripsHTML(){}
 function tripMainHTML(tr){
   const tt=tripTotals(tr), C=TCOUNTRY[tr.country]||TCOUNTRY.XX, vs=tripVendors(tr), ps=tripProds(tr);
   const bud=+tr.budget||0, pct=bud>0?Math.min(100,Math.round(tt.all/bud*100)):0;
@@ -17239,14 +17077,7 @@ function renderTripCard(){
 }
 function openTripView(id){ if(id){ const t=tripById(id); if(t&&t!==activeTrip()) return tripForm(t); } setTab('buy'); }
 /* ---- отдельная вкладка «Закупка» ---- */
-function renderBuy(){
-  const box=$('#buyView'); if(!box) return; const tr=activeTrip();
-  box.innerHTML=`${isSimple()?`<button class="btn btn-ghost btn-full" data-tab="today" style="margin-bottom:12px">← ${L.navToday}</button>`:''}
-    <div class="section-h buy-h"><h2>🛍️ ${L.navBuy}</h2></div>
-    ${buyToolsHTML(!!tr)}
-    ${tr?'':`<p class="view-h">${L.buyLead}</p>`}${tripHTML()}`;
-  fillPhotos(box); updBuyFab();
-}
+function renderBuy(){}
 function updBuyFab(){ let f=$('#buyFab'); const tr=activeTrip(), show=curTab==='buy'&&!!tr;
   if(!f){ f=document.createElement('div'); f.id='buyFab'; f.className='buyfab'; document.body.appendChild(f); }
   f.hidden=!show; if(!show) return;
@@ -17364,14 +17195,7 @@ function vendorSheet(v){
   $('#vs-del').onclick=()=>{ openSheet(`<h3>${L.delete}: ${esc(v.name)}?</h3><p class="lead">${ps.length?L.vsDelProds(ps.length):''}</p><div class="sheet-row"><button class="btn btn-ghost" id="vd-n">${L.cancel}</button><button class="btn btn-danger" id="vd-y">${L.delete}</button></div>`);
     $('#vd-n').onclick=()=>vendorSheet(v); $('#vd-y').onclick=()=>{ state.vendors=state.vendors.filter(x=>x!==v); state.tprods=state.tprods.filter(p=>p.vendor!==v.id); state.torders=state.torders.filter(o=>o.vendor!==v.id); persist(); closeSheet(); render(); delToast(L.entryDeleted); }; };
 }
-function vendorsDirSheet(){
-  const by={}; for(const v of state.vendors){ const k=(TCOUNTRY[v.country]||TCOUNTRY.XX).f+' '+(v.city||''); (by[k]=by[k]||[]).push(v); }
-  openSheet(`<h3>📒 ${L.trDir}</h3><p class="lead">${L.trDirLead}</p><div class="field"><input id="vd-q" type="search" placeholder="🔎 ${L.trDirSearch}"></div><div id="vd-out">${Object.keys(by).sort().map(k=>`<div class="sr-g">${esc(k)}</div><div class="cards">${by[k].map(v=>vendorCard(v,null)).join('')}</div>`).join('')||`<div class="sh-empty">${L.trNoShops}</div>`}</div>
-    <div class="sheet-row"><button class="btn btn-ghost" id="vd-add">+ ${L.trAddShop}</button><button class="btn btn-ghost" data-close>${L.close}</button></div>`);
-  fillPhotos(sheet);
-  $('#vd-q').addEventListener('input',e=>{ const q=e.target.value.toLowerCase().trim(); sheet.querySelectorAll('.card.vc').forEach(c=>{ const v=state.vendors.find(x=>x.id===c.dataset.vendor); c.hidden=!!q&&!(v&&JSON.stringify([v.name,v.market,v.addr,v.wc,v.wa,v.ig,v.tg,v.ph,v.note,v.city]).toLowerCase().includes(q)); }); });
-  $('#vd-add').onclick=()=>vendorForm(null,null,v=>vendorSheet(v));
-}
+function vendorsDirSheet(){}
 
 /* ---- фразы для продавцов: турецкий, китайский, узбекский, английский, русский ---- */
 const PHR_KEYS=['greet','price','sizes','catalog','discount','moq','cargo','ready','colors'];
@@ -18226,89 +18050,18 @@ function ivSeason(cat,arrive){ const leads=WH_CAT[cat]||WH_CAT.all; let best=nul
   if(best) return best;
   for(const e of whBase().ev){ const ld=leads[e.id]; if(ld==null) continue; const gap=Math.round((addDays(e.d,-ld)-arrive)/864e5); if(gap>45&&gap<=100) return {k:'ok',e,gap}; }
   return {k:'off'}; }
-function ivCalc(cat,c,startD,capUSD){ const P=ivP(), d=ivDef(cat), i=IV_C.indexOf(c), unit=+d.p[i]||0, mk=d.mk[i], w=d.w;
-  const cgr=ivCgRate(c), trip=+P.trip[c]>0?+P.trip[c]:IV_TRIP[c], oth=(P.oth!=null&&P.oth!==''?+P.oth:3)/100, cap=capUSD!=null?capUSD:ivCapUSD();
-  const perPc=unit*(1+oth)+w*cgr, pcs=perPc>0?Math.max(0,Math.floor((cap-trip)/perPc)):0, landed=pcs?perPc+trip/pcs:perPc, retail=landed*(1+mk/100);
-  const cg=whCargo(c).d, buy=WH_BUY[c]||5, arrive=addDays(startD,buy+cg+2), se=ivSeason(cat,arrive);
-  let months=d.m, full=P.full!=null&&P.full!==''?+P.full:75; const disc=P.disc!=null&&P.disc!==''?+P.disc:30;
-  if(se.k==='in'){ months=Math.max(2,months-1); full=Math.min(95,full+10); } else if(se.k==='off'){ months+=1; full=Math.max(30,full-10); }
-  const revOf=f=>pcs*retail*(f/100+(1-f/100)*(1-disc/100)); let rev=revOf(full);
-  const cm=ivCapMUSD(), boost=se.k==='in'?1.3:se.k==='off'?0.8:1, need=cm.v>0?rev/(cm.v*boost):0; let limited=false;
-  if(need>months){ limited=true; const m2=Math.ceil(need*2)/2; if(m2>months+2){ full=Math.max(30,full-10); rev=revOf(full); } months=m2; }
-  const shopCost=ivShopUSD()*((P.share!=null&&P.share!==''?+P.share:100)/100)*months;
-  const profit=rev-cap-shopCost, totalM=(buy+cg+2)/30+months;
-  return {c,cat,unit,mk,w,cgr,trip,pcs,perPc,landed,retail,rev,shopCost,profit,roi:cap>0?profit/cap:0,months,totalM,arrive,se,full,cap,src:d.src[i],limited,capM:cm}; }
+function ivCalc(){}
 function ivStart(){ const P=ivP(), o=+P.st||0, t=today0(); return o?new Date(t.getFullYear(),t.getMonth()+o,1):t; }
-function ivCycles(cat,c){ const P=ivP(), cap0=ivCapUSD(), tgt=cap0*(+P.tgt||2), out=[]; let v=cap0, d=ivStart(), m=0;
-  while(v<tgt&&out.length<12){ const r=ivCalc(cat,c,d,v); if(!(r.profit>0)) return {ok:false,out}; const nv=v+r.profit; m+=r.totalM; d=addDays(d,Math.round(r.totalM*30)); out.push({n:out.length+1,from:v,to:nv,m,d,se:r.se}); v=nv; }
-  return {ok:v>=tgt,out,m}; }
+function ivCycles(){}
 const ivUsd=v=>(Math.round(v)).toLocaleString(lang==='en'?'en-US':'ru-RU').replace(/,/g,' ')+' $';
 const ivUsdTj=v=>{ const u=usdRate(); return u?' · ≈ '+money(v*u):''; };
 function ivSeasonTag(r){ if(r.se.k==='in') return `<span class="iv-tag in">🔥 ${L.ivSeasonIn(esc(L['hol_'+r.se.e.id]||L['whEv_'+r.se.e.id]||''))}</span>`; if(r.se.k==='ok') return `<span class="iv-tag ok">🗓️ ${L.ivSeasonOk(esc(L['hol_'+r.se.e.id]||L['whEv_'+r.se.e.id]||''))}</span>`; return `<span class="iv-tag off">🌙 ${L.ivSeasonOff}</span>`; }
-function investSheet(){ const P=ivP(); if(!P.cap){ P.cap=20000; P.cur='USD'; } if(!P.cat) P.cat='kids'; if(!P.tgt) P.tgt=2;
-  const draw=()=>{ const t=today0(); const mo=L.monthsNom||[];
-    openSheet(`<h3>💰 ${L.ivTitle}</h3><p class="lead">${L.ivLead}</p>
-      <button class="sf-inv" data-sfinv="1"><span class="sf-ava">${SF_AVA}</span><span><b>✨ ${L.sfInvAsk}</b><small>${L.sfInvLead}</small></span></button>
-      <div class="field n big-in"><label>${L.ivCap}</label><div class="pin"><input id="iv-cap" type="number" inputmode="decimal" min="0" value="${P.cap||''}"><select id="iv-cur"><option value="USD" ${(P.cur||'USD')==='USD'?'selected':''}>$</option><option value="TJS" ${P.cur==='TJS'?'selected':''}>смн</option></select></div></div>
-      <div class="br-h">🎯 ${L.ivTarget}</div><div class="chips">${[1.5,2,3].map(x=>`<button class="chip ${+P.tgt===x?'on':''}" data-ivt="${x}">×${String(x).replace('.',',')}</button>`).join('')}</div>
-      <div class="br-h">📅 ${L.ivWhen}</div><div class="chips gd-k">${[0,1,2,3,4,5].map(o=>`<button class="chip ${(+P.st||0)===o?'on':''}" data-ivs="${o}">${o?esc(mo[(t.getMonth()+o)%12]||''):L.ivNow}</button>`).join('')}</div>
-      <div class="br-h">🛍️ ${L.ivWhat}</div><div class="chips gd-k iv-k">${IV_CATS.map(k=>`<button class="chip ${P.cat===k?'on':''}" data-ivc="${k}">${WH_CIC[k]} ${L['whC_'+k]}</button>`).join('')}</div>
-      <div id="iv-r"></div>
-      <details class="wh-more" id="iv-mx"><summary>📊 ${L.ivMatrix}</summary><div id="iv-m"></div></details>
-      <details class="wh-more" id="iv-set"><summary>⚙️ ${L.ivSet}</summary><div id="iv-f"></div></details>
-      <p class="note">${L.ivNote}</p><div class="sheet-row"><button class="btn btn-ghost" data-close>${L.close}</button></div>`);
-    upd(); form(); $('#iv-mx').addEventListener('toggle',()=>{ if($('#iv-mx').open) mxDraw(); });
-    sheet.querySelectorAll('[data-ivt]').forEach(b=>b.onclick=()=>{ P.tgt=+b.dataset.ivt; persist(); sheet.querySelectorAll('[data-ivt]').forEach(x=>x.classList.toggle('on',x===b)); upd(); });
-    sheet.querySelectorAll('[data-ivs]').forEach(b=>b.onclick=()=>{ P.st=+b.dataset.ivs; persist(); sheet.querySelectorAll('[data-ivs]').forEach(x=>x.classList.toggle('on',x===b)); upd(); });
-    sheet.querySelectorAll('[data-ivc]').forEach(b=>b.onclick=()=>{ P.cat=b.dataset.ivc; persist(); sheet.querySelectorAll('[data-ivc]').forEach(x=>x.classList.toggle('on',x===b)); upd(); form(); });
-    const ci=$('#iv-cap'); ci.addEventListener('input',()=>{ P.cap=+ci.value||0; clearTimeout(ci._t); ci._t=setTimeout(()=>{ persist(); upd(); },300); });
-    $('#iv-cur').onchange=()=>{ P.cur=$('#iv-cur').value; persist(); upd(); };
-    sheet.querySelectorAll('.iv-k .chip.on,.gd-k .chip.on').forEach(on=>{ const row=on.parentElement; row.scrollLeft=Math.max(0,on.offsetLeft-row.offsetLeft-row.clientWidth/2+on.clientWidth/2); });
-  };
-  const upd=()=>{ const cat=P.cat, st=ivStart(), cap=ivCapUSD(); const box=$('#iv-r'); if(!box) return;
-    if(!(cap>0)){ box.innerHTML=`<div class="sh-empty">${usdRate()?L.ivNeedCap:L.trNoRateOne}</div>`; return; }
-    const rs=IV_C.map(c=>ivCalc(cat,c,st)).sort((a,b)=>b.profit-a.profit), best=rs[0];
-    const card=(r,i)=>`<div class="iv-o ${i===0&&r.profit>0?'best':''} ${r.profit<=0?'neg':''}"><div class="iv-oh"><b>${TCOUNTRY[r.c].f} ${L['cn_'+r.c]}</b>${i===0&&r.profit>0?`<span class="iv-best">👍 ${L.ivBest}</span>`:''}</div>
-      <div class="iv-p ${r.profit>0?'tx-ok':'tx-urgent'}">${r.profit>0?'+':''}${ivUsd(r.profit)} <small>(${r.profit>0?'+':''}${Math.round(r.roi*100)}%)</small></div>
-      <div class="iv-l">${L.ivRev}: <b>${ivUsd(r.rev)}</b>${ivUsdTj(r.rev)}</div>
-      <div class="iv-l">${L.ivBuyN(r.pcs.toLocaleString('ru-RU').replace(/,/g,' '),fx(r.unit,r.unit<10?1:0))}${r.src==='hist'?' <small>✓ '+L.ivHist+'</small>':''} · ${L.ivSellAt} <b>${fx(r.retail,1)} $</b>${usdRate()?' ('+money(r.retail*usdRate())+')':''}</div>
-      <div class="iv-l">⏱️ ${L.ivTime(Math.round((r.arrive-st)/864e5),fx(r.months,r.months%1?1:0),fx(r.totalM,1))}</div>
-      <div class="iv-l">${ivSeasonTag(r)}</div>${r.limited?`<div class="iv-warn">⚠️ ${L.ivCapLim(ivUsd(r.capM.v),fx(r.months,1))}</div>`:''}</div>`;
-    const cy=ivCycles(cat,best.c);
-    box.innerHTML=`<div class="iv-res">${rs.map(card).join('')}</div>
-      <div class="iv-cy"><h4>🚀 ${L.ivCyT(ivUsd(cap),ivUsd(cap*(+P.tgt||2)),TCOUNTRY[best.c].f)}</h4>
-      ${cy.out.length?cy.out.map(x=>`<div class="iv-cr"><span>${x.n}</span><div><b>${ivUsd(x.from)} → ${ivUsd(x.to)}</b><small>${L.ivCyBy(fmtDate(x.d)+(/\d{4}/.test(fmtDate(x.d))||x.d.getFullYear()===today0().getFullYear()?'':' '+x.d.getFullYear()))}${x.se&&x.se.k==='in'?' · 🔥':''}</small></div></div>`).join(''):''}
-      <p class="${cy.ok?'tx-ok':'tx-urgent'}" style="font-weight:800;margin:8px 0 0">${cy.ok?L.ivCyOk(cy.out.length,fx(cy.m,0)):cy.out.length?L.ivCyLong:L.ivCyNo}</p></div>`;
-    const mx=$('#iv-m'); if(mx&&$('#iv-mx').open) mxDraw(); };
-  const mxDraw=()=>{ const st=ivStart(); const rows=IV_CATS.map(k=>({k,r:['CN','TR'].map(c=>ivCalc(k,c,st))})).sort((a,b)=>Math.max(b.r[0].roi,b.r[1].roi)-Math.max(a.r[0].roi,a.r[1].roi));
-    $('#iv-m').innerHTML=`<p class="note" style="margin-top:0">${L.ivMxLead}</p><table class="iv-mt"><tr><th></th><th>🇨🇳</th><th>🇹🇷</th></tr>${rows.map(x=>`<tr class="${x.k===P.cat?'on':''}" data-ivc2="${x.k}"><td>${WH_CIC[x.k]} ${L['whC_'+x.k]}</td>${x.r.map(r=>`<td class="${r.roi>0?'p':'n'}"><b>${r.roi>0?'+':''}${Math.round(r.roi*100)}%</b><small>${fx(r.totalM,0)} ${L.ivMoW}</small></td>`).join('')}</tr>`).join('')}</table>`;
-    $('#iv-m').querySelectorAll('[data-ivc2]').forEach(tr=>tr.onclick=()=>{ P.cat=tr.dataset.ivc2; persist(); draw(); }); };
-  const form=()=>{ const cat=P.cat, d=ivDef(cat), o=P.c[cat]||(P.c[cat]={}); const box=$('#iv-f'); if(!box) return; const num=(id,v,ph,lab,st)=>`<div class="field n"><label>${lab}</label><input id="${id}" type="number" inputmode="decimal" step="any" min="0" value="${v!=null&&v!==''?v:''}" placeholder="${ph}"${st?` data-st="${st}"`:''}></div>`;
-    box.innerHTML=`<div class="br-h">${WH_CIC[cat]} ${L['whC_'+cat]} — ${L.ivPriceOne}</div>
-      <div class="two">${IV_C.map((c,i)=>num('ivp-'+c,o.p&&+o.p[i]>0?o.p[i]:'',d.p[i],TCOUNTRY[c].f+' '+L['cn_'+c]+(d.src[i]==='hist'?' ✓':''))).join('')}</div>
-      <div class="br-h">％ ${L.ivMkC}</div><div class="two">${IV_C.map((c,i)=>num('ivk-'+c,o.mkc&&+o.mkc[i]>0?o.mkc[i]:'',d.mk[i],TCOUNTRY[c].f+' '+L['cn_'+c])).join('')}</div>
-      <div class="two">${num('iv-w',o.w||'',d.w,L.ivW)}${num('iv-mo',o.m||'',d.m,L.ivMonths)}</div>
-      <div class="br-h">✈️ ${L.ivTrip}</div><div class="two">${IV_C.map(c=>num('ivt-'+c,P.trip[c]||'',IV_TRIP[c],TCOUNTRY[c].f+' '+L['cn_'+c])).join('')}</div>
-      <div class="br-h">🚚 ${L.ivCgr}</div><div class="two">${IV_C.map(c=>num('ivg-'+c,P.cgr[c]||'',fx(ivCgRate(c),1),TCOUNTRY[c].f+' '+L['cn_'+c])).join('')}</div>
-      <div class="two">${num('iv-oth',P.oth,3,L.ivOth)}${num('iv-full',P.full,75,L.ivFull)}</div>
-      <div class="two">${num('iv-disc',P.disc,30,L.ivDisc)}${num('iv-share',P.share,100,L.ivShare)}</div>
-      ${num('iv-shop',P.shop,Math.round((expEst()||{v:0}).v),L.ivShop)}
-      ${num('iv-capm',P.capM,Math.round(ivCapMUSD().v*(usdRate()||1)),L.ivCapM+(ivCapMUSD().src==='def'?' — '+L.ivCapDef:''))}
-      <button class="btn btn-ghost btn-full" id="iv-reset">↺ ${L.ivReset}</button>`;
-    const save=()=>{ const g=id=>{ const v=$(id).value; return v===''?'':+v; };
-      o.p=IV_C.map(c=>g('#ivp-'+c)); o.mkc=IV_C.map(c=>g('#ivk-'+c)); o.w=g('#iv-w'); o.m=g('#iv-mo');
-      for(const c of IV_C){ P.trip[c]=g('#ivt-'+c); P.cgr[c]=g('#ivg-'+c); } P.oth=g('#iv-oth'); P.full=g('#iv-full'); P.disc=g('#iv-disc'); P.share=g('#iv-share'); P.shop=g('#iv-shop'); P.capM=g('#iv-capm'); persist(); upd(); };
-    box.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{ clearTimeout(box._t); box._t=setTimeout(save,350); }));
-    $('#iv-reset').onclick=()=>{ P.c[cat]={}; P.trip={}; P.cgr={}; P.oth=P.full=P.disc=P.share=P.shop=P.capM=''; persist(); form(); upd(); };
-  };
-  draw();
-}
+function investSheet(){}
 document.addEventListener('click', e=>{ const w=e.target.closest('[data-invest]'); if(w){ e.stopImmediatePropagation(); hubOpen(); } }, true);
 
 /* ===================== v8: помощники закупщика и магазина (идеи из списка) ===================== */
 /* ---- панель помощников во вкладке «Закупка» ---- */
-function buyToolsHTML(hasTrip){ const t=[['data-invest="1"','💰',L.ivShort],['data-when=""','📅',L.whShort],['data-restock="1"','🧠',L.rsShort],['data-guide="'+(hasTrip?'trip':'')+'"','🗺️',L.gdTitleShort],['data-tmoney="1"','💵',L.tmShort],['data-sizes="1"','📏',L.szShort],['data-labels="1"','🔤',L.lbShort],['data-tdir="1"','📒',L.trDirShort+(state.vendors.length?' · '+state.vendors.length:'')],['data-cgco="1"','🚚',L.cgCosShort+(state.cargoCo.length?' · '+state.cargoCo.length:'')]];
-  return `<details class="btools" ${hasTrip?'':'open'}><summary>🧰 ${L.btTitle}</summary><div class="btgrid">${t.map(x=>`<button ${x[0]}><span>${x[1]}</span><small>${esc(x[2])}</small></button>`).join('')}</div></details>`; }
+function buyToolsHTML(){}
 
 /* ---- 2. что докупить: по продажам за 60 дней ---- */
 function restockData(){ const since=dkey(addDays(today0(),-60)), out=[];
@@ -18791,20 +18544,9 @@ const m7RTo0=renderToday; renderToday=function(list){ m7RTo0(list); try{ m7Today
 const m7TI0=todayItems; todayItems=function(list){ const out=m7TI0(list), nx=m7Next(list); if(!nx) return out; const key='data-action="pay" data-id="'+nx.loan.id+'"'; return out.filter(it=>!(it.act&&String(it.act).includes(key))); };
 
 /* ---------- 4. раздел «Ещё» ---------- */
-function m7MoreHTML(){
-  const it=(attr,i,t,s)=>`<button class="m7-li" ${attr}><span class="m7-li-i">${ico(i,22)}</span><span class="m7-li-t"><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${ico('next',18)}</button>`;
-  return `<h1 class="m7-h1">${L.m7MoreT}</h1>
-    <div class="m7-group"><h2>${L.m7GShop}</h2><div class="m7-list">
-      ${it('data-tab="buy"','bag',L.navBuy,'')}${it('data-tab="stats"','stats',L.navStats,'')}${it('data-week="0"','chart',L.m7WeekSum,'')}${it('data-m-cal="1"','cal',L.m7Cal2,'')}
-      ${it('data-m-calc="1"','calc',L.m7Calc,'')}${it('data-rates="1"','rate',L.m7Rates,'')}${it('data-search="1"','search',L.m7Search,'')}</div></div>
-    <div class="m7-group"><h2>${L.m7GSet}</h2><div class="m7-list">
-      ${it('data-m-notify="1"','bell',L.m7NotifT,'')}${it('data-m-data="1"','shield',L.m7Data,L.m7Look)}${it('data-m-lang="1"','globe',L.m7Lang,({ru:'Русский',tg:'Тоҷикӣ',en:'English'})[lang])}${it('data-m-simple="1"','eye',L.m7Simple,'')}</div></div>
-    <p class="m7-ver">Mira · ${L.appSub}</p>`;
-}
 function m7After(){
   const set=(id,t)=>{ const el=$('#'+id); if(el) el.textContent=t; };
   set('bnMore',L.navMore); set('m7RecT',L.m7Record); set('m7VoiceT',L.m7Voice);
-  const mv=$('#moreView'); if(mv) mv.innerHTML=m7MoreHTML();
   const ti=document.querySelector('header .title'); if(ti&&!ti.querySelector('.m7-logo')) ti.insertAdjacentHTML('afterbegin',`<span class="m7-logo" aria-hidden="true">${MIRA_RING(30,'#DDE3EF')}</span>`);
 }
 const m7R0=render; render=function(){ m7R0(); try{ m7After(); }catch(e){ console.error(e); } };
@@ -18890,32 +18632,7 @@ function m7DetailExtra(loan){
 const m7DS0=detailSheet; detailSheet=function(loan){ m7DS0(loan); try{ m7DetailExtra(loan); }catch(e){ console.error(e); } };
 
 /* ---------- 8. новый кредит — 4 поля ---------- */
-const M7_BANKS=['Эсхата','Алиф','Амонатбонк','Душанбе Сити','Коммерцбанк','Спитамен','Арванд','Хумо','IMON'];
-function m7AddLoan(pre){
-  pre=pre||{}; let bank=pre.name||'', other=!!bank&&!M7_BANKS.includes(bank), n=pre.n||12;
-  openSheet(`<h3>${L.m7NewLoan}</h3>
-    <div class="field"><label>${L.m7Bank}</label><div class="m7-chips" id="al-b">${M7_BANKS.map(b=>`<button type="button" data-b="${esc(b)}" class="${bank===b?'on':''}">${esc(b)}</button>`).join('')}<button type="button" data-b="" class="dash ${other?'on':''}">${L.m7Other}</button></div>
-      <input id="al-name" ${other?'':'hidden'} value="${esc(other?bank:'')}" maxlength="40" placeholder="${L.m7BankName}" autocomplete="off" style="margin-top:10px"></div>
-    <div class="field n"><label>${L.monthlyPayment}</label><input id="al-m" type="number" inputmode="numeric" min="0" placeholder="1200" value="${pre.monthly||''}"><p class="note m7-hint">${L.m7MonthlyHint}</p></div>
-    <div class="two"><div class="field n"><label>${L.payDay}</label><input id="al-d" type="number" inputmode="numeric" min="1" max="31" value="${pre.dueDay||today0().getDate()}"></div>
-      <div class="field"><label>${L.m7Left2}</label><div class="m7-step"><button type="button" id="al-mi" aria-label="${L.m7Less}">${ico('minus',18)}</button><b id="al-n">${n}</b><button type="button" id="al-pl" aria-label="${L.m7MoreN}">${ico('plus',18)}</button></div></div></div>
-    <div class="m7-sum" id="al-sum"></div>
-    <button type="button" class="m7-li m7-li-b" id="al-more"><span class="m7-li-t"><b>${L.m7Detail}</b><small>${L.m7DetailSub}</small></span>${ico('down',18)}</button>
-    <div class="err" id="al-err"></div>
-    <div class="sheet-row"><button class="btn btn-ghost" data-close>${L.cancel}</button><button class="btn btn-primary" id="al-save">${L.m7SaveLoan}</button></div>`);
-  const nm=$('#al-name'), mi=$('#al-m'), di=$('#al-d');
-  const name=()=>other?nm.value.trim():bank;
-  const sum=()=>{ const dd=+di.value; if(!(dd>=1&&dd<=31)){ $('#al-sum').textContent=''; return; } const i0=lastDueIdx(dd)+1, f=dueAt(i0,dd), l=dueAt(i0+n-1,dd);
-    $('#al-sum').innerHTML=`${ico('paid',18)}<span>${L.m7Summary(fmtDate(f),fmtDate(l)+' '+l.getFullYear())}</span>`; };
-  sheet.querySelectorAll('#al-b [data-b]').forEach(b=>b.onclick=()=>{ bank=b.dataset.b; other=!bank; sheet.querySelectorAll('#al-b [data-b]').forEach(x=>x.classList.toggle('on',x===b)); nm.hidden=!other; if(other) nm.focus(); });
-  $('#al-mi').onclick=()=>{ n=Math.max(1,n-1); $('#al-n').textContent=n; sum(); }; $('#al-pl').onclick=()=>{ n=Math.min(360,n+1); $('#al-n').textContent=n; sum(); };
-  di.addEventListener('input',sum); sum();
-  $('#al-more').onclick=()=>{ const mo=Math.round(+mi.value||0), dd=+di.value||''; m7LF0(null,{name:name(),note:'',total:mo>0?mo*n:'',paid:0,monthly:mo||'',dueDay:dd,gold:'',term:n}); };
-  $('#al-save').onclick=()=>{ const nmv=name(), mo=Math.round(+mi.value||0), dd=Math.round(+di.value), err=$('#al-err');
-    if(!nmv) return showErr(err,L.m7ErrBank); if(!(mo>0)) return showErr(err,L.m7ErrAmt); if(!(dd>=1&&dd<=31)) return showErr(err,L.m7ErrDay);
-    state.loans.push({id:'l'+Date.now(),name:nmv,note:'',total:mo*n,paid:0,monthly:mo,dueDay:dd,rate:0,gold:0,icon:null,term:n,pen:0,phone:'',pt:lastDueIdx(dd)});
-    persist(); closeSheet(); render(); setTab('today'); toast(L.bankAdded); };
-}
+function m7AddLoan(){}
 const m7LF0=loanForm; loanForm=function(loan,prefill){ if(!loan&&!prefill) return m7AddLoan(); return m7LF0(loan,prefill); };
 
 /* ---------- 9. напоминание покупателю ---------- */
@@ -19041,15 +18758,7 @@ function m7VoiceSheet(){
 }
 
 /* ---------- 12. первое знакомство ---------- */
-function m7Welcome(){
-  if(DEMO||hasRealData()||lsGet('m7w_v1')==='1') return false; lsSet('m7w_v1','1');
-  const draw=()=>{ openSheet(`<div class="m7-wel">${MIRA_RING(84,'#DDE3EF')}<h2>${L.m7WelT}</h2><p>${L.m7WelD}</p>
-      <div class="seg m7-seg3"><button data-wl="ru" class="${lang==='ru'?'on':''}">Русский</button><button data-wl="tg" class="${lang==='tg'?'on':''}">Тоҷикӣ</button><button data-wl="en" class="${lang==='en'?'on':''}">English</button></div>
-      <button class="btn btn-primary btn-full" id="wl-add">${ico('plus',20)} ${L.m7WelAdd}</button><button class="btn btn-ghost btn-full m7-mt8" data-close>${L.m7WelLater}</button></div>`);
-    sheet.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>{ setLang(b.dataset.wl); draw(); });
-    $('#wl-add').onclick=()=>m7AddLoan(); };
-  draw(); return true;
-}
+function m7Welcome(){}
 
 /* ---------- 13. ярлыки на иконке ---------- */
 const m7HG0=handleGo; handleGo=function(){
@@ -19333,12 +19042,6 @@ m7Welcome=function(){
 const m8BN0=renderBackupNudge; renderBackupNudge=function(){ m8BN0(); document.querySelectorAll('.bk-slot .bkn.rs').forEach(x=>{ const p=x.parentNode; if(p) p.innerHTML=''; }); };
 
 /* ---------- 9. «Ещё»: оформление ---------- */
-const m8MH0=m7MoreHTML; m7MoreHTML=function(){
-  const h=m8MH0(), cur=({light:L.m8ThLight,dark:L.m8ThDark,auto:L.m8ThAuto})[m8Theme()];
-  const item=`<button class="m7-li" data-m8-theme="1"><span class="m7-li-i">${ico('sun',22)}</span><span class="m7-li-t"><b>${L.m8ThemeT}</b><small>${cur}</small></span>${ico('next',18)}</button>`;
-  const ctry=`<button class="m7-li" data-m8-region="1"><span class="m7-li-i">${ico('globe',22)}</span><span class="m7-li-t"><b>${L.m8Country}</b><small>${m8RegName()}</small></span>${ico('next',18)}</button>`;
-  return h.replace('<button class="m7-li" data-m-lang="1">',item+ctry+'<button class="m7-li" data-m-lang="1">');
-};
 
 /* ---------- 10. вход: кольцо рисуется, карточки поднимаются ---------- */
 let m8Entered=false;
@@ -19509,15 +19212,7 @@ function sfDo(a,manual){ const i=a.input||{}; const num=v=>+v>0?Math.round(+v):'
   else { const s=i.section; if(s==='invest'){ investSheet(); return; } closeSheet(); if(['today','loans','shop','money','more'].includes(s)) setTab(s); } }
 /* фото: товар, бирка, чек — уменьшаем в телефоне (до 1280 px), в историю кладём только маленькую копию */
 let sfImg=null;
-function sfPickPhoto(){ const i=document.createElement('input'); i.type='file'; i.accept='image/*';
-  i.onchange=async()=>{ const f=i.files&&i.files[0]; if(!f) return; try{ sfImg=await sfPrepImg(f); sfImgShow(); const t=$('#sf-in'); if(t) t.focus(); }catch(e){ toast(L.sfPhotoErr); } }; i.click(); }
-async function sfPrepImg(f){ const url=URL.createObjectURL(f);
-  try{ const im=await new Promise((res,rej)=>{ const x=new Image(); x.onload=()=>res(x); x.onerror=rej; x.src=url; });
-    const w=im.naturalWidth, h=im.naturalHeight; if(!w||!h) throw new Error('img');
-    const sc=(max,qual)=>{ const k=Math.min(1,max/Math.max(w,h)), c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w*k)); c.height=Math.max(1,Math.round(h*k));
-      const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); return c.toDataURL('image/jpeg',qual); };
-    return {type:'image/jpeg', data:sc(1280,.82).split(',')[1], thumb:sc(160,.6)}; }
-  finally{ URL.revokeObjectURL(url); } }
+function sfPickPhoto(){}
 function sfImgShow(){ const p=$('#sf-pv'); if(!p) return; p.hidden=!sfImg||!!sfT; if(sfImg) $('#sf-pvi').src=sfImg.thumb; }
 /* ---- возможности сервера: живой голос (tts) и распознавание речи (stt) ---- */
 let sfCaps=null, sfCapsP=null;
@@ -19843,10 +19538,7 @@ function m10After(){ m10Nav();
   const v=$('#view-today');
   if(v){ let box=$('#m10Box'); if(!box){ box=document.createElement('section'); box.id='m10Box'; const anc=$('#m8Prog')||$('#miraNext')||$('#focus'); if(anc) anc.after(box); else v.appendChild(box); }
     const list=activeList(), tip=m10TipHTML(); box.innerHTML=m10CalHTML()+m10SafeHTML(list)+tip; v.classList.toggle('m10-hastip',!!tip);
-    const tb=$('#m10Tip'); if(tb) tb.onclick=()=>{ setTab('stats'); setTimeout(()=>{ const x=$('#tips'); if(x) x.scrollIntoView({behavior:'smooth'}); },80); }; }
-  const mv=$('#moreView'), mh=mv&&mv.querySelector('h1,h2,.section-h,.view-h'), tools=mh||mv||$('#tools');
-  if(tools&&!$('#m10MoneyLink')){ tools.insertAdjacentHTML(mh?'afterend':'beforebegin',`<button type="button" class="m10-money m10-card" id="m10MoneyLink"><span class="m10-mi">${M10_I.wallet}</span><span><b></b><small></small></span><span class="m10-go">›</span></button>`); $('#m10MoneyLink').onclick=()=>setTab('money'); }
-  const ml=$('#m10MoneyLink'); if(ml){ ml.querySelector('b').textContent=L.m10Money; ml.querySelector('small').textContent=L.m10MoneySub; } }
+    const tb=$('#m10Tip'); if(tb) tb.onclick=()=>{ setTab('stats'); setTimeout(()=>{ const x=$('#tips'); if(x) x.scrollIntoView({behavior:'smooth'}); },80); }; } }
 try{ const _r10=render; render=function(){ const x=_r10.apply(this,arguments); try{ m10After(); }catch(e){} return x; }; }catch(e){}
 /* карточка кредита: «Если платить больше» — сразу под цифрами, чтобы было видно */
 try{ const _ds10=detailSheet; detailSheet=function(){ const x=_ds10.apply(this,arguments);
@@ -19974,20 +19666,7 @@ function m12Pct(v){ return String(Math.round(v*10)/10).replace('.',lang==='en'?'
 function m12First(list){ const act=list.filter(x=>!x.a.done); if(act.length<2) return null; let method='snowball'; try{ method=localStorage.getItem('strat_v1')||'snowball'; }catch(e){}
   const o=method==='avalanche'?[...act].sort((a,b)=>((b.loan.rate||-1)-(a.loan.rate||-1))||(a.a.remaining-b.a.remaining)):[...act].sort((a,b)=>a.a.remaining-b.a.remaining);
   return o[0]?o[0].loan.id:null; }
-function m12SumHTML(list){ const real=list.filter(x=>!x.loan.example), act=real.filter(x=>!x.a.done); if(!act.length) return '';
-  const T=m8Totals(real), fr=m8Free(real);
-  const parts=act.map(x=>({n:x.loan.name,v:Math.max(0,x.a.remaining),col:m8Col(x.loan)})).filter(p=>p.v>0).sort((p,q)=>q.v-p.v);
-  const top=parts.slice(0,4); if(parts.length>4) top.push({n:L.m8Other,v:parts.slice(4).reduce((s,p)=>s+p.v,0),col:'var(--muted)'});
-  let mon=0, int=0, rw=0, rb=0; for(const {loan,a} of act){ mon+=Math.min(m7Amt(a),Math.max(0,a.remaining)); int+=Math.max(0,+a.interestLeft||0); if(+loan.rate>0&&a.remaining>0){ rw+=(+loan.rate)*a.remaining; rb+=a.remaining; } }
-  const st=[`<div><small>${L.m12Month}</small><b>${money(mon)}</b></div>`];
-  if(rb>0) st.push(`<div><small>${L.m12AvgRate}</small><b>${m12Pct(rw/rb)}%</b></div>`);
-  if(int>0) st.push(`<div><small>${L.m12Int}</small><b>${money(Math.round(int))}</b></div>`);
-  if(fr) st.push(`<div class="go"><small>${L.m12FreeBy}</small><b>${m8MonLabel(fr.d)}</b></div>`);
-  return `<div class="m12-sum">
-    <div class="m12-st"><div><small>${L.m8SumT}</small><b>${money(T.left)}</b></div><span class="m12-pill">${L.m12PaidPct(T.pct)}</span></div>
-    ${top.length>1?`<div class="m12-stack" aria-hidden="true">${top.map(p=>`<i style="flex:${Math.max(1,Math.round(p.v))};background:${p.col}"></i>`).join('')}</div>`:''}
-    <div class="m12-leg">${top.map(p=>`<span><i style="background:${p.col}"></i><em>${esc(p.n)}</em><b>${money(p.v)}</b></span>`).join('')}</div>
-    <div class="m12-stats n${st.length}">${st.join('')}</div></div>`; }
+function m12SumHTML(){}
 function m12LoansAfter(){ const list=activeList();
   const s=$('#m8Sum .m8-sum'); if(s&&!s.querySelector('.m12-sum')){ const h=m12SumHTML(list); if(h){ s.insertAdjacentHTML('afterbegin',h); s.classList.add('m12'); } }
   const first=m12First(list);
@@ -20486,11 +20165,6 @@ function ivExtras(){ const a=$('#iv-idea'), b=$('#iv-offers'); if(!a||!b) return
   $('#id-open').onclick=()=>ideaSheet({back:'invest'});
   const draw=()=>{ const el=$('#iv-offers'); if(!el) return; el.innerHTML=ofHTML(); const items=ofToday().items; el.querySelectorAll('[data-ofq]').forEach(x=>x.onclick=()=>{ const it=items[+x.dataset.ofq]; if(it) ideaSheet({text:it.q||it.t,back:'invest'}); }); };
   draw(); ofFetch().then(ok=>{ if(ok) draw(); }); }
-/* «Мои идеи» в разделе «Ещё» */
-function m15After(){ const ml=$('#m10MoneyLink'); if(!ml) return; let b=$('#m15IdeaLink');
-  if(!b){ ml.insertAdjacentHTML('afterend',`<button type="button" class="m10-money m10-card" id="m15IdeaLink"><span class="m10-mi">${ico('bulb',24)}</span><span><b></b><small></small></span><span class="m10-go">›</span></button>`); b=$('#m15IdeaLink'); b.onclick=()=>ideaSheet(); }
-  const n=ideas().length; b.querySelector('b').textContent=L.idTitle+(n?' · '+n:''); b.querySelector('small').textContent=L.idMoreSub; }
-try{ const _r15=render; render=function(){ const x=_r15.apply(this,arguments); try{ m15After(); }catch(e){} return x; }; }catch(e){}
 
 /* ===================== v16: путь к цели — партиями по силам магазина, вехи, рычаги, срок =====================
    Что было не так: путь считался одной партией на все деньги. Магазин продаёт ограниченно, поэтому каждый следующий
@@ -21426,14 +21100,7 @@ function bpTitleOf(it){ bpNorm(it); return (it.a&&it.a.title)||L.bpT; }
 function bpSteps(it){ bpNorm(it); let n=0; const r=it.road; if(r){ r.months.forEach(x=>n+=x.actions.length); n+=(r.week1||[]).length; } return n; }
 function bpDoneN(it){ return Object.keys(it.done||{}).filter(k=>it.done[k]).length; }
 const BP_TABS=['main','money','months','market','risks'];
-function bpChartSVG(it){ const r=it.road; if(!r) return ''; const M=Math.max(1,it.f.m), pts=[{m:0,v:it.cap,lo:it.cap}].concat(r.months.filter(x=>x.capital_usd>0).map(x=>({m:Math.min(M,x.m),v:x.capital_usd,lo:x.capital_low_usd>0?x.capital_low_usd:null})));
-  if(pts.length<2) return ''; const W=320,H=150,l=8,rr=8,t=14,b=22, mx=Math.max(it.tgt,...pts.map(x=>x.v))*1.06, X=m=>l+(W-l-rr)*m/M, Y=v=>t+(H-t-b)*(1-v/mx);
-  const line=k=>pts.filter(x=>x[k]!=null).map((x,i)=>(i?'L':'M')+X(x.m).toFixed(1)+' '+Y(x[k]).toFixed(1)).join(' '), last=pts[pts.length-1];
-  return `<figure class="bp-ch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L.bpChartT)}">
-    <line x1="${l}" x2="${W-rr}" y1="${Y(it.tgt).toFixed(1)}" y2="${Y(it.tgt).toFixed(1)}" class="tg"/><text x="${W-rr}" y="${(Y(it.tgt)-4).toFixed(1)}" text-anchor="end" class="tl">${esc(L.bpChartLeg[2])} ${esc(ivUsd(it.tgt))}</text>
-    <path d="${line('lo')}" class="lo"/><path d="${line('v')}" class="ex"/><circle cx="${X(last.m).toFixed(1)}" cy="${Y(last.v).toFixed(1)}" r="4" class="dot"/>
-    <text x="${l}" y="${H-6}" class="ax">${esc(ivUsd(it.cap))}</text><text x="${W-rr}" y="${H-6}" text-anchor="end" class="ax">${esc(bpMoLab(M))}</text></svg>
-    <figcaption><span class="k ex"></span>${esc(L.bpChartLeg[0])} ${esc(ivUsd(last.v))}${last.lo!=null?` <span class="k lo"></span>${esc(L.bpChartLeg[1])} ${esc(ivUsd(last.lo))}`:''}</figcaption></figure>`; }
+function bpChartSVG(){}
 function bpSec(ic,t,body,cls){ return body?`<section class="id-sec ${cls||''}"><h4>${ico(ic,18)} ${t}</h4>${body}</section>`:''; }
 function bpStep(it,k,txt){ const on=!!(it.done&&it.done[k]); return `<button type="button" class="id-step ${on?'on':''}" role="checkbox" aria-checked="${on}" data-bpd="${esc(k)}"><i>${ico('check',16)}</i><span>${esc(txt)}</span></button>`; }
 function bpRoadWait(it){ const s=it.roadSt; if(s==='wait') return `<div class="bp-wait"><i class="bp-spin"></i><span>${L.bpRoadWait}</span></div>`;
@@ -21564,7 +21231,6 @@ function hbFresh(){ const t=hbToday(); if(!t) return false; const nx=Date.parse(
 function hbHM(iso){ const d=new Date(iso); return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'); }
 const hbTx=(v,n)=>String(v==null?'':v).replace(/<[^>]*>/g,'').slice(0,n||300);
 const hbF1=v=>fx(v,Math.round(v*10)%10?1:0);
-const hbNum=(v,a,b)=>{ const x=+v; return Number.isFinite(x)?Math.max(a,Math.min(b,x)):null; };
 function hbSave(j){ const h=hbSt(), A=(a,n)=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object').slice(0,n);
   const t={day:/^\d{4}-\d\d-\d\d$/.test(j.day||'')?j.day:hbDay(),at:typeof j.at==='string'?j.at:new Date().toISOString(),lang,model:hbTx(j.model,40),summary:hbTx(j.summary,600),fx:j.fx&&typeof j.fx==='object'?j.fx:null,
     cats:A(j.cats,13).filter(x=>IV_CATS.includes(x.id)),new_cats:A(j.new_cats,8),trends:A(j.trends,8),ideas:A(j.ideas,12),tips:A(j.tips,4),watch:A(j.watch,5),
@@ -21579,13 +21245,7 @@ function hbSave(j){ const h=hbSt(), A=(a,n)=>(Array.isArray(a)?a:[]).filter(x=>x
     cats:(Array.isArray(cp.cats)?cp.cats:[]).filter(x=>x&&IV_CATS.includes(x.id)).slice(0,13).map(x=>({id:x.id,demand:['hot','cold'].includes(x.demand)?x.demand:'normal',mk:cl(x.mk,40),buy:cl(x.buy,25),note:hbTx(x.note,200)})),
     routes:(Array.isArray(cp.routes)?cp.routes:[]).filter(x=>x&&IV_C.includes(x.c)).slice(0,4).map(x=>({c:x.c,cargo:cl(x.cargo,30),days:Math.max(0,Math.min(30,Math.round(+x.days||0))),note:hbTx(x.note,200)})),src:t.src.slice(0,6)};
   try{ ivMemo.clear(); }catch(e){} persist(); }
-function hbFetch(force){ if(hbBusy) return hbBusy; if(!navigator.onLine) return Promise.resolve({err:'off'});
-  hbBusy=(async()=>{ try{ let caps=null; try{ caps=await Promise.race([sfCapsLoad(),new Promise(r=>setTimeout(()=>r(sfCaps||{v:0}),2500))]); }catch(e){}
-      if(!caps||caps.v<10) return {old:true};
-      const r=await fetch(API_BASE+'/api/mk/today',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(force?{id:mkId(),lang,force:true}:{id:mkId(),lang})}); const j=await r.json().catch(()=>({}));
-      const keep=x=>{ if(x&&x.summary&&(!hbToday()||Date.parse(x.at||0)>Date.parse(hbToday().at||0))) hbSave(Object.assign({},x,{next:new Date(0).toISOString()})); };
-      if(j&&j.pending){ keep(j.last); return {pending:true}; } if(!r.ok&&j&&j.last) keep(j.last); if(!r.ok||!j||!j.summary) return {err:j&&j.error||'x'}; hbSave(j); return j.recent?{ok:true,recent:true}:{ok:true}; }
-    catch(e){ return {err:'x'}; } finally{ hbBusy=null; } })(); return hbBusy; }
+function hbFetch(){}
 function hbKick(force){ if((!force&&hbFresh())||hbBusy) return; clearTimeout(hbPollT); hbState='load'; hbHeroDraw();
   hbFetch(force).then(r=>{ const had=!!hbToday(); hbState=r.ok?'':r.pending?'pend':r.old?'old':(force&&had?'':'err'); if(r.ok){ hbRedraw(); if(force) toast(L.hbUpdOk); return; } hbHeroDraw();
     if(force&&!r.pending) toast(r.err==='limit'?L.hbUpdLimit:r.old?L.hbOld10:L.hbErr);
@@ -22434,7 +22094,7 @@ async function p29Post(path,body,signal){
   const j=await r.json().catch(()=>({})); if(!r.ok){ throw new Error(j.error==='nokey'?'nokey':j.error==='limit'?'limit':j.error==='notfound'?'old':'srv'); } return j; }
 function p29St(){ if(!state.misc||typeof state.misc!=='object') state.misc={}; const s=state.misc.p29&&typeof state.misc.p29==='object'?state.misc.p29:(state.misc.p29={});
   if(!Array.isArray(s.abbr)) s.abbr=[]; if(!Array.isArray(s.fix)) s.fix=[]; if(!Array.isArray(s.imp)) s.imp=[]; if(!Array.isArray(s.ct)) s.ct=[]; return s; }
-function p29Pages(pages,attr){ return `<div class="p29-pages">${pages.map((p,i)=>`<div class="p29-pg"><img src="${p.th||p.src}" alt="${esc(L.p29Page(i+1))}"><span class="p29-pn">${i+1}</span>${p.dark?`<span class="p29-warn">${L.p29Dark}</span>`:p.small?`<span class="p29-warn">${L.p29Small}</span>`:''}<div class="p29-pb"><button type="button" data-${attr}-rot="${i}" aria-label="${esc(L.p29Rot)} ${i+1}">${ico('repeat',16)}</button><button type="button" data-${attr}-del="${i}" aria-label="${esc(L.p29Del)} ${i+1}">${ico('close',16)}</button></div></div>`).join('')}</div>`; }
+function p29Pages(){}
 function p29Tips(list){ const ic=['doc','sun','search']; return `<div class="p29-tips">${list.map((t,i)=>`<span>${ico(ic[i]||'check',16)}${esc(t)}</span>`).join('')}</div>`; }
 function p29Busy(steps,sub){ return `<div class="p29-busy" aria-live="polite"><span class="p29-spin" aria-hidden="true"></span><b id="p29-step">${esc(steps[0])}</b><small>${esc(sub)}</small><small id="p29-sec"></small><button type="button" class="btn btn-ghost" id="p29-stop">${L.p29Cancel}</button></div>`; }
 function p29Ticker(steps){ const t0=Date.now(); let i=0; const iv=setInterval(()=>{ const s=$('#p29-step'), c=$('#p29-sec'); if(!s){ clearInterval(iv); return; } const sec=Math.round((Date.now()-t0)/1000); if(c) c.textContent=L.p29Wait(sec); if(sec&&sec%9===0&&i<steps.length-1){ i++; s.textContent=steps[i]; } },1000); return ()=>clearInterval(iv); }
@@ -23072,7 +22732,7 @@ function f31Credit(l,x){ const pt=l.pt!=null?l.pt:curPt(l); if(pt==null||!(x>0))
   const iAll=se&&se.i!=null?+se.i||0:(+l.rate>0?Math.max(0,(+l.total||0)-(+l.paid||0))*(+l.rate)/1200:0), ci=f30R2(Math.min(x,iAll)), prev=l.part&&l.part.per===per?l.part:null;
   l.part={per,a:f30R2((prev?+prev.a||0:0)+x),cr:f30R2((prev&&prev.cr?+prev.cr:0)+x),cri:f30R2((prev&&prev.cri?+prev.cri:0)+ci)};
   l.paid=f30R2(Math.min(+l.total||0,(+l.paid||0)+Math.max(0,x-ci))); }
-function f31Nm(l){ return l.name+(state.loans.filter(x=>!x.example&&x.name===l.name).length>1?' · '+money(+l.total||0):''); }
+function f31Nm(){}
 function f31NextLine(a){ return a.done?L.f31Closed:a.check?L.f31Check(fmtDate(a.due)):L.f31Next(fmtDate(a.due),f30M(a.amt||a.amtFull||0)); }
 function f31SchLine(rows){ const d=e=>fmtDate(parseYmd(e.d))+' '+parseYmd(e.d).getFullYear(); return L.f31Sch(rows.length+rows.filter(e=>e.d2).length,d(rows[0]),d(rows[rows.length-1])); }
 function f31Create(i){ const name=f31Str(i.name,60), warn=[]; if(!name) return {title:'➕',err:L.f31NeedName};
@@ -23808,10 +23468,7 @@ function f34Head(id,ic,title,part,lab){ const t=hbToday(), P=t&&t.pat||{}, at=pa
 const f34Sec=(id,head,body,cls)=>body?`<section class="id-sec f34-s ${cls||''}" id="hb-s-${id}">${head}${body}</section>`:'';
 const f34ResB=(k,lab)=>`<button type="button" class="f34-res" data-f34res="${k}">${ico('search',15)} ${lab||L.f34Res}</button>`;
 function f34Ft(k,src,lab){ return `<div class="f34-ft">${f34ResB(k,lab)}${f32Src(src)}</div>`; }
-function f34BriefHTML(t){ const a=t.brief||[], ed=f34Ed(t); if(!a.length) return '';
-  return a.map((x,i)=>`<article class="f34-bi ${esc(x.tone||'neutral')}"><div class="f34-bt">${x.num?`<span class="f34-num ${esc(x.dir||'flat')}">${esc(hbTx(x.num,16))}</span>`:''}<h5>${esc(hbTx(x.title,110))}</h5></div>
-    <div class="lv-tags"><i>${esc(L.f34BArea[x.area]||L.f34BArea.business)}</i>${x.where?`<i>${esc(hbTx(x.where,60))}</i>`:''}${x.tone&&L.f34Tone[x.tone]?`<i class="f34-t ${esc(x.tone)}">${esc(L.f34Tone[x.tone])}</i>`:''}</div>
-    <p>${esc(hbTx(x.what,320))}</p>${x.why?`<p class="f34-why"><b>${L.f34Why}:</b> ${esc(hbTx(x.why,240))}</p>`:''}${x.act?`<p class="f34-act">${ico('next',14)}<span><b>${ed==='pm'?L.f34ActTom:L.f34Act}:</b> ${esc(hbTx(x.act,240))}</span></p>`:''}${f34Ft('b:'+i,x.src)}</article>`).join(''); }
+function f34BriefHTML(){}
 /* «Для вашего дела»: только по записям в телефоне */
 const F34_CUR={USD:['usd','$'],CNY:['cny','¥'],TRY:['try','₺'],AED:['aed','AED'],RUB:['rub','₽'],KZT:['kzt','₸']};
 const F34_CRE={CN:/кита|china|chinese|чин|гуанчжоу|guangzhou|иу\b|yiwu|шэньчжэн|shenzhen|пекин|beijing|шанха|shanghai/i,TR:/турци|turkey|türkiye|turkish|туркия|стамбул|istanbul/i,AE:/оаэ|дуба|uae|emirates|dubai|амороти/i,UZ:/узбек|uzbek|ӯзбек|ташкент|tashkent/i,KG:/кыргыз|киргиз|kyrgyz|қирғиз|бишкек|bishkek/i,KZ:/казах|kazakh|қазоқ|алмат|almaty/i,RU:/росси|russia|русия|москв|moscow/i,IN:/инди|india|ҳинд/i,KR:/коре|korea/i,JP:/япон|japan|ҷопон/i,VN:/вьетнам|vietnam|ветнам/i,US:/сша|\busa\b|америк|united states|амрико/i,EU:/европ|europe|\bеc\b|\beu\b|аврупо/i,IR:/иран|iran|эрон/i};
@@ -23899,9 +23556,7 @@ function f34ResQ(k){ const t=hbToday(); if(!t) return ''; const [a,b]=String(k).
   if(a==='f') return t.figure?Q.f(t.figure):''; const x=pick&&pick[i]; return x&&Q[a]?Q[a](x):''; }
 
 /* ---------- слушать выпуск ---------- */
-function f34Listen(){ const t=hbToday(); if(!t) return; if(f34Saying){ f34Saying=false; try{ sfHush(); }catch(e){} hbHeroDraw(); return; }
-  const ed=L.f34Ed[f34Ed(t)], txt=L.f34Say(ed,t.summary,(t.brief||[]).slice(0,5),t.todo&&t.todo.title);
-  f34Saying=true; hbHeroDraw(); sfSay(txt,()=>{ f34Saying=false; hbHeroDraw(); }); }
+function f34Listen(){}
 
 /* ---------- «Сообщать, когда выпуск готов» ---------- */
 function f34BellOk(){ return !DEMO&&'Notification' in window&&'PushManager' in window&&'serviceWorker' in navigator; }
@@ -24007,11 +23662,7 @@ function f35FxLoad(){ const h=hbSt(), c=h.fxh&&Array.isArray(h.fxh.pts)?h.fxh:nu
 function f35Series(cur){ return (f35Fx&&f35Fx.pts||[]).filter(p=>+p.c[cur]>0).map(p=>({d:p.d,v:+p.c[cur]})); }
 function f35Curs(){ return ['USD','EUR','CNY','RUB'].filter(c=>f35Series(c).length>=5); }
 function f35Dg(v){ return v<0.1?4:v<50?3:2; }
-function f35FxHTML(){ const curs=f35Curs(); if(!curs.length) return ''; if(!curs.includes(f35Cur)) f35Cur=curs[0];
-  const s=f35Series(f35Cur), a=s[0].v, b=s[s.length-1].v, ch=(b-a)/a*100, vs=s.map(x=>x.v), mn=Math.min(...vs), mx=Math.max(...vs), dg=f35Dg(b);
-  return `<div class="f35-fx" role="group" aria-label="${esc(L.f35FxA)}"><div class="f35-fxh"><div class="f35-seg" role="radiogroup" aria-label="${esc(L.f35Src)}">${curs.map(c=>`<button type="button" role="radio" aria-checked="${c===f35Cur}" class="${c===f35Cur?'on':''}" data-f35cur="${c}">${c}</button>`).join('')}</div><span class="f35-ch ${ch>0?'up':ch<0?'dn':''}">${ch>0?'▲':ch<0?'▼':'·'} ${f34Pct(ch)}</span></div>
-    <div class="f35-plot" tabindex="0" aria-label="${esc(L.f35FxA)}" data-cur="${f35Cur}"></div>
-    <div class="f35-fxf"><span>${esc(L.f35FxSum(fx(a,dg),fx(b,dg),f34Pct(ch)))}</span><span>${esc(L.f35Min)} ${fx(mn,dg)} · ${esc(L.f35Max)} ${fx(mx,dg)}</span></div></div>`; }
+function f35FxHTML(){}
 function f35Geom(s,W,H){ const P=6, vs=s.map(x=>x.v), mn=Math.min(...vs), mx=Math.max(...vs), rg=(mx-mn)||mx*0.002||1;
   return {X:i=>P+i*(W-2*P)/Math.max(1,s.length-1), Y:v=>P+4+(H-2*P-8)*(1-(v-mn)/rg)}; }
 function f35Path(pts){ return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' '); }
@@ -24116,55 +23767,12 @@ try{ const _w36=renderWeekCard; renderWeekCard=function(){ const x=_w36.apply(th
 
 /* ---- общие помощники графиков ---- */
 function m36Maps(){ const sh=ensureShop(), s={}, x={}; for(const e of sh.sales) s[e.date]=(s[e.date]||0)+(+e.sum||0); for(const e of sh.exp) x[e.date]=(x[e.date]||0)+(+e.sum||0); return {s,x}; }
-function m36Chip(cur,prev,lbl){ if(!(prev>0)||!(cur>0)) return ''; const ch=Math.round((cur-prev)/prev*100);
-  if(Math.abs(ch)<1) return `<em class="m36-chip eq">= ${L.m36Same}</em>`;
-  return `<em class="m36-chip ${ch>0?'up':'down'}">${ch>0?'↑':'↓'} ${Math.abs(ch)}% · ${ch>0?'+':'−'}${money(Math.abs(cur-prev))} <small>${lbl}</small></em>`; }
 function m36DayName(d){ return L.weekdays[d.getDay()]+', '+d.getDate()+' '+MONTHS[lang].short[d.getMonth()]; }
 let M36D={}; /* данные графиков на экране: id → {days, def} */
 
 /* ---- «Магазин» → «Обзор»: столбики выручки по дням (День: 7 дней; Неделя: 7 + 7 прошлых серым) ---- */
-function m36Bars(M){
-  const t=today0(), per=shopPer, n=per==='week'?14:7, days=[];
-  for(let i=n-1;i>=0;i--){ const d=addDays(t,-i), k=dkey(d); days.push({k,d,v:M.s[k]||0,x:M.x[k]||0,prev:per==='week'&&i>=7,td:i===0}); }
-  if(!days.some(d=>d.v>0)) return '';
-  const cur=days.filter(d=>!d.prev), tot=cur.reduce((a,d)=>a+d.v,0), sold=cur.filter(d=>d.v>0), avg=sold.length?tot/sold.length:0, mx=Math.max(1,...days.map(d=>d.v));
-  const top=cur.reduce((b,d)=>d.v>(b?b.v:0)?d:b,null);
-  const chip=per==='week'?m36Chip(tot,days.filter(d=>d.prev).reduce((a,d)=>a+d.v,0),L.m36CmpW):'';
-  const def=`<b>${L.m36Lbl7}: +${money(tot)}</b><small>${avg>0?L.m36Avg(money(avg)):''}</small>`;
-  M36D.sc={days,def};
-  const bars=days.map((d,i)=>`<span class="m36-b${d.prev?' pv':''}${d.td?' td':''}${top&&d===top?' top':''}${d.v>0?'':' z'}"><span class="tr"><i style="height:${d.v>0?Math.max(4,Math.round(d.v/mx*100)):0}%"></i></span><small>${esc(L.wdShort[d.d.getDay()])}</small></span>`).join('');
-  const ap=avg>0?Math.round(avg/mx*100):0;
-  return `<div class="m36-sc" data-m36c="sc"><div class="m36-h"><b>${ico('chart',18)} ${L.m36ScT}</b>${chip}</div>
-    <div class="m36-cap" aria-live="polite">${def}</div>
-    <div class="m36-plot" tabindex="0" role="group" aria-label="${esc(L.m36ScA)}"><div class="m36-bars" style="--n:${n}">${bars}</div>${ap?`<em class="m36-avg" style="bottom:${(18+ap*1.32).toFixed(1)}px" aria-hidden="true"></em>`:''}</div>
-    ${per==='week'?`<p class="m36-leg"><i class="pv"></i>${L.m36Prev}</p>`:''}</div>`;
-}
 /* ---- «Месяц»: календарь продаж (тепловая карта) — видно ритм недели и пропущенные дни ---- */
-function m36Heat(M){
-  const t=today0(), y=t.getFullYear(), m=t.getMonth(), dim=new Date(y,m+1,0).getDate(), first=new Date(y,m,1), lead=(first.getDay()+6)%7;
-  const days=[]; for(let i=1;i<=dim;i++){ const d=new Date(y,m,i), k=dkey(d); days.push({k,d,v:M.s[k]||0,x:M.x[k]||0,fut:d>t,td:+d===+t}); }
-  const past=days.filter(d=>!d.fut); if(!past.some(d=>d.v>0)) return '';
-  const tot=past.reduce((a,d)=>a+d.v,0), sold=past.filter(d=>d.v>0), avg=sold.length?tot/sold.length:0, mx=Math.max(1,...past.map(d=>d.v));
-  /* те же дни прошлого месяца */
-  let pv=0; for(const d of past){ const p=new Date(y,m-1,d.d.getDate()); if(p.getMonth()===((m+11)%12)) pv+=M.s[dkey(p)]||0; }
-  const chip=m36Chip(tot,pv,L.m36CmpM);
-  /* лучший день недели — по 8 последним неделям, если записей хватает */
-  const wd=[0,0,0,0,0,0,0], wn=[0,0,0,0,0,0,0]; for(let i=1;i<=56;i++){ const d=addDays(t,-i), v=M.s[dkey(d)]||0; if(v>0){ wd[d.getDay()]+=v; wn[d.getDay()]++; } }
-  let best=-1, bv=0; for(let i=0;i<7;i++){ if(wn[i]>=3){ const a=wd[i]/wn[i]; if(a>bv){ bv=a; best=i; } } }
-  const gaps=past.filter(d=>!d.td&&d.v<=0&&!(M.x[d.k]>0)).length;
-  const def=`<b>${L.m36LblM}: +${money(tot)}</b><small>${avg>0?L.m36Avg(money(avg)):''}</small>`;
-  M36D.hm={days,def};
-  const lv=v=>v<=0?0:Math.min(4,1+Math.floor(v/mx*3.999));
-  const head=[1,2,3,4,5,6,0].map(i=>`<span class="hd">${esc(L.wdShort[i])}</span>`).join('');
-  const cells='<span class="sp"></span>'.repeat(lead)+days.map((d,i)=>`<button type="button" class="c l${d.fut?'f':lv(d.v)}${d.td?' td':''}${!d.fut&&d.v<=0?' e':''}" data-i="${i}" ${d.fut?'disabled':''} aria-label="${esc(m36DayName(d.d)+': '+(d.v>0?money(d.v):L.m36HmE))}">${d.d.getDate()}</button>`).join('');
-  return `<div class="m36-sc m36-hm" data-m36c="hm"><div class="m36-h"><b>${ico('cal',18)} ${L.m36HmT}</b>${chip}</div>
-    <div class="m36-cap" aria-live="polite">${def}</div>
-    <div class="m36-hm-g" role="group" aria-label="${esc(L.m36HmA)}">${head}${cells}</div>
-    <p class="m36-leg hm"><span>${L.m36HmL}</span><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>${L.m36HmM}</span><i class="e"></i><span>${L.m36HmE}</span></p>
-    ${best>=0?`<p class="m36-ins">${ico('star',16)} ${esc(L.m36HmBest(String(L.weekdays[best]).toLowerCase()))}</p>`:''}
-    ${gaps>=3?`<p class="m36-tip">${L.m36HmTip}</p>`:''}</div>`;
-}
-function m36ShopChart(){ const M=m36Maps(); return shopPer==='month'?m36Heat(M):m36Bars(M); }
+function m36ShopChart(){}
 try{ const _s36=shopSumHTML; shopSumHTML=function(list){ const h=_s36.apply(this,arguments); let c=''; try{ c=m36ShopChart(); }catch(e){ console.error(e); } if(!c) return h;
   const mk='<div class="section-h" style="margin-top:22px"><h2>'+L.shopDays+'</h2>'; const i=h.indexOf(mk); return i<0?h+c:h.slice(0,i)+c+h.slice(i); }; }catch(e){}
 
@@ -24188,27 +23796,7 @@ document.addEventListener('keydown',e=>{ const pl=e.target.closest&&e.target.clo
   if(kind==='hm'&&D.days[i]&&D.days[i].fut) return; e.preventDefault(); m36Sel(box,i); if(kind==='hm'){ const c=box.querySelector('.m36-hm-g .c[data-i="'+i+'"]'); if(c) c.focus(); } });
 
 /* ---- «Деньги»: водопад «Куда ушла выручка» (как Cash Flow у Monarch Money и в отчётах о движении денег) ---- */
-function m36WfHTML(){
-  const mk=monthKey(new Date()), sh=ensureShop();
-  const rev=sumOf(sh.sales.filter(e=>String(e.date).slice(0,7)===mk)); if(!(rev>0)) return '';
-  const sexp=sumOf(sh.exp.filter(e=>String(e.date).slice(0,7)===mk));
-  const home=(state.home||[]).filter(h=>String(h.d).slice(0,7)===mk).reduce((s,h)=>s+(+h.sum||0),0);
-  const paid=(state.payments||[]).filter(p=>String(p.date).slice(0,7)===mk&&!state.loans.some(l=>l.example&&l.id===p.loanId)).reduce((s,p)=>s+(+p.amount||0),0);
-  const saved=(state.envTx||[]).filter(t=>String(t.d).slice(0,7)===mk&&t.a>0).reduce((s,t)=>s+(+t.a||0),0);
-  const steps=[['rev',L.m36WfRev,rev],['exp',L.m36WfExp,-sexp],['home',L.m36WfHome,-home],['loan',L.m36WfLoan,-paid],['save',L.m36WfSave,-saved]].filter((s,i)=>i===0||s[2]<0);
-  const left=rev-sexp-home-paid-saved; let run=0; const cols=[];
-  for(const [k,lb,v] of steps){ const a=run, b=run+v; cols.push({k,lb,v,lo:Math.min(a,b),hi:Math.max(a,b)}); run=b; }
-  cols.push({k:left>=0?'left':'neg',lb:left>=0?L.m36WfLeft:L.m36WfMinus,v:left,lo:Math.min(0,left),hi:Math.max(0,left),res:1});
-  const top=Math.max(rev,...cols.map(c=>c.hi)), bot=Math.min(0,...cols.map(c=>c.lo)), rg=Math.max(1,top-bot), P=v=>((top-v)/rg*100);
-  M36D.wf={cols};
-  const bars=cols.map((c,i)=>`<span class="wc"><span class="wb k-${c.k}${c.res?' res':''}${c.v<0&&!c.res?' dn':''}" style="top:${P(c.hi).toFixed(1)}%;height:${Math.max(1.2,(c.hi-c.lo)/rg*100).toFixed(1)}%" data-i="${i}"></span>${i<cols.length-1&&!c.res?`<i class="wl" style="top:${P(c.v<0?c.lo:c.hi).toFixed(1)}%"></i>`:''}</span>`).join('');
-  const lbs=cols.map(c=>`<span>${esc(c.lb)}</span>`).join('');
-  const rows=cols.map(c=>`<li class="k-${c.k}"><i></i><span>${esc(c.lb)}</span><b>${c.res?(c.v<0?'−':''):(c.v>0?'+':'−')}${money(Math.abs(c.v))}</b></li>`).join('');
-  const note=left>=0?L.m36WfNote(money(left),Math.round(left/rev*100)):L.m36WfNeg(money(-left));
-  return `<div class="m36-wf" role="img" aria-label="${esc(L.m36WfA+' '+cols.map(c=>c.lb+' '+money(c.v)).join(', '))}"><div class="m36-h"><b>${ico('chart',18)} ${L.m36WfT}</b></div>
-    <div class="m36-wf-p" style="--n:${cols.length}">${bars}</div><div class="m36-wf-x" style="--n:${cols.length}">${lbs}</div>
-    <ul class="m36-wf-l">${rows}</ul><p class="m36-wf-n ${left>=0?'ok':'bad'}">${note}</p></div>`;
-}
+function m36WfHTML(){}
 try{ const _m36=renderMoney; renderMoney=function(){ const x=_m36.apply(this,arguments); try{ const box=$('#moneyTop'); const t=box&&box.querySelector('.mtiles'); if(t&&!box.querySelector('.m36-wf')){ const h=m36WfHTML(); if(h) t.insertAdjacentHTML('afterend',h); } }catch(e){ console.error(e); } return x; }; }catch(e){}
 
 /* ---- живое появление графиков: столбики растут, клетки проявляются — один раз, когда график впервые на экране ---- */
@@ -24225,16 +23813,7 @@ try{ const _ss36=setTab; setTab=function(){ const x=_ss36.apply(this,arguments);
 setTimeout(()=>{ try{ m36Reveal(); }catch(e){} },0);
 
 /* ---- «Кредиты»: шкала закрытия (диаграмма Ганта) и проценты в деньгах вместо одних процентов ---- */
-function m36GanttHTML(){ let list=[]; try{ list=activeList(); }catch(e){ return ''; }
-  const now=today0(), rows=list.filter(x=>!x.loan.example&&!x.a.done&&x.a.remaining>0).map(({loan,a})=>({loan,a,d:m8LastDue(loan,a),m:Math.min(m7Amt(a),Math.max(0,a.remaining))})).filter(r=>r.d&&r.d>now).sort((p,q)=>p.d-q.d);
-  if(rows.length<2) return '';
-  const end=rows[rows.length-1].d, span=Math.max(1,end-now), sm=d=>MONTHS[lang].short[d.getMonth()]+" '"+String(d.getFullYear()).slice(2);
-  const mid=new Date(+now+span/2);
-  const bars=rows.map(r=>`<div class="m36-gt-r"><span class="m36-gt-n">${esc(r.loan.name)}</span><span class="m36-gt-t"><i style="width:${Math.max(6,(r.d-now)/span*100).toFixed(1)}%;background:${m8Col(r.loan)}">${esc(sm(r.d))}</i></span></div>`).join('');
-  let left=rows.reduce((s,r)=>s+r.m,0); const steps=rows.map((r,i)=>{ left-=r.m; return i<rows.length-1?`<p>${ico('down',16)}<span>${L.m36GtLess(esc(r.loan.name),m8MonLabel(r.d),'<b>'+money(r.m)+'</b>',money(left))}</span></p>`:`<p>${ico('flag',16)}<span>${L.m36GtFree('<b>'+m8MonLabel(r.d)+'</b>')}</span></p>`; }).join('');
-  return `<div class="m36-gt" role="img" aria-label="${esc(L.m36GtA)}"><div class="m36-h"><b>${ico('cal',18)} ${L.m36GtT}</b></div>${bars}
-    <div class="m36-gt-ax" aria-hidden="true"><i></i><div><span style="left:0">${L.m36GtNow}</span><span style="left:50%">${esc(sm(mid))}</span><span style="left:100%">${esc(sm(end))}</span></div></div>
-    <div class="m36-gt-s">${steps}</div></div>`; }
+function m36GanttHTML(){}
 function m36LoansAfter(){ const v=$('#view-loans'); if(!v) return;
   let g=$('#m36Gantt'); const h=m36GanttHTML();
   if(!h){ if(g) g.remove(); }
@@ -24531,9 +24110,7 @@ function m38Go(k){ const sec={goals:'#goals',envs:'#envs',homeb:'#homeB',bills:'
   if(k==='voice'){ try{ m7VoiceSheet(); }catch(e){} return; } }
 
 /* ---------- «Сегодня»: быстрые действия, путь к свободе полосой, живые плитки ---------- */
-function m38ActHTML(){ let nx=null; try{ nx=m7Next(activeList()); }catch(e){}
-  const b=(cls,a,ic,t,dis)=>`<button type="button" class="m38-a ${cls}" ${a} ${dis?'disabled aria-disabled="true"':''}><span class="m38-ai">${ico(ic,26)}</span><b>${t}</b></button>`;
-  return `<div class="m38-act" role="group" aria-label="${L.m38Act}">${b('a-day','data-shop="day"','edit',L.m38ADay)}${b('a-pay',nx?`data-action="pay" data-id="${esc(String(nx.loan.id))}"`:'','check',L.m38APay,!nx)}${b('a-exp','data-qexp="1"','receipt',L.m38AExp)}${b('a-sf','data-sifra=""','sparkle',L.m38ASf)}</div>`; }
+function m38ActHTML(){}
 function m38TrackHTML(){ let T=null, pr=null, fr=null; try{ const real=activeList().filter(x=>!x.loan.example); T=m8Totals(real); pr=m7Progress(); fr=m8Free(real); }catch(e){} if(!T||!(T.total>0)) return '';
   const p=T.pct, ms=[25,50,75].map(v=>`<i class="ms${p>=v?' on':''}" style="--p:${v}%"></i>`).join('');
   return `<span class="m38-trk" role="img" aria-label="${esc(L.m38PctS(p)+(pr?', '+L.m38Of(pr.k,pr.m):''))}"><span class="m38-tr"><i class="f" style="--p:${p}%"></i>${ms}<em class="here" style="--p:${p}%"><b>${p}%</b></em><span class="fl">${ico('flag',16)}</span></span>
@@ -24781,10 +24358,7 @@ function m40FcHTML(){ if(!m40FcOn()) return ''; const f=m40FcData(M40F.n); if(!f
       <path class="vl" data-v d="M${m40X(sx)},${pT} V${m40X(yb)}"/><circle class="pu" data-p cx="${m40X(sx)}" cy="${m40X(sy)}" r="9" style="fill:${sv.bal<0?'var(--danger)':'var(--m40-line)'}"/><circle class="sd" data-d cx="${m40X(sx)}" cy="${m40X(sy)}" r="5.5" style="fill:${sv.bal<0?'var(--danger)':'var(--m40-line)'}"/>
       ${labs}${xl}</svg></div>
     ${ins}<span class="m40-hint">${esc(L.m40FcHint)}</span></section>`; }
-function m40FcSel(i){ const f=M40F.f, box=$('#m40Fc'); if(!f||!box) return; i=Math.max(0,Math.min(f.days.length-1,i)); if(i===M40F.sel) return; M40F.sel=i;
-  const g=m40FcGeo(f), d=f.days[i], x=m40X(g.X(i)), y=m40X(g.Y(d.bal)), c=d.bal<0?'var(--danger)':'var(--m40-line)';
-  const v=box.querySelector('[data-v]'), p=box.querySelector('[data-p]'), q=box.querySelector('[data-d]'), rd=box.querySelector('.m40-rd');
-  if(v) v.setAttribute('d',`M${x},${g.pT} V${m40X(g.yb)}`); [p,q].forEach(o=>{ if(o){ o.setAttribute('cx',x); o.setAttribute('cy',y); o.style.fill=c; } }); if(rd) rd.innerHTML=m40FcRd(f,i); }
+function m40FcSel(){}
 function m40FcDraw(){ const v=$('#view-today'); if(!v) return; if(isSimple()){ const o=$('#m40Fc'); if(o) o.remove(); return; }
   let s=$('#m40Fc'); const h=m40FcHTML(); if(!h){ if(s) s.remove(); return; }
   if(!s){ s=document.createElement('section'); s.id='m40Fc'; const a=$('#m8Prog'); if(a) a.after(s); else v.appendChild(s); }
@@ -24937,40 +24511,15 @@ function m41MoData(N){ let real=[]; try{ real=activeList().filter(x=>!x.loan.exa
     for(const r of (dm.rows||[])){ if(r.kind!=='loan') continue; const b=bal[r.id]||0, ir=Math.min(r.amt,b*(rate[r.id]||0)), pr=Math.max(0,r.amt-ir); bal[r.id]=Math.max(0,b-pr); p+=pr; it+=ir; rows.push({n:r.name,a:r.amt}); }
     out.push({i,d:new Date(Math.floor((i0+i)/12),(i0+i)%12,1),p,it,t:p+it,rows}); }
   return out; }
-function m41MoRd(x){ if(!x) return ''; const mn=(L.m40Mn?L.m40Mn[x.d.getMonth()]:MONTHS[lang].short[x.d.getMonth()])+' '+x.d.getFullYear();
-  return `<small>${esc(mn)}${x.i===0?' · '+esc(L.m41Now):''}</small><b>${x.t>0?money(x.t):esc(L.m41NoPay)}</b>${x.t>0?`<span class="m41-sp">${esc(L.m41MoSum(money(x.p),money(x.it)))}</span><span class="m40-evs">${x.rows.map(r=>`<span class="in">${esc(r.n)} ${money(r.a)}</span>`).join('')}</span>`:''}`; }
-function m41MoGeo(D_){ const n=D_.length, W=320,H=170,pT=10,pB=24,pR=44, slot=(W-pR)/n, hi=Math.max(1,...D_.map(x=>x.t))*1.15;
-  return {n,W,H,pT,pB,pR,slot,hi,Y:v=>pT+(hi-v)/hi*(H-pT-pB),yb:H-pB,X:i=>slot*(i+.5),bw:Math.min(18,slot*.62)}; }
-function m41MoBars(D_,g,sel){ let p='',it='',ps='',is=''; D_.forEach((x,i)=>{ if(!(x.t>0)) return; const l=g.X(i)-g.bw/2, yP=g.Y(x.p), yT=g.Y(x.t);
-    const a=m40Bar(l,yP,g.bw,g.yb), b=x.it>0.5?`M${m40X(l)},${m40X(yP)} V${m40X(yT+Math.min(4,(yP-yT)/2))} Q${m40X(l)},${m40X(yT)} ${m40X(l+Math.min(4,g.bw/2))},${m40X(yT)} H${m40X(l+g.bw-Math.min(4,g.bw/2))} Q${m40X(l+g.bw)},${m40X(yT)} ${m40X(l+g.bw)},${m40X(yT+Math.min(4,(yP-yT)/2))} V${m40X(yP)} Z `:'';
-    if(i===sel){ ps+=a; is+=b; } else { p+=a; it+=b; } }); return {p,it,ps,is}; }
-function m41MoHTML(){ const D_=m41MoData(M41M.n); if(!D_||!D_.some(x=>x.t>0)) return ''; const g=m41MoGeo(D_), sel=M41M.sel==null||M41M.sel>=g.n?0:M41M.sel; M41M.D=D_;
-  const B=m41MoBars(D_,g,sel), tk=m40Ticks(0,g.hi).filter(v=>g.Y(v)>g.pT-2), grid=tk.map(v=>`M0,${m40X(g.Y(v))} H${g.W-g.pR+4}`).join(' '), labs=tk.map(v=>`<text x="${g.W}" y="${m40X(g.Y(v)+4)}" text-anchor="end">${m40Num(v)}</text>`).join('');
-  const step=g.n>12?6:3, xl=D_.map((x,i)=>i%step===0?`<text x="${i===0?0:m40X(g.X(i))}" y="${g.H-6}" text-anchor="${i===0?'start':'middle'}">${esc(i===0?L.m41Now:MONTHS[lang].short[x.d.getMonth()])}</text>`:'').join('');
-  let drop=-1; for(let i=1;i<g.n;i++){ if(D_[i].t<D_[0].t-0.5){ drop=i; break; } }
-  const dropTxt=drop>0?L.m8Drop(MONTHS[lang].long[D_[drop].d.getMonth()],money(D_[drop].t)):L.m8Flat;
-  return `<div class="m41-mo"><div class="m40-h"><h2>${ico('cal',20)} ${esc(L.m41MoT)}</h2><div class="m40-chips" role="group" aria-label="${esc(L.m41MoT)}">${[12,24].map(k=>`<button type="button" data-m41mn="${k}" aria-pressed="${k===M41M.n}">${esc(L.m41N[k])}</button>`).join('')}</div></div>
-    <div class="m40-rd m41-rd" aria-live="polite">${m41MoRd(D_[sel])}</div>
-    <div class="m40-plot" data-m41p="mo" tabindex="0" role="img" aria-label="${esc(L.m41MoA)}"><svg viewBox="0 0 ${g.W} ${g.H}" preserveAspectRatio="none" aria-hidden="true">
-      <path class="gr" d="${grid}"/>${drop>0?`<path class="av" d="M${m40X(g.X(drop)-g.slot/2)},${g.pT} V${m40X(g.yb)}"/>`:''}
-      <path class="bar m40-gr" data-a d="${B.p}"/><path class="m41-it m40-gr" data-b d="${B.it}"/><path class="bar on m40-gr" data-c d="${B.ps}"/><path class="m41-it on m40-gr" data-d d="${B.is}"/>
-      ${labs}${xl}</svg></div>
-    <div class="m40-leg"><span><i></i>${esc(L.m41Prin)}</span><span><i class="m41-li"></i>${esc(L.m41Int)}</span></div>
-    <p class="m8-drop ${drop>0?'good':''}">${drop>0?ico('down',16):''}<span>${dropTxt}</span></p></div>`; }
-function m41MoSel(i){ const D_=M41M.D, box=document.querySelector('.m41-mo'); if(!D_||!box) return; i=Math.max(0,Math.min(D_.length-1,i)); if(i===M41M.sel) return; M41M.sel=i;
-  const g=m41MoGeo(D_), B=m41MoBars(D_,g,i); const set=(s,d)=>{ const e=box.querySelector(s); if(e){ e.setAttribute('d',d); e.classList.remove('m40-gr'); } };
-  set('[data-a]',B.p); set('[data-b]',B.it); set('[data-c]',B.ps); set('[data-d]',B.is); const rd=box.querySelector('.m41-rd'); if(rd) rd.innerHTML=m41MoRd(D_[i]); }
+function m41MoHTML(){}
+function m41MoSel(){}
 function m41After(){ const ld=document.querySelector('#view-loans .m8-load'); if(!ld) return; const h=m41MoHTML(); if(!h) return; if(ld.dataset.m41!==h){ ld.innerHTML=h; ld.dataset.m41=h; ld.classList.add('m41-on'); } }
 try{ const _r41=render; render=function(){ const x=_r41.apply(this,arguments); try{ m41After(); }catch(e){ console.error(e); } return x; }; }catch(e){}
 
 /* ---------- «Когда закроются кредиты»: ползунок доплаты ---------- */
 const M41G={x:0};
 function m41Loans(){ let list=[]; try{ list=activeList(); }catch(e){ return []; } return list.filter(x=>!x.loan.example&&!x.a.done&&x.a.remaining>0); }
-function m41Sim(extra){ const L0=m41Loans().map(({loan,a})=>({id:loan.id,name:loan.name,col:m8Col(loan),rate:+loan.rate||0,r:(+loan.rate||0)/1200,bal:Math.max(1,(+a.remaining||0)-(+a.interestLeft||0)),pay:Math.max(1,m7Amt(a)||a.monthly||0),end:null,int:0}));
-  for(let m=0;m<600&&L0.some(l=>l.end==null);m++){ let pool=extra;
-    for(const l of L0){ if(l.end!=null) continue; const i=l.bal*l.r; l.int+=i; l.bal+=i; l.bal-=Math.min(l.bal,l.pay); if(l.bal<=0.5){ l.bal=0; l.end=m; } }
-    for(const l of L0.filter(l=>l.end==null).sort((a,b)=>b.r-a.r||a.bal-b.bal)){ if(pool<=0) break; const p=Math.min(l.bal,pool); l.bal-=p; pool-=p; if(l.bal<=0.5){ l.bal=0; l.end=m; } } }
-  return L0; }
+function m41Sim(){}
 function m41Target(){ const L0=m41Loans().map(({loan,a})=>({id:loan.id,name:loan.name,rate:+loan.rate||0,bal:(+a.remaining||0)})); return L0.sort((a,b)=>b.rate-a.rate||a.bal-b.bal)[0]||null; }
 function m41Max(){ const m=m41Loans().reduce((s,{a})=>s+(m7Amt(a)||a.monthly||0),0); return Math.max(1000,Math.ceil(m/100)*100); }
 function m41Parts(){ const x=M41G.x, base=m41Sim(0), now=m41Sim(x), T=today0(); if(!base.length) return null;
@@ -26893,25 +26442,9 @@ try{ const _gh48=hbGuideHTML; hbGuideHTML=function(g){ const h=_gh48.apply(this,
 /* ---------- «Где закупать»: «Цена у двери» ---------- */
 const M48_LDC=['CNY','USD','TRY','AED','RUB','EUR','KZT'];
 function m48LdSt(){ const m=state.misc||(state.misc={}); return m.ld48||(m.ld48={cur:'CNY',vat:15}); }
-function m48LdCalc(s){ const t=hbToday(), F=t&&t.fx||{}, r=+F[String(s.cur||'CNY').toLowerCase()], usd=+F.usd, p=+s.p||0, q=Math.round(+s.q||0);
-  if(!(r>0)) return {nofx:true}; if(!(p>0&&q>0)) return {need:true,r};
-  const goods=p*q*r, cargo=(+s.kg||0)*(+s.cg||0)*(usd>0?usd:0), base=goods+cargo, duty=base*(+s.du||0)/100, vat=(base+duty)*(+s.vat||0)/100, other=+s.ot||0, tot=goods+cargo+duty+vat+other;
-  const c=t&&(t.cats||[]).find(x=>x.id===s.cat), mk=c&&+c.markup_pct>0?Math.round(+c.markup_pct):0;
-  return {r,q,goods,cargo,duty,vat,other,tot,unit:tot/q,mk,shelf:mk?tot/q*(1+mk/100):0}; }
-function m48LdOut(s){ const c=m48LdCalc(s); if(c.nofx) return `<p class="m48-empty">${ico('info',14)} ${L.m48LdNoFx}</p>`; if(c.need) return `<p class="m48-empty">${ico('info',14)} ${L.m48LdNeed}</p><p class="m48-ldfx">${esc(L.m48LdFx(s.cur,fx(c.r,c.r<0.1?4:3)))}</p>`;
-  const P=['goods','cargo','duty','vat','other'].filter(k=>c[k]>0);
-  return `<div class="m48-ldu"><small>${L.m48LdUnit}</small><b>${money(c.unit)}</b></div><div class="m48-lds" role="img" aria-label="${esc(P.map(k=>L.m48LdParts[k]+' '+Math.round(c[k]/c.tot*100)+'%').join(', '))}">${P.map((k,i)=>`<i class="${k}" style="--w:${(c[k]/c.tot*100).toFixed(2)}%;--i:${i}"></i>`).join('')}</div>
-    <ul class="m48-ldl">${P.map(k=>`<li class="${k}"><i></i><span>${L.m48LdParts[k]}</span><b>${money(c[k]/c.q)}</b><em>${Math.round(c[k]/c.tot*100)}%</em></li>`).join('')}</ul>
-    <p class="m48-ldt">${esc(L.m48LdTot(money(c.tot)))} · ${esc(L.m48LdFx(s.cur,fx(c.r,c.r<0.1?4:3)))}</p>${c.mk?`<p class="f34-act">${ico('tag',14)}<span>${esc(L.m48LdShelf(c.mk,money(c.shelf)))}</span></p>`:''}`; }
-function m48LdHTML(){ const s=m48LdSt(), t=hbToday(), cats=(t&&t.cats||[]).filter(c=>+c.markup_pct>0);
-  const inp=(k,lab,ph,step)=>`<label><small>${lab}</small><input type="number" inputmode="decimal" min="0" step="${step||'any'}" data-m48ld="${k}" value="${s[k]!=null&&s[k]!==''?esc(String(s[k])):''}" placeholder="${ph||''}"></label>`;
-  return `<section class="id-sec m48-ld" id="m48Ld"><div class="f34-sh"><h4>${ico('cash',18)} ${L.m48LdT}</h4></div><p class="bp-hint">${L.m48LdLead}</p>
-    <div class="m48-ldg"><label class="w"><small>${L.m48LdNm}</small><input type="text" data-m48ld="nm" maxlength="60" value="${esc(s.nm||'')}"></label>
-      <label><small>${L.m48LdCur}</small><select data-m48ld="cur">${M48_LDC.map(c=>`<option value="${c}"${s.cur===c?' selected':''}>${c} — ${esc(L.m48LdC[c])}</option>`).join('')}</select></label>
-      ${inp('p',L.m48LdPrice)}${inp('q',L.m48LdQty,'','1')}${inp('kg',L.m48LdKg)}${inp('cg',L.m48LdCargo)}${inp('du',L.m48LdDuty,'0')}${inp('vat',L.m48LdVat,'0')}${inp('ot',L.m48LdOther,'0')}
-      ${cats.length?`<label class="w"><small>${L.m48LdCat}</small><select data-m48ld="cat"><option value="">${L.m48LdNoCat}</option>${cats.map(c=>`<option value="${esc(c.id)}"${s.cat===c.id?' selected':''}>${esc(L['whC_'+c.id]||c.id)} · +${Math.round(c.markup_pct)}%</option>`).join('')}</select></label>`:''}</div>
-    <div class="m48-ldo" id="m48LdO" aria-live="polite">${m48LdOut(s)}</div>
-    <div class="f34-ft"><button type="button" class="f34-res" data-m48ldq="1">${ico('chat',15)} ${L.m48LdAsk}</button></div><p class="note">${ico('info',13)} ${L.m48LdHint}</p></section>`; }
+function m48LdCalc(){}
+function m48LdOut(){}
+function m48LdHTML(){}
 try{ const _wh48=m33WhereHTML; m33WhereHTML=function(){ const h=_wh48.apply(this,arguments); try{ const div=document.createElement('div'); div.innerHTML=h; const f=div.firstElementChild; if(f){ f.insertAdjacentHTML('afterend',m48LdHTML()); return div.innerHTML; } return h+m48LdHTML(); }catch(e){ return h; } }; }catch(e){}
 document.addEventListener('input',e=>{ const i=e.target&&e.target.closest&&e.target.closest('[data-m48ld]'); if(!i) return; const s=m48LdSt(), k=i.dataset.m48ld; s[k]=i.tagName==='INPUT'&&i.type==='number'?(i.value===''?'':+i.value):i.value; clearTimeout(M48.ldT); M48.ldT=setTimeout(()=>{ try{ persist(); }catch(e){} },600);
   const o=document.getElementById('m48LdO'); if(o) o.innerHTML=m48LdOut(s); });
@@ -26987,7 +26520,6 @@ for(const k of ['ru','tg','en']){ try{ m44Wrap(M49S[k]); }catch(e){} Object.assi
      ставка против рынка (с интернетом, из «Ваша ставка и рынок»), проценты в день и сколько осталось до свободы.
    - Движение — только при интернете (html.m48-live), без интернета всё стоит; prefers-reduced-motion — без анимации. */
 const M49={cnt:0, tick:null, sel:null, geo:null, path:null};
-const m49F=v=>Math.round(v*10)/10;
 function m49Act(){ try{ return activeList().filter(x=>!x.loan.example&&!x.a.done); }catch(e){ return []; } }
 function m49Gen(d){ return lang==='ru'?MONTHS.ru.long[d.getMonth()]+' '+d.getFullYear():m8MonLabel(d); }
 function m49Wait(n){ const y=Math.floor(n/12), m=n%12; return L.m49In(y,m); }
@@ -27096,7 +26628,7 @@ try{ m41MoSel=function(i){ m49Pick(i); }; }catch(e){}
   document.addEventListener('pointermove',e=>{ if(!drag) return; const el=document.querySelector('[data-m49p]'); if(el) m49Pick(at(e,el)); });
   document.addEventListener('pointerup',()=>{ drag=false; }); document.addEventListener('pointercancel',()=>{ drag=false; });
   document.addEventListener('keydown',e=>{ const el=e.target&&e.target.closest&&e.target.closest('[data-m49p]'); if(!el) return; if(e.key==='ArrowRight'){ e.preventDefault(); m49Pick((M49.sel||0)+1); } if(e.key==='ArrowLeft'){ e.preventDefault(); m49Pick((M49.sel||0)-1); } }); })();
-function m49Redraw(){ const ld=document.querySelector('#view-loans .m8-load'); if(ld){ ld.dataset.m41=''; try{ m41After(); m49Watch(); }catch(e){} } }
+function m49Redraw(){}
 document.addEventListener('click',e=>{ const t=e.target&&e.target.closest&&e.target.closest('[data-m49x],[data-m49ok]'); if(!t) return;
   if(t.hasAttribute('data-m49x')){ M41G.x=+t.dataset.m49x||0; try{ m41GtUpd(); const r=document.querySelector('#m41x'); if(r) r.value=M41G.x; }catch(err){} m49Redraw(); return; }
   const [id,k,sig]=String(t.dataset.m49ok).split('|'); const loan=state.loans.find(l=>String(l.id)===id); if(loan){ loan.ck49=Object.assign({},loan.ck49||{},{[k]:sig}); persist(); toast(L.m49ChkDone); m49Redraw(); } });
@@ -27126,12 +26658,16 @@ function m49SumHTML(list){ const real=list.filter(x=>!x.loan.example), act=real.
     <div class="m49-track" aria-hidden="true"><span class="pd" style="flex:${Math.max(0.001,paid/tot)}"></span>${top.length>1?`<span class="m12-stack m49-st" style="flex:${Math.max(0.001,T.left/tot)}">${top.map((p,k)=>`<i${p.id?` data-m54seg="${esc(String(p.id))}"`:''} style="flex:${Math.max(1,Math.round(p.v))};background:${p.col};--i:${k}"></i>`).join('')}</span>`:`<span class="m49-st one" style="flex:${Math.max(0.001,T.left/tot)};background:${top[0]?top[0].col:'var(--brand)'}"></span>`}<em class="m49-here" style="left:${(paid/tot*100).toFixed(1)}%"><span>${esc(L.m49Here)}</span></em></div>
     <div class="m12-leg m49-leg2">${top.map(p=>`<span><i style="background:${p.col}"></i><em>${esc(p.n)}</em><b>${money(p.v)}</b>${p.pct!=null?`<span class="m49-lp" title="${esc(L.m49LoanPaid(p.pct))}"><u style="width:${Math.max(2,p.pct)}%;background:${p.col}"></u></span><small>${esc(L.m49LoanPaid(p.pct))}</small>`:''}</span>`).join('')}</div>
     <div class="m12-stats m49-stats n${st.length}">${st.join('')}</div></div>`; }
+/* v92: тикающее число меняется прямо в тексте (не пересоздаёт узел) и только когда его видно — иначе каждую секунду просыпались проверки всей страницы */
+function m49Set(el,v){ const n=el.firstChild; if(n&&n.nodeType===3&&!n.nextSibling){ if(n.nodeValue!==v) n.nodeValue=v; } else if(el.textContent!==v) el.textContent=v; }
+function m49Shown(el){ return !!(el&&el.isConnected&&!el.closest('[hidden]')); }
+function m49Tick(m){ try{ const t=m.target&&(m.target.nodeType===3?m.target.parentNode:m.target); return !!(t&&t.closest&&t.closest('[data-m49pd],[data-m54pd],.m68-dw small')); }catch(e){ return false; } }
 function m49DayFrac(){ const n=new Date(); return (n.getHours()*3600+n.getMinutes()*60+n.getSeconds())/86400; }
 try{ m12SumHTML=m49SumHTML; }catch(e){}
 /* сумма «Всего осталось» один раз за открытие красиво набегает; счётчик процентов тикает, пока есть интернет */
 function m49Live(){ const big=document.querySelector('.m49-big[data-m49cnt]'); if(big&&!M49.cnt&&document.documentElement.classList.contains('m48-live')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ M49.cnt=1; const v=+big.dataset.m49cnt, t0=performance.now(), D=900;
     const step=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); if(!big.isConnected) return; big.textContent=money(v*e); if(k<1) requestAnimationFrame(step); else big.textContent=money(v); }; requestAnimationFrame(step); }
-  if(!M49.tick) M49.tick=setInterval(()=>{ const el=document.querySelector('[data-m49pd]'); if(!el){ return; } if(!document.documentElement.classList.contains('m48-live')||document.hidden) return; const b=el.querySelector('b'); if(b) b.textContent=fx(+el.dataset.m49pd*m49DayFrac(),2); },1000); }
+  if(!M49.tick) M49.tick=setInterval(()=>{ const el=document.querySelector('[data-m49pd]'); if(!el){ return; } if(!document.documentElement.classList.contains('m48-live')||document.hidden||!m49Shown(el)) return; const b=el.querySelector('b'); if(b) m49Set(b,fx(+el.dataset.m49pd*m49DayFrac(),2)); },1000); }
 try{ const _r49=render; render=function(){ const x=_r49.apply(this,arguments); try{ m49Live(); m49Watch(); }catch(e){} return x; }; }catch(e){}
 document.addEventListener('click',e=>{ const t=e.target&&e.target.closest&&e.target.closest('[data-m49rt]'); if(!t) return; const r=document.querySelector('.m47-rt'); if(r) r.scrollIntoView({behavior:'smooth',block:'start'}); });
 /* ---------- v50: строки — команда Сифры, «Большая покупка 2.0», «Путь к цели 2.0» ---------- */
@@ -28009,14 +27545,7 @@ try{ const m52Msg0=sfMsgHTML; sfMsgHTML=function(m,i){ let h=''; try{ if(m&&m.r=
     try{ h=m52DayMark(m,i)+h; }catch(e){} return h; }; }catch(e){}
 
 /* ---------- приветствие: «Сейчас важно» и «Что я умею» ---------- */
-function m52NowQs(){ const Q=L.m52Q, out=[]; try{ const a=m52Loans(); if(a.some(x=>x.a.days!=null&&x.a.days<=7)) out.push(Q.next);
-    const t=m52DayS(0), ev=m52Ev('sales'); if(ev.some(e=>e.d===t)) out.push(Q.today); else if(ev.length) out.push(Q.week);
-    let owed=false; try{ owed=(state.cust||[]).some(c=>(+custState(c).bal||0)>0); }catch(e){} if(owed) out.push(Q.owed);
-    if(a.length&&out.length<3) out.push(Q.debt); if(a.length&&out.length<3) out.push(Q.free); if(ev.length&&out.length<3) out.push(Q.month); }catch(e){} return [...new Set(out)].slice(0,3); }
-function m52HelloHTML(){ const now=m52NowQs();
-  return `<p class="m52-hi-t">${esc(L.m52Hi)}</p><p class="m52-hi-s">${esc(L.m52HiSub)}</p>
-    ${now.length?`<p class="m52-cap">${esc(L.m52Now)}</p><div class="m52-now">${now.map(q=>`<button type="button" data-m52q="${esc(q)}"><span>${M52_I.bolt}</span><b>${esc(q)}</b>${M52_I.go}</button>`).join('')}</div>`:''}
-    <p class="m52-cap">${esc(L.m52Can)}</p><div class="m52-grid">${L.m52Caps.map((c,k)=>`<button type="button" data-m52cap="${k}"><span>${m52Svg(M52_I.cap[k])}</span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></button>`).join('')}</div>`; }
+function m52HelloHTML(){}
 
 /* ---------- переодеть окно ---------- */
 function m52Status(){ const e=document.getElementById('m52-st'); if(!e) return; const on=navigator.onLine; e.innerHTML=`<i class="m52-dot${on?'':' off'}"></i>${esc(on?L.m52On:L.m52Off)}`; }
@@ -28847,7 +28376,7 @@ m52HelloHTML=function(){ const ins=m54Insights();
   return `<p class="m54-hi-t">${esc(m54Greet())}</p><p class="m54-hi-s">${esc(L.m54HiSub)}</p>
     ${ins.length?`<div class="m54-ins" role="list">${ins.map((x,k)=>`<button type="button" role="listitem" class="m54-ic ${esc(x.id)}" data-m52q="${esc(L.m54InsQ[x.id]||'')}" style="--i:${k}${x.col?';--lc:'+esc(x.col):''}"><small>${esc(x.k)}</small><b${x.id==='int'?` data-m54pd="${(+x.pd).toFixed(4)}"`:''}>${esc(x.v)}</b>${x.s?`<em>${esc(x.s)}</em>`:''}${m54InsViz(x)}</button>`).join('')}</div>`:''}
     <p class="m52-cap">${esc(L.m54Can)}</p><div class="m52-grid m54-grid">${L.m52Caps.map((c,k)=>`<button type="button" data-m52cap="${k}"><span>${m52Svg(M52_I.cap[k])}</span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></button>`).join('')}</div>`; };
-if(!M54.tick) M54.tick=setInterval(()=>{ try{ if(document.hidden||!document.documentElement.classList.contains('m48-live')) return; document.querySelectorAll('[data-m54pd]').forEach(b=>{ b.textContent=fx(+b.dataset.m54pd*m49DayFrac(),2)+' '+L.cur; }); }catch(e){} },1000);
+if(!M54.tick) M54.tick=setInterval(()=>{ try{ if(document.hidden||!document.documentElement.classList.contains('m48-live')) return; document.querySelectorAll('[data-m54pd]').forEach(b=>{ if(m49Shown(b)) m49Set(b,fx(+b.dataset.m54pd*m49DayFrac(),2)+' '+L.cur); }); }catch(e){} },1000);
 
 /* ---------- сообщения: действия значками, «слушать», «поделиться» ---------- */
 { const f0=m52Acts; m52Acts=function(h,m,i){ try{ const log=sfLog(), last=i===log.length-1, k=h.lastIndexOf('</div>'); if(k<0) return h; const A=L.m54Acts;
@@ -30499,7 +30028,7 @@ document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.targ
 { const _r61=render; render=function(){ const x=_r61.apply(this,arguments); try{ m61Home(); }catch(e){} return x; }; }
 try{ const _ta61=m38TodayAfter; m38TodayAfter=function(){ const x=_ta61.apply(this,arguments); try{ m61Home(); }catch(e){} return x; }; }catch(e){}
 try{ m61Home(); }catch(e){}
-{ let tm=0; try{ const go=()=>{ if(tm) return; tm=setTimeout(()=>{ tm=0; try{ m61Home(); }catch(e){} },100); }; const v=document.getElementById('view-today'); if(v) new MutationObserver(go).observe(v,{childList:true,subtree:true,characterData:true}); }catch(e){} }
+{ let tm=0; try{ const go=()=>{ if(tm) return; tm=setTimeout(()=>{ tm=0; try{ m61Home(); }catch(e){} },100); }; const v=document.getElementById('view-today'); if(v) new MutationObserver(ms=>{ if(typeof m49Tick==='function'&&ms.every(m49Tick)) return; go(); }).observe(v,{childList:true,subtree:true,characterData:true}); }catch(e){} }
 /* ===================== v61, продолжение: окна (14), переходы (15), числа (16), панель (18), контуры загрузки (19) ===================== */
 
 /* ---------- 14: окна с двумя высотами и крестиком ----------
@@ -30997,7 +30526,7 @@ try{ const _f=invForm; invForm=function(x,pre){ M64.formU=(x&&x.u)||(x?'pcs':M64
 try{ const _t=todayItems; todayItems=function(){ let a=_t.apply(this,arguments); try{ if(M64.set&&Array.isArray(a)){ if(M64.mode==='personal') a=a.filter(x=>!/data-shop=|data-ssubgo=|data-m33v=/.test(String(x.act||''))); else if(!M64.goods) a=a.filter(x=>!/data-ssubgo=|data-m33v=/.test(String(x.act||''))); } }catch(e){} return a; }; }catch(e){}
 
 /* ---- экран по профилю: вкладки, «Ещё», карточка-вопрос ---- */
-function m64Hidden(k){ if(!M64.set) return false; if(!M64.cl&&(k==='sizes'||k==='labels')) return true; if(!M64.goods&&['buy','vend','where','src46','price','card','hol','when'].includes(k)) return true; return M64.mode==='personal'&&['nb','voice','stats','week','earn'].includes(k); }
+function m64Hidden(){}
 function m64Dom(){ try{ const r=document.documentElement, A=(k,v)=>{ if(v==null){ if(r.hasAttribute(k)) r.removeAttribute(k); } else if(r.getAttribute(k)!==v) r.setAttribute(k,v); };
     A('data-m64mode',M64.set?M64.mode:null); A('data-m64cl',M64.set?(M64.cl?'1':'0'):null); A('data-m64goods',M64.set?(M64.goods?'1':'0'):null);
     const sb=document.querySelector('#bnav [data-tab="shop"]'), mb=document.querySelector('#bnav [data-tab="money"]'), pers=M64.set&&M64.mode==='personal';
@@ -31021,22 +30550,7 @@ try{ const _mp=m57Prof; m57Prof=function(){ const o=_mp.apply(this,arguments); t
 function m64Changes(d){ const S=M64S[lang]||M64S.ru, c=m64Calc(Object.assign({m64:1},d)); if(c.mode==='personal') return [S.m64ChPers,S.m64ChNoGoods]; if(c.incomplete) return [];
   const out=[S.m64ChTab(S.m64Tab[c.pl])]; out.push(c.cl?S.m64ChCl:S.m64ChNoCl); out.push(c.goods?S.m64ChUnits:S.m64ChNoGoods); if(c.cli) out.push(S.m64ChClient); out.push(S.m64ChSifra); return out; }
 function m64Save(d){ state.misc=state.misc||{}; const old=m64P(), p=Object.assign({},old,{m64:1,mode:d.mode==='personal'?'personal':'biz',kinds:(d.kinds||[]).filter(k=>M64_KINDS.includes(k)),own:String(d.own||'').trim().slice(0,60),has:(d.has||[]).filter(k=>M64_HAS.includes(k))}); p.kind=m64KindText(p); state.misc.m57prof=p; try{ persist(); }catch(e){} m64Flags(); }
-function m64Sheet(pre){ const S=M64S[lang]||M64S.ru, c0=m64Calc(m64P()), d={mode:(pre&&pre.mode)||c0.mode||'', kinds:c0.kinds.slice(), has:c0.has.slice(), own:c0.own};
-  const chip=(g,k,t)=>`<button type="button" class="chip ${d[g].includes(k)?'on':''}" data-m64c="${g}:${k}" aria-pressed="${d[g].includes(k)}">${esc(t)}</button>`;
-  openSheet(`<div class="m64-sh"><h3>${esc(S.m64T)}</h3><p class="lead">${esc(S.m64Lead)}</p>
-    <div class="m64-modes" role="radiogroup" aria-label="${esc(S.m64T)}"><button type="button" role="radio" data-m64m="personal" aria-checked="${d.mode==='personal'}"><b>${esc(S.m64Mp)}</b><small>${esc(S.m64MpS)}</small></button><button type="button" role="radio" data-m64m="biz" aria-checked="${d.mode==='biz'}"><b>${esc(S.m64Mb)}</b><small>${esc(S.m64MbS)}</small></button></div>
-    <div id="m64-biz" ${d.mode==='biz'?'':'hidden'}><h4>${esc(S.m64KT)} <small>${esc(S.m64Multi)}</small></h4><div class="chips m64-chips">${M64_KINDS.map(k=>chip('kinds',k,S.m64K[k])).join('')}</div>
-      <div class="field"><label for="m64-own">${esc(S.m64OwnL)}</label><input id="m64-own" type="text" maxlength="60" autocomplete="off" value="${esc(d.own)}" placeholder="${esc(S.m64OwnPh)}"></div>
-      <h4>${esc(S.m64HT)} <small>${esc(S.m64Multi)}</small></h4><div class="chips m64-chips">${M64_HAS.map(k=>chip('has',k,S.m64H[k])).join('')}</div><p class="note" id="m64-none"></p></div>
-    <div class="m64-out" id="m64-out" aria-live="polite"></div><div class="err" id="m64-err"></div>
-    <button type="button" class="btn btn-primary btn-full" id="m64-save">${esc(S.m64Save)}</button><div class="sheet-row"><button type="button" class="btn btn-ghost" data-close>${esc(L.cancel)}</button></div></div>`);
-  const q=s=>sheet.querySelector(s), upd=()=>{ const ow=q('#m64-own'); if(ow) d.own=ow.value.trim(); const biz=q('#m64-biz'); if(biz) biz.hidden=d.mode!=='biz'; sheet.querySelectorAll('[data-m64m]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.m64m===d.mode)));
-      const nn=q('#m64-none'); if(nn) nn.textContent=d.mode==='biz'&&!d.has.length?S.m64HNone:''; const ch=d.mode?m64Changes(d):[], out=q('#m64-out'); if(out) out.innerHTML=ch.length?`<b>${esc(S.m64OutT)}</b><ul>${ch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''; const sv=q('#m64-save'); if(sv) sv.disabled=!d.mode; };
-  sheet.querySelectorAll('[data-m64m]').forEach(b=>b.onclick=()=>{ d.mode=b.dataset.m64m; upd(); });
-  sheet.querySelectorAll('[data-m64c]').forEach(b=>b.onclick=()=>{ const [g,k]=b.dataset.m64c.split(':'), i=d[g].indexOf(k); if(i>=0) d[g].splice(i,1); else d[g].push(k); b.classList.toggle('on',i<0); b.setAttribute('aria-pressed',String(i<0)); upd(); });
-  const ow=q('#m64-own'); if(ow) ow.addEventListener('input',upd);
-  q('#m64-save').onclick=()=>{ upd(); if(!d.mode) return; const was=M64.mode; m64Save(d); try{ lsSet('m64later',''); }catch(e){} closeSheet(); try{ renderTabs(); }catch(e){} try{ render(); }catch(e){} try{ if(M64.mode==='personal'&&curTab==='shop') setTab('today'); else if(was==='personal'&&M64.mode!=='personal'&&curTab==='money') setTab('today'); }catch(e){} toast(S.m64Saved); };
-  upd(); }
+function m64Sheet(){}
 
 /* ---- приветствие, окно «Страна», форма товара: вставки переживают перерисовку окна ---- */
 function m64SheetFix(){ try{ if(typeof sheet==='undefined'||!sheet) return; const S=M64S[lang]||M64S.ru, add=sheet.querySelector('#wl-add');
@@ -32008,7 +31522,7 @@ function m68DbR(m,f,arg){ const T=m68T(), L0=m68DbSt(); let foot='';
     try{ const tt=d.querySelector('#bpg-t'); if(tt) tt.textContent=m68T().dbT; }catch(e){} m68DbR(m,f,t.arg); m.scrollTop=restore?(t.y||0):0; }; }
 function m68DbStart(){ const T=m68T(), q=String(($('#m68dbq')||{}).value||'').trim(), a=String(($('#m68dba')||{}).value||'').trim(), b=String(($('#m68dbb')||{}).value||'').trim(); if(q.length<8){ toast(T.dbNeed); try{ $('#m68dbq').focus(); }catch(e){} return; }
   const e={id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),q:q.slice(0,300),ab:!!(a&&b),a:a&&b?a.slice(0,60):'',b:a&&b?b.slice(0,60):'',st:'wait',t0:Date.now()}; const L0=m68DbSt(); L0.unshift(e); if(L0.length>12) L0.length=12; persist(); bpReplace('debate68',e.id); }
-setInterval(()=>{ try{ const t=m68DbTop(), e=t&&m68DbE(t.arg); if(e&&e.st==='wait'){ const el=Math.floor((Date.now()-(e.t0||Date.now()))/1000), s=document.querySelector('.m68-dw small'); if(s) s.textContent=m68T().dbEl(Math.floor(el/60),String(el%60).padStart(2,'0')); } }catch(e){} },1000);
+setInterval(()=>{ try{ const t=m68DbTop(), e=t&&m68DbE(t.arg); if(e&&e.st==='wait'){ const el=Math.floor((Date.now()-(e.t0||Date.now()))/1000), s=document.querySelector('.m68-dw small'); if(s&&!document.hidden) m49Set(s,m68T().dbEl(Math.floor(el/60),String(el%60).padStart(2,'0'))); } }catch(e){} },1000);
 try{ const _id68=hbIdeaHTML; hbIdeaHTML=function(x){ let h=_id68.apply(this,arguments); try{ const i=h.lastIndexOf('</div>'); if(i>=0&&x&&x.title) h=h.slice(0,i)+`<button type="button" class="gp-mini m68-dbi" data-m68db="${esc(hbTx(x.title,160))}">${ico('chat',14)} ${esc(m68T().dbIdea)}</button>`+h.slice(i); }catch(e){} return h; }; }catch(e){}
 try{ const _mi68=moreItems; moreItems=function(){ const a=_mi68.apply(this,arguments); try{ const T=m68T(), i=a.findIndex(x=>x.k==='idea'); a.splice(i<0?a.length:i+1,0,{k:'debate68',g:i>=0?a[i].g:'m',a:'data-m68open="debate"',i:'chat',t:T.dbT,s:T.dbSub}); }catch(e){} return a; }; }catch(e){}
 
@@ -32920,7 +32434,7 @@ function m71Learn(pane,T){ if(pane.dataset.m71l) return; const secs=[...pane.que
 function m71LxSet(s,open){ s.classList.toggle('m71-lc',!open); const hd=s.querySelector(':scope > h4'); if(hd) hd.setAttribute('aria-expanded',open);
   try{ const h=hbSt(); if(open&&h.lx71&&!h.lx71.o.includes(s.id)){ h.lx71.o.push(s.id); persist(); } const p=s.closest('[data-hbpane]'), r=p&&p.querySelector('.m71-lrd'); if(r){ const all=p.querySelectorAll('.m71-lx').length, op=p.querySelectorAll('.m71-lx:not(.m71-lc)').length; r.textContent=m71T().read(op,all); } }catch(e){} }
 document.addEventListener('click',e=>{ const t=e.target.closest&&e.target; if(!t) return; const hd=t.closest('[data-m71lx]'); if(hd&&!t.closest('button:not([data-m71lx]), a')){ const s=hd.closest('section'); m71LxSet(s,s.classList.contains('m71-lc')); return; }
-  const j=t.closest('[data-m71lj]'); if(j){ const s=document.getElementById(j.dataset.m71lj); if(s){ if(s.classList.contains('m71-lc')) m71LxSet(s,true); s.scrollIntoView({block:'start',behavior:'smooth'}); } } });
+  const j=t.closest('[data-m71lj]'); if(j){ const s=document.getElementById(j.dataset.m71lj); if(s){ if(s.classList.contains('m71-lc')) m71LxSet(s,true); /* v92: далеко — сразу на место (плавная прокрутка через 6 000 px шла дольше секунды и казалась подвисанием), близко — плавно */ const d=Math.abs(s.getBoundingClientRect().top), far=d>innerHeight*1.5||matchMedia('(prefers-reduced-motion: reduce)').matches; s.scrollIntoView({block:'start',behavior:far?'auto':'smooth'}); } } });
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.m71lx){ e.preventDefault(); e.target.click(); } });
 
 /* ===================== «Ещё» ===================== */
@@ -33352,11 +32866,7 @@ function m72FmBind(box,pane){ if(box._m72b) return; box._m72b=1; box.addEventLis
 
 /* ---------- Идеи: «когда вернутся деньги» — график окупаемости у каждой идеи ---------- */
 function m72IdeaFind(title){ const t=hbToday(); let a=(t&&t.ideas)||[]; try{ a=a.concat(hbSt().saved||[],hbSt().ideas2||[]); }catch(e){} return a.find(x=>x&&x.title===title&&+x.start_usd>0&&+x.profit_high_usd>0); }
-function m72Ideas(root){ try{ const U=m72T(); (root||document).querySelectorAll('.hb-idea:not([data-m72pb])').forEach(a=>{ a.dataset.m72pb='1'; const h=a.querySelector('h5, .hb-ih b, b'); const x=h&&m72IdeaFind(h.textContent.replace(/\s+/g,' ').replace(/новое$/,'').trim()); if(!x) return;
-      const st=+x.start_usd, lo=Math.max(0,+x.profit_low_usd||0), hi=+x.profit_high_usd, bh0=Math.ceil(st/Math.max(1,hi)), bl0=lo>0?Math.ceil(st/lo):0, N=Math.min(36,Math.max(12,bh0*2,bl0&&bl0<=36?bl0+2:0)), vl=[], vh=[], xl=[]; /* v72.3: шкала доходит до осторожного срока (до 36 мес.) — иначе «за 20» не было видно на графике до 14 */ for(let m=0;m<=N;m++){ vl.push(Math.round(-st+lo*m)); vh.push(Math.round(-st+hi*m)); xl.push(U.pbM(m)); }
-      const bh=Math.ceil(st/hi), bl=lo>0?Math.ceil(st/lo):0, us=v=>(v<0?'−':'+')+'$'+nf.format(Math.abs(v));
-      const ch=m72Chart({w:320,h:132,pb:22,series:[{v:vh,cls:'pri',area:true},{v:vl,cls:'mut',dash:true}],base:0,lines:[{v:0,cls:'zero',t:U.pbZero}],xl,label:U.pbA,tip:i=>U.pbTip(i,us(vl[i]),us(vh[i])),marks:[...(bh<=N?[{i:bh,v:0,cls:'ok',t:U.pbMark(bh)}]:[]),...(bl&&bl<=N&&bl-bh>=3?[{i:bl,v:0,cls:'mut',t:U.pbMark(bl)}]:[])]});
-      const html=`<div class="m72-pb"><div class="m72-pbh"><strong>${esc(U.pbT)}</strong><small>${esc(bl&&bl<=60?U.pbS(bh,bl):U.pbS1(bh))}</small></div>${ch.html}</div>`; const ft=a.querySelector(':scope > .m71-cf'); if(ft) ft.insertAdjacentHTML('beforebegin',html); else a.insertAdjacentHTML('beforeend',html); }); }catch(e){ console.error('m72 ideas',e); } }
+function m72Ideas(){}
 
 /* ---------- План: «Год вперёд» — деньги за 12 месяцев в трёх вариантах; кредиты, которые закончатся, перестают забирать платёж ---------- */
 function m72YearSt(){ const h=hbSt(); if(!h.yr72||typeof h.yr72!=='object'){ let rev=0, ex=0; try{ const sh=ensureShop(); for(let k=1;k<=30;k++){ const d=dkey(addDays(new Date(),-k)); rev+=sumOf(sh.sales.filter(e=>e.date===d)); ex+=sumOf(sh.exp.filter(e=>e.date===d)); } }catch(e){} h.yr72={rev:Math.round(rev/10)*10,exp:Math.round(ex/10)*10,auto:1}; } return h.yr72; }
@@ -33967,19 +33477,9 @@ function m73On(){ try{ return !(typeof isSimple==='function'&&isSimple()); }catc
 try{ document.documentElement.classList.add('m73'); }catch(e){}
 
 /* ---------- 261: строка Сифры ---------- */
-function m73Bar(){ try{ const T=m73T(); let b=document.getElementById('m73Bar');
-    if(!b){ b=document.createElement('div'); b.id='m73Bar'; b.className='m73-bar';
-      b.innerHTML='<button type="button" class="m73-bi" data-m73mic="1"></button><button type="button" class="m73-bf" data-m73cmd="1"><span class="m73-bs"></span><span class="m73-bt"></span></button><button type="button" class="m73-bi" data-m73cam="1"></button>';
-      document.body.appendChild(b); }
-    const k=lang; if(b.dataset.k!==k){ b.dataset.k=k; const mic=b.querySelector('[data-m73mic]'), cam=b.querySelector('[data-m73cam]'), f=b.querySelector('[data-m73cmd]');
-      mic.innerHTML=ico('mic',22); mic.setAttribute('aria-label',T.barMic); cam.innerHTML=ico('camera',22); cam.setAttribute('aria-label',T.barCam);
-      f.querySelector('.m73-bs').innerHTML=ico('search',18); f.querySelector('.m73-bt').textContent=T.barPh; f.setAttribute('aria-label',T.barOpenA); }
-    const f=document.getElementById('sfFab'); if(f&&!f._m73o){ f._m73o=1; const sync=()=>{ const n=f.classList.contains('m56-new'); b.classList.toggle('m56-new',n); const fb=b.querySelector('[data-m73cmd]'); if(fb) fb.setAttribute('aria-label',m73T().barOpenA+(n?' · '+m73T().barNew:'')); }; try{ new MutationObserver(sync).observe(f,{attributes:true,attributeFilter:['class']}); }catch(e){} sync(); }
-    m73BarPos(); }catch(e){ console.error('m73 bar',e); } }
+function m73Bar(){}
 /* строка стоит над нижней панелью и едет вместе с ней (панель прячется при прокрутке) */
-function m73BarPos(){ try{ const b=document.getElementById('m73Bar'), nav=document.getElementById('bnav'), de=document.documentElement; if(!b) return;
-    let bot=12; if(nav&&getComputedStyle(nav).display!=='none'){ const r=nav.getBoundingClientRect(); if(r.height>0) bot=Math.max(8,Math.round(innerHeight-r.top+8)); }
-    const s=bot+'px'; if(b.style.bottom!==s) b.style.bottom=s; const tot=(bot+(b.offsetHeight||52)+10)+'px'; if(de.style.getPropertyValue('--m73-bot')!==tot) de.style.setProperty('--m73-bot',tot); }catch(e){} }
+function m73BarPos(){}
 { let rq=0; const tick=()=>{ if(rq) return; rq=requestAnimationFrame(()=>{ rq=0; m73BarPos(); }); };
   addEventListener('scroll',tick,{passive:true}); addEventListener('resize',tick); document.addEventListener('transitionend',e=>{ if(e.target&&e.target.closest&&e.target.closest('#bnav')) tick(); });
   try{ visualViewport.addEventListener('resize',tick); }catch(e){} }
@@ -34193,7 +33693,6 @@ en:{
    Нет записей в валюте — честно: «ваши деньги сейчас не зависят от курса», и общий рынок строкой. Считает телефон; сервер даёт только курсы. */
 const M74={per:'w', hist:{}, histP:{}, at:0, last:''};
 const m74T=()=>M74S[lang]||M74S.ru;
-const M74_CUR=['USD','CNY','RUB','EUR','KZT','UZS','KGS','TRY','AED'];
 const M74_SYM={USD:'$',EUR:'€',CNY:'¥',RUB:'₽',KZT:'₸',UZS:'сўм',KGS:'с',TRY:'₺',AED:'AED'};
 const M74_RX={USD:/доллар|\bUSD\b|ФРС|\bFed\b|dollar/i, CNY:/юан|\bCNY\b|¥|yuan/i, RUB:/рубл|\bRUB\b|ruble/i, EUR:/евро\b|\bEUR\b|ЕЦБ|\bECB\b|\beuro\b/i,
   KZT:/тенге|\bKZT\b|tenge/i, UZS:/\bсум(а|ы|ов)?\b|сўм|\bUZS\b/i, KGS:/\bKGS\b|кыргызск\w* сом/i, TRY:/\bлир(а|ы)?\b|\bTRY\b|\blira\b/i, AED:/дирхам|\bAED\b|dirham/i};
@@ -35710,6 +35209,7 @@ const M85S={
 ru:{
   t:'Живой рынок', s:'Цены, курсы и ставки — онлайн, по всем темам: деньги, экономика, банки, ИИ и IT, медтех, торговля, крипто.',
   views:{q:'Котировки',cal:'Календарь',map:'Карта рынка',news:'Новости онлайн'},
+  ecoFc:'Ставки ФРС, Банка России, НБТ и инфляция — с историей и прогнозом во вкладке «Прогнозы»',
   topics:{money:'Деньги',econ:'Экономика и ставки',bank:'Банки',ai:'ИИ и IT',med:'Медтех',trade:'Торговля и сырьё',world:'Мир',crypto:'Крипто',mine:'Мои'},
   maps:{stocks:'Компании США по отраслям',crypto:'Криптовалюты'},
   load:'Загружаю живые данные…', off:'Живые графики выключены', on:'Показать живые графики', offB:'Выключить живые графики', save:'Включён режим экономии трафика — графики покажу по нажатию (≈1–2 МБ).',
@@ -35723,6 +35223,7 @@ ru:{
 tg:{
   t:'Бозори зинда', s:'Нархҳо, қурбҳо ва меъёрҳо — онлайн, аз рӯи ҳама мавзӯъҳо: пул, иқтисод, бонкҳо, ИИ ва IT, медтех, савдо, крипто.',
   views:{q:'Нархномаҳо',cal:'Тақвим',map:'Харитаи бозор',news:'Хабарҳо онлайн'},
+  ecoFc:'Меъёрҳои ФРС, Бонки Русия, БМТ ва таваррум — бо таърих ва пешгӯӣ дар бахши «Пешгӯиҳо»',
   topics:{money:'Пул',econ:'Иқтисод ва меъёрҳо',bank:'Бонкҳо',ai:'ИИ ва IT',med:'Медтех',trade:'Савдо ва ашёи хом',world:'Ҷаҳон',crypto:'Крипто',mine:'Аз ман'},
   maps:{stocks:'Ширкатҳои ИМА аз рӯи соҳаҳо',crypto:'Криптоасъорҳо'},
   load:'Маълумоти зиндаро бор мекунам…', off:'Графикҳои зинда хомӯшанд', on:'Графикҳои зиндаро нишон додан', offB:'Графикҳои зиндаро хомӯш кардан', save:'Реҷаи сарфаи трафик фаъол аст — графикҳоро бо пахш нишон медиҳам (≈1–2 МБ).',
@@ -35736,6 +35237,7 @@ tg:{
 en:{
   t:'Live market', s:'Prices, rates and yields — live, on every topic: money, economy, banks, AI and IT, medtech, trade, crypto.',
   views:{q:'Quotes',cal:'Calendar',map:'Market map',news:'Live news'},
+  ecoFc:'Fed, Bank of Russia and NBT rates and inflation — with history and forecast in the Forecasts tab',
   topics:{money:'Money',econ:'Economy and rates',bank:'Banks',ai:'AI and IT',med:'Medtech',trade:'Trade and commodities',world:'World',crypto:'Crypto',mine:'Mine'},
   maps:{stocks:'US companies by sector',crypto:'Cryptocurrencies'},
   load:'Loading live data…', off:'Live charts are off', on:'Show live charts', offB:'Turn live charts off', save:'Data Saver is on — charts load when you tap (≈1–2 MB).',
@@ -35762,8 +35264,9 @@ const M85_I=[ // символ, ru, tg, en, тема, слова в новост�
  ['FX_IDC:USDKZT','Доллар → тенге','Доллар → тенге','USD → KZT','money',/тенге|tenge/i],
  ['FX:EURUSD','Евро → доллар','Евро → доллар','EUR → USD','money',/(?:^|[^а-яё])евро(?:[^а-яё]|$)|\beuro\b|еврозон/i],
  ['TVC:DXY','Индекс доллара','Индекси доллар','US Dollar Index','money',/индекс доллара|dollar index|\bdxy\b/i],
- ['ECONOMICS:USINTR','Ставка ФРС','Меъёри ФРС','Fed funds rate','econ',/фрс|\bfed\b|federal reserve|ставк[аиу] сша/i],
  ['TVC:US10Y','Доходность США, 10 лет','Даромаднокии ИМА, 10 сол','US 10-year yield','econ',/облигац|treasur|доходност/i],
+ ['TVC:US02Y','Доходность США, 2 года','Даромаднокии ИМА, 2 сол','US 2-year yield','econ',/двухлетн|2-year|\b2y\b/i],
+ ['ECONOMICS:USINTR','Ставка ФРС','Меъёри ФРС','Fed funds rate','econ',/фрс|\bfed\b|federal reserve|ставк[аиу] сша/i],
  ['ECONOMICS:USIRYY','Инфляция в США','Таваррум дар ИМА','US inflation','econ',/инфляц|inflation|\bcpi\b/i],
  ['ECONOMICS:RUINTR','Ставка Банка России','Меъёри Бонки Русия','Bank of Russia rate','econ',/банк россии|цб рф|ключев[а-я]* ставк/i],
  ['AMEX:XLF','Финансовый сектор США','Бахши молиявии ИМА','US financial sector','bank',/финансов[а-я]* сектор|financial sector|банки сша|us banks|мировы[еха] банк|global banks|\bbanks\b/i],
@@ -35819,12 +35322,18 @@ function m85Dark(hex){ const n=parseInt(String(hex||'#fff').slice(1,7),16), r=(n
 async function m85Ping(){ if(M85.srv!=null||M85.ping) return; M85.ping=1; try{ const r=await fetch(API_BASE+'/api/mk/ping',{cache:'no-store'}); const j=await r.json(); M85.srv=!!(j&&j.tv); }catch(e){ M85.srv=navigator.onLine===false?null:false; } M85.ping=0; m85Draw(); }
 function m85Can(){ const S=m85St(); if(S.off) return 'off'; if(navigator.onLine===false) return 'net'; if(M85.srv===false) return 'old'; if(M85.srv==null) return 'wait'; return 'ok'; }
 function m85Save(){ try{ return !!(navigator.connection&&navigator.connection.saveData); }catch(e){ return false; } }
+/* v92: цвета виджетов — из оформления Mira (у TradingView по умолчанию синий: выбранная строка, линии, заливки) */
+function m85Rgb(v,fb){ try{ const e=document.createElement('i'); e.style.cssText='position:absolute;visibility:hidden;color:'+fb+';color:var('+v+','+fb+')'; document.body.appendChild(e); const c=getComputedStyle(e).color; e.remove(); const m=c.match(/[\d.]+/g); if(m&&m.length>=3) return m.slice(0,3).map(x=>Math.round(+x)).join(','); }catch(e){} return null; }
+function m85Pal(dark){ const up=m85Rgb('--brand',dark?'#7FE3B8':'#0E3B30')||'14,59,48', ac=m85Rgb('--acc',dark?'#7FE3B8':'#FFB224')||up, dn=m85Rgb('--m-clay','#D9472F')||'217,71,47', mu=m85Rgb('--muted',dark?'#9AA3A0':'#5F6B66')||'120,128,124'; const a=(c,x)=>'rgba('+c+','+x+')';
+  return {up,dn,mu,act:a(ac,dark?0.16:0.14),upL:a(up,1),dnL:a(dn,1),upF:a(up,0.18),dnF:a(dn,0.14),upB:a(up,0),dnB:a(dn,0),grid:a(mu,0),scale:a(mu,1)}; }
+/* у экономических рядов (ставки, инфляция) — одна точка в месяц: за 1 месяц график пуст («Пока нет данных»), поэтому — год; первыми во вкладке — доходности с дневными данными */
+const M85_ECO=/^(ECONOMICS|FRED):/;
 /* настройки виджетов */
 function m85Cfg(w,o,dark){ const loc=m85Loc(), ct=dark?'dark':'light'; o=o||{};
   if(w==='ticker-tape'){ const syms=[...new Set(m85St().mine.concat(M85_TAPE))].slice(0,14); return {symbols:syms.map(s=>({proName:s,title:m85Name(s)})),showSymbolLogo:true,isTransparent:true,displayMode:'adaptive',colorTheme:ct,locale:loc}; }
-  if(w==='market-overview'){ const t=o.topic, syms=t==='mine'?m85St().mine:M85_I.filter(x=>x[4]===t).map(x=>x[0]); return {colorTheme:ct,dateRange:'1M',showChart:true,locale:loc,width:'100%',height:'100%',largeChartUrl:'',isTransparent:true,showSymbolLogo:true,showFloatingTooltip:true,tabs:[{title:m85T().topics[t]||t,symbols:syms.slice(0,12).map(s=>({s,d:m85Name(s)})),originalTitle:m85T().topics[t]||t}]}; }
+  if(w==='market-overview'){ const t=o.topic, syms=t==='mine'?m85St().mine:M85_I.filter(x=>x[4]===t).map(x=>x[0]); const P=m85Pal(dark), eco=t==='econ'||(syms.length&&syms.slice(0,12).every(x=>M85_ECO.test(x))); return {colorTheme:ct,dateRange:eco?'12M':'1M',showChart:true,locale:loc,width:'100%',height:'100%',largeChartUrl:'',isTransparent:true,showSymbolLogo:true,showFloatingTooltip:true,symbolActiveColor:P.act,plotLineColorGrowing:P.upL,plotLineColorFalling:P.dnL,belowLineFillColorGrowing:P.upF,belowLineFillColorFalling:P.dnF,belowLineFillColorGrowingBottom:P.upB,belowLineFillColorFallingBottom:P.dnB,gridLineColor:P.grid,scaleFontColor:P.scale,tabs:[{title:m85T().topics[t]||t,symbols:syms.slice(0,12).map(s=>({s,d:m85Name(s)})),originalTitle:m85T().topics[t]||t}]}; }
   if(w==='advanced-chart') return {autosize:true,symbol:o.sym,interval:'D',timezone:'Asia/Dushanbe',theme:ct,style:'1',locale:loc,allow_symbol_change:true,calendar:false,hide_side_toolbar:true,withdateranges:true,support_host:'https://www.tradingview.com'};
-  if(w==='mini-symbol-overview') return {symbol:o.sym,width:'100%',height:'100%',locale:loc,dateRange:'1M',colorTheme:ct,isTransparent:true,autosize:true,largeChartUrl:'',chartOnly:false,noTimeScale:false};
+  if(w==='mini-symbol-overview'){ const P=m85Pal(dark); return {symbol:o.sym,width:'100%',height:'100%',locale:loc,dateRange:M85_ECO.test(o.sym||'')?'12M':'1M',colorTheme:ct,isTransparent:true,autosize:true,largeChartUrl:'',chartOnly:false,noTimeScale:false,trendLineColor:P.upL,underLineColor:P.upF,underLineBottomColor:P.upB}; }
   if(w==='technical-analysis') return {interval:'1D',width:'100%',isTransparent:true,height:'100%',symbol:o.sym,showIntervalTabs:true,displayMode:'single',locale:loc,colorTheme:ct};
   if(w==='events') return {colorTheme:ct,isTransparent:true,width:'100%',height:'100%',locale:loc,importanceFilter:'0,1',countryFilter:'us,eu,cn,ru,tr,kz,gb,jp'};
   if(w==='stock-heatmap') return {exchanges:[],dataSource:'SPX500',grouping:'sector',blockSize:'market_cap_basic',blockColor:'change',locale:loc,symbolUrl:'',colorTheme:ct,hasTopBar:false,isDataSetEnabled:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false,width:'100%',height:'100%'};
@@ -35850,7 +35359,7 @@ function m85BodyHTML(){ const T=m85T(), S=m85St(), can=m85Can();
   const views=`<div class="m74-seg m85-vw" role="tablist">${Object.keys(T.views).map(v=>`<button type="button" role="tab" aria-selected="${S.view===v}" class="${S.view===v?'on':''}" data-m85v="${v}">${esc(T.views[v])}</button>`).join('')}</div>`;
   let body='';
   if(S.view==='q'){ body=`<div class="m80-kinds m85-tp" role="tablist">${M85_TOP.map(t=>`<button type="button" role="tab" aria-selected="${S.topic===t}" class="m79-ch${S.topic===t?' on':''}" data-m85t="${t}">${esc(T.topics[t])}${t==='mine'&&S.mine.length?' '+S.mine.length:''}</button>`).join('')}</div>`;
-    if(S.topic==='mine'&&!S.mine.length) body+=`<p class="m78-h">${esc(T.mineE)}</p>`; else body+=m85FrameHTML('market-overview',{topic:S.topic},'min(118vw,460px)','m85-ov');
+    if(S.topic==='mine'&&!S.mine.length) body+=`<p class="m78-h">${esc(T.mineE)}</p>`; else body+=m85FrameHTML('market-overview',{topic:S.topic},'min(118vw,460px)','m85-ov')+(S.topic==='econ'&&T.ecoFc?`<button type="button" class="m78-h m85-eco" data-m90go="1">${ico('chart',16)} ${esc(T.ecoFc)}</button>`:'');
     body+=`<div class="m85-pk"><input type="search" list="m85dl" id="m85find" placeholder="${esc(T.find)}" aria-label="${esc(T.pick)}"><datalist id="m85dl">${M85_I.map(x=>`<option value="${esc(m85Name(x[0]))}">`).join('')}</datalist></div>`; }
   else if(S.view==='cal') body=`<p class="m78-h">${esc(T.calH)}</p>`+m85FrameHTML('events',{},'min(130vw,520px)');
   else if(S.view==='map') body=`<div class="m74-seg m85-mp">${['stocks','crypto'].map(m=>`<button type="button" class="${S.map===m?'on':''}" data-m85m="${m}">${esc(T.maps[m])}</button>`).join('')}</div>`+m85FrameHTML(S.map==='crypto'?'crypto-coins-heatmap':'stock-heatmap',{},'min(120vw,480px)');
@@ -36630,7 +36139,8 @@ function m91Bar(){ try{ const inn=document.querySelector('#bnav .bn-in'); let b=
     if(typeof m73On==='function'&&!m73On()) b.hidden=true;
     m73BarPos(); }catch(e){ console.error('m91 bar',e); } }
 /* запас снизу для содержимого — только высота нижней панели */
-function m91Pos(){ try{ const nav=document.getElementById('bnav'), de=document.documentElement; let bot=12; if(nav&&getComputedStyle(nav).display!=='none'){ const r=nav.getBoundingClientRect(); if(r.height>0) bot=Math.max(12,Math.round(innerHeight-r.top+10)); } const v=bot+'px'; if(de.style.getPropertyValue('--m73-bot')!==v) de.style.setProperty('--m73-bot',v); }catch(e){} }
+function m91Pos(){ if(M91.pq) return; M91.pq=1; const run=()=>{ if(!M91.pq) return; M91.pq=0; m91PosNow(); }; try{ requestAnimationFrame(run); setTimeout(run,300); }catch(e){ run(); } }
+function m91PosNow(){ try{ const nav=document.getElementById('bnav'), de=document.documentElement; let bot=12; if(nav&&getComputedStyle(nav).display!=='none'){ const r=nav.getBoundingClientRect(); if(r.height>0) bot=Math.max(12,Math.round(innerHeight-r.top+10)); } const v=bot+'px'; if(de.style.getPropertyValue('--m73-bot')!==v) de.style.setProperty('--m73-bot',v); }catch(e){} }
 try{ m73Bar=m91Bar; m73BarPos=m91Pos; }catch(e){}
 try{ document.documentElement.classList.add('m91'); if(typeof m73On!=='function'||m73On()) m91Bar(); else m91Pos(); }catch(e){}
 /* лист «Что нужно?»: голос и камера — прямо в нём */
@@ -36641,6 +36151,18 @@ document.addEventListener('pointerdown',e=>{ const b=e.target&&e.target.closest&
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(M91.lpT),true));
 document.addEventListener('click',e=>{ if(M91.fired&&e.target&&e.target.closest&&e.target.closest('#m73Bar')){ e.preventDefault(); e.stopImmediatePropagation(); M91.fired=false; } },true);
 document.addEventListener('contextmenu',e=>{ if(e.target&&e.target.closest&&e.target.closest('#m73Bar')) e.preventDefault(); },true);
+/* ===================== v92: чистка и скорость (Анушер, 29.11: «зависание… мусор в коде… очисти, не сломай ничего») =====================
+   Замеры (p92/rtree.cjs, профиль 20 перерисовок): треть каждой перерисовки уходила на раздел «Ещё» — его собирали заново (≈ 20 мс на компьютере,
+   ≈ 120 мс на слабом телефоне), даже когда он скрыт. Теперь «Ещё» собирается, когда его открывают, а в остальное время — в тихую минуту, один раз
+   за серию перерисовок. Видимый «Ещё» по-прежнему обновляется сразу. */
+const M92={md:0, mdT:0, force:0};
+function m92MoreVis(){ const v=document.getElementById('view-more'); return !!(v&&!v.hidden); }
+function m92MoreNow(){ if(!M92.md) return; M92.force=1; try{ m17After(); }catch(e){ console.error('m92 more',e); } finally{ M92.force=0; }
+  try{ m64More(); }catch(e){} try{ m65Icons(); }catch(e){} }
+function m92MoreIdle(){ clearTimeout(M92.mdT); M92.mdT=setTimeout(()=>{ if(!M92.md) return; try{ if(window.requestIdleCallback) requestIdleCallback(m92MoreNow,{timeout:3000}); else m92MoreNow(); }catch(e){ m92MoreNow(); } },1500); }
+try{ const _ma92=m17After; m17After=function(){ if(!M92.force&&!m92MoreVis()){ M92.md=1; m92MoreIdle(); return; } M92.md=0; clearTimeout(M92.mdT); return _ma92.apply(this,arguments); }; }catch(e){}
+/* открыли «Ещё» — сначала свежая сборка, потом всё, что делают при открытии вкладки (скрытые разделы, значки, подписи) */
+try{ const _st92=setTab; setTab=function(t){ try{ const to=(typeof TAB_MAP!=='undefined'&&TAB_MAP[t])||t; if(to==='more'&&M92.md){ M92.force=1; try{ m17After(); }finally{ M92.force=0; } } }catch(e){} return _st92.apply(this,arguments); }; }catch(e){}
 /* <</v44 js>> */
 /* ===================== Клики ===================== */
 document.addEventListener('click', e=>{
