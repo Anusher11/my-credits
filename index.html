@@ -8662,6 +8662,88 @@ html.m72[data-lk] .m72-one > .m85{order:0;}
 .m89-ans{display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--k)*8px); width:100%;} .m89-ans .m74-b{justify-content:center;} .m89-ans .yes{background:color-mix(in srgb,var(--m72-up,#1F9D55) 18%,var(--surface));} .m89-ans .no{background:color-mix(in srgb,var(--m72-dn,#C2410C) 14%,var(--surface));}
 .m89-dn{display:flex; align-items:center; gap:calc(var(--k)*8px); margin:0; font-weight:700; color:var(--brand);}
 .m89-last{margin:0; min-height:1.2em; font-size:.84rem; color:var(--muted);}
+/* ===================== v90: вкладка «Прогнозы» ===================== */
+.m90{display:flex; flex-direction:column; gap:calc(var(--k)*12px); min-width:0;}
+.m90-hd{display:flex; flex-direction:column; gap:calc(var(--k)*8px); padding:calc(var(--k)*16px); border-radius:var(--m72-r,calc(var(--k)*20px)); background:var(--m40-card,var(--surface)); border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line)); box-shadow:var(--shadow);}
+.m90-hd h3{margin:0; display:flex; align-items:center; gap:calc(var(--k)*10px); font-family:var(--m66-head); font-size:1.2rem;} .m90-hd .m74-mut{margin:0;}
+.m90-of{font-size:max(.78rem,8.25pt); color:var(--muted); font-weight:700;}
+.m90-st{display:flex; align-items:flex-start; gap:calc(var(--k)*8px); margin:0; padding:calc(var(--k)*10px) calc(var(--k)*12px); border-radius:calc(var(--k)*12px); background:var(--surface-2); font-size:.88rem; line-height:1.4;} .m90-st svg{flex:none; margin-top:2px;} .m90-st .m80-sp{flex:none; margin-top:2px;}
+.m90-go{align-self:flex-start;}
+.m90-sum{margin:0; padding:calc(var(--k)*14px) calc(var(--k)*16px); border-radius:calc(var(--k)*16px); background:color-mix(in srgb,var(--brand) 10%,var(--surface-2)); font-size:.98rem; line-height:1.45;}
+.m90-hz{margin:0; display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:calc(var(--k)*4px);} .m90-hz button{min-width:0;}
+.m90-nav .m79-ch{flex:none;}
+.m90-sec{display:flex; flex-direction:column; gap:calc(var(--k)*10px); min-width:0;}
+.m90-ls{display:flex; flex-direction:column; gap:calc(var(--k)*8px);}
+.m90-cd{border-radius:calc(var(--k)*16px); background:var(--m40-card,var(--surface)); border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line)); overflow:hidden;} .m90-cd.open{box-shadow:var(--shadow);}
+.m90-it{display:grid; grid-template-columns:minmax(0,1fr) calc(var(--k)*92px) auto; align-items:center; gap:calc(var(--k)*10px); width:100%; min-height:calc(var(--k)*62px); padding:calc(var(--k)*10px) calc(var(--k)*12px) calc(var(--k)*4px); border:0; background:transparent; color:var(--ink); font:inherit; text-align:left; cursor:pointer;}
+.m90-it .n{display:flex; flex-direction:column; gap:2px; min-width:0;} .m90-it .n b{font-size:.92rem; line-height:1.2; overflow-wrap:anywhere;} .m90-it .n small{font-size:max(.76rem,8.25pt); color:var(--muted);}
+.m90-it .v{display:flex; flex-direction:column; align-items:flex-end; gap:2px; font-family:var(--font-num);} .m90-it .v b{font-size:1.02rem;} .m90-it .v b.up{color:var(--m72-up,#1F9D55);} .m90-it .v b.dn{color:var(--m72-dn,#C2410C);} .m90-it .v small{font-size:max(.74rem,8.25pt); color:var(--muted); white-space:nowrap;}
+.m90-sp{width:calc(var(--k)*92px); height:calc(var(--k)*32px); overflow:visible;} .m90-sp .cb{fill:color-mix(in srgb,var(--brand) 22%,transparent);} .m90-sp .cm{fill:none; stroke:var(--brand); stroke-width:1.5; stroke-dasharray:3 2; vector-effect:non-scaling-stroke;}
+.m90-rg{margin:0; padding:0 calc(var(--k)*12px) calc(var(--k)*10px); font-size:max(.78rem,8.25pt); color:var(--muted);}
+.m90-dt{display:flex; flex-direction:column; gap:calc(var(--k)*10px); padding:calc(var(--k)*4px) calc(var(--k)*12px) calc(var(--k)*14px); min-width:0;}
+.m90-ch{touch-action:pan-y; cursor:crosshair; border-radius:calc(var(--k)*14px); background:var(--surface-2); padding:calc(var(--k)*6px) calc(var(--k)*4px) 0;}
+.m90-big{display:block; width:100%; height:auto; overflow:visible;}
+.m90-big .cb{fill:color-mix(in srgb,var(--brand) 20%,transparent);} .m90-big .cm{fill:none; stroke:var(--brand); stroke-width:2.5; stroke-dasharray:6 4; vector-effect:non-scaling-stroke;}
+.m90-big .hi{fill:none; stroke:var(--ink); stroke-width:2; vector-effect:non-scaling-stroke;} .m90-big .nw{stroke:var(--muted); stroke-dasharray:3 3; vector-effect:non-scaling-stroke;}
+.m90-big .nd{fill:var(--brand); stroke:var(--m40-card,var(--surface)); stroke-width:2; transform-box:fill-box; transform-origin:center; animation:m90pulse 1.8s ease-in-out infinite;}
+.m90-big .cx{stroke:var(--ink); stroke-width:1; opacity:.55; vector-effect:non-scaling-stroke;} .m90-big .tx,.m90-big .lb{font-size:calc(var(--k)*10px); font-weight:700; fill:var(--muted);} .m90-big .lb{fill:var(--brand);}
+.m90-cone{animation:m90grow 1.1s cubic-bezier(.2,.7,.2,1) both;}
+@keyframes m90grow{from{clip-path:inset(0 100% 0 0);} to{clip-path:inset(0 0 0 0);}}
+@keyframes m90pulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.45);}}
+@media (prefers-reduced-motion:reduce){ .m90-cone,.m90-big .nd,.m90-trk .ta{animation:none!important;} }
+.m90-lg{display:flex; flex-wrap:wrap; gap:calc(var(--k)*6px) calc(var(--k)*14px); font-size:max(.76rem,8.25pt); color:var(--muted);} .m90-lg span{display:inline-flex; align-items:center; gap:calc(var(--k)*6px);} .m90-lg span::before{content:""; width:calc(var(--k)*16px); border-top:2px solid var(--ink);} .m90-lg .l2::before{border-top:2px dashed var(--brand);} .m90-lg .l3::before{height:calc(var(--k)*10px); border:0; border-radius:calc(var(--k)*3px); background:color-mix(in srgb,var(--brand) 22%,transparent);}
+.m90-cur{margin:0; min-height:2.6em; font-size:.86rem; line-height:1.35; color:var(--muted);}
+.m90-cf{margin:0; display:flex; align-items:center; gap:calc(var(--k)*8px); font-size:.84rem;} .m90-cf i{display:inline-flex; gap:calc(var(--k)*3px);} .m90-cf em{width:calc(var(--k)*9px); height:calc(var(--k)*9px); border-radius:50%; background:var(--line);} .m90-cf i.c1 em:nth-child(-n+1),.m90-cf i.c2 em:nth-child(-n+2),.m90-cf i.c3 em{background:var(--brand);}
+.m90-b{display:flex; flex-direction:column; gap:calc(var(--k)*4px);} .m90-b > b{font-size:.84rem;} .m90-b p{margin:0; font-size:.92rem; line-height:1.4;} .m90-b ul{margin:0; padding-left:calc(var(--k)*18px); font-size:.9rem; line-height:1.4;}
+.m90-act{padding:calc(var(--k)*10px) calc(var(--k)*12px); border-radius:calc(var(--k)*12px); background:color-mix(in srgb,var(--brand) 10%,var(--surface-2));}
+.m90-tags{display:flex; flex-wrap:wrap; gap:calc(var(--k)*6px);} .m90-tags span{padding:calc(var(--k)*4px) calc(var(--k)*10px); border-radius:calc(var(--k)*999px); background:var(--surface-2); font-size:.8rem; font-weight:700;}
+.m90-you{padding:calc(var(--k)*12px); border-radius:calc(var(--k)*14px); background:var(--surface-2);} .m90-you b{font-size:.86rem;} .m90-you p{margin:calc(var(--k)*4px) 0 0; font-size:.9rem; line-height:1.4;}
+.m90-src{font-size:max(.76rem,8.25pt); color:var(--muted);}
+.m90-heat{display:flex; flex-direction:column; gap:calc(var(--k)*6px);} .m90-heat > .m78-h{margin:0;}
+.m90-hh,.m90-hb{display:grid; grid-template-columns:minmax(0,1fr) calc(var(--k)*64px) calc(var(--k)*64px); gap:calc(var(--k)*6px); align-items:center;} .m90-hh small{text-align:center; font-size:max(.74rem,8.25pt); font-weight:800; color:var(--muted);}
+.m90-hr{border-radius:calc(var(--k)*14px); background:var(--m40-card,var(--surface)); border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line)); overflow:hidden;}
+.m90-hb{width:100%; min-height:calc(var(--k)*48px); padding:calc(var(--k)*6px) calc(var(--k)*8px) calc(var(--k)*6px) calc(var(--k)*12px); border:0; background:transparent; color:var(--ink); font:inherit; text-align:left; cursor:pointer;} .m90-hb > span{font-size:.9rem; font-weight:700; overflow-wrap:anywhere;}
+.m90-hb i{display:grid; place-items:center; height:calc(var(--k)*34px); border-radius:calc(var(--k)*10px); font-style:normal; font-weight:800; font-size:.95rem;}
+.m90-hb i.o2{background:color-mix(in srgb,var(--m72-up,#1F9D55) 55%,var(--surface-2)); color:var(--surface);} .m90-hb i.o1{background:color-mix(in srgb,var(--m72-up,#1F9D55) 24%,var(--surface-2)); color:var(--m72-up,#1F9D55);}
+.m90-hb i.o0{background:var(--surface-2); color:var(--muted);} .m90-hb i.om1{background:color-mix(in srgb,var(--m72-dn,#C2410C) 20%,var(--surface-2)); color:var(--m72-dn,#C2410C);} .m90-hb i.om2{background:color-mix(in srgb,var(--m72-dn,#C2410C) 55%,var(--surface-2)); color:var(--surface);}
+.m90-o{margin:0; font-size:.88rem;}
+.m90-bz{display:flex; flex-direction:column; gap:calc(var(--k)*6px);} .m90-br{border-radius:calc(var(--k)*14px); background:var(--m40-card,var(--surface)); border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line)); overflow:hidden;}
+.m90-bb{display:grid; grid-template-columns:minmax(0,1fr) 46%; grid-template-rows:auto auto; column-gap:calc(var(--k)*10px); align-items:center; width:100%; min-height:calc(var(--k)*52px); padding:calc(var(--k)*8px) calc(var(--k)*12px); border:0; background:transparent; color:var(--ink); font:inherit; text-align:left; cursor:pointer;}
+.m90-bb .n{font-weight:700; font-size:.9rem;} .m90-bb .bar{position:relative; height:calc(var(--k)*14px); border-radius:calc(var(--k)*7px); background:var(--surface-2);} .m90-bb .bar i{position:absolute; top:0; bottom:0;} .m90-bb .bar i.p{background:var(--m72-up,#1F9D55); border-radius:0 calc(var(--k)*7px) calc(var(--k)*7px) 0;} .m90-bb .bar i.m{background:var(--m72-dn,#C2410C); border-radius:calc(var(--k)*7px) 0 0 calc(var(--k)*7px);} .m90-bb .bar em{position:absolute; left:50%; top:calc(var(--k)*-3px); bottom:calc(var(--k)*-3px); width:2px; margin-left:-1px; background:var(--ink);}
+.m90-bb small{grid-column:1 / -1; font-size:max(.76rem,8.25pt); color:var(--muted);}
+.m90-tr{display:flex; flex-direction:column; gap:calc(var(--k)*8px);} .m90-tc{border-radius:calc(var(--k)*14px); background:var(--m40-card,var(--surface)); border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line)); overflow:hidden;}
+.m90-tb{display:flex; flex-direction:column; gap:calc(var(--k)*4px); width:100%; padding:calc(var(--k)*10px) calc(var(--k)*12px); border:0; background:transparent; color:var(--ink); font:inherit; text-align:left; cursor:pointer;} .m90-tb > b{font-size:.94rem;}
+.m90-trk{display:block; width:100%; height:auto;} .m90-trk .tl{stroke:var(--line); stroke-width:3; vector-effect:non-scaling-stroke;} .m90-trk .td{fill:var(--line);} .m90-trk .ta{stroke:var(--brand); stroke-width:4; stroke-dasharray:340; animation:m90draw 1s ease-out both;}
+.m90-trk .tn{fill:var(--ink);} .m90-trk .t1{fill:var(--m40-card,var(--surface)); stroke:var(--brand); stroke-width:2.5; vector-effect:non-scaling-stroke;}
+@keyframes m90draw{from{stroke-dashoffset:340;} to{stroke-dashoffset:0;}}
+.m90-sl{display:grid; grid-template-columns:repeat(4,1fr); text-align:center; font-size:max(.68rem,8.25pt); color:var(--muted); font-weight:700;} .m90-sl small{overflow-wrap:anywhere;}
+.m90-tp{font-size:.8rem; color:var(--muted);} .m90-tp b{color:var(--ink);}
+.m90-sc{display:flex; flex-direction:column; gap:calc(var(--k)*10px);} .m90-h{font-size:.9rem;}
+.m90-sb{display:flex; height:calc(var(--k)*30px); border-radius:calc(var(--k)*10px); overflow:hidden;} .m90-sb i{display:grid; place-items:center; font-style:normal; font-weight:800; font-size:.8rem; color:var(--surface); min-width:0;} .m90-sb i span{white-space:nowrap;}
+.m90-sb i.a,.m90-sx.a{--c:var(--brand);} .m90-sb i.b,.m90-sx.b{--c:var(--m72-up,#1F9D55);} .m90-sb i.c,.m90-sx.c{--c:var(--m72-dn,#C2410C);} .m90-sb i{background:var(--c);}
+.m90-sx{display:flex; flex-direction:column; gap:calc(var(--k)*6px); padding:calc(var(--k)*12px) calc(var(--k)*14px); border-radius:calc(var(--k)*14px); background:var(--m40-card,var(--surface)); border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line)); border-left:calc(var(--k)*5px) solid var(--c);} .m90-sx p{margin:0; font-size:.9rem; line-height:1.4;} .m90-sx small{font-size:max(.78rem,8.25pt); color:var(--muted);}
+.m90-tags.n span{font-family:var(--font-num);} .m90-pl{font-weight:700;} .m90-a{display:flex; gap:calc(var(--k)*6px); align-items:flex-start;} .m90-a svg{flex:none; margin-top:calc(var(--k)*3px); color:var(--brand);}
+.m90-acc{display:flex; flex-direction:column; gap:calc(var(--k)*8px);} .m90-acc .m78-h{margin:0;} .m90-none{margin:0; padding:calc(var(--k)*12px); border-radius:calc(var(--k)*12px); background:var(--surface-2); font-size:.9rem;}
+.m90-an{margin:0; font-size:.92rem; line-height:1.4;} .m90-acc ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:calc(var(--k)*6px);} .m90-acc li{display:flex; flex-direction:column; gap:2px; padding:calc(var(--k)*8px) calc(var(--k)*10px); border-radius:calc(var(--k)*10px); background:var(--surface-2); font-size:.84rem;}
+.m90-acc li em{font-style:normal; font-weight:800;} .m90-acc li.y em{color:var(--m72-up,#1F9D55);} .m90-acc li.n em{color:var(--m72-dn,#C2410C);}
+.m90-cal{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:calc(var(--k)*6px);} .m90-cal li{display:grid; grid-template-columns:calc(var(--k)*72px) minmax(0,1fr); gap:calc(var(--k)*10px); align-items:start; padding:calc(var(--k)*10px) calc(var(--k)*12px); border-radius:calc(var(--k)*12px); background:var(--m40-card,var(--surface)); border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line));}
+.m90-cal li.past{opacity:.55;} .m90-cal .d{display:flex; flex-direction:column;} .m90-cal .d b{font-family:var(--font-num); font-size:1rem;} .m90-cal small{display:block; font-size:max(.76rem,8.25pt); color:var(--muted);} .m90-cal li > span:last-child b{font-size:.9rem;}
+.m90-how{border-radius:calc(var(--k)*12px); background:var(--surface-2); padding:2px calc(var(--k)*12px);} .m90-how summary{min-height:calc(var(--k)*44px); display:flex; align-items:center; font-weight:800; cursor:pointer;} .m90-how ol{margin:0 0 calc(var(--k)*10px); padding-left:calc(var(--k)*20px); font-size:.88rem; line-height:1.45;}
+.m90 > .m78-src{margin:0;}
+/* шесть вкладок «Рынка»: если тесно — строка прокручивается, подписи не обрезаются */
+html.m73.m73-hub:not([data-simple])[data-lk] .bp-main > .hb-tabs{overflow-x:auto!important; scrollbar-width:none; overscroll-behavior-x:contain;}
+html.m73.m73-hub:not([data-simple])[data-lk] .bp-main > .hb-tabs::-webkit-scrollbar{display:none;}
+html.m73.m73-hub:not([data-simple])[data-lk] .bp-main > .hb-tabs button{flex:1 0 auto!important; min-width:max-content; padding-inline:calc(var(--k)*8px)!important;}
+@media (max-width:26em){ html.m73.m73-hub:not([data-simple])[data-lk] .bp-main > .hb-tabs button{padding-inline:calc(var(--k)*3px)!important;} html.m73.m73-hub:not([data-simple])[data-lk] .bp-main > .hb-tabs{padding:0 calc(var(--k)*4px)!important;} }
+/* строка «Прогноз Сифры» в «Сегодня» */
+.m90-strip{display:flex; flex-direction:column; gap:calc(var(--k)*8px); margin:0 0 calc(var(--k)*14px); padding:calc(var(--k)*12px) calc(var(--k)*14px); border-radius:var(--m72-r2,calc(var(--k)*16px)); background:var(--m40-card,var(--surface)); border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line)); color:var(--ink); min-width:0;}
+.m90-strip.m90-st0{flex-direction:row; align-items:center; gap:calc(var(--k)*10px); width:100%; min-height:calc(var(--k)*52px); font:inherit; font-weight:700; font-size:.92rem; text-align:left; cursor:pointer;} .m90-st0 span{flex:1; min-width:0;}
+.m90-sth{display:flex; align-items:center; justify-content:space-between; gap:calc(var(--k)*8px); flex-wrap:wrap;} .m90-sth > b{display:inline-flex; align-items:center; gap:calc(var(--k)*8px); font-size:.92rem;}
+.m90-stb{display:inline-flex; align-items:center; gap:calc(var(--k)*4px); min-height:calc(var(--k)*40px); padding:0 calc(var(--k)*10px); border:0; border-radius:calc(var(--k)*999px); background:var(--surface-2); color:var(--brand); font:inherit; font-weight:800; font-size:.82rem; cursor:pointer;}
+.m90-stg{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:calc(var(--k)*6px);}
+.m90-sti{display:flex; flex-direction:column; align-items:flex-start; gap:1px; min-width:0; min-height:calc(var(--k)*56px); padding:calc(var(--k)*8px); border:0; border-radius:calc(var(--k)*12px); background:var(--surface-2); color:var(--ink); font:inherit; text-align:left; cursor:pointer;}
+.m90-sti small{font-size:max(.72rem,8.25pt); color:var(--muted); font-weight:700;} .m90-sti b{font-family:var(--font-num); font-size:.92rem; overflow-wrap:anywhere;} .m90-sti em{font-style:normal; font-size:max(.72rem,8.25pt); color:var(--muted); white-space:nowrap;}
+html.m72[data-lk] .m72-one > .m90-strip{order:0;}
 /* <</v44 css>> */
 
 
@@ -35809,7 +35891,7 @@ ru:{
   m:{loan:'Взять кредит',save:'Отложить деньги'},
   amt:'Сумма, сомони', n:'Срок, месяцев', rsL:'Ставка в сомони, % в год', rdL:'Ставка в долларах, % в год', rsS:'Вклад в сомони, % в год', rdS:'Вклад в долларах, % в год', spr:'Разница курсов покупки и продажи, %',
   need:'Впишите ставки вашего банка по вкладам — и Mira сравнит.', noFx:'Нет курса доллара — откройте приложение с интернетом, и расчёт появится.',
-  sc:'Как пойдёт курс доллара к сомони', scN:{flat:'Сомони стабилен',hist:'Как раньше',weak:'Сомони −10% в год',own:'Свой прогноз'}, scHist:p=>'Как раньше ('+p+' в год)', own:'Доллар подорожает за год, %',
+  sc:'Как пойдёт курс доллара к сомони', scN:{flat:'Сомони стабилен',hist:'Как раньше',weak:'Сомони −10% в год',own:'Свой прогноз'}, scHist:p=>'Как раньше ('+p+' в год)', scFc:p=>'По прогнозу Сифры ('+p+' за год)', own:'Доллар подорожает за год, %',
   real:'В сегодняшних деньгах (минус инфляция)',
   pay:(x)=>'платёж '+x+' в месяц', total:x=>'всего '+x,
   loanS:(p,t)=>'В сомони: '+p+', '+t+'.', loanD:(p,now,mid,lo,hi)=>'В долларах: '+p+' в месяц (≈ '+now+' сейчас), всего — скорее всего '+mid+'; в 8 случаях из 10 — от '+lo+' до '+hi+'.',
@@ -35829,7 +35911,7 @@ tg:{
   m:{loan:'Қарз гирифтан',save:'Пул ҷамъ кардан'},
   amt:'Маблағ, сомонӣ', n:'Мӯҳлат, моҳ', rsL:'Фоиз бо сомонӣ, % дар сол', rdL:'Фоиз бо доллар, % дар сол', rsS:'Амонат бо сомонӣ, % дар сол', rdS:'Амонат бо доллар, % дар сол', spr:'Фарқи қурби харид ва фурӯш, %',
   need:'Фоизҳои амонати бонки худро нависед — Mira муқоиса мекунад.', noFx:'Қурби доллар нест — барномаро бо интернет кушоед, ҳисоб пайдо мешавад.',
-  sc:'Қурби доллар ба сомонӣ чӣ гуна меравад', scN:{flat:'Сомонӣ устувор',hist:'Мисли пеш',weak:'Сомонӣ −10% дар сол',own:'Пешгӯии худ'}, scHist:p=>'Мисли пеш ('+p+' дар сол)', own:'Доллар дар як сол гарон мешавад, %',
+  sc:'Қурби доллар ба сомонӣ чӣ гуна меравад', scN:{flat:'Сомонӣ устувор',hist:'Мисли пеш',weak:'Сомонӣ −10% дар сол',own:'Пешгӯии худ'}, scHist:p=>'Мисли пеш ('+p+' дар сол)', scFc:p=>'Аз рӯи пешгӯии Сифра ('+p+' дар як сол)', own:'Доллар дар як сол гарон мешавад, %',
   real:'Бо пули имрӯза (бе таваррум)',
   pay:(x)=>'пардохт '+x+' дар моҳ', total:x=>'ҳамагӣ '+x,
   loanS:(p,t)=>'Бо сомонӣ: '+p+', '+t+'.', loanD:(p,now,mid,lo,hi)=>'Бо доллар: '+p+' дар моҳ (≈ '+now+' ҳоло), ҳамагӣ — эҳтимолан '+mid+'; дар 8 ҳолат аз 10 — аз '+lo+' то '+hi+'.',
@@ -35849,7 +35931,7 @@ en:{
   m:{loan:'Take a loan',save:'Save money'},
   amt:'Amount, somoni', n:'Term, months', rsL:'Somoni rate, % a year', rdL:'Dollar rate, % a year', rsS:'Somoni deposit, % a year', rdS:'Dollar deposit, % a year', spr:'Buy/sell exchange spread, %',
   need:'Enter your bank’s deposit rates and Mira will compare.', noFx:'No dollar rate yet — open the app online and the calculation will appear.',
-  sc:'Where the dollar goes against the somoni', scN:{flat:'Somoni stable',hist:'As before',weak:'Somoni −10% a year',own:'My forecast'}, scHist:p=>'As before ('+p+' a year)', own:'Dollar gains in a year, %',
+  sc:'Where the dollar goes against the somoni', scN:{flat:'Somoni stable',hist:'As before',weak:'Somoni −10% a year',own:'My forecast'}, scHist:p=>'As before ('+p+' a year)', scFc:p=>'Sifra’s forecast ('+p+' in a year)', own:'Dollar gains in a year, %',
   real:'In today’s money (minus inflation)',
   pay:(x)=>'payment '+x+' a month', total:x=>'total '+x,
   loanS:(p,t)=>'In somoni: '+p+', '+t+'.', loanD:(p,now,mid,lo,hi)=>'In dollars: '+p+' a month (≈ '+now+' now), total most likely '+mid+'; in 8 runs out of 10 — '+lo+' to '+hi+'.',
@@ -35873,15 +35955,17 @@ const M86={c:null};
 const M86_INF=0.041; // годовая инфляция, сентябрь 2026
 const M86_DEF={loan:{amt:50000,n:12,rs:23.83,rd:10.9,spr:0},save:{amt:50000,n:12,rs:null,rd:null,spr:1}};
 function m86T(){ return M86S[lang]||M86S.ru; }
-function m86St(){ state.misc=state.misc||{}; let S=state.misc.bk86; if(!S||typeof S!=='object') S=state.misc.bk86={}; if(!['loan','save'].includes(S.m)) S.m='loan'; if(!['flat','hist','weak','own'].includes(S.sc)) S.sc='hist'; if(!S.v||typeof S.v!=='object') S.v={}; return S; }
+function m86St(){ state.misc=state.misc||{}; let S=state.misc.bk86; if(!S||typeof S!=='object') S=state.misc.bk86={}; if(!['loan','save'].includes(S.m)) S.m='loan'; if(!['flat','hist','weak','own','fc'].includes(S.sc)) S.sc='hist'; if(!S.v||typeof S.v!=='object') S.v={}; return S; }
 function m86V(k){ const S=m86St(), v=(S.v[S.m]||{})[k]; if(v!=null&&v!==''&&isFinite(+v)) return +v; return M86_DEF[S.m][k]; }
 function m86Rate(){ try{ if(typeof m85Rate==='function'){ const r=m85Rate('USD'); if(r>0) return r; } }catch(e){} try{ const r=usdRate(); if(r>0) return r; }catch(e){} return null; }
 /* разброс и направление курса по истории курсов в приложении */
 function m86Hist(){ try{ const s=typeof f35Series==='function'?f35Series('USD'):[]; if(s.length<15) return null; const t0=new Date(s[0].d), t1=new Date(s[s.length-1].d), yrs=(t1-t0)/(365.25*864e5); if(!(yrs>0.08)) return null;
     const mu=Math.log(s[s.length-1].v/s[0].v)/yrs; let vv=0; for(let i=1;i<s.length;i++){ const dt=(new Date(s[i].d)-new Date(s[i-1].d))/(365.25*864e5); if(!(dt>0)) continue; vv+=Math.pow(Math.log(s[i].v/s[i-1].v)-mu*dt,2); }
     return {mu:Math.max(-0.2,Math.min(0.3,mu)), sig:Math.max(0.02,Math.min(0.3,Math.sqrt(vv/yrs))), yrs}; }catch(e){ return null; } }
-function m86Sc(){ const S=m86St(); return S.sc==='hist'&&!m86Hist()?'flat':S.sc; }
-function m86Drift(){ const S=m86St(), h=m86Hist(); if(S.sc==='flat'||(S.sc==='hist'&&!h)) return 0; if(S.sc==='weak') return Math.log(1.10); if(S.sc==='own') return Math.log(1+Math.max(-50,Math.min(200,+S.own||0))/100); return h?h.mu:0; }
+/* v90: сценарий «по прогнозу Сифры» — середина прогноза доллара на 12 месяцев из вкладки «Прогнозы» */
+function m86Fc(){ try{ if(typeof M90==='undefined') return null; const d=M90.d||(typeof m90Local==='function'?m90Local():null), x=d&&d.fc&&(d.fc.money||[]).find(i=>i.key==='usd'); if(!x||!x.h||!x.h.m12||!(x.now>0)||!(x.h.m12.mid>0)) return null; return Math.log(x.h.m12.mid/x.now); }catch(e){ return null; } }
+function m86Sc(){ const S=m86St(); return S.sc==='hist'&&!m86Hist()?'flat':S.sc==='fc'&&m86Fc()==null?'flat':S.sc; }
+function m86Drift(){ const S=m86St(), h=m86Hist(), sc=m86Sc(); if(sc==='fc') return m86Fc(); if(sc==='flat') return 0; if(S.sc==='weak') return Math.log(1.10); if(S.sc==='own') return Math.log(1+Math.max(-50,Math.min(200,+S.own||0))/100); return h?h.mu:0; }
 function m86Ann(P,i,n){ return i>0?P*i/(1-Math.pow(1+i,-n)):P/n; }
 function m86Pct(a,q){ const k=(a.length-1)*q, i=Math.floor(k), f=k-i; return i+1<a.length?a[i]+(a[i+1]-a[i])*f:a[i]; }
 function m86Rnd(seed){ if(typeof hbRand==='function') return hbRand(seed); let a=seed>>>0; return ()=>{ a=(a*1664525+1013904223)>>>0; return a/4294967296; }; }
@@ -35929,7 +36013,7 @@ function m86OutHTML(){ const T=m86T(), S=m86St(), C=m86Calc();
     <div class="m86-nums">${nums}</div>${be}${C.loan?`<p class="m78-h">${esc(T.mis)}</p>`:''}`; }
 function m86HTML(){ const T=m86T(), S=m86St(), h=m86Hist(), v=k=>{ const x=m86V(k); return x==null?'':String(x); };
   const fld=(k,lab,step)=>`<div class="field n"><label for="m86-${k}">${esc(lab)}</label><input id="m86-${k}" type="number" inputmode="decimal" min="0" step="${step||'any'}" value="${esc(v(k))}" data-m86f="${k}"></div>`;
-  const scs=(h?['hist','flat','weak','own']:['flat','weak','own']).map(k=>`<button type="button" class="m79-ch${m86Sc()===k?' on':''}" aria-pressed="${m86Sc()===k}" data-m86sc="${k}">${esc(k==='hist'&&h?T.scHist(m86Pf(Math.exp(h.mu)-1)):T.scN[k])}</button>`).join('');
+  const fcD=m86Fc(), scs=(h?['hist']:[]).concat(fcD!=null?['fc']:[],['flat','weak','own']).map(k=>`<button type="button" class="m79-ch${m86Sc()===k?' on':''}" aria-pressed="${m86Sc()===k}" data-m86sc="${k}">${esc(k==='hist'&&h?T.scHist(m86Pf(Math.exp(h.mu)-1)):k==='fc'?T.scFc(m86Pf(Math.exp(fcD)-1)):T.scN[k])}</button>`).join('');
   return `<section class="m86 m74-card" id="m86Bk"><h4>${ico('money',20)} ${esc(T.t)}</h4><p class="m74-mut">${esc(T.s)}</p>
     <div class="m74-seg m86-m" role="tablist">${['loan','save'].map(m=>`<button type="button" role="tab" aria-selected="${S.m===m}" class="${S.m===m?'on':''}" data-m86m="${m}">${esc(T.m[m])}</button>`).join('')}</div>
     <div class="m86-in">${fld('amt',T.amt,'100')}${fld('n',T.n,'1')}${fld('rs',S.m==='loan'?T.rsL:T.rsS,'0.1')}${fld('rd',S.m==='loan'?T.rdL:T.rdS,'0.1')}${S.m==='save'?fld('spr',T.spr,'0.1'):''}</div>
@@ -36269,6 +36353,249 @@ document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.targ
   if(t.closest('#m89Lt [data-m89show]')){ e.preventDefault(); const k=t.closest('[data-m89k]').dataset.m89k; m89Ls().show=k; persist(); m89Re('m89Lt'); return; }
   const an=t.closest('#m89Lt [data-m89a]'); if(an){ e.preventDefault(); const T=m89T(), S=m89Ls(), k=an.closest('[data-m89k]').dataset.m89k, c=S.c[k]||{b:1}, ok=an.dataset.m89a==='1';
     c.b=ok?Math.min(5,(c.b||1)+1):1; const iv=ok?M89_I[c.b-1]:1; c.due=dkey(addDays(today0(),iv)); S.c[k]=c; S.show=null; M89.last=T.next(T.inDays(iv)); persist(); m89Re('m89Lt'); return; } },true);
+/* v90: «Рынок» → вкладка «Прогнозы» — центр прогнозов: деньги, экономика, отрасли, виды бизнеса, тренды, сценарии, точность */
+const M90S={
+ru:{
+  tab:'Прогнозы', stT:'Прогноз Сифры на 3 месяца', stAll:'Все прогнозы', stOpen:'Открыть прогнозы: деньги, экономика, отрасли, тренды', short:{usd:'Доллар',gold:'Золото',brent:'Нефть',tj_infl:'Инфляция'}, t:'Центр прогнозов', s:'Деньги, экономика, все отрасли и виды бизнеса, тренды — на 1, 3, 6 и 12 месяцев. Не одно число, а «конус»: где скорее всего будет и куда может уйти.',
+  hz:{m1:'1 мес.',m3:'3 мес.',m6:'6 мес.',m12:'12 мес.'}, hzL:'Срок прогноза',
+  secs:{money:'Деньги',econ:'Экономика',sectors:'Отрасли',biz:'Бизнес',trends:'Тренды',scen:'Сценарии',acc:'Точность',cal:'Календарь'},
+  money:{usd:'Доллар → сомони',cny:'Юань → сомони',rub:'Рубль → сомони',eur:'Евро → сомони',gold:'Золото, $ за унцию',brent:'Нефть Brent, $ за баррель'},
+  econ:{tj_infl:'Инфляция в Таджикистане',nbt_rate:'Ставка НБТ',fed_rate:'Ставка ФРС (США)',ecb_rate:'Ставка ЕЦБ',ru_rate:'Ставка Банка России',cn_gdp:'Рост экономики Китая',remit:'Переводы мигрантов, к прошлому году'},
+  biz:{trade:'Торговля',online:'Онлайн',service:'Услуги',food:'Еда',production:'Производство',medtech:'Медтех',it:'IT',export:'Экспорт'},
+  of:(d,m)=>'Прогноз от '+d+' · '+m, wait:'Сифра собирает прогноз: ищет свежие данные НБТ, ФРС, МВФ, рынков… Обычно 2–5 минут — можно уйти, прогноз сохранится.', waitOld:'Пока собирается новый — показан прошлый прогноз.',
+  stale:'Это прошлый прогноз — новый собирается.', old:'Прогнозы заработают после обновления сервера Mira до v47.', net:'Нет интернета — показан сохранённый прогноз.', nokey:'На сервере не задан ключ Сифры.', limit:'Сегодня прогноз уже собирали несколько раз — показан последний.', err:'Не получилось собрать прогноз. Попробуйте позже.', none:'Прогноза ещё нет.', get:'Собрать прогноз', retry:'Попробовать ещё раз',
+  mid:'скорее всего', band:'8 из 10', in:n=>'через '+n, now:'сейчас', live:'онлайн', conf:['','низкая','средняя','высокая'], confL:'Уверенность',
+  why:'Почему', drv:'Главные силы', sig:'Что покажет, что прогноз ошибается', act:'Что делать', src:'Источник', you:'Для вас', chart:'Живой график', watch:'Поставить сторожа на прогноз',
+  cur:(m,mid,lo,hi)=>(m?'Через '+m+' мес.: ':'Сейчас: ')+mid+(lo!=null?' · 8 из 10: '+lo+' – '+hi:''), tap:'Проведите пальцем по графику — покажу любой месяц.',
+  youHas:(a,c,x)=>'У вас в '+c+': '+a+'. Если курс будет как «скорее всего», это '+x+' для вас.', youOwe:(a,c,x)=>'Долги и закупки в '+c+': '+a+'. По прогнозу они обойдутся на '+x+'.', more:'дороже', less:'дешевле', plus:'плюс', minus:'минус',
+  heat:'Карта отраслей', heatS:'Цвет — прогноз спроса и прибыли: зелёный — лучше, красный — хуже. Нажмите на отрасль.', o:{'-2':'сильно хуже','-1':'хуже','0':'как сейчас','1':'лучше','2':'сильно лучше'},
+  risks:'Риски', opps:'Возможности', secChart:'График отрасли', margin:{up:'маржа растёт',flat:'маржа ровная',down:'маржа падает'}, niches:'Где лучше всего',
+  st:{seed:'Зарождается',rise:'Растёт',peak:'На пике',fade:'Уходит'}, tp:p=>'Шанс, что вырастет за год: '+p+'%', tnow:'сейчас', t12:'через год', toBass:'Кривая Басса и окно входа',
+  scP:'Вероятность сценариев', scUsd:'доллар', scDem:'спрос', scPr:'закупка', scPlan:(v,p)=>'Ваш план («Расчёт») при этом сценарии: '+v+' ('+p+' к плану).', scSig:'Признаки',
+  accT:'Насколько точна Сифра', accS:'Mira сама сверяет прогнозы на месяц по курсам с тем, что случилось. Хорошо откалиброванный прогноз попадает в «8 из 10» примерно в 8 случаях из 10.',
+  accN:(n,k)=>'Проверено прогнозов: '+n+'. Попали в «8 из 10»: '+k+' ('+Math.round(k/Math.max(1,n)*100)+'%).', accE:e=>'Средняя ошибка «скорее всего»: '+e+'.', accNone:'Первые проверки — через месяц после первого прогноза. Mira честно покажет, где Сифра ошиблась.',
+  hit:'попал', miss:'мимо', was:(d)=>'прогноз '+d, fact:'факт',
+  calT:'Что впереди', days:n=>n===0?'сегодня':n===1?'завтра':n<0?'прошло':'через '+n+' дн.',
+  how:'Как Сифра прогнозирует', howL:['Ищет свежие данные: НБТ, статистика, ФРС, ЕЦБ, Банк России, МВФ, Всемирный банк, цены рынков.','Начинает с внешнего взгляда: как обычно менялось за такой срок.','Складывает несколько подходов — консенсус, цены рынков, тренд, суждение: так точнее одного метода.','Даёт честный диапазон «8 из 10» — на год он шире, чем на месяц.','Проверяет себя: точность видна во вкладке «Точность».'],
+  srcN:n=>'Источники ('+n+')',
+  basis:'Основание: веерные графики Банка Англии; прогнозы-комбинации точнее одиночных методов (соревнование M4, Makridakis и др.); внешний взгляд (Kahneman, Flyvbjerg); Good Judgment Project. ИИ-прогнозы пока уступают лучшим людям-прогнозистам (ForecastBench) — поэтому диапазоны и проверка точности. Это оценка, а не совет.'
+},
+tg:{
+  tab:'Пешгӯиҳо', stT:'Пешгӯии Сифра барои 3 моҳ', stAll:'Ҳамаи пешгӯиҳо', stOpen:'Кушодани пешгӯиҳо: пул, иқтисод, соҳаҳо, трендҳо', short:{usd:'Доллар',gold:'Тилло',brent:'Нафт',tj_infl:'Таваррум'}, t:'Маркази пешгӯиҳо', s:'Пул, иқтисод, ҳамаи соҳаҳо ва навъҳои тиҷорат, трендҳо — барои 1, 3, 6 ва 12 моҳ. На як рақам, балки «конус»: эҳтимолан куҷо мешавад ва то куҷо рафта метавонад.',
+  hz:{m1:'1 моҳ',m3:'3 моҳ',m6:'6 моҳ',m12:'12 моҳ'}, hzL:'Мӯҳлати пешгӯӣ',
+  secs:{money:'Пул',econ:'Иқтисод',sectors:'Соҳаҳо',biz:'Тиҷорат',trends:'Трендҳо',scen:'Сенарияҳо',acc:'Дақиқӣ',cal:'Тақвим'},
+  money:{usd:'Доллар → сомонӣ',cny:'Юан → сомонӣ',rub:'Рубл → сомонӣ',eur:'Евро → сомонӣ',gold:'Тилло, $ барои унсия',brent:'Нафти Brent, $ барои баррел'},
+  econ:{tj_infl:'Таваррум дар Тоҷикистон',nbt_rate:'Меъёри БМТ',fed_rate:'Меъёри ФРС (ИМА)',ecb_rate:'Меъёри БМА',ru_rate:'Меъёри Бонки Русия',cn_gdp:'Рушди иқтисоди Чин',remit:'Интиқоли муҳоҷирон, нисбат ба соли гузашта'},
+  biz:{trade:'Савдо',online:'Онлайн',service:'Хизматрасонӣ',food:'Хӯрок',production:'Истеҳсолот',medtech:'Медтех',it:'IT',export:'Содирот'},
+  of:(d,m)=>'Пешгӯӣ аз '+d+' · '+m, wait:'Сифра пешгӯӣ ҷамъ мекунад: маълумоти тозаи БМТ, ФРС, ХБА ва бозорҳоро меҷӯяд… Одатан 2–5 дақиқа — метавонед биравед, пешгӯӣ нигоҳ дошта мешавад.', waitOld:'То ҷамъ шудани нав — пешгӯии гузашта.',
+  stale:'Ин пешгӯии гузашта аст — нав ҷамъ мешавад.', old:'Пешгӯиҳо баъди навсозии сервери Mira то v47 кор мекунанд.', net:'Интернет нест — пешгӯии нигоҳдошта.', nokey:'Дар сервер калиди Сифра нест.', limit:'Имрӯз пешгӯӣ якчанд бор ҷамъ шуд — охиринаш нишон дода шуд.', err:'Пешгӯӣ ҷамъ нашуд. Баъдтар кӯшиш кунед.', none:'Ҳоло пешгӯӣ нест.', get:'Ҷамъ кардани пешгӯӣ', retry:'Боз кӯшиш кардан',
+  mid:'эҳтимолан', band:'8 аз 10', in:n=>'баъди '+n, now:'ҳоло', live:'онлайн', conf:['','паст','миёна','баланд'], confL:'Боварӣ',
+  why:'Чаро', drv:'Қувваҳои асосӣ', sig:'Чӣ нишон медиҳад, ки пешгӯӣ хато аст', act:'Чӣ бояд кард', src:'Манбаъ', you:'Барои шумо', chart:'Графики зинда', watch:'Посбон гузоштан ба пешгӯӣ',
+  cur:(m,mid,lo,hi)=>(m?'Баъди '+m+' моҳ: ':'Ҳоло: ')+mid+(lo!=null?' · 8 аз 10: '+lo+' – '+hi:''), tap:'Ангуштро аз рӯи график гузаронед — ҳар моҳро нишон медиҳам.',
+  youHas:(a,c,x)=>'Шумо дар '+c+': '+a+'. Агар қурб «эҳтимолан» бошад, ин барои шумо '+x+' аст.', youOwe:(a,c,x)=>'Қарзҳо ва харидҳо бо '+c+': '+a+'. Аз рӯи пешгӯӣ '+x+' мешаванд.', more:'гаронтар', less:'арзонтар', plus:'фоида', minus:'зиён',
+  heat:'Харитаи соҳаҳо', heatS:'Ранг — пешгӯии талабот ва фоида: сабз — беҳтар, сурх — бадтар. Ба соҳа пахш кунед.', o:{'-2':'хеле бадтар','-1':'бадтар','0':'мисли ҳозира','1':'беҳтар','2':'хеле беҳтар'},
+  risks:'Хатарҳо', opps:'Имкониятҳо', secChart:'Графики соҳа', margin:{up:'фоиданокӣ меафзояд',flat:'фоиданокӣ баробар',down:'фоиданокӣ паст мешавад'}, niches:'Дар куҷо беҳтар',
+  st:{seed:'Пайдо мешавад',rise:'Меафзояд',peak:'Дар авҷ',fade:'Меравад'}, tp:p=>'Эҳтимоли афзоиш дар як сол: '+p+'%', tnow:'ҳоло', t12:'баъди як сол', toBass:'Хати Басс ва равзанаи вуруд',
+  scP:'Эҳтимоли сенарияҳо', scUsd:'доллар', scDem:'талабот', scPr:'харид', scPlan:(v,p)=>'Нақшаи шумо («Ҳисоб») дар ин сенария: '+v+' ('+p+' нисбат ба нақша).', scSig:'Нишонаҳо',
+  accT:'Сифра чӣ қадар дақиқ аст', accS:'Mira худаш пешгӯиҳои якмоҳаи қурбро бо воқеият муқоиса мекунад. Пешгӯии хуб тақрибан дар 8 ҳолат аз 10 ба «8 аз 10» меафтад.',
+  accN:(n,k)=>'Пешгӯиҳои санҷидашуда: '+n+'. Ба «8 аз 10» афтод: '+k+' ('+Math.round(k/Math.max(1,n)*100)+'%).', accE:e=>'Хатои миёнаи «эҳтимолан»: '+e+'.', accNone:'Санҷишҳои аввал — як моҳ баъди пешгӯии аввал. Mira ростқавлона нишон медиҳад, ки Сифра дар куҷо хато кард.',
+  hit:'афтод', miss:'наафтод', was:(d)=>'пешгӯӣ '+d, fact:'воқеият',
+  calT:'Пеш чӣ ҳаст', days:n=>n===0?'имрӯз':n===1?'фардо':n<0?'гузашт':'баъди '+n+' рӯз',
+  how:'Сифра чӣ тавр пешгӯӣ мекунад', howL:['Маълумоти тоза меҷӯяд: БМТ, омор, ФРС, БМА, Бонки Русия, ХБА, Бонки ҷаҳонӣ, нархҳои бозор.','Аз нигоҳи берунӣ оғоз мекунад: дар чунин мӯҳлат одатан чӣ тавр тағйир меёфт.','Якчанд усулро якҷоя мекунад — консенсус, нархи бозор, тренд, хулоса: ин аз як усул дақиқтар аст.','Диапазони ростқавли «8 аз 10» медиҳад — барои сол васеътар аз моҳ.','Худро месанҷад: дақиқӣ дар бахши «Дақиқӣ».'],
+  srcN:n=>'Манбаъҳо ('+n+')',
+  basis:'Асос: графикҳои бодбезаки Бонки Англия; пешгӯиҳои омехта аз усулҳои ягона дақиқтаранд (озмуни M4, Makridakis ва дигарон); нигоҳи берунӣ (Kahneman, Flyvbjerg); Good Judgment Project. Пешгӯиҳои ИИ ҳоло аз беҳтарин пешгӯиҳои одамон ақиб мемонанд (ForecastBench) — бинобар ин диапазонҳо ва санҷиши дақиқӣ. Ин баҳо аст, на маслиҳат.'
+},
+en:{
+  tab:'Forecasts', stT:'Sifra’s 3-month forecast', stAll:'All forecasts', stOpen:'Open forecasts: money, economy, industries, trends', short:{usd:'Dollar',gold:'Gold',brent:'Oil',tj_infl:'Inflation'}, t:'Forecast centre', s:'Money, the economy, every industry and kind of business, trends — for 1, 3, 6 and 12 months. Not one number but a “cone”: where it will most likely be and how far it could go.',
+  hz:{m1:'1 mo',m3:'3 mo',m6:'6 mo',m12:'12 mo'}, hzL:'Forecast horizon',
+  secs:{money:'Money',econ:'Economy',sectors:'Industries',biz:'Business',trends:'Trends',scen:'Scenarios',acc:'Accuracy',cal:'Calendar'},
+  money:{usd:'Dollar → somoni',cny:'Yuan → somoni',rub:'Ruble → somoni',eur:'Euro → somoni',gold:'Gold, $ per ounce',brent:'Brent oil, $ per barrel'},
+  econ:{tj_infl:'Inflation in Tajikistan',nbt_rate:'National Bank rate',fed_rate:'Fed rate (US)',ecb_rate:'ECB rate',ru_rate:'Bank of Russia rate',cn_gdp:'China’s growth',remit:'Migrant remittances, vs last year'},
+  biz:{trade:'Trade',online:'Online',service:'Services',food:'Food',production:'Manufacturing',medtech:'Medtech',it:'IT',export:'Export'},
+  of:(d,m)=>'Forecast of '+d+' · '+m, wait:'Sifra is building the forecast: searching fresh data from the National Bank, the Fed, the IMF, markets… Usually 2–5 minutes — you can leave, it will be saved.', waitOld:'Showing the previous forecast while the new one is built.',
+  stale:'This is the previous forecast — a new one is being built.', old:'Forecasts will work after Mira’s server is updated to v47.', net:'No internet — showing the saved forecast.', nokey:'Sifra’s key is not set on the server.', limit:'The forecast was built several times today — showing the latest.', err:'Couldn’t build the forecast. Try later.', none:'No forecast yet.', get:'Build the forecast', retry:'Try again',
+  mid:'most likely', band:'8 in 10', in:n=>'in '+n, now:'now', live:'live', conf:['','low','medium','high'], confL:'Confidence',
+  why:'Why', drv:'Main forces', sig:'What would show the forecast is wrong', act:'What to do', src:'Source', you:'For you', chart:'Live chart', watch:'Set a watcher on the forecast',
+  cur:(m,mid,lo,hi)=>(m?'In '+m+' mo: ':'Now: ')+mid+(lo!=null?' · 8 in 10: '+lo+' – '+hi:''), tap:'Slide a finger across the chart to see any month.',
+  youHas:(a,c,x)=>'You hold in '+c+': '+a+'. If the rate ends up “most likely”, that’s '+x+' for you.', youOwe:(a,c,x)=>'Debts and purchases in '+c+': '+a+'. By the forecast they’ll cost '+x+'.', more:'more', less:'less', plus:'a gain of', minus:'a loss of',
+  heat:'Industry map', heatS:'Colour is the forecast of demand and profit: green — better, red — worse. Tap an industry.', o:{'-2':'much worse','-1':'worse','0':'as now','1':'better','2':'much better'},
+  risks:'Risks', opps:'Opportunities', secChart:'Industry chart', margin:{up:'margin rising',flat:'margin flat',down:'margin falling'}, niches:'Best niches',
+  st:{seed:'Emerging',rise:'Rising',peak:'At the peak',fade:'Fading'}, tp:p=>'Chance it grows within a year: '+p+'%', tnow:'now', t12:'in a year', toBass:'Bass curve and entry window',
+  scP:'Scenario probabilities', scUsd:'dollar', scDem:'demand', scPr:'purchase', scPlan:(v,p)=>'Your plan (“Calculate”) in this scenario: '+v+' ('+p+' vs plan).', scSig:'Signs',
+  accT:'How accurate Sifra is', accS:'Mira checks one-month rate forecasts against what actually happened. A well-calibrated forecast lands in “8 in 10” about 8 times out of 10.',
+  accN:(n,k)=>'Forecasts checked: '+n+'. Landed in “8 in 10”: '+k+' ('+Math.round(k/Math.max(1,n)*100)+'%).', accE:e=>'Average error of “most likely”: '+e+'.', accNone:'First checks come a month after the first forecast. Mira will honestly show where Sifra was wrong.',
+  hit:'hit', miss:'miss', was:(d)=>'forecast '+d, fact:'actual',
+  calT:'What’s ahead', days:n=>n===0?'today':n===1?'tomorrow':n<0?'passed':'in '+n+' days',
+  how:'How Sifra forecasts', howL:['Searches fresh data: the National Bank, statistics, the Fed, the ECB, the Bank of Russia, the IMF, the World Bank, market prices.','Starts from the outside view: how it usually moved over such a period.','Combines several approaches — consensus, market prices, trend, judgement: more accurate than one method.','Gives an honest “8 in 10” range — wider for a year than for a month.','Checks itself: see the “Accuracy” tab.'],
+  srcN:n=>'Sources ('+n+')',
+  basis:'Basis: Bank of England fan charts; combined forecasts beat single methods (M4 competition, Makridakis et al.); the outside view (Kahneman, Flyvbjerg); the Good Judgment Project. AI forecasts still trail the best human forecasters (ForecastBench) — hence the ranges and the accuracy check. An estimate, not advice.'
+}};
+/* ===================== v90: «Рынок» → вкладка «Прогнозы» (центр прогнозов) =====================
+   Анушер (29.11): прогноз денег, экономики, всех видов бизнеса и трендов — разобранный до мелочей лучшей моделью, с движущимися живыми графиками.
+   Данные — /api/mk/fc (сервер v47): один прогноз на всех за день, его собирает самая сильная модель Сифры с поиском свежих данных.
+   Вкладка: горизонт 1/3/6/12 мес.; разделы — Деньги, Экономика (конус прогноза: история + «8 из 10» и «скорее всего», раскрывается анимацией,
+   палец по графику — любой месяц; почему, силы, сигналы ошибки, что делать, «для вас», живой график, сторож), Отрасли (карта 14 отраслей на 3 и 12 мес.),
+   Бизнес (8 видов: прогноз, маржа, ниши), Тренды (этап сейчас → через год, шанс роста), Сценарии (вероятности; ваш план из «Расчёта» в каждом),
+   Точность (Mira сама сверяет прогнозы курсов на месяц с фактом), Календарь (что впереди). Прошлый прогноз хранится в телефоне. */
+const M90={d:null,dl:null,st:'',busy:false,poll:null,polls:0,srv:null,open:null,drag:null};
+const M90_SECS=['money','econ','sectors','biz','trends','scen','acc','cal'], M90_HZ=['m1','m3','m6','m12'], M90_MO={m1:1,m3:3,m6:6,m12:12};
+const M90_TV={usd:'FX_IDC:USDTJS',rub:'FX_IDC:USDRUB',eur:'FX:EURUSD',cny:'FX_IDC:USDCNY',gold:'TVC:GOLD',brent:'TVC:UKOIL',fed_rate:'ECONOMICS:USINTR',ru_rate:'ECONOMICS:RUINTR',tj_infl:null};
+const M90_CUR={usd:'USD',cny:'CNY',rub:'RUB',eur:'EUR'};
+function m90T(){ return M90S[lang]||M90S.ru; }
+function m90St(){ state.misc=state.misc||{}; let S=state.misc.fc90; if(!S||typeof S!=='object') S=state.misc.fc90={}; if(!M90_SECS.includes(S.sec)) S.sec='money'; if(!M90_HZ.includes(S.hz)) S.hz='m3'; if(!Array.isArray(S.h)) S.h=[]; return S; }
+/* вкладка в «Рынке»: вторая, сразу после «Сегодня» */
+try{ if(typeof HB_TABS!=='undefined'&&!HB_TABS.includes('fc')) HB_TABS.splice(1,0,'fc'); HB_TABI.fc='chart'; for(const lg of ['ru','tg','en']){ try{ const t=D[lg]&&D[lg].hbTabN; if(t) t.fc=M90S[lg].tab; }catch(e){} } }catch(e){}
+try{ const _hp90=hbPaneHTML; hbPaneHTML=function(k){ return k==='fc'?m90PaneHTML():_hp90.apply(this,arguments); }; }catch(e){}
+/* ---------- данные ---------- */
+function m90Local(){ try{ const o=JSON.parse(localStorage.getItem('m90fc_'+lang)||'null'); return o&&o.fc?o:null; }catch(e){ return null; } }
+function m90Keep(o){ try{ localStorage.setItem('m90fc_'+lang,JSON.stringify(o)); }catch(e){} }
+async function m90Ping(){ if(M90.srv!=null) return M90.srv; try{ const r=await fetch(API_BASE+'/api/mk/ping',{cache:'no-store'}); const j=await r.json(); M90.srv=!!(j&&j.fc); }catch(e){ M90.srv=null; } return M90.srv; }
+function m90Track(o){ try{ const S=m90St(); for(const x of (o.fc.money||[])){ if(!M90_CUR[x.key]||!x.h||!x.h.m1) continue; if(S.h.some(e=>e.day===o.day&&e.key===x.key)) continue; S.h.push({day:o.day,key:x.key,now:x.now,lo:x.h.m1.lo,mid:x.h.m1.mid,hi:x.h.m1.hi}); } if(S.h.length>150) S.h=S.h.slice(-150); persist(); }catch(e){} }
+async function m90Load(force){ if(M90.busy) return; if(M90.dl!==lang){ M90.dl=lang; M90.d=m90Local(); M90.st=''; } const today=typeof hbDay==='function'?hbDay():dkey();
+  if(M90.d&&M90.d.day===today&&!M90.d.stale&&!force){ M90.st=''; m90Draw(); return; }
+  if(navigator.onLine===false){ M90.st='net'; m90Draw(); return; }
+  const ok=await m90Ping(); if(ok===false){ M90.st='old'; m90Draw(); return; } if(ok==null){ M90.st=navigator.onLine===false?'net':'err'; m90Draw(); return; }
+  M90.busy=true; M90.st='wait'; m90Draw();
+  try{ const r=await fetch(API_BASE+'/api/mk/fc',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:mkId(),lang})}); const t=await r.text(); let j=null; try{ j=JSON.parse(String(t).trim()); }catch(e){}
+    const older=x=>x&&x.fc&&(!M90.d||String(M90.d.day||'')<=String(x.day||''));
+    if(j&&j.fc&&!j.error&&!j.pending){ M90.d=j; delete M90.d.stale; m90Keep(j); m90Track(j); M90.st=''; M90.polls=0; }
+    else if(j&&j.pending){ if(older(j.last)) M90.d=Object.assign({},j.last,{stale:true}); M90.st='pend'; m90Poll(); }
+    else { if(older(j&&j.last)&&!M90.d) M90.d=Object.assign({},j.last,{stale:true}); M90.st=j&&j.error==='nokey'?'nokey':j&&j.error==='limit'?'limit':'err'; } }
+  catch(e){ M90.st=navigator.onLine===false?'net':'err'; }
+  M90.busy=false; m90Draw(); try{ m90Strip(); }catch(e){} }
+function m90Poll(){ clearTimeout(M90.poll); M90.polls++; if(M90.polls>45) return; M90.poll=setTimeout(()=>{ const p=document.querySelector('[data-hbpane="fc"]'); if(!p||p.hidden||document.hidden){ m90Poll(); return; } m90Load(true); },20000); }
+/* ---------- числа ---------- */
+function m90Dg(key){ return key==='rub'?4:key==='cny'?3:['usd','eur'].includes(key)?2:key==='gold'?0:key==='brent'?1:2; }
+function m90N(key,v,dg){ const d=dg!=null?dg:m90Dg(key); return new Intl.NumberFormat(lang==='en'?'en-US':'ru-RU',{minimumFractionDigits:key in M90_CUR?d:0,maximumFractionDigits:d}).format(v); }
+function m90V(key,v){ const n=m90N(key,v); return key in M90_CUR?n:key==='gold'||key==='brent'?'$'+n:n+'%'; }
+function m90Pc(a,b){ const p=(b-a)/Math.abs(a||1)*100; return (p>=0?'+':'−')+new Intl.NumberFormat(lang==='en'?'en-US':'ru-RU',{maximumFractionDigits:1}).format(Math.abs(p))+'%'; }
+function m90Pp(a,b){ const d=b-a; return (d>=0?'+':'−')+new Intl.NumberFormat(lang==='en'?'en-US':'ru-RU',{maximumFractionDigits:2}).format(Math.abs(d))+' '+(lang==='en'?'pp':lang==='tg'?'б.ф.':'п.п.'); }
+function m90Day(d){ const m=String(d||'').match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/); return m?(m[3]?m[3]+'.':'')+m[2]+'.'+m[1]:''; }
+function m90Model(s){ return String(s||'').replace(/^claude-/,'Claude-').replace(/-(\d+)-(\d+)$/,' $1.$2').split('-').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' '); }
+/* «сейчас» для курсов — живой курс приложения, если есть */
+function m90Now(x){ const c=M90_CUR[x.key]; if(c){ try{ const r=typeof rateOf==='function'?rateOf(c):null; if(r>0&&Math.abs(r/x.now-1)<0.2) return {v:+r,live:true}; }catch(e){} } return {v:x.now,live:false}; }
+/* точки конуса по месяцам: 0 — сейчас, далее m1/m3/m6/m12 */
+function m90Pts(x){ const p=[[0,x.now,x.now,x.now]]; for(const k of M90_HZ){ const h=x.h&&x.h[k]; if(h) p.push([M90_MO[k],h.lo,h.mid,h.hi]); } return p; }
+function m90At(p,t){ if(t<=0) return p[0]; for(let i=1;i<p.length;i++){ if(t<=p[i][0]){ const a=p[i-1], b=p[i], k=(t-a[0])/((b[0]-a[0])||1); return [t,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,a[3]+(b[3]-a[3])*k]; } } return p[p.length-1]; }
+/* история: курсы — из истории курсов приложения; экономика — прошлые значения от сервера */
+function m90Hist(x){ const out=[], t0=new Date(); if(M90_CUR[x.key]){ try{ const s=typeof f35Series==='function'?f35Series(M90_CUR[x.key]):[]; s.slice(-60).forEach(p=>{ const m=(new Date(p.d)-t0)/(30.44*864e5); if(m<0.001) out.push([m,p.v,p.d]); }); }catch(e){} }
+  (x.past||[]).forEach(p=>{ const d=new Date(String(p.d).length===7?p.d+'-15':p.d), m=(d-t0)/(30.44*864e5); if(m<0&&!M90_CUR[x.key]) out.push([m,p.v,p.d]); }); return out.sort((a,b)=>a[0]-b[0]); }
+/* ---------- конус ---------- */
+function m90Cone(x,H,big){ const T=m90T(), W=big?340:120, Hh=big?210:40, L0=big?8:2, R0=big?8:2, T0=big?14:3, B0=big?24:3, p=m90Pts(x), hist=big?m90Hist(x):[], hs=hist.length?Math.max(-Math.min(H,12),hist[0][0]):0;
+  const span=[]; for(let i=0;i<=24;i++) span.push(m90At(p,H*i/24)); const vals=span.flatMap(q=>[q[1],q[3]]).concat(hist.filter(h=>h[0]>=hs).map(h=>h[1])); let y0=Math.min(...vals), y1=Math.max(...vals); if(y1-y0<1e-9){ y1+=1; y0-=1; } const pd=(y1-y0)*0.1; y0-=pd; y1+=pd;
+  const X=m=>L0+(W-L0-R0)*(m-hs)/(H-hs||1), Y=v=>T0+(Hh-T0-B0)*(1-(v-y0)/(y1-y0)), f=n=>n.toFixed(1);
+  const band=span.map(q=>f(X(q[0]))+','+f(Y(q[3]))).join(' ')+' '+span.slice().reverse().map(q=>f(X(q[0]))+','+f(Y(q[1]))).join(' '), md=span.map(q=>f(X(q[0]))+','+f(Y(q[2]))).join(' ');
+  const hl=hist.filter(h=>h[0]>=hs).map(h=>f(X(h[0]))+','+f(Y(h[1]))).concat([f(X(0))+','+f(Y(x.now))]).join(' '), last=span[span.length-1];
+  if(!big) return `<svg viewBox="0 0 ${W} ${Hh}" class="m90-sp" aria-hidden="true"><polygon class="cb" points="${band}"/><polyline class="cm" points="${md}"/></svg>`;
+  const ticks=[[hs,hs<0?'−'+Math.round(-hs)+' '+T.hz.m1.replace(/^1\s*/,''):''],[0,T.now],[H,'+'+H+' '+T.hz.m1.replace(/^1\s*/,'')]].filter(t=>t[1]).map(([m,l],i)=>`<text class="tx" x="${f(X(m))}" y="${Hh-6}" text-anchor="${m===hs?'start':m===H?'end':'middle'}">${esc(l)}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${Hh}" class="m90-big" role="img" aria-label="${esc((T.money[x.key]||T.econ[x.key]||x.key)+': '+T.mid+' '+m90V(x.key,last[2])+', '+T.band+' '+m90V(x.key,last[1])+' – '+m90V(x.key,last[3]))}">
+    <line class="nw" x1="${f(X(0))}" x2="${f(X(0))}" y1="${T0-4}" y2="${Hh-B0}"/>${hist.length?`<polyline class="hi" points="${hl}"/>`:''}
+    <g class="m90-cone"><polygon class="cb" points="${band}"/><polyline class="cm" points="${md}"/></g>
+    <text class="lb" x="${f(X(H))}" y="${f(Y(last[3])-5)}" text-anchor="end">${esc(m90V(x.key,last[3]))}</text><text class="lb" x="${f(X(H))}" y="${f(Y(last[1])+13)}" text-anchor="end">${esc(m90V(x.key,last[1]))}</text>
+    <circle class="nd" cx="${f(X(0))}" cy="${f(Y(x.now))}" r="5"/><line class="cx" x1="0" x2="0" y1="${T0}" y2="${Hh-B0}" hidden/>${ticks}</svg>`; }
+/* ---------- «для вас» ---------- */
+function m90You(x,mid){ const T=m90T(), c=M90_CUR[x.key]; if(!c) return ''; let has=0, owe=0;
+  try{ (m70PkSt().list||[]).forEach(p=>{ if(p.cur===c&&+p.amt>0) has+=+p.amt; }); }catch(e){}
+  try{ (state.loans||[]).forEach(l=>{ if(l.cur!==c||(typeof m53Is==='function'&&!m53Is(l))) return; const a=analyze(l); if(a&&a.remaining>0) owe+=a.remaining/(+l.fx||1); }); }catch(e){}
+  try{ const act=new Set((state.trips||[]).filter(t=>!t.done).map(t=>t.id)); (state.tprods||[]).forEach(p=>{ if(p.cur!==c||p.dec!=='buy'||!act.has(p.trip)||!(+p.price>0)) return; owe+=(+p.price)*(+p.qty>0?+p.qty:1); }); }catch(e){}
+  const d=mid-x.now, out=[]; if(has>0){ const g=has*d; out.push(T.youHas(nf.format(Math.round(has)),c,(g>=0?T.plus:T.minus)+' '+money(Math.abs(g)))); } if(owe>0){ const g=owe*d; out.push(T.youOwe(nf.format(Math.round(owe)),c,money(Math.abs(g))+' '+(g>=0?T.more:T.less))); }
+  return out.length?`<div class="m90-you"><b>${esc(T.you)}</b><p>${esc(out.join(' '))}</p></div>`:''; }
+/* ---------- разделы ---------- */
+function m90ItemsHTML(list,names){ const T=m90T(), S=m90St(), H=M90_MO[S.hz];
+  return `<div class="m90-ls">${list.map(x=>{ const now=m90Now(x), h=m90At(m90Pts(x),H), up=h[2]>x.now*(1+1e-6), dn=h[2]<x.now*(1-1e-6), ch=M90_CUR[x.key]||x.key==='gold'||x.key==='brent'?m90Pc(x.now,h[2]):m90Pp(x.now,h[2]), open=S.open===x.key;
+    return `<div class="m90-cd${open?' open':''}"><button type="button" class="m90-it" data-m90o="${esc(x.key)}" aria-expanded="${open}"><span class="n"><b>${esc(names[x.key]||x.key)}</b><small>${esc(T.now)} ${esc(m90V(x.key,now.v))}${now.live?' · '+esc(T.live):''}</small></span>${m90Cone(x,H,false)}<span class="v"><b>${esc(m90V(x.key,h[2]))}</b><small>${up?'↑':dn?'↓':'→'} ${esc(ch)}</small></span></button>
+      <p class="m90-rg">${esc(T.band)}: ${esc(m90V(x.key,h[1]))} – ${esc(m90V(x.key,h[3]))} · ${esc(T.in(T.hz[S.hz]))}</p>${open?m90DetHTML(x,H,h):''}</div>`; }).join('')}</div>`; }
+function m90DetHTML(x,H,h){ const T=m90T(), tv=M90_TV[x.key];
+  return `<div class="m90-dt"><div class="m90-ch" data-m90ch="${esc(x.key)}">${m90Cone(x,H,true)}</div><div class="m90-lg"><span class="l1">${esc(T.now)}</span><span class="l2">${esc(T.mid)}</span><span class="l3">${esc(T.band)}</span></div>
+    <p class="m90-cur" aria-live="polite">${esc(T.tap)}</p>
+    <p class="m90-cf">${esc(T.confL)}: <i class="c${x.conf||2}" aria-hidden="true"><em></em><em></em><em></em></i> ${esc(T.conf[x.conf||2])}</p>
+    ${x.why?`<div class="m90-b"><b>${esc(T.why)}</b><p>${esc(x.why)}</p></div>`:''}
+    ${(x.drivers||[]).length?`<div class="m90-b"><b>${esc(T.drv)}</b><div class="m90-tags">${x.drivers.map(d=>`<span>${esc(d)}</span>`).join('')}</div></div>`:''}
+    ${(x.signals||[]).length?`<div class="m90-b"><b>${esc(T.sig)}</b><ul>${x.signals.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>`:''}
+    ${x.act?`<div class="m90-b m90-act"><b>${esc(T.act)}</b><p>${esc(x.act)}</p></div>`:''}${m90You(x,h[2])}
+    <div class="m85-act">${tv&&typeof m85Open==='function'?`<button type="button" class="m74-b" data-m90tv="${esc(tv)}">${ico('chart',18)}<span>${esc(T.chart)}</span></button>`:''}${M90_CUR[x.key]&&typeof m68WtCall==='function'?`<button type="button" class="m74-b" data-m90wt="${esc(x.key)}">${ico('eye',18)}<span>${esc(T.watch)}</span></button>`:''}</div>
+    ${x.src?`<small class="m90-src">${esc(T.src)}: ${esc(x.src)}</small>`:''}</div>`; }
+function m90SecHTML(f){ const T=m90T(), S=m90St(), lng=typeof M87S!=='undefined'?(M87S[lang]||M87S.ru):null, big=S.hz==='m6'||S.hz==='m12', rows=(f.sectors||[]).slice().sort((a,b)=>(b.o12-a.o12)||(b.o3-a.o3));
+  const cell=v=>`<i class="o${v<0?'m'+(-v):v}" title="${esc(T.o[String(v)])}">${v>=2?'↑↑':v===1?'↑':v===0?'→':v===-1?'↓':'↓↓'}</i>`;
+  return `<div class="m90-heat"><p class="m78-h">${esc(T.heatS)}</p><div class="m90-hh"><span></span><small>${esc(T.hz.m3)}</small><small>${esc(T.hz.m12)}</small></div>${rows.map(x=>{ const open=S.open==='s:'+x.key, sym=typeof M87_SEC!=='undefined'?(M87_SEC.find(s=>s[0]===x.key)||[])[1]:null;
+    return `<div class="m90-hr${open?' open':''}"><button type="button" class="m90-hb" data-m90o="s:${esc(x.key)}" aria-expanded="${open}"><span>${esc(lng?lng.sec[x.key]:x.key)}</span>${cell(x.o3)}${cell(x.o12)}</button>${open?`<div class="m90-dt">
+      <p class="m90-o">${esc(T.hz.m3)}: <b>${esc(T.o[String(x.o3)])}</b> · ${esc(T.hz.m12)}: <b>${esc(T.o[String(x.o12)])}</b></p>${x.why?`<div class="m90-b"><b>${esc(T.why)}</b><p>${esc(x.why)}</p></div>`:''}
+      ${(x.opps||[]).length?`<div class="m90-b"><b>${esc(T.opps)}</b><ul>${x.opps.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>`:''}${(x.risks||[]).length?`<div class="m90-b"><b>${esc(T.risks)}</b><ul>${x.risks.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>`:''}
+      ${x.act?`<div class="m90-b m90-act"><b>${esc(T.act)}</b><p>${esc(x.act)}</p></div>`:''}${sym&&typeof m85Open==='function'?`<div class="m85-act"><button type="button" class="m74-b" data-m90tv="${esc(sym)}">${ico('chart',18)}<span>${esc(T.secChart)}</span></button></div>`:''}</div>`:''}</div>`; }).join('')}</div>`; }
+function m90BizHTML(f){ const T=m90T(), S=m90St(), k=S.hz==='m6'||S.hz==='m12'?'o12':'o3';
+  return `<div class="m90-bz">${(f.biz||[]).slice().sort((a,b)=>b[k]-a[k]).map(x=>{ const v=x[k], open=S.open==='b:'+x.key;
+    return `<div class="m90-br${open?' open':''}"><button type="button" class="m90-bb" data-m90o="b:${esc(x.key)}" aria-expanded="${open}"><span class="n">${esc(T.biz[x.key]||x.key)}</span><span class="bar"><i class="${v>=0?'p':'m'}" style="${v>=0?'left:50%':'right:50%'};width:${Math.abs(v)*25}%"></i><em></em></span><small>${esc(T.o[String(v)])} · ${esc(T.margin[x.margin]||'')}</small></button>
+      ${open?`<div class="m90-dt">${(x.niches||[]).length?`<div class="m90-b"><b>${esc(T.niches)}</b><div class="m90-tags">${x.niches.map(d=>`<span>${esc(d)}</span>`).join('')}</div></div>`:''}${x.why?`<div class="m90-b"><b>${esc(T.why)}</b><p>${esc(x.why)}</p></div>`:''}${x.act?`<div class="m90-b m90-act"><b>${esc(T.act)}</b><p>${esc(x.act)}</p></div>`:''}</div>`:''}</div>`; }).join('')}</div>`; }
+function m90TrHTML(f){ const T=m90T(), S=m90St(), st=['seed','rise','peak','fade'];
+  return `<div class="m90-tr">${(f.trends||[]).map((x,i)=>{ const a=st.indexOf(x.now), b=st.indexOf(x.in12), open=S.open==='t:'+i, X=j=>(42.5+j*85).toFixed(1);
+    return `<div class="m90-tc${open?' open':''}"><button type="button" class="m90-tb" data-m90o="t:${i}" aria-expanded="${open}"><b>${esc(x.title)}</b>
+      <svg viewBox="0 0 340 30" class="m90-trk" aria-hidden="true"><line class="tl" x1="${X(0)}" x2="${X(3)}" y1="15" y2="15"/>${st.map((s,j)=>`<circle class="td" cx="${X(j)}" cy="15" r="4"/>`).join('')}${a!==b?`<line class="ta" x1="${X(a)}" x2="${X(b)}" y1="15" y2="15"/>`:''}<circle class="tn" cx="${X(a)}" cy="15" r="8"/><circle class="t1" cx="${X(b)}" cy="15" r="8"/></svg>
+      <span class="m90-sl">${st.map(s=>`<small>${esc(T.st[s])}</small>`).join('')}</span><small class="m90-tp">${esc(T.tnow)}: <b>${esc(T.st[x.now])}</b> → ${esc(T.t12)}: <b>${esc(T.st[x.in12])}</b> · ${esc(T.tp(x.p))}</small></button>
+      ${open?`<div class="m90-dt">${x.why?`<div class="m90-b"><b>${esc(T.why)}</b><p>${esc(x.why)}</p></div>`:''}${(x.signals||[]).length?`<div class="m90-b"><b>${esc(T.sig)}</b><ul>${x.signals.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>`:''}${x.act?`<div class="m90-b m90-act"><b>${esc(T.act)}</b><p>${esc(x.act)}</p></div>`:''}
+        <div class="m85-act"><button type="button" class="m74-b" data-m90bass="1">${ico('stats',18)}<span>${esc(T.toBass)}</span></button></div></div>`:''}</div>`; }).join('')}</div>`; }
+function m90PlanFx(sc){ try{ if(typeof m88Plan!=='function'||typeof m88Run!=='function') return null; const pl=m88Plan(), base=m88Run(pl,{}), v=m88Run(pl,{S:1+(sc.demand||0)/100,dp:1+(sc.prices||0)/100}); if(!isFinite(base)||!isFinite(v)) return null; return {v,base}; }catch(e){ return null; } }
+function m90ScHTML(f){ const T=m90T(), sc=f.scen||[], cls=['a','b','c'], pc=v=>(v>=0?'+':'−')+Math.abs(Math.round(v*10)/10)+'%';
+  return `<div class="m90-sc"><b class="m90-h">${esc(T.scP)}</b><div class="m90-sb">${sc.map((x,i)=>`<i class="${cls[i]}" style="width:${x.p}%"><span>${x.p}%</span></i>`).join('')}</div>
+    ${sc.map((x,i)=>{ const pf=m90PlanFx(x); return `<div class="m90-sx ${cls[i]}"><b>${esc(x.name)} · ${x.p}%</b><p>${esc(x.what)}</p><div class="m90-tags n"><span>${esc(T.scUsd)} ${pc(x.usd)}</span><span>${esc(T.scDem)} ${pc(x.demand)}</span><span>${esc(T.scPr)} ${pc(x.prices)}</span></div>
+      ${pf?`<p class="m90-pl">${esc(T.scPlan(typeof m88U==='function'?m88U(pf.v):Math.round(pf.v)+' $',typeof m88Pct==='function'?m88Pct(pf.v,pf.base):''))}</p>`:''}${(x.signals||[]).length?`<small>${esc(T.scSig)}: ${esc(x.signals.join('; '))}</small>`:''}${x.act?`<p class="m90-a">${ico('goal',14)} ${esc(x.act)}</p>`:''}</div>`; }).join('')}</div>`; }
+function m90Fact(key,day){ const c=M90_CUR[key], tg=dkey(addDays(new Date(day+'T12:00:00'),30)); try{ const pts=(typeof f35Fx!=='undefined'&&f35Fx&&f35Fx.pts)||[]; const p=pts.find(q=>q.d>=tg&&q.c&&+q.c[c]>0); if(p) return +p.c[c]; }catch(e){} try{ const r=rates(); if(r&&r.day&&r.day>=tg&&r.c&&+r.c[c]>0) return +r.c[c]; }catch(e){} return null; }
+function m90Acc(){ const S=m90St(), out=[]; let ch=false; S.h.forEach(e=>{ if(e.act==null){ const a=m90Fact(e.key,e.day); if(a!=null){ e.act=a; e.hit=a>=e.lo&&a<=e.hi; ch=true; } } if(e.act!=null) out.push(e); }); if(ch) try{ persist(); }catch(x){} return out; }
+function m90AccHTML(){ const T=m90T(), r=m90Acc().slice().reverse(); if(!r.length) return `<div class="m90-acc"><p class="m78-h">${esc(T.accS)}</p><p class="m90-none">${esc(T.accNone)}</p></div>`;
+  const k=r.filter(e=>e.hit).length, err=r.reduce((s,e)=>s+Math.abs(e.act-e.mid)/e.act,0)/r.length;
+  return `<div class="m90-acc"><p class="m78-h">${esc(T.accS)}</p><p class="m90-an"><b>${esc(T.accN(r.length,k))}</b> ${esc(T.accE(new Intl.NumberFormat(lang==='en'?'en-US':'ru-RU',{maximumFractionDigits:1}).format(err*100)+'%'))}</p>
+    <ul>${r.slice(0,12).map(e=>`<li class="${e.hit?'y':'n'}"><span>${esc(T.money[e.key]||e.key)} · ${esc(T.was(m90Day(e.day)))}: ${esc(m90V(e.key,e.mid))} (${esc(m90V(e.key,e.lo))}–${esc(m90V(e.key,e.hi))})</span><em>${esc(T.fact)} ${esc(m90V(e.key,e.act))} · ${esc(e.hit?T.hit:T.miss)}</em></li>`).join('')}</ul></div>`; }
+function m90CalHTML(f){ const T=m90T(), t0=new Date(dkey()+'T00:00:00');
+  return `<ul class="m90-cal">${(f.watch||[]).map(w=>{ const n=Math.round((new Date(w.date+'T00:00:00')-t0)/864e5); return `<li class="${n<0?'past':''}"><span class="d"><b>${esc(m90Day(w.date).slice(0,5))}</b><small>${esc(T.days(n))}</small></span><span><b>${esc(w.what)}</b>${w.why?`<small>${esc(w.why)}</small>`:''}</span></li>`; }).join('')}</ul>`; }
+/* ---------- вкладка ---------- */
+function m90BodyHTML(){ const T=m90T(), S=m90St(); if(M90.dl!==lang){ M90.dl=lang; M90.d=m90Local(); }
+  const d=M90.d, f=d&&d.fc, st=M90.st, msg=st==='wait'?T.wait:st==='pend'?(f?T.waitOld:T.wait):st==='old'?T.old:st==='net'?T.net:st==='nokey'?T.nokey:st==='limit'?T.limit:st==='err'?T.err:(d&&d.stale?T.stale:'');
+  const stat=msg?`<p class="m90-st ${st==='wait'||st==='pend'?'busy':''}">${st==='wait'||st==='pend'?'<span class="m80-sp"></span>':ico('info',16)}<span>${esc(msg)}</span></p>`:'';
+  const btn=(!f||st==='err')&&!M90.busy&&st!=='old'&&st!=='wait'&&st!=='pend'?`<button type="button" class="m74-b m90-go" data-m90get="1">${ico('chart',18)}<span>${esc(f||st==='err'?T.retry:T.get)}</span></button>`:'';
+  const head=`<section class="m90-hd"><h3>${ico('chart',22)} ${esc(T.t)}</h3><p class="m74-mut">${esc(T.s)}</p>${d?`<small class="m90-of">${esc(T.of(m90Day(d.day),m90Model(d.model)))}</small>`:''}${stat}${btn}</section>`;
+  if(!f) return head+(st===''&&!M90.busy?`<p class="m78-h">${esc(T.none)}</p>`:'');
+  const hz=`<div class="m74-seg m90-hz" role="group" aria-label="${esc(T.hzL)}">${M90_HZ.map(k=>`<button type="button" class="${S.hz===k?'on':''}" aria-pressed="${S.hz===k}" data-m90hz="${k}">${esc(T.hz[k])}</button>`).join('')}</div>`;
+  const nav=`<div class="m80-kinds m90-nav" role="tablist">${M90_SECS.map(k=>`<button type="button" role="tab" aria-selected="${S.sec===k}" class="m79-ch${S.sec===k?' on':''}" data-m90s="${k}">${esc(T.secs[k])}</button>`).join('')}</div>`;
+  const body=S.sec==='money'?m90ItemsHTML(f.money||[],T.money):S.sec==='econ'?m90ItemsHTML(f.econ||[],T.econ):S.sec==='sectors'?m90SecHTML(f):S.sec==='biz'?m90BizHTML(f):S.sec==='trends'?m90TrHTML(f):S.sec==='scen'?m90ScHTML(f):S.sec==='acc'?m90AccHTML():m90CalHTML(f);
+  const src=(d.sources||[]).length?`<details class="wh-more bp-src"><summary>${ico('external',16)} ${esc(T.srcN(d.sources.length))}</summary><div class="id-src">${d.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title||s.url.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))}</a>`).join('')}</div></details>`:'';
+  return head+`<p class="m90-sum">${esc(f.summary||'')}</p>${hz}${nav}<section class="m90-sec" data-sec="${S.sec}">${body}</section>
+    <details class="m90-how"><summary>${esc(T.how)}</summary><ol>${T.howL.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>${src}<p class="m78-src">${esc(T.basis)}</p>`; }
+function m90PaneHTML(){ return `<div class="m90" id="m90">${m90BodyHTML()}</div>`; }
+function m90Draw(){ const el=document.getElementById('m90'); if(el) el.innerHTML=m90BodyHTML(); }
+function m90Kick(){ const p=document.querySelector('[data-hbpane="fc"]'); if(!p||p.hidden) return; if(!document.getElementById('m90')) p.insertAdjacentHTML('afterbegin',m90PaneHTML()); if(!M90.started){ M90.started=1; m90Load(); } }
+try{ const _ha90=hbAfter; hbAfter=function(){ const r=_ha90.apply(this,arguments); try{ m90Kick(); }catch(e){} return r; }; }catch(e){}
+try{ const _ht90=hbTab; hbTab=function(){ const r=_ht90.apply(this,arguments); try{ setTimeout(m90Kick,40); }catch(e){} return r; }; }catch(e){}
+window.addEventListener('online',()=>{ M90.srv=null; const p=document.querySelector('[data-hbpane="fc"]'); if(p&&!p.hidden) m90Load(); });
+/* ---------- строка «Прогноз Сифры» в «Сегодня» (сразу под «Живым рынком») ---------- */
+function m90StripHTML(){ const T=m90T(); if(M90.dl!==lang){ M90.dl=lang; M90.d=m90Local(); } const f=M90.d&&M90.d.fc;
+  if(!f) return `<button type="button" class="m90-strip m90-st0" id="m90Strip" data-m90go="1">${ico('chart',18)}<span>${esc(T.stOpen)}</span>${ico('next',16)}</button>`;
+  const all=(f.money||[]).concat(f.econ||[]), it=['usd','gold','brent','tj_infl'].map(k=>all.find(x=>x.key===k)).filter(Boolean);
+  return `<section class="m90-strip" id="m90Strip"><div class="m90-sth"><b>${ico('chart',16)} ${esc(T.stT)}</b><button type="button" class="m90-stb" data-m90go="1">${esc(T.stAll)} ${ico('next',14)}</button></div><div class="m90-stg">${it.map(x=>{ const h=x.h.m3||m90At(m90Pts(x),3).slice(1), mid=h.mid!=null?h.mid:h[1], up=mid>x.now*(1+1e-6), dn=mid<x.now*(1-1e-6);
+    return `<button type="button" class="m90-sti" data-m90go="${esc(x.key)}"><small>${esc(T.short[x.key]||x.key)}</small><b>${esc(m90V(x.key,mid))}</b><em>${up?'↑':dn?'↓':'→'} ${esc(M90_CUR[x.key]||x.key==='gold'||x.key==='brent'?m90Pc(x.now,mid):m90Pp(x.now,mid))}</em></button>`; }).join('')}</div></section>`; }
+function m90Strip(){ try{ const p=document.querySelector('[data-hbpane="today"]'); if(!p||p.hidden) return; const h=m90StripHTML(); let s=p.querySelector('#m90Strip'); if(s&&s.outerHTML===h) return; if(s) s.remove();
+    const a=p.querySelector('#m85Live')||p.querySelector(':scope > .m43-eb'); if(a) a.insertAdjacentHTML('afterend',h); else p.insertAdjacentHTML('afterbegin',h); }catch(e){} }
+try{ const _ha90s=hbAfter; hbAfter=function(){ const r=_ha90s.apply(this,arguments); try{ m90Strip(); }catch(e){} return r; }; }catch(e){}
+try{ const _ht90s=hbTab; hbTab=function(){ const r=_ht90s.apply(this,arguments); try{ setTimeout(m90Strip,60); }catch(e){} return r; }; }catch(e){}
+document.addEventListener('click',e=>{ const g=e.target&&e.target.closest&&e.target.closest('[data-m90go]'); if(!g) return; e.preventDefault(); const k=g.dataset.m90go, S=m90St(); if(k&&k!=='1'){ S.sec=k==='tj_infl'?'econ':'money'; S.open=k; S.hz='m3'; persist(); } try{ hbTab('fc'); }catch(x){} },true);
+/* палец по конусу */
+function m90Cur(el,clientX){ const T=m90T(), S=m90St(), f=M90.d&&M90.d.fc; if(!f) return; const x=(f.money||[]).concat(f.econ||[]).find(i=>i.key===el.dataset.m90ch); if(!x) return; const svg=el.querySelector('svg'); if(!svg) return;
+  const H=M90_MO[S.hz], hist=m90Hist(x), hs=hist.length?Math.max(-Math.min(H,12),hist[0][0]):0, r=svg.getBoundingClientRect(), W=340, L0=8, R0=8, px=(clientX-r.left)/r.width*W, m=hs+(px-L0)/(W-L0-R0)*(H-hs);
+  const ln=svg.querySelector('.cx'), Xp=v=>L0+(W-L0-R0)*(v-hs)/(H-hs||1); let txt='';
+  if(m<0&&hist.length){ let best=hist[0]; hist.forEach(h=>{ if(Math.abs(h[0]-m)<Math.abs(best[0]-m)) best=h; }); txt=T.fact+' '+m90Day(best[2])+': '+m90V(x.key,best[1]); if(ln){ ln.removeAttribute('hidden'); ln.setAttribute('x1',Xp(best[0]).toFixed(1)); ln.setAttribute('x2',Xp(best[0]).toFixed(1)); } }
+  else { const mm=Math.max(0,Math.min(H,Math.round(m))), q=m90At(m90Pts(x),mm); txt=mm?T.cur(mm,m90V(x.key,q[2]),m90V(x.key,q[1]),m90V(x.key,q[3])):T.cur(0,m90V(x.key,x.now)); if(ln){ ln.removeAttribute('hidden'); ln.setAttribute('x1',Xp(mm).toFixed(1)); ln.setAttribute('x2',Xp(mm).toFixed(1)); } }
+  const o=el.parentElement.querySelector('.m90-cur'); if(o) o.textContent=txt; }
+document.addEventListener('pointerdown',e=>{ const c=e.target&&e.target.closest&&e.target.closest('[data-m90ch]'); if(!c) return; M90.drag=c; m90Cur(c,e.clientX); });
+document.addEventListener('pointermove',e=>{ if(M90.drag) m90Cur(M90.drag,e.clientX); }); document.addEventListener('pointerup',()=>{ M90.drag=null; }); document.addEventListener('pointercancel',()=>{ M90.drag=null; });
+async function m90Wt(b,key){ const T=m90T(), f=M90.d&&M90.d.fc, x=f&&(f.money||[]).find(i=>i.key===key); if(!x) return; const H=M90_MO[m90St().hz], q=m90At(m90Pts(x),H), nm=T.money[key];
+  const qq=lang==='en'?'Watch “'+nm+'”: tell me if it leaves the forecast range '+m90V(key,q[1])+' – '+m90V(key,q[3]):lang==='tg'?'«'+nm+'»-ро назорат кун: агар аз диапазони пешгӯӣ '+m90V(key,q[1])+' – '+m90V(key,q[3])+' берун равад, гӯй':'Следи за «'+nm+'»: скажи, если выйдет из диапазона прогноза '+m90V(key,q[1])+' – '+m90V(key,q[3]);
+  try{ if(typeof m68Srv==='function'&&!m68Srv()){ toast(T.old); return; } b.disabled=true; const j=await m68WtCall({op:'add',q:qq}); if(j&&j.error==='full'){ try{ toast(m74T().watchFull); }catch(x){} b.disabled=false; return; } if(typeof m68WtSet==='function'&&m68WtSet(j)) try{ m68WtDraw(); }catch(x){} b.classList.add('on'); }catch(e){ b.disabled=false; try{ toast(m68T().wtErr); }catch(x){} } }
+document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.target:null; if(!t||!t.closest('#m90')) return; const S=m90St();
+  const hz=t.closest('[data-m90hz]'); if(hz){ e.preventDefault(); S.hz=hz.dataset.m90hz; persist(); m90Draw(); return; }
+  const sc=t.closest('[data-m90s]'); if(sc){ e.preventDefault(); S.sec=sc.dataset.m90s; S.open=null; persist(); m90Draw(); return; }
+  const op=t.closest('[data-m90o]'); if(op){ e.preventDefault(); S.open=S.open===op.dataset.m90o?null:op.dataset.m90o; persist(); m90Draw(); const k=S.open; if(k){ const b=document.querySelector(`#m90 [data-m90o="${CSS.escape(k)}"]`); if(b&&b.scrollIntoView) b.scrollIntoView({block:'nearest'}); } return; }
+  if(t.closest('[data-m90get]')){ e.preventDefault(); m90Load(true); return; }
+  const tv=t.closest('[data-m90tv]'); if(tv){ e.preventDefault(); try{ m85Open(tv.dataset.m90tv); }catch(x){} return; }
+  const wt=t.closest('[data-m90wt]'); if(wt){ e.preventDefault(); m90Wt(wt,wt.dataset.m90wt); return; }
+  if(t.closest('[data-m90bass]')){ e.preventDefault(); try{ hbTab('ideas'); setTimeout(()=>{ const b=document.getElementById('m87Bass'); if(b) b.scrollIntoView({block:'start'}); },120); }catch(x){} return; } },true);
 /* <</v44 js>> */
 /* ===================== Клики ===================== */
 document.addEventListener('click', e=>{
