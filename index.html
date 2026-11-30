@@ -9641,7 +9641,10 @@ html.m72[data-lk] .m12-strip small{letter-spacing:-.015em;}
 .m103-cl{width:100%; min-height:calc(var(--k)*52px); display:inline-flex; align-items:center; justify-content:center; gap:calc(var(--k)*8px); background:var(--surface-2)!important; color:var(--ink)!important; border:1px solid var(--line)!important; font-weight:700;}
 .m103-cs{margin:calc(var(--k)*-4px) 0 0; text-align:center;}
 .m103-nt{margin:0;}
-@media (prefers-reduced-motion: reduce){ .m103-air.on i,.m103-dots i{animation:none!important;} .m103-dots i{opacity:.8;} .m103-lv i{transition:none;} }
+/* телефон слушает сам — уровня громкости нет, полоска просто «дышит» */
+.m103-lv.ph i{width:30%; animation:m103lv 1.1s ease-in-out infinite alternate;}
+@keyframes m103lv{from{transform:translateX(0);} to{transform:translateX(233%);}}
+@media (prefers-reduced-motion: reduce){ .m103-air.on i,.m103-dots i,.m103-lv.ph i{animation:none!important;} .m103-dots i{opacity:.8;} .m103-lv i{transition:none;} }
 /* <</v44 css>> */
 
 
@@ -38686,17 +38689,20 @@ const M103S={
     call:'Позвонить в эфир', callS:'Спросите ведущих голосом — ответят прямо в эфире', onair:'Вы в эфире — говорите', onairS:'Скажите вопрос и нажмите «Готово» или просто замолчите',
     done:'Готово', cancel:'Отмена', think:'Ведущие обсуждают ваш вопрос…', you:'Вы', host:'Ведущий', sifra:'Сифра', heard:'Не расслышала — попробуйте ещё раз', retry:'Ещё раз',
     limit:'На сегодня звонки закончились — продолжаем выпуск', fail:'Не получилось — продолжаем выпуск', noMic:'Нет доступа к микрофону — разрешите его в настройках браузера',
-    fallback:'Живые голоса сейчас недоступны — читаю голосами попроще', left:n=>'Звонков сегодня осталось: '+n, callTag:'Звонок в эфир', err:'Выпуск не загрузился — включаю прежнее радио' },
+    fallback:'Живые голоса сейчас недоступны — читаю голосами попроще', left:n=>'Звонков сегодня осталось: '+n, callTag:'Звонок в эфир', err:'Выпуск не загрузился — включаю прежнее радио',
+    quota:'Живые голоса на этот месяц закончились — дальше читаю голосами телефона', phoneEar:'Скажите вопрос ещё раз — теперь слушает телефон' },
   tg:{ radio:'Радиои Mira', live:'Дар эфир', prep:'Барандагон ба эфир омода мешаванд…', prepS:'Суҳбатро аз рӯи нашри имрӯза менависанд — тақрибан ним дақиқа', play:'Гӯш кардан', pause:'Таваққуф', next:'Минбаъда',
     call:'Ба эфир занг задан', callS:'Аз барандагон бо овоз пурсед — дар худи эфир ҷавоб медиҳанд', onair:'Шумо дар эфир ҳастед — гӯед', onairS:'Саволро гӯед ва «Тайёр»-ро пахш кунед ё танҳо хомӯш шавед',
     done:'Тайёр', cancel:'Бекор', think:'Барандагон саволи шуморо муҳокима мекунанд…', you:'Шумо', host:'Баранда', sifra:'Сифра', heard:'Нашунидам — бори дигар кӯшиш кунед', retry:'Боз',
     limit:'Зангҳои имрӯза тамом шуданд — нашрро идома медиҳем', fail:'Нашуд — нашрро идома медиҳем', noMic:'Ба микрофон дастрасӣ нест — онро дар танзимоти браузер иҷозат диҳед',
-    fallback:'Овозҳои зинда ҳоло дастрас нестанд — бо овозҳои соддатар мехонам', left:n=>'Зангҳои имрӯза боқӣ монд: '+n, callTag:'Занг ба эфир', err:'Нашр бор нашуд — радиои пешинаро фаъол мекунам' },
+    fallback:'Овозҳои зинда ҳоло дастрас нестанд — бо овозҳои соддатар мехонам', left:n=>'Зангҳои имрӯза боқӣ монд: '+n, callTag:'Занг ба эфир', err:'Нашр бор нашуд — радиои пешинаро фаъол мекунам',
+    quota:'Овозҳои зинда барои ин моҳ тамом шуданд — минбаъд бо овозҳои телефон мехонам', phoneEar:'Саволро боз як бор гӯед — акнун телефон гӯш мекунад' },
   en:{ radio:'Mira Radio', live:'On air', prep:'The hosts are getting ready…', prepS:'Writing today’s conversation from the edition — about half a minute', play:'Listen', pause:'Pause', next:'Next',
     call:'Call in', callS:'Ask the hosts by voice — they answer live on air', onair:'You are on air — go ahead', onairS:'Ask your question and tap “Done”, or just stop talking',
     done:'Done', cancel:'Cancel', think:'The hosts are discussing your question…', you:'You', host:'Host', sifra:'Sifra', heard:'I didn’t catch that — please try again', retry:'Try again',
     limit:'No more calls today — back to the show', fail:'That didn’t work — back to the show', noMic:'No access to the microphone — allow it in the browser settings',
-    fallback:'Live voices are unavailable right now — reading with simpler voices', left:n=>'Calls left today: '+n, callTag:'Call-in', err:'The show didn’t load — switching to the previous radio' }
+    fallback:'Live voices are unavailable right now — reading with simpler voices', left:n=>'Calls left today: '+n, callTag:'Call-in', err:'The show didn’t load — switching to the previous radio',
+    quota:'Live voices have run out for this month — reading with the phone’s voices from here', phoneEar:'Please say your question again — the phone is listening now' }
 };
 /* ===================== v103: «Радио Mira» живое (нужен сервер v51) =====================
    Раньше: телефон сам собирал разговор по шаблону («А что с …?») и каждая реплика озвучивалась отдельно — звучало как робот.
@@ -38707,11 +38713,24 @@ const M103S={
    3) «Позвонить в эфир»: «У нас звонок!» → человек говорит вопрос (микрофон, распознавание сервера) → «Секунду, разберёмся» →
       ведущие отвечают вдвоём, с цифрами из приложения и выпуска → выпуск продолжается с того же места.
    4) Если сервер старый, нет живых голосов или выпуск не собрался — прежнее радио v100. Если звук части не пришёл —
-      эта часть читается по репликам прежними голосами. Сценарий и звук общие для всех, кто открыл тот же выпуск. */
+      эта часть читается по репликам прежними голосами. Сценарий и звук общие для всех, кто открыл тот же выпуск.
+   5) Закончились знаки тарифа ElevenLabs (или дневной лимит сервера) — дальше голоса телефона, без лишних попыток;
+      распознавание сервера не ответило — вопрос в эфир слушает сам телефон (распознавание речи браузера). */
 const m103T=()=>M103S[lang]||M103S.ru;
-const M103={S:null,key:'',part:0,pos:0,on:false,a:null,next:null,id:0,turn:-1,blobs:{},xb:{},calls:[],seek:null,legacy:false,lid:0,cg:0,callBusy:false,ear:false,note:'',fin:null,blocked:false};
+const M103={noSrv:false,why:'',sttOff:false,sr:null,S:null,key:'',part:0,pos:0,on:false,a:null,next:null,id:0,turn:-1,blobs:{},xb:{},calls:[],seek:null,legacy:false,lid:0,cg:0,callBusy:false,ear:false,note:'',fin:null,blocked:false};
 function m103Can(){ try{ return !!(sfCaps&&+sfCaps.v>=51&&typeof sfUseSrv==='function'&&sfUseSrv()); }catch(e){ return false; } }
-function m103MicOk(){ try{ return !!(sfCaps&&sfCaps.stt&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder); }catch(e){ return false; } }
+function m103SrvEar(){ try{ return !!(sfCaps&&sfCaps.stt&&!M103.sttOff&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder); }catch(e){ return false; } }
+function m103SR(){ try{ return window.SpeechRecognition||window.webkitSpeechRecognition||null; }catch(e){ return null; } }
+function m103MicOk(){ return m103SrvEar()||!!m103SR(); }
+/* распознавание телефона: таджикский, если телефон его знает, иначе русский; заканчивает само, когда человек замолчал */
+function m103Hear(){ return new Promise(res=>{ const SR=m103SR(); if(!SR){ res(''); return; } let r=null; try{ r=new SR(); }catch(e){ res(''); return; }
+  let txt='', done=false, again=false, to=0; const L={ru:'ru-RU',tg:'tg-TJ',en:'en-US'};
+  const fin=()=>{ if(done) return; done=true; clearTimeout(to); M103.sr=null; try{ r.abort(); }catch(e){} res(String(txt||'').replace(/\s+/g,' ').trim()); };
+  const go=lc=>{ try{ r.lang=lc; r.interimResults=false; r.continuous=false; r.maxAlternatives=1; r.start(); }catch(e){ fin(); } };
+  r.onresult=e=>{ try{ txt=[...e.results].map(x=>x[0]&&x[0].transcript||'').join(' '); }catch(x){} };
+  r.onerror=e=>{ if(e&&e.error==='language-not-supported'&&lang==='tg'&&r.lang!=='ru-RU'){ again=true; return; } fin(); };
+  r.onend=()=>{ if(again){ again=false; go('ru-RU'); return; } fin(); };
+  to=setTimeout(fin,25000); M103.sr={stop:()=>{ try{ r.stop(); }catch(e){ fin(); } }}; go(L[lang]||'ru-RU'); }); }
 const m103Tx=t=>String(t||'').replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();
 const m103Wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* выпуск — в сжатом виде, как данные для сценария */
@@ -38779,14 +38798,14 @@ function m103PlayBlob(blob,tg,id){ return new Promise(res=>{ const a=M103.a||(M1
   a.onloadedmetadata=()=>{ if(typeof tg!=='number') return; if(M103.seek!=null&&isFinite(a.duration)){ const t=m103SeekTime(tg,M103.seek,a.duration); M103.seek=null; try{ a.currentTime=t; }catch(e){} } else if(M103.pos>0){ try{ a.currentTime=M103.pos; }catch(e){} } };
   M103.fin=fin; a.muted=false; a.src=url; let p=null; try{ p=a.play(); }catch(e){ fin(); return; } if(p&&p.catch) p.catch(err=>{ if(err&&err.name==='NotAllowedError') M103.blocked=true; fin(); }); }); }
 /* звук части не пришёл — читаем её по репликам прежними голосами (сервер — свой голос и голос ведущего, иначе голоса телефона) */
-async function m103Legacy(n,id){ if(!M103.legacy){ M103.legacy=true; m103NoteSet(m103T().fallback); }
+async function m103Legacy(n,id){ if(!M103.legacy){ M103.legacy=true; m103NoteSet(M103.why==='quota'?m103T().quota:m103T().fallback); }
   const [a0,z]=M103.S.parts[n], srv=typeof sfUseSrv==='function'&&sfUseSrv(), from=M103.turn>=a0&&M103.turn<z?M103.turn:a0;
   for(let i=from;i<z;i++){ if(!M103.on||id!==M103.id) return; M103.turn=i; m103Mark(); await m103Say({w:M103.S.turns[i].s==='h'?'h':'s',t:m103Tx(M103.S.turns[i].t)},id); } }
-async function m103Say(x,id){ if(typeof sfUseSrv==='function'&&sfUseSrv()){ let b=null; try{ b=await m100Fetch(x); }catch(e){} if(id!==M103.id) return; if(b&&b.size){ await m103PlayBlob(b,null,id); return; } }
+async function m103Say(x,id){ if(!M103.noSrv&&typeof sfUseSrv==='function'&&sfUseSrv()){ let b=null; try{ b=await m100Fetch(x); }catch(e){} if(id!==M103.id) return; if(b&&b.size){ await m103PlayBlob(b,null,id); return; } }
   await new Promise(r=>m100Dev(x,r)); }
 async function m103Play(){ if(!M103.S||M103.callBusy) return; const id=++M103.id, P=M103.S.parts; M103.on=true; M103.blocked=false; m103Mark(true);
   while(M103.on&&id===M103.id&&M103.part<P.length){ const n=M103.part; let blob=null;
-    if(!M103.legacy){ try{ blob=await (M103.next&&M103.next.n===n?M103.next.p:m103Audio(n)); }catch(e){ blob=null; } }
+    if(!M103.legacy){ try{ blob=await (M103.next&&M103.next.n===n?M103.next.p:m103Audio(n)); }catch(e){ blob=null; if(e&&['quota','key','busy','limit','nokey'].includes(e.code)){ M103.noSrv=true; M103.why=e.code; } } }
     if(id!==M103.id) return;
     const nn=n+1; if(!M103.legacy&&nn<P.length&&!M103.blobs[nn]&&!(M103.next&&M103.next.n===nn)){ M103.next={n:nn,p:m103Audio(nn)}; M103.next.p.catch(()=>{}); }
     if(blob) await m103PlayBlob(blob,n,id); else await m103Legacy(n,id);
@@ -38800,30 +38819,38 @@ function m103CloseEar(){ if(M103.ear){ M103.ear=false; try{ sfEarClose(); }catch
 /* ---------- звонок в эфир ---------- */
 async function m103Call(){ if(!M103.S||M103.callBusy) return; const T=m103T(), g=++M103.cg; M103.callBusy=true; m103Stop(); m103Mark();
   const box=m103El('#m103Cb'), set=h=>{ const b=m103El('#m103Cb'); if(b){ b.hidden=!h; b.innerHTML=h||''; } }, alive=()=>g===M103.cg&&!!m103El('.m103-r');
-  const end=msg=>{ if(g!==M103.cg) return; M103.cg++; M103.callBusy=false; M103.inCall=null; set(''); try{ sfEarDisarm(); }catch(e){} m103CloseEar(); if(msg) m103NoteSet(msg); m103Mark(); if(m103El('.m103-r')) m103Play(); };
+  const end=msg=>{ if(g!==M103.cg) return; M103.cg++; M103.callBusy=false; M103.inCall=null; set(''); try{ sfEarDisarm(); }catch(e){} try{ if(M103.sr) M103.sr.stop(); }catch(e){} m103CloseEar(); if(msg) m103NoteSet(msg); m103Mark(); if(m103El('.m103-r')) m103Play(); };
   const c={id:Date.now(),after:Math.max(0,M103.turn),q:'',turns:[],now:-1};
   set(`<div class="m103-onair" role="status"><span class="m103-air on"><i aria-hidden="true"></i>${esc(T.live)}</span><b>${esc(T.onair)}</b><p>${esc(T.onairS)}</p><div class="m103-lv" aria-hidden="true"><i id="m103Lv"></i></div>
     <div class="sheet-row"><button type="button" class="btn btn-primary" id="m103Done">${esc(T.done)}</button><button type="button" class="btn btn-ghost" id="m103Cx">${esc(T.cancel)}</button></div></div>`);
   if(box) box.scrollIntoView({block:'nearest'});
   const cx=m103El('#m103Cx'); if(cx) cx.onclick=()=>end('');
   let stop=null; const dn=m103El('#m103Done'); if(dn) dn.onclick=()=>{ if(stop) stop(); };
-  const x0=m103X(0); let ok=false; try{ ok=await sfEarOpen(); if(ok) M103.ear=true; }catch(e){ ok=false; }
-  if(!alive()) return; if(!ok){ end(T.noMic); return; }
+  const srvEar=m103SrvEar(), x0=M103.noSrv?Promise.resolve(null):m103X(0); let ok=true;
+  if(srvEar){ try{ ok=await sfEarOpen(); if(ok) M103.ear=true; }catch(e){ ok=false; } }
+  if(!alive()) return; if(!ok&&!m103SR()){ end(T.noMic); return; }
   const b0=await x0; if(!alive()) return; if(b0){ M103.inCall=null; await m103PlayBlob(b0,null,M103.id); } if(!alive()) return;
-  const lvT=setInterval(()=>{ const l=m103El('#m103Lv'); if(l) l.style.setProperty('--lv',Math.max(0.04,Math.min(1,(sfEar.lv||0)/0.16)).toFixed(2)); },90);
-  let toT=0; const blob=await new Promise(res=>{ stop=()=>{ try{ sfEarFinish(); }catch(e){ res(null); } }; try{ sfEarArm((b,st)=>res(st==='ok'?b:null)); }catch(e){ res(null); } toT=setTimeout(()=>stop(),25000); });   /* молчание без слов — через 25 с сами заканчиваем */
-  clearInterval(lvT); clearTimeout(toT); m103CloseEar(); if(!alive()) return;
-  set(`<div class="m103-onair think" role="status"><span class="m103-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>${esc(T.think)}</b></div>`);
-  const hold=m103X(1).then(b=>b&&alive()?m103PlayBlob(b,null,M103.id):null).catch(()=>null);
-  let q=''; try{ if(blob&&blob.size>600){ const r=await fetch(API_BASE+'/api/mk/stt?id='+encodeURIComponent(mkId())+'&lang='+encodeURIComponent(lang),{method:'POST',headers:{'content-type':(blob.type||'audio/webm').split(';')[0]},body:blob}); const j=await r.json().catch(()=>({})); q=String(j.text||'').replace(/\s+/g,' ').trim(); } }catch(e){}
-  if(!alive()) return;
+  let q='', hold=Promise.resolve(null);
+  const think=()=>{ set(`<div class="m103-onair think" role="status"><span class="m103-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>${esc(T.think)}</b></div>`); hold=M103.noSrv?Promise.resolve(null):m103X(1).then(b=>b&&alive()?m103PlayBlob(b,null,M103.id):null).catch(()=>null); };
+  if(srvEar&&ok){
+    const lvT=setInterval(()=>{ const l=m103El('#m103Lv'); if(l) l.style.setProperty('--lv',Math.max(0.04,Math.min(1,(sfEar.lv||0)/0.16)).toFixed(2)); },90);
+    let toT=0; const blob=await new Promise(res=>{ stop=()=>{ try{ sfEarFinish(); }catch(e){ res(null); } }; try{ sfEarArm((b,st)=>res(st==='ok'?b:null)); }catch(e){ res(null); } toT=setTimeout(()=>stop(),25000); });   /* молчание без слов — через 25 с сами заканчиваем */
+    clearInterval(lvT); clearTimeout(toT); m103CloseEar(); if(!alive()) return; think();
+    let srvOk=false; try{ if(blob&&blob.size>600){ const r=await fetch(API_BASE+'/api/mk/stt?id='+encodeURIComponent(mkId())+'&lang='+encodeURIComponent(lang),{method:'POST',headers:{'content-type':(blob.type||'audio/webm').split(';')[0]},body:blob}); const j=await r.json().catch(()=>({})); srvOk=r.ok; q=String(j.text||'').replace(/\s+/g,' ').trim(); } else srvOk=true; }catch(e){ srvOk=false; }
+    if(!alive()) return;
+    /* распознавание сервера не ответило (кончились знаки или нет связи) — просим повторить, слушает телефон */
+    if(!srvOk){ M103.sttOff=true; if(m103SR()){ await hold; if(!alive()) return; set(`<div class="m103-onair" role="status"><span class="m103-air on"><i aria-hidden="true"></i>${esc(T.live)}</span><b>${esc(T.phoneEar)}</b><div class="sheet-row"><button type="button" class="btn btn-primary" id="m103Done2">${esc(T.done)}</button><button type="button" class="btn btn-ghost" id="m103Cx3">${esc(T.cancel)}</button></div></div>`);
+      const d2=m103El('#m103Done2'); if(d2) d2.onclick=()=>{ if(M103.sr) M103.sr.stop(); }; const c3=m103El('#m103Cx3'); if(c3) c3.onclick=()=>{ if(M103.sr) M103.sr.stop(); end(''); };
+      q=await m103Hear(); if(!alive()) return; think(); } } }
+  else { stop=()=>{ if(M103.sr) M103.sr.stop(); }; const lv=m103El('.m103-lv'); if(lv) lv.classList.add('ph'); q=await m103Hear(); if(!alive()) return; think(); }
   if(q.length<3){ await hold; if(!alive()) return; set(`<div class="m103-onair"><b>${esc(T.heard)}</b><div class="sheet-row"><button type="button" class="btn btn-primary" id="m103Re">${ico('mic',18)} ${esc(T.retry)}</button><button type="button" class="btn btn-ghost" id="m103Cx2">${esc(T.cancel)}</button></div></div>`);
     const re=m103El('#m103Re'); if(re) re.onclick=()=>{ M103.cg++; M103.callBusy=false; set(''); m103Call(); }; const c2=m103El('#m103Cx2'); if(c2) c2.onclick=()=>end(''); return; }
   c.q=q.slice(0,400); M103.calls.push(c); m103Redraw();
   let j=null, code=''; try{ const ctx=typeof sfCtx==='function'?sfCtx():{}; const r=await m103Req('radiocall',{q:c.q,key:M103.key,at:m103Tx((M103.S.turns[c.after]||{}).t||''),ctx},70000); j=await r.json().catch(()=>({})); if(!r.ok){ code=(j&&j.error)||'fail'; j=null; } }catch(e){ code='fail'; }
   await hold; if(!alive()) return;
   if(!j||!Array.isArray(j.turns)||!j.turns.length){ end(code==='limit'?T.limit:T.fail); return; }
-  c.turns=j.turns.map(x=>({s:x.s==='h'?'h':'s',t:String(x.t||'')})); set(''); M103.inCall=c; c.now=0; m103Redraw(); if(typeof j.left==='number') m103NoteSet(T.left(j.left));
+  if(['quota','key','limit','nokey'].includes(j.why)){ M103.noSrv=true; M103.why=j.why; }   /* ответ пришёл текстом — читаем голосами телефона */
+  c.turns=j.turns.map(x=>({s:x.s==='h'?'h':'s',t:String(x.t||'')})); set(''); M103.inCall=c; c.now=0; m103Redraw(); m103NoteSet(j.why==='quota'?T.quota:(typeof j.left==='number'?T.left(j.left):M103.note));
   const id=++M103.id; M103.on=true; m103Mark(true);
   if(j.audio){ let b=null; try{ b=m103B64(j.audio,j.mime); }catch(e){} if(b) await m103PlayBlob(b,{call:c},id); }
   else for(let k=0;k<c.turns.length;k++){ if(id!==M103.id||!alive()) break; c.now=k; m103Mark(true); await m103Say({w:c.turns[k].s,t:m103Tx(c.turns[k].t)},id); }
@@ -38831,7 +38858,7 @@ async function m103Call(){ if(!M103.S||M103.callBusy) return; const T=m103T(), g
   if(!stopped) m103Play(); }
 
 /* ---------- вход ---------- */
-function m103Reset(){ m103Stop(); Object.assign(M103,{S:null,key:'',part:0,pos:0,turn:-1,blobs:{},calls:[],next:null,seek:null,legacy:false,note:'',inCall:null,callBusy:false}); M103.cg++; }
+function m103Reset(){ m103Stop(); Object.assign(M103,{noSrv:false,why:'',S:null,key:'',part:0,pos:0,turn:-1,blobs:{},calls:[],next:null,seek:null,legacy:false,note:'',inCall:null,callBusy:false}); M103.cg++; }
 async function m103Open(t,old){ m103Reset(); const lid=++M103.lid; openSheet(m103Html()); m103Bind();
   try{ const S=await m103Get({step:'script',src:m103Src(t)}); if(lid!==M103.lid||!m103El('.m103-r')) return;
     if(!S||!Array.isArray(S.turns)||!S.turns.length) throw new Error('empty');
@@ -38842,7 +38869,7 @@ async function m103Open(t,old){ m103Reset(); const lid=++M103.lid; openSheet(m10
 { const _o103=m100Open; m100Open=function(){ let t=null; try{ t=hbToday(); }catch(e){} if(!t) return _o103.apply(this,arguments); const self=this, args=arguments, old=()=>_o103.apply(self,args);
     const go=()=>{ if(m103Can()){ m103Unlock(); m103Open(t,old); } else old(); };
     if(sfCaps&&sfCaps.at) go(); else { try{ sfCapsLoad().then(go,old); }catch(e){ old(); } } }; }
-{ const _cs103=closeSheet; closeSheet=function(){ try{ if(sheet.querySelector('.m103-r')){ M103.lid++; M103.cg++; M103.callBusy=false; M103.inCall=null; m103Stop(); try{ sfEarDisarm(); }catch(e){} m103CloseEar(); } }catch(e){} return _cs103.apply(this,arguments); }; }
+{ const _cs103=closeSheet; closeSheet=function(){ try{ if(sheet.querySelector('.m103-r')){ M103.lid++; M103.cg++; M103.callBusy=false; M103.inCall=null; m103Stop(); try{ sfEarDisarm(); }catch(e){} try{ if(M103.sr) M103.sr.stop(); }catch(e){} m103CloseEar(); } }catch(e){} return _cs103.apply(this,arguments); }; }
 /* <</v44 js>> */
 /* ===================== Клики ===================== */
 document.addEventListener('click', e=>{
