@@ -9623,7 +9623,8 @@ html.m72[data-lk] .m12-strip small{letter-spacing:-.015em;}
 .m103-air i{width:calc(var(--k)*8px); height:calc(var(--k)*8px); border-radius:50%; background:var(--muted); flex:none;}
 .m103-air.on{color:var(--ink);} .m103-air.on i{background:#D32F2F; animation:m103p 1.4s ease-in-out infinite;}
 @keyframes m103p{0%,100%{box-shadow:0 0 0 0 rgba(211,47,47,.45);} 50%{box-shadow:0 0 0 calc(var(--k)*6px) rgba(211,47,47,0);}}
-.m103-tt{margin:calc(var(--k)*-4px) 0 0;}
+.m103-meta{display:flex; align-items:center; justify-content:space-between; gap:calc(var(--k)*8px); margin:calc(var(--k)*-4px) 0 0;} .m103-meta .m103-tt{margin:0; min-width:0;}
+.m103-new{flex:none; min-height:calc(var(--k)*44px); padding:0 calc(var(--k)*12px)!important; display:inline-flex; align-items:center; gap:calc(var(--k)*6px); font-size:.86rem!important;}
 .m103-prep{display:flex; flex-direction:column; align-items:flex-start; gap:calc(var(--k)*6px); padding:calc(var(--k)*14px); border-radius:calc(var(--k)*16px); background:var(--surface-2);}
 .m103-prep b{font-size:1rem;} .m103-prep p{margin:0; color:var(--muted); font-size:.9rem; line-height:1.4;}
 .m103-dots{display:inline-flex; gap:calc(var(--k)*5px);} .m103-dots i{width:calc(var(--k)*7px); height:calc(var(--k)*7px); border-radius:50%; background:var(--brand); opacity:.35; animation:m103d 1.2s infinite;}
@@ -38690,19 +38691,22 @@ const M103S={
     done:'Готово', cancel:'Отмена', think:'Ведущие обсуждают ваш вопрос…', you:'Вы', host:'Ведущий', sifra:'Сифра', heard:'Не расслышала — попробуйте ещё раз', retry:'Ещё раз',
     limit:'На сегодня звонки закончились — продолжаем выпуск', fail:'Не получилось — продолжаем выпуск', noMic:'Нет доступа к микрофону — разрешите его в настройках браузера',
     fallback:'Живые голоса сейчас недоступны — читаю голосами попроще', left:n=>'Звонков сегодня осталось: '+n, callTag:'Звонок в эфир', err:'Выпуск не загрузился — включаю прежнее радио',
-    quota:'Живые голоса на этот месяц закончились — дальше читаю голосами телефона', phoneEar:'Скажите вопрос ещё раз — теперь слушает телефон' },
+    quota:'Живые голоса на этот месяц закончились — дальше читаю голосами телефона', phoneEar:'Скажите вопрос ещё раз — теперь слушает телефон',
+    fresh:'Новый эфир', freshS:'Свежий разговор прямо сейчас', prepLive:'Ведущие выходят в прямой эфир…', prepLiveS:'Говорят о том, что известно на эту минуту — 15–20 секунд', liveAt:t=>'прямой эфир, '+t, freshLimit:'Новых эфиров на сегодня больше нет — играет последний выпуск' },
   tg:{ radio:'Радиои Mira', live:'Дар эфир', prep:'Барандагон ба эфир омода мешаванд…', prepS:'Суҳбатро аз рӯи нашри имрӯза менависанд — тақрибан ним дақиқа', play:'Гӯш кардан', pause:'Таваққуф', next:'Минбаъда',
     call:'Ба эфир занг задан', callS:'Аз барандагон бо овоз пурсед — дар худи эфир ҷавоб медиҳанд', onair:'Шумо дар эфир ҳастед — гӯед', onairS:'Саволро гӯед ва «Тайёр»-ро пахш кунед ё танҳо хомӯш шавед',
     done:'Тайёр', cancel:'Бекор', think:'Барандагон саволи шуморо муҳокима мекунанд…', you:'Шумо', host:'Баранда', sifra:'Сифра', heard:'Нашунидам — бори дигар кӯшиш кунед', retry:'Боз',
     limit:'Зангҳои имрӯза тамом шуданд — нашрро идома медиҳем', fail:'Нашуд — нашрро идома медиҳем', noMic:'Ба микрофон дастрасӣ нест — онро дар танзимоти браузер иҷозат диҳед',
     fallback:'Овозҳои зинда ҳоло дастрас нестанд — бо овозҳои соддатар мехонам', left:n=>'Зангҳои имрӯза боқӣ монд: '+n, callTag:'Занг ба эфир', err:'Нашр бор нашуд — радиои пешинаро фаъол мекунам',
-    quota:'Овозҳои зинда барои ин моҳ тамом шуданд — минбаъд бо овозҳои телефон мехонам', phoneEar:'Саволро боз як бор гӯед — акнун телефон гӯш мекунад' },
+    quota:'Овозҳои зинда барои ин моҳ тамом шуданд — минбаъд бо овозҳои телефон мехонам', phoneEar:'Саволро боз як бор гӯед — акнун телефон гӯш мекунад',
+    fresh:'Эфири нав', freshS:'Суҳбати тоза худи ҳозир', prepLive:'Барандагон ба эфири мустақим мебароянд…', prepLiveS:'Дар бораи он чизе, ки ҳозир маълум аст, сӯҳбат мекунанд — 15–20 сония', liveAt:t=>'эфири мустақим, '+t, freshLimit:'Эфирҳои нав барои имрӯз дигар нестанд — нашри охирин садо медиҳад' },
   en:{ radio:'Mira Radio', live:'On air', prep:'The hosts are getting ready…', prepS:'Writing today’s conversation from the edition — about half a minute', play:'Listen', pause:'Pause', next:'Next',
     call:'Call in', callS:'Ask the hosts by voice — they answer live on air', onair:'You are on air — go ahead', onairS:'Ask your question and tap “Done”, or just stop talking',
     done:'Done', cancel:'Cancel', think:'The hosts are discussing your question…', you:'You', host:'Host', sifra:'Sifra', heard:'I didn’t catch that — please try again', retry:'Try again',
     limit:'No more calls today — back to the show', fail:'That didn’t work — back to the show', noMic:'No access to the microphone — allow it in the browser settings',
     fallback:'Live voices are unavailable right now — reading with simpler voices', left:n=>'Calls left today: '+n, callTag:'Call-in', err:'The show didn’t load — switching to the previous radio',
-    quota:'Live voices have run out for this month — reading with the phone’s voices from here', phoneEar:'Please say your question again — the phone is listening now' }
+    quota:'Live voices have run out for this month — reading with the phone’s voices from here', phoneEar:'Please say your question again — the phone is listening now',
+    fresh:'New show', freshS:'A fresh conversation right now', prepLive:'The hosts are going live…', prepLiveS:'Talking about what is known right now — 15–20 seconds', liveAt:t=>'live, '+t, freshLimit:'No more new shows today — playing the latest edition' }
 };
 /* ===================== v103: «Радио Mira» живое (нужен сервер v51) =====================
    Раньше: телефон сам собирал разговор по шаблону («А что с …?») и каждая реплика озвучивалась отдельно — звучало как робот.
@@ -38715,10 +38719,13 @@ const M103S={
    4) Если сервер старый, нет живых голосов или выпуск не собрался — прежнее радио v100. Если звук части не пришёл —
       эта часть читается по репликам прежними голосами. Сценарий и звук общие для всех, кто открыл тот же выпуск.
    5) Закончились знаки тарифа ElevenLabs (или дневной лимит сервера) — дальше голоса телефона, без лишних попыток;
-      распознавание сервера не ответило — вопрос в эфир слушает сам телефон (распознавание речи браузера). */
+      распознавание сервера не ответило — вопрос в эфир слушает сам телефон (распознавание речи браузера).
+   6) «Новый эфир» (сервер v52): ведущие садятся за микрофон прямо сейчас — свежий разговор со временем эфира, не повторяя прошлый.
+      Живые голоса включаются, как только у сервера есть голос: выбор «голос телефона» для Сифры радио не отключает;
+      при открытии радио приложение заново спрашивает сервер, если знает о нём дольше 30 секунд. */
 const m103T=()=>M103S[lang]||M103S.ru;
 const M103={noSrv:false,why:'',sttOff:false,sr:null,S:null,key:'',part:0,pos:0,on:false,a:null,next:null,id:0,turn:-1,blobs:{},xb:{},calls:[],seek:null,legacy:false,lid:0,cg:0,callBusy:false,ear:false,note:'',fin:null,blocked:false};
-function m103Can(){ try{ return !!(sfCaps&&+sfCaps.v>=51&&typeof sfUseSrv==='function'&&sfUseSrv()); }catch(e){ return false; } }
+function m103Can(){ try{ return !!(sfCaps&&+sfCaps.v>=51&&sfCaps.tts&&Date.now()>(+sfTtsOff||0)); }catch(e){ return false; } }
 function m103SrvEar(){ try{ return !!(sfCaps&&sfCaps.stt&&!M103.sttOff&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder); }catch(e){ return false; } }
 function m103SR(){ try{ return window.SpeechRecognition||window.webkitSpeechRecognition||null; }catch(e){ return null; } }
 function m103MicOk(){ return m103SrvEar()||!!m103SR(); }
@@ -38756,8 +38763,8 @@ function m103Unlock(){ try{ const a=M103.a||(M103.a=new Audio()); a.muted=true; 
 /* ---------- окно ---------- */
 function m103Html(){ const T=m103T(), S=M103.S, mic=m103MicOk();
   return `<div class="m100-r m103-r"><div class="m103-hd"><h3>${ico('sound',22)} ${esc(T.radio)}</h3><span class="m103-air${M103.on?' on':''}" id="m103Air"><i aria-hidden="true"></i>${esc(T.live)}</span></div>
-  ${S&&S.title?`<p class="lead m103-tt">${esc(S.title)}</p>`:''}
-  <div class="m100-tr m103-tr" id="m103Tr">${S?m103Lines():`<div class="m103-prep" role="status"><span class="m103-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>${esc(T.prep)}</b><p>${esc(T.prepS)}</p></div>`}</div>
+  <div class="m103-meta"><p class="lead m103-tt">${S?esc(S.title||T.radio)+(S.live?' · '+esc(T.liveAt(S.live)):''):''}</p>${S&&sfCaps&&+sfCaps.v>=52?`<button type="button" class="btn btn-ghost m103-new" id="m103New" title="${esc(T.freshS)}">${ico('refresh',16)} ${esc(T.fresh)}</button>`:''}</div>
+  <div class="m100-tr m103-tr" id="m103Tr">${S?m103Lines():`<div class="m103-prep" role="status"><span class="m103-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>${esc(M103.fresh?T.prepLive:T.prep)}</b><p>${esc(M103.fresh?T.prepLiveS:T.prepS)}</p></div>`}</div>
   <div class="m103-cb" id="m103Cb" hidden></div>
   <div class="sheet-row"><button type="button" class="btn btn-primary" id="m103Pl"${S?'':' disabled'}>${ico(M103.on?'close':'sound',18)} ${esc(M103.on?T.pause:T.play)}</button><button type="button" class="btn btn-ghost" id="m103Nx"${S?'':' disabled'}>${esc(T.next)}</button></div>
   ${mic?`<button type="button" class="btn m103-cl" id="m103Call"${S?'':' disabled'}>${ico('mic',18)} ${esc(T.call)}</button><p class="note m103-cs">${esc(T.callS)}</p>`:''}
@@ -38779,7 +38786,9 @@ function m103Bind(){ const pl=m103El('#m103Pl'), nx=m103El('#m103Nx'), tr=m103El
   if(pl) pl.onclick=()=>{ if(M103.on) m103Stop(); else m103Play(); };
   if(nx) nx.onclick=()=>{ if(!M103.S) return; m103Jump(Math.min(M103.S.turns.length-1,Math.max(0,M103.turn)+1)); };
   if(tr) tr.onclick=e=>{ const l=e.target.closest('.m100-l[data-i]'); if(!l||!M103.S||M103.callBusy) return; m103Jump(+l.dataset.i); };
-  if(cl) cl.onclick=()=>m103Call(); }
+  if(cl) cl.onclick=()=>m103Call(); const nw=m103El('#m103New'); if(nw) nw.onclick=()=>m103Fresh(); }
+/* «Новый эфир»: свежий разговор прямо сейчас, без повтора прошлого */
+function m103Fresh(){ if(M103.callBusy) return; let t=null; try{ t=hbToday(); }catch(e){} if(!t) return; m103Open(t,null,{fresh:true,prev:M103.key}); }
 
 /* ---------- проигрывание ---------- */
 function m103PartOf(i){ const P=M103.S.parts; for(let n=0;n<P.length;n++) if(i>=P[n][0]&&i<P[n][1]) return n; return 0; }
@@ -38859,16 +38868,19 @@ async function m103Call(){ if(!M103.S||M103.callBusy) return; const T=m103T(), g
 
 /* ---------- вход ---------- */
 function m103Reset(){ m103Stop(); Object.assign(M103,{noSrv:false,why:'',S:null,key:'',part:0,pos:0,turn:-1,blobs:{},calls:[],next:null,seek:null,legacy:false,note:'',inCall:null,callBusy:false}); M103.cg++; }
-async function m103Open(t,old){ m103Reset(); const lid=++M103.lid; openSheet(m103Html()); m103Bind();
-  try{ const S=await m103Get({step:'script',src:m103Src(t)}); if(lid!==M103.lid||!m103El('.m103-r')) return;
+async function m103Open(t,old,opt){ opt=opt||{}; const after=opt.note||''; m103Reset(); M103.fresh=!!opt.fresh; const lid=++M103.lid; if(m103El('.m103-r')){ sheet.querySelector('.m103-r').outerHTML=m103Html(); m103Bind(); } else { openSheet(m103Html()); m103Bind(); }
+  try{ const S=await m103Get(Object.assign({step:'script',src:m103Src(t)},opt.fresh?{fresh:true,prev:opt.prev||''}:{})); if(lid!==M103.lid||!m103El('.m103-r')) return;
     if(!S||!Array.isArray(S.turns)||!S.turns.length) throw new Error('empty');
-    M103.S={title:String(S.title||''),turns:S.turns.map(x=>({s:x.s==='h'?'h':'s',t:String(x.t||'')})),parts:Array.isArray(S.parts)&&S.parts.length?S.parts:[[0,S.turns.length]]}; M103.key=String(S.key||'');
-    const body=sheet.querySelector('.m103-r'); if(body){ body.outerHTML=m103Html(); m103Bind(); }
+    M103.S={title:String(S.title||''),live:String(S.live||''),turns:S.turns.map(x=>({s:x.s==='h'?'h':'s',t:String(x.t||'')})),parts:Array.isArray(S.parts)&&S.parts.length?S.parts:[[0,S.turns.length]]}; M103.key=String(S.key||'');
+    M103.fresh=false; const body=sheet.querySelector('.m103-r'); if(body){ body.outerHTML=m103Html(); m103Bind(); } if(after) m103NoteSet(after);
     m103Play(); }
-  catch(e){ if(lid!==M103.lid||!m103El('.m103-r')) return; try{ toast(m103T().err); }catch(x){} if(typeof old==='function') old(); } }
+  catch(e){ if(lid!==M103.lid||!m103El('.m103-r')) return; M103.fresh=false;
+    if(opt.fresh){ m103Open(t,old,{note:e&&e.code==='limit'?m103T().freshLimit:m103T().fail}); return; }   /* новый эфир не вышел — возвращаем общий выпуск */
+    try{ toast(m103T().err); }catch(x){} if(typeof old==='function') old(); } }
 { const _o103=m100Open; m100Open=function(){ let t=null; try{ t=hbToday(); }catch(e){} if(!t) return _o103.apply(this,arguments); const self=this, args=arguments, old=()=>_o103.apply(self,args);
-    const go=()=>{ if(m103Can()){ m103Unlock(); m103Open(t,old); } else old(); };
-    if(sfCaps&&sfCaps.at) go(); else { try{ sfCapsLoad().then(go,old); }catch(e){ old(); } } }; }
+    m103Unlock(); const go=()=>{ if(m103Can()) m103Open(t,old); else old(); };
+    /* сервер мог только что получить голос — спрашиваем заново, если знаем о нём дольше 30 секунд */
+    if(sfCaps&&sfCaps.at&&Date.now()-sfCaps.at<30000) go(); else { try{ if(sfCaps) sfCaps.at=0; sfCapsLoad().then(go,old); }catch(e){ old(); } } }; }
 { const _cs103=closeSheet; closeSheet=function(){ try{ if(sheet.querySelector('.m103-r')){ M103.lid++; M103.cg++; M103.callBusy=false; M103.inCall=null; m103Stop(); try{ sfEarDisarm(); }catch(e){} try{ if(M103.sr) M103.sr.stop(); }catch(e){} m103CloseEar(); } }catch(e){} return _cs103.apply(this,arguments); }; }
 /* <</v44 js>> */
 /* ===================== Клики ===================== */
