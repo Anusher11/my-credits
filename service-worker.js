@@ -3,7 +3,7 @@
    если интернет медленный, сразу открывается сохранённая копия, а свежая
    версия докачивается в фоне и откроется в следующий раз.
    Для иконок/шрифтов — «сначала кэш» (быстро). */
-const CACHE='mira-v102';
+const CACHE='mira-v103';
 const MK_API='https://mira-1sq.pages.dev';
 const CORE = [
   './',
@@ -63,9 +63,9 @@ const CORE = [
   './fonts/mu-cyrillic-ext-400.woff2',
   './fonts/mu-cyrillic-ext-600.woff2',
   './fonts/mu-cyrillic-ext-700.woff2',
-  './fonts/cm-latin-400.woff2', './fonts/cm-cyrillic-400.woff2', './fonts/cm-cyrillic-ext-400.woff2',
-  './fonts/cm-latin-600.woff2', './fonts/cm-cyrillic-600.woff2', './fonts/cm-cyrillic-ext-600.woff2',
-  './fonts/cm-latin-800.woff2', './fonts/cm-cyrillic-800.woff2', './fonts/cm-cyrillic-ext-800.woff2'
+  './fonts/in-latin-v.woff2',
+  './fonts/in-cyrillic-v.woff2',
+  './fonts/in-cyrillic-ext-v.woff2',
 ];
 
 self.addEventListener('install', e => {

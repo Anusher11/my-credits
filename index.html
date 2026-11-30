@@ -8901,270 +8901,318 @@ html[data-theme="dark"] .m93,html[data-theme="dark"] .m93-fs{--m93-up:#34D399; -
 @font-face{font-family:'Mira Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(./fonts/it-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 @font-face{font-family:'Mira Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(./fonts/it-cyrillic-600.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
 @font-face{font-family:'Mira Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(./fonts/it-cyrillic-ext-600.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;}
+
+/* v102: переменные шрифты новых оформлений (один файл на весь диапазон жирности). Таджикские буквы: Inter и Noto Serif Display — все 12,
+   Roboto Flex — 10 из 12 (Ӣ ӣ берутся из следующего шрифта в списке — системного Roboto, он того же рисунка). */
+@font-face{font-family:'Mira Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(./fonts/in-latin-v.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Mira Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(./fonts/in-cyrillic-v.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Mira Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(./fonts/in-cyrillic-ext-v.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;}
+@font-face{font-family:'Mira Roboto Flex';font-style:normal;font-weight:100 1000; font-stretch:25% 151%;font-display:swap;src:url(./fonts/rf-latin-v.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Mira Roboto Flex';font-style:normal;font-weight:100 1000; font-stretch:25% 151%;font-display:swap;src:url(./fonts/rf-cyrillic-v.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Mira Roboto Flex';font-style:normal;font-weight:100 1000; font-stretch:25% 151%;font-display:swap;src:url(./fonts/rf-cyrillic-ext-v.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;}
+@font-face{font-family:'Mira Serif Display';font-style:normal;font-weight:100 900;font-display:swap;src:url(./fonts/sd-latin-v.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Mira Serif Display';font-style:normal;font-weight:100 900;font-display:swap;src:url(./fonts/sd-cyrillic-v.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Mira Serif Display';font-style:normal;font-weight:100 900;font-display:swap;src:url(./fonts/sd-cyrillic-ext-v.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;}
 /* <</m95 fonts>> */
-/* <<m95 looks>> ================== v95: шесть новых оформлений вместо прежних ==================
-   liq   «Стекло»     — жидкое стекло (Apple, iOS 26): плавающий слой преломляет то, что под ним, края светятся, блик бежит за пальцем и наклоном телефона.
-   expr  «Экспрессия» — Material 3 Expressive (Google): смелые цветовые плоскости, крупный шрифт, формы меняются при нажатии, пружинное движение.
-   clay  «Глина»      — мягкий объём: тройная тень (внешняя + светлая и тёмная внутри), кнопки вдавливаются и отскакивают.
-   brut  «Смелый»     — необрутализм (NN/g): толстые рамки, жёсткие тени со сдвигом, яркие плоские цвета, цифры как на табло; нажатие «проваливает» в тень.
-   aur   «Аврора»     — светлое сияние без синего: плывущие облака бирюзы, сирени и абрикоса; текст — на спокойных белых островках.
-   metal «Металл»     — тёмный премиум: графит (не чёрный — глазам легче), волосяные линии, шампань-золото, тонкие крупные цифры, блик металла.
-   Каждое — полный набор переменных прежней модели (121 + 4), поэтому все экраны Mira получают его сразу. Ниже — «характер»: материал, панель, нажатие, переходы. */
+/* <<m95 looks>> ================== v102: шесть оформлений на уровне лучших настоящих приложений ==================
+   aur   «Фирменный» — как лучшие необанки (Revolut 10): деньги на изумрудной обложке, белые карточки без рамок, крупные суммы Geologica.
+   liq   «iPhone»    — как iOS 26: жидкое стекло только у слоя управления (панель, окна, кнопки шапки), сгруппированные списки на #F2F2F7,
+                       монохромный акцент (как Wallet и Акции), системный шрифт: SF на iPhone, Inter на Android.
+   expr  «Android»   — как Android 16 (Material 3 Expressive): тоновые поверхности, Roboto Flex, плавающая кнопка-«печенье», формы меняются при нажатии.
+   clay  «Тёплый»    — коралл и персик на розовато-белом, плоско и крупно, Onest; кнопки — скруглённые прямоугольники.
+   brut  «Журнал»    — бумага, волосяные линии, заголовки и суммы засечками Noto Serif Display, бордо для ссылок; нажатие — лёгкое затемнение.
+   metal «Про»       — тёмный для цифр: графит (не чёрный), неоновый зелёный и красный, Inter с цифрами одной ширины и перечёркнутым нулём.
+   Каждый вид — полный набор переменных модели (125), поэтому все экраны Mira получают его сразу. Ниже — «характер» вида.
+   Контраст: основной текст и суммы — не ниже 7:1 к каждому цвету подложки, вторичный и кнопки — не ниже 4.5:1. */
 
-/* ---------- Стекло ---------- */
-html.m72[data-lk="liq"], .m95-pv[data-lk="liq"]{
-  --bg:#EAF1EE; --surface:rgba(255,255,255,.46); --surface-2:rgba(255,255,255,.38); --ink:#0E1A15; --muted:#45554E; --line:rgba(14,26,21,.10); --track:rgba(14,26,21,.08); --m8-track:rgba(14,26,21,.08);
-  --brand:#085F48; --brand-ink:#08573F; --brand-weak:rgba(10,127,97,.12); --info:#085F48; --cu:#085F48; --save:#085F48;
-  --m-hero:#085F48; --m-hero-2:#0E8F6D; --m-hero-sh:rgba(20,60,45,.25); --m-on-navy:#45554E; --m-navy:#0E1A15;
-  --m-leaf:#08704F; --m-leaf-weak:rgba(8,112,79,.12); --in:#08704F; --m11-go:#08704F; --m-sun:#B76E00; --gold:#7A4C00; --warn:#7A4C00; --warn-weak:rgba(201,121,26,.14); --m8-sun-weak:rgba(201,121,26,.14);
-  --m-clay:#C2410C; --danger:#A3300D; --danger-weak:rgba(194,65,12,.11); --m-clay-weak:rgba(194,65,12,.11); --out:#A3300D; --m-clay-ink:#8F2A0B; --m-clay-line:rgba(194,65,12,.3);
-  --m-grape:#7A2FBF; --m-grape-weak:rgba(138,63,203,.11); --m38-lime:#0A7F61; --m38-on-lime:#FFFFFF; --m36-on:#FFFFFF;
-  --m11-lav:rgba(138,63,203,.11); --m11-lav-ink:#5E2491;
-  --shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.45), 0 calc(var(--k)*18px) calc(var(--k)*38px) calc(var(--k)*-24px) rgba(20,50,40,.42);
-  --shadow-lg:inset 0 1px 0 #FFFFFF, inset 0 0 0 1px rgba(255,255,255,.5), 0 calc(var(--k)*26px) calc(var(--k)*52px) calc(var(--k)*-26px) rgba(20,50,40,.5); --m8-glass:rgba(255,255,255,.62);
-  --font-body:'Mira Onest','Onest','Segoe UI',system-ui,sans-serif; --font-num:'Mira Onest','Onest','Segoe UI',system-ui,sans-serif; --m66-head:'Mira Onest','Onest','Segoe UI',system-ui,sans-serif;
-  --c1:#0A7F61; --c2:#E07A2E; --c3:#7A2FBF; --c4:#C2410C; --c5:#7C8B85; --t1:rgba(10,127,97,.12); --t2:rgba(224,122,46,.14); --t3:rgba(138,63,203,.11); --t4:rgba(194,65,12,.11); --t5:rgba(124,139,133,.14);
-  --m40-r:calc(var(--k)*26px); --m40-card:rgba(255,255,255,.44); --m40-bd:rgba(255,255,255,.85); --m40-blur:none; --m40-on:#FFFFFF; --m40-act:#0A7F61; --m40-act-ink:#FFFFFF; --m40-chip:#085F48; --m40-chip-ink:#FFFFFF;
-  --m40-line:#0A7F61; --m40-area:#0A7F61; --m40-bar:rgba(10,127,97,.22); --m40-bar-on:#0A7F61; --m40-glow:none;
-  --m40-hero:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.30)); --m40-hero-ink:#0E1A15; --m40-hero-mut:#3E4F47; --m40-hero-b1:#0A7F61; --m40-hero-b1-ink:#FFFFFF; --m40-hero-b2:rgba(255,255,255,.62); --m40-hero-b2-ink:#08573F; --m40-hero-track:rgba(14,26,21,.09);
-  --m40-hero-sh:inset 0 1px 0 #FFFFFF, inset 0 0 0 1px rgba(255,255,255,.55), 0 calc(var(--k)*26px) calc(var(--k)*50px) calc(var(--k)*-26px) rgba(20,50,40,.5); --m40-hero-bd:1px solid rgba(255,255,255,.9);
-  --m59-acc:#0A7F61; --m59-acc-rgb:10,127,97;
-  --acc:#0A7F61; --acc-ink:#FFFFFF; --acc-weak:rgba(10,127,97,.12); --acc-press:#086A51;
-  --m72-r:calc(var(--k)*26px); --m72-r2:calc(var(--k)*20px); --m72-r3:calc(var(--k)*16px); --m72-rb:calc(var(--k)*999px); --m72-bh:calc(var(--k)*52px); --m72-bd:1px; --m72-bdc:rgba(255,255,255,.85); --m72-in:rgba(255,255,255,.66); --m72-inb:rgba(8,95,72,.24);
-  --m72-nav:rgba(255,255,255,.34); --m72-nav-ink:#3E4F47; --m72-nav-on:#08573F; --m72-nav-pill:rgba(255,255,255,.82); --m72-nav-r:calc(var(--k)*32px); --m72-nav-g:calc(var(--k)*12px); --m72-nav-bd:1px solid rgba(255,255,255,.85);
-  --m72-nav-sh:inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(255,255,255,.4), 0 calc(var(--k)*16px) calc(var(--k)*36px) calc(var(--k)*-14px) rgba(20,50,40,.42);
-  --m72-plus:#0A7F61; --m72-plus-ink:#FFFFFF; --m72-up:#08704F; --m72-up-w:rgba(8,112,79,.12); --m72-dn:#A3300D; --m72-dn-w:rgba(194,65,12,.11); --m72-tip:#0E1A15; --m72-tip-ink:#FFFFFF;
-  --m72-deep:#0E1A15; --m72-fill-d:#08573F; --m72-fill:#0A7F61; --m72-fill-l:#9FD9C6; --m72-onf:#FFFFFF; --m72-onf-m:rgba(255,255,255,.82); --m72-acc-rgb:10,127,97; --m72-sh-rgb:20,50,40;
-  --m72-hero-inv:#FFFFFF; --m72-sfa:#0A7F61; --m72-sfs:#FFFFFF; --m95-glow:rgba(255,255,255,.95); --m95-blend:soft-light;
-}
-/* ---------- Экспрессия ---------- */
-html.m72[data-lk="expr"], .m95-pv[data-lk="expr"]{
-  --bg:#F3FAF5; --surface:#FFFFFF; --surface-2:#E1F2E7; --ink:#0D1F16; --muted:#3B5045; --line:#CFE4D7; --track:#D6EADD; --m8-track:#D6EADD;
-  --brand:#00694A; --brand-ink:#005238; --brand-weak:#B8F0D2; --info:#00694A; --cu:#00694A; --save:#00694A;
-  --m-hero:#005C41; --m-hero-2:#005C41; --m-hero-sh:rgba(0,0,0,0); --m-on-navy:#3B5045; --m-navy:#0D1F16;
-  --m-leaf:#00714F; --m-leaf-weak:#C4F3D9; --in:#00714F; --m11-go:#00714F; --m-sun:#A35400; --gold:#8A4A00; --warn:#874600; --warn-weak:#FFDCC2; --m8-sun-weak:#FFDCC2;
-  --m-clay:#BA1A1A; --danger:#BA1A1A; --danger-weak:#FFDAD6; --m-clay-weak:#FFDAD6; --out:#BA1A1A; --m-clay-ink:#93000A; --m-clay-line:#FFB4AB;
-  --m-grape:#8E3FC0; --m-grape-weak:#F1DDFA; --m38-lime:#FFB68A; --m38-on-lime:#331200; --m36-on:#FFFFFF;
-  --m11-lav:#F1DDFA; --m11-lav-ink:#5E2491;
-  --shadow:none; --shadow-lg:0 calc(var(--k)*8px) calc(var(--k)*24px) calc(var(--k)*-12px) rgba(0,40,25,.28); --m8-glass:#FFFFFF;
-  --font-body:'Mira Onest','Onest','Segoe UI',system-ui,sans-serif; --font-num:'Mira Montserrat','Montserrat','Segoe UI',system-ui,sans-serif; --m66-head:'Mira Montserrat','Montserrat','Segoe UI',system-ui,sans-serif;
-  --c1:#00694A; --c2:#E8742A; --c3:#8E3FC0; --c4:#BA1A1A; --c5:#7A9084; --t1:#B8F0D2; --t2:#FFDCC2; --t3:#F1DDFA; --t4:#FFDAD6; --t5:#E1F2E7;
-  --m40-r:calc(var(--k)*28px); --m40-card:#FFFFFF; --m40-bd:transparent; --m40-blur:none; --m40-on:#FFFFFF; --m40-act:#00694A; --m40-act-ink:#FFFFFF; --m40-chip:#00694A; --m40-chip-ink:#FFFFFF;
-  --m40-line:#00694A; --m40-area:#00694A; --m40-bar:#B8F0D2; --m40-bar-on:#00694A; --m40-glow:none;
-  --m40-hero:#005C41; --m40-hero-ink:#FFFFFF; --m40-hero-mut:rgba(255,255,255,.84); --m40-hero-b1:#FFB68A; --m40-hero-b1-ink:#331200; --m40-hero-b2:rgba(255,255,255,.16); --m40-hero-b2-ink:#FFFFFF; --m40-hero-track:rgba(255,255,255,.24); --m40-hero-sh:none; --m40-hero-bd:none;
-  --m59-acc:#FFB68A; --m59-acc-rgb:255,182,138;
-  --acc:#00694A; --acc-ink:#FFFFFF; --acc-weak:#B8F0D2; --acc-press:#005238;
-  --m72-r:calc(var(--k)*28px); --m72-r2:calc(var(--k)*22px); --m72-r3:calc(var(--k)*16px); --m72-rb:calc(var(--k)*999px); --m72-bh:calc(var(--k)*56px); --m72-bd:0px; --m72-bdc:transparent; --m72-in:#FFFFFF; --m72-inb:#7A9084;
-  --m72-nav:#E1F2E7; --m72-nav-ink:#3B5045; --m72-nav-on:#002115; --m72-nav-pill:#B8F0D2; --m72-nav-r:0px; --m72-nav-g:0px; --m72-nav-bd:0 solid transparent; --m72-nav-sh:none;
-  --m72-plus:#FFDCC2; --m72-plus-ink:#331200; --m72-up:#00714F; --m72-up-w:#C4F3D9; --m72-dn:#BA1A1A; --m72-dn-w:#FFDAD6; --m72-tip:#0D1F16; --m72-tip-ink:#FFFFFF;
-  --m72-deep:#0D1F16; --m72-fill-d:#00694A; --m72-fill:#00694A; --m72-fill-l:#B8F0D2; --m72-onf:#FFFFFF; --m72-onf-m:rgba(255,255,255,.84); --m72-acc-rgb:0,105,74; --m72-sh-rgb:0,40,25;
-  --m72-hero-inv:#00694A; --m72-sfa:#00694A; --m72-sfs:#FFB68A; --m95-glow:rgba(255,255,255,.4); --m95-blend:soft-light;
-}
-/* ---------- Глина ---------- */
-html.m72[data-lk="clay"], .m95-pv[data-lk="clay"]{
-  --bg:#EFE8E6; --surface:#FAF5F3; --surface-2:#EDE4E1; --ink:#2A1F24; --muted:#5E4F55; --line:rgba(42,31,36,.09); --track:#E4DAD6; --m8-track:#E4DAD6;
-  --brand:#8E2680; --brand-ink:#7A1F6B; --brand-weak:#F6DCEE; --info:#8E2680; --cu:#8E2680; --save:#8E2680;
-  --m-hero:#FFD6C2; --m-hero-2:#FFD6C2; --m-hero-sh:rgba(0,0,0,0); --m-on-navy:#5E4F55; --m-navy:#2A1F24;
-  --m-leaf:#0F6B49; --m-leaf-weak:#CDF3E2; --in:#0F6B49; --m11-go:#0F6B49; --m-sun:#B05A12; --gold:#8F4B0A; --warn:#8F4B0A; --warn-weak:#FFE6CF; --m8-sun-weak:#FFE6CF;
-  --m-clay:#C0392B; --danger:#B3321F; --danger-weak:#FBE0DA; --m-clay-weak:#FBE0DA; --out:#B3321F; --m-clay-ink:#8A2514; --m-clay-line:#F0B3A8;
-  --m-grape:#8E2680; --m-grape-weak:#F6DCEE; --m38-lime:#8E2680; --m38-on-lime:#FFFFFF; --m36-on:#FFFFFF;
-  --m11-lav:#F6DCEE; --m11-lav-ink:#6B1A5E;
-  --m95-clay:calc(var(--k)*9px) calc(var(--k)*11px) calc(var(--k)*22px) rgba(120,80,90,.20), inset calc(var(--k)*-5px) calc(var(--k)*-6px) calc(var(--k)*12px) rgba(120,80,90,.11), inset calc(var(--k)*5px) calc(var(--k)*6px) calc(var(--k)*12px) rgba(255,255,255,.92);
-  --shadow:var(--m95-clay); --shadow-lg:calc(var(--k)*12px) calc(var(--k)*16px) calc(var(--k)*30px) rgba(120,80,90,.24), inset calc(var(--k)*-6px) calc(var(--k)*-8px) calc(var(--k)*14px) rgba(120,80,90,.12), inset calc(var(--k)*6px) calc(var(--k)*8px) calc(var(--k)*14px) rgba(255,255,255,.92); --m8-glass:#FAF5F3;
-  --font-body:'Mira Nunito','Nunito','Segoe UI',system-ui,sans-serif; --font-num:'Mira Nunito','Nunito','Segoe UI',system-ui,sans-serif; --m66-head:'Mira Nunito','Nunito','Segoe UI',system-ui,sans-serif;
-  --c1:#8E2680; --c2:#F2733D; --c3:#0F6B49; --c4:#B07D12; --c5:#8A7F84; --t1:#F6DCEE; --t2:#FFE2D3; --t3:#CDF3E2; --t4:#F7EACB; --t5:#EDE4E1;
-  --m40-r:calc(var(--k)*32px); --m40-card:#FAF5F3; --m40-bd:transparent; --m40-blur:none; --m40-on:#FFFFFF; --m40-act:#8E2680; --m40-act-ink:#FFFFFF; --m40-chip:#8E2680; --m40-chip-ink:#FFFFFF;
-  --m40-line:#8E2680; --m40-area:#8E2680; --m40-bar:#EBC4E0; --m40-bar-on:#8E2680; --m40-glow:none;
-  --m40-hero:#FFD6C2; --m40-hero-ink:#3A1D10; --m40-hero-mut:#6A4332; --m40-hero-b1:#8E2680; --m40-hero-b1-ink:#FFFFFF; --m40-hero-b2:rgba(255,255,255,.6); --m40-hero-b2-ink:#3A1D10; --m40-hero-track:rgba(58,29,16,.13);
-  --m40-hero-sh:calc(var(--k)*11px) calc(var(--k)*14px) calc(var(--k)*28px) rgba(200,110,70,.30), inset calc(var(--k)*-8px) calc(var(--k)*-10px) calc(var(--k)*18px) rgba(170,80,40,.16), inset calc(var(--k)*8px) calc(var(--k)*10px) calc(var(--k)*18px) rgba(255,255,255,.72); --m40-hero-bd:none;
-  --m59-acc:#8E2680; --m59-acc-rgb:142,38,128;
-  --acc:#8E2680; --acc-ink:#FFFFFF; --acc-weak:#F6DCEE; --acc-press:#7A1F6B;
-  --m72-r:calc(var(--k)*32px); --m72-r2:calc(var(--k)*24px); --m72-r3:calc(var(--k)*18px); --m72-rb:calc(var(--k)*22px); --m72-bh:calc(var(--k)*54px); --m72-bd:0px; --m72-bdc:transparent; --m72-in:#FAF5F3; --m72-inb:#D9CCC7;
-  --m72-nav:#FAF5F3; --m72-nav-ink:#5E4F55; --m72-nav-on:#7A1F6B; --m72-nav-pill:#F6DCEE; --m72-nav-r:calc(var(--k)*30px); --m72-nav-g:calc(var(--k)*12px); --m72-nav-bd:0 solid transparent; --m72-nav-sh:var(--m95-clay);
-  --m72-plus:#8E2680; --m72-plus-ink:#FFFFFF; --m72-up:#0F6B49; --m72-up-w:#CDF3E2; --m72-dn:#B3321F; --m72-dn-w:#FBE0DA; --m72-tip:#2A1F24; --m72-tip-ink:#FFFFFF;
-  --m72-deep:#2A1F24; --m72-fill-d:#7A1F6B; --m72-fill:#8E2680; --m72-fill-l:#EBC4E0; --m72-onf:#FFFFFF; --m72-onf-m:rgba(255,255,255,.82); --m72-acc-rgb:142,38,128; --m72-sh-rgb:120,80,90;
-  --m72-hero-inv:#FFD6C2; --m72-sfa:#8E2680; --m72-sfs:#FFFFFF; --m95-glow:rgba(255,255,255,.55); --m95-blend:soft-light;
-}
-/* ---------- Смелый ---------- */
-html.m72[data-lk="brut"], .m95-pv[data-lk="brut"]{
-  --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F3F2EC; --ink:#121212; --muted:#383838; --line:#121212; --track:#EAE9E2; --m8-track:#EAE9E2;
-  --brand:#121212; --brand-ink:#121212; --brand-weak:#FFF3B0; --info:#121212; --cu:#121212; --save:#121212;
-  --m-hero:#FF94B5; --m-hero-2:#FF94B5; --m-hero-sh:rgba(0,0,0,0); --m-on-navy:#383838; --m-navy:#121212;
-  --m-leaf:#0A7A4E; --m-leaf-weak:#C9F7E2; --in:#0A7A4E; --m11-go:#0A7A4E; --m-sun:#B36B00; --gold:#8A5200; --warn:#8A5200; --warn-weak:#FFF3B0; --m8-sun-weak:#FFF3B0;
-  --m-clay:#D1360C; --danger:#C2300A; --danger-weak:#FFE1D2; --m-clay-weak:#FFE1D2; --out:#C2300A; --m-clay-ink:#8F1F04; --m-clay-line:#121212;
-  --m-grape:#121212; --m-grape-weak:#E9E2FF; --m38-lime:#FFE14D; --m38-on-lime:#121212; --m36-on:#FFFFFF;
-  --m11-lav:#E9E2FF; --m11-lav-ink:#121212;
-  --shadow:calc(var(--k)*4px) calc(var(--k)*4px) 0 #121212; --shadow-lg:calc(var(--k)*6px) calc(var(--k)*6px) 0 #121212; --m8-glass:#FFFFFF;
-  --font-body:'Mira Golos','Golos Text','Segoe UI',system-ui,sans-serif; --font-num:'Mira Plex Mono','IBM Plex Mono',ui-monospace,monospace; --m66-head:'Mira Tektur','Tektur','Segoe UI',system-ui,sans-serif;
-  --c1:#121212; --c2:#FF5C8A; --c3:#12A86E; --c4:#FF6B1A; --c5:#9B4DFF; --t1:#FFF3B0; --t2:#FFE0EA; --t3:#CFF8E6; --t4:#FFE1D2; --t5:#F1E2FF;
-  --m40-r:calc(var(--k)*14px); --m40-card:#FFFFFF; --m40-bd:#121212; --m40-blur:none; --m40-on:#121212; --m40-act:#121212; --m40-act-ink:#FFE14D; --m40-chip:#121212; --m40-chip-ink:#FFE14D;
-  --m40-line:#121212; --m40-area:#7CF2C4; --m40-bar:#D9D8D0; --m40-bar-on:#121212; --m40-glow:none;
-  --m40-hero:#FF94B5; --m40-hero-ink:#121212; --m40-hero-mut:#3A1A26; --m40-hero-b1:#121212; --m40-hero-b1-ink:#FFE14D; --m40-hero-b2:#FFFFFF; --m40-hero-b2-ink:#121212; --m40-hero-track:rgba(18,18,18,.16); --m40-hero-sh:calc(var(--k)*5px) calc(var(--k)*5px) 0 #121212; --m40-hero-bd:calc(var(--k)*2.5px) solid #121212;
-  --m59-acc:#FFE14D; --m59-acc-rgb:255,225,77;
-  --acc:#FFE14D; --acc-ink:#121212; --acc-weak:#FFF6C2; --acc-press:#FFE14D;
-  --m72-r:calc(var(--k)*14px); --m72-r2:calc(var(--k)*10px); --m72-r3:calc(var(--k)*8px); --m72-rb:calc(var(--k)*12px); --m72-bh:calc(var(--k)*52px); --m72-bd:calc(var(--k)*2.5px); --m72-bdc:#121212; --m72-in:#FFFFFF; --m72-inb:#121212;
-  --m72-nav:#FFFFFF; --m72-nav-ink:#383838; --m72-nav-on:#121212; --m72-nav-pill:#FFE14D; --m72-nav-r:calc(var(--k)*16px); --m72-nav-g:calc(var(--k)*10px); --m72-nav-bd:calc(var(--k)*2.5px) solid #121212; --m72-nav-sh:calc(var(--k)*4px) calc(var(--k)*4px) 0 #121212;
-  --m72-plus:#FFE14D; --m72-plus-ink:#121212; --m72-up:#0A7A4E; --m72-up-w:#C9F7E2; --m72-dn:#C2300A; --m72-dn-w:#FFE1D2; --m72-tip:#121212; --m72-tip-ink:#FFE14D;
-  --m72-deep:#121212; --m72-fill-d:#121212; --m72-fill:#121212; --m72-fill-l:#D9D8D0; --m72-onf:#FFE14D; --m72-onf-m:#FFFFFF; --m72-acc-rgb:18,18,18; --m72-sh-rgb:18,18,18;
-  --m72-hero-inv:#FF94B5; --m72-sfa:#121212; --m72-sfs:#FFE14D; --m95-glow:transparent; --m95-blend:normal;
-}
-/* ---------- Аврора ---------- */
+/* ---------- Фирменный ---------- */
 html.m72[data-lk="aur"], .m95-pv[data-lk="aur"]{
-  --bg:#F6F5FB; --surface:rgba(255,255,255,.84); --surface-2:rgba(255,255,255,.62); --ink:#19152E; --muted:#534D6E; --line:rgba(25,21,46,.09); --track:rgba(25,21,46,.07); --m8-track:rgba(25,21,46,.07);
-  --brand:#7A1FC7; --brand-ink:#5F1A9E; --brand-weak:rgba(122,31,199,.10); --info:#7A1FC7; --cu:#7A1FC7; --save:#7A1FC7;
-  --m-hero:#0B5F56; --m-hero-2:#7A1FC7; --m-hero-sh:rgba(122,31,199,.4); --m-on-navy:#534D6E; --m-navy:#19152E;
-  --m-leaf:#047857; --m-leaf-weak:rgba(4,120,87,.11); --in:#047857; --m11-go:#047857; --m-sun:#B45309; --gold:#8F4306; --warn:#8F4306; --warn-weak:rgba(232,116,42,.14); --m8-sun-weak:rgba(232,116,42,.14);
-  --m-clay:#C2410C; --danger:#A3330D; --danger-weak:rgba(194,65,12,.10); --m-clay-weak:rgba(194,65,12,.10); --out:#A3330D; --m-clay-ink:#8F2C08; --m-clay-line:rgba(194,65,12,.3);
-  --m-grape:#7A1FC7; --m-grape-weak:rgba(122,31,199,.10); --m38-lime:#7A1FC7; --m38-on-lime:#FFFFFF; --m36-on:#FFFFFF;
-  --m11-lav:rgba(122,31,199,.10); --m11-lav-ink:#5F1A9E;
-  --shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 calc(var(--k)*12px) calc(var(--k)*32px) calc(var(--k)*-16px) rgba(90,32,140,.24); --shadow-lg:inset 0 1px 0 #FFFFFF, 0 calc(var(--k)*22px) calc(var(--k)*48px) calc(var(--k)*-22px) rgba(90,32,140,.34); --m8-glass:rgba(255,255,255,.86);
-  --font-body:'Mira Commissioner','Commissioner','Segoe UI',system-ui,sans-serif; --font-num:'Mira Commissioner','Commissioner','Segoe UI',system-ui,sans-serif; --m66-head:'Mira Commissioner','Commissioner','Segoe UI',system-ui,sans-serif;
-  --c1:#7A1FC7; --c2:#0E9384; --c3:#E8742A; --c4:#D23F6E; --c5:#9A93B5; --t1:rgba(122,31,199,.10); --t2:rgba(14,147,132,.12); --t3:rgba(232,116,42,.13); --t4:rgba(210,63,110,.11); --t5:rgba(154,147,181,.15);
-  --m40-r:calc(var(--k)*26px); --m40-card:rgba(255,255,255,.84); --m40-bd:rgba(255,255,255,.95); --m40-blur:none; --m40-on:#FFFFFF; --m40-act:#7A1FC7; --m40-act-ink:#FFFFFF; --m40-chip:#7A1FC7; --m40-chip-ink:#FFFFFF;
-  --m40-line:#7A1FC7; --m40-area:#9A4FE0; --m40-bar:rgba(122,31,199,.2); --m40-bar-on:#7A1FC7; --m40-glow:none;
-  --m40-hero:linear-gradient(135deg,#0B5F56 0%,#7A1FC7 56%,#9A3A0B 100%); --m40-hero-ink:#FFFFFF; --m40-hero-mut:rgba(255,255,255,.86); --m40-hero-b1:#FFFFFF; --m40-hero-b1-ink:#4C1580; --m40-hero-b2:rgba(255,255,255,.18); --m40-hero-b2-ink:#FFFFFF; --m40-hero-track:rgba(255,255,255,.26);
-  --m40-hero-sh:0 calc(var(--k)*24px) calc(var(--k)*46px) calc(var(--k)*-22px) rgba(122,31,199,.55); --m40-hero-bd:none;
-  --m59-acc:#7A1FC7; --m59-acc-rgb:122,31,199;
-  --acc:#7A1FC7; --acc-ink:#FFFFFF; --acc-weak:rgba(122,31,199,.10); --acc-press:#5F1A9E;
-  --m72-r:calc(var(--k)*26px); --m72-r2:calc(var(--k)*20px); --m72-r3:calc(var(--k)*16px); --m72-rb:calc(var(--k)*999px); --m72-bh:calc(var(--k)*54px); --m72-bd:1px; --m72-bdc:rgba(255,255,255,.95); --m72-in:rgba(255,255,255,.9); --m72-inb:rgba(122,31,199,.22);
-  --m72-nav:rgba(255,255,255,.74); --m72-nav-ink:#534D6E; --m72-nav-on:#5F1A9E; --m72-nav-pill:linear-gradient(135deg,rgba(14,147,132,.20),rgba(147,51,234,.24)); --m72-nav-r:calc(var(--k)*32px); --m72-nav-g:calc(var(--k)*12px); --m72-nav-bd:1px solid rgba(255,255,255,.95);
-  --m72-nav-sh:inset 0 1px 0 #FFFFFF, 0 calc(var(--k)*14px) calc(var(--k)*36px) calc(var(--k)*-14px) rgba(90,32,140,.34);
-  --m72-plus:#7A1FC7; --m72-plus-ink:#FFFFFF; --m72-up:#047857; --m72-up-w:rgba(4,120,87,.11); --m72-dn:#A3330D; --m72-dn-w:rgba(194,65,12,.10); --m72-tip:#19152E; --m72-tip-ink:#FFFFFF;
-  --m72-deep:#19152E; --m72-fill-d:#5F1A9E; --m72-fill:#7A1FC7; --m72-fill-l:#DCC4F6; --m72-onf:#FFFFFF; --m72-onf-m:rgba(255,255,255,.84); --m72-acc-rgb:122,31,199; --m72-sh-rgb:90,32,140;
-  --m72-hero-inv:#5F1A9E; --m72-sfa:#7A1FC7; --m72-sfs:#FFFFFF; --m95-glow:rgba(218,182,255,.55); --m95-blend:normal;
+  --bg:#F3F4F2; --surface:#FFFFFF; --surface-2:#ECEFEC; --ink:#111613; --muted:#59625D; --line:rgba(17,22,19,.08); --track:rgba(17,22,19,.07); --m8-track:rgba(17,22,19,.07);
+  --brand:#0B6249; --brand-ink:#0A5440; --brand-weak:rgba(11,98,73,.10); --info:#0B6249; --cu:#0B6249; --save:#0B6249;
+  --m-hero:#0B4A37; --m-hero-2:#0E5A43; --m-hero-sh:rgba(8,40,30,.35); --m-on-navy:#59625D; --m-navy:#111613;
+  --m-leaf:#137A4B; --m-leaf-weak:rgba(19,122,75,.10); --in:#137A4B; --m11-go:#137A4B; --m-sun:#A35407; --gold:#8F4A06; --warn:#8F4A06; --warn-weak:rgba(232,140,40,.14); --m8-sun-weak:rgba(232,140,40,.14);
+  --m-clay:#C2410C; --danger:#B42318; --danger-weak:rgba(180,35,24,.09); --m-clay-weak:rgba(180,35,24,.09); --out:#B42318; --m-clay-ink:#912018; --m-clay-line:rgba(180,35,24,.28);
+  --m-grape:#0B6249; --m-grape-weak:rgba(11,98,73,.10); --m38-lime:#0B6249; --m38-on-lime:#FFFFFF; --m36-on:#FFFFFF;
+  --m11-lav:rgba(11,98,73,.10); --m11-lav-ink:#0A5440;
+  --shadow:0 1px 2px rgba(17,22,19,.05), 0 calc(var(--k)*10px) calc(var(--k)*28px) calc(var(--k)*-14px) rgba(17,22,19,.14); --shadow-lg:0 2px calc(var(--k)*6px) rgba(17,22,19,.06), 0 calc(var(--k)*24px) calc(var(--k)*48px) calc(var(--k)*-20px) rgba(17,22,19,.22); --m8-glass:rgba(255,255,255,.9);
+  --font-body:'Mira Geologica','Geologica','Segoe UI',system-ui,sans-serif; --font-num:'Mira Geologica','Geologica','Segoe UI',system-ui,sans-serif; --m66-head:'Mira Geologica','Geologica','Segoe UI',system-ui,sans-serif;
+  --c1:#0B6249; --c2:#D99A2B; --c3:#E0614A; --c4:#2F9C95; --c5:#9AA39E; --t1:rgba(11,98,73,.11); --t2:rgba(217,154,43,.14); --t3:rgba(224,97,74,.12); --t4:rgba(47,156,149,.12); --t5:rgba(154,163,158,.16);
+  --m40-r:calc(var(--k)*24px); --m40-card:#FFFFFF; --m40-bd:transparent; --m40-blur:none; --m40-on:#FFFFFF; --m40-act:#0B6249; --m40-act-ink:#FFFFFF; --m40-chip:#111613; --m40-chip-ink:#FFFFFF;
+  --m40-line:#0B6249; --m40-area:#2E9C78; --m40-bar:rgba(11,98,73,.18); --m40-bar-on:#0B6249; --m40-glow:none;
+  --m40-hero:radial-gradient(130% 95% at 100% 0%,#14614B 0%,#0E5440 34%,#0A4232 62%,#07311F 100%);
+  --m40-hero-ink:#FFFFFF; --m40-hero-mut:rgba(255,255,255,.82); --m40-hero-b1:#FFFFFF; --m40-hero-b1-ink:#0A3B2E; --m40-hero-b2:rgba(255,255,255,.14); --m40-hero-b2-ink:#FFFFFF; --m40-hero-track:rgba(255,255,255,.22);
+  --m40-hero-sh:0 calc(var(--k)*22px) calc(var(--k)*44px) calc(var(--k)*-24px) rgba(6,40,31,.6); --m40-hero-bd:none;
+  --m59-acc:#0B6249; --m59-acc-rgb:11,98,73;
+  --acc:#0B6249; --acc-ink:#FFFFFF; --acc-weak:rgba(11,98,73,.10); --acc-press:#0A5440;
+  --m72-r:calc(var(--k)*24px); --m72-r2:calc(var(--k)*18px); --m72-r3:calc(var(--k)*14px); --m72-rb:calc(var(--k)*999px); --m72-bh:calc(var(--k)*52px); --m72-bd:0px; --m72-bdc:transparent; --m72-in:#F4F6F4; --m72-inb:rgba(17,22,19,.12);
+  --m72-nav:rgba(255,255,255,.84); --m72-nav-ink:#59625D; --m72-nav-on:#0A5440; --m72-nav-pill:rgba(11,98,73,.11); --m72-nav-r:calc(var(--k)*30px); --m72-nav-g:calc(var(--k)*12px); --m72-nav-bd:1px solid rgba(17,22,19,.06);
+  --m72-nav-sh:0 calc(var(--k)*10px) calc(var(--k)*30px) calc(var(--k)*-12px) rgba(17,22,19,.24);
+  --m72-plus:#0B6249; --m72-plus-ink:#FFFFFF; --m72-up:#137A4B; --m72-up-w:rgba(19,122,75,.10); --m72-dn:#B42318; --m72-dn-w:rgba(180,35,24,.09); --m72-tip:#111613; --m72-tip-ink:#FFFFFF;
+  --m72-deep:#111613; --m72-fill-d:#0A5440; --m72-fill:#0B6249; --m72-fill-l:#CFE5DB; --m72-onf:#FFFFFF; --m72-onf-m:rgba(255,255,255,.84); --m72-acc-rgb:11,98,73; --m72-sh-rgb:17,22,19;
+  --m72-hero-inv:#0A3B2E; --m72-sfa:#0B6249; --m72-sfs:#FFFFFF; --m95-glow:rgba(255,255,255,.55); --m95-blend:soft-light;
+  --m102-ease:linear(0, 0.017, 0.06, 0.121, 0.192, 0.269, 0.347, 0.424, 0.498, 0.566, 0.629, 0.686, 0.737, 0.781, 0.82, 0.854, 0.883, 0.907, 0.928, 0.945, 0.958, 0.97, 0.979, 0.986, 0.991, 0.996, 0.999, 1.001, 1.003, 1.004, 1.005, 1.005, 1.005, 1.005, 1.005, 1.004, 1.004, 1.004, 1.003, 1.003, 1.002, 1.002, 1.002, 1); --m102-dur:.52s;
 }
-/* ---------- Металл ---------- */
+/* ---------- iPhone ---------- */
+html.m72[data-lk="liq"], .m95-pv[data-lk="liq"]{
+  --bg:#F2F2F7; --surface:#FFFFFF; --surface-2:#EDEDF1; --ink:#0A0A0C; --muted:#58585C; --line:rgba(60,60,67,.16); --track:rgba(120,120,128,.16); --m8-track:rgba(120,120,128,.16);
+  --brand:#111113; --brand-ink:#000000; --brand-weak:rgba(120,120,128,.14); --info:#111113; --cu:#111113; --save:#111113;
+  --m-hero:#1C1C1E; --m-hero-2:#2C2C2E; --m-hero-sh:rgba(0,0,0,.35); --m-on-navy:#636366; --m-navy:#0A0A0C;
+  --m-leaf:#1E7B3A; --m-leaf-weak:rgba(52,199,89,.14); --in:#1E7B3A; --m11-go:#1E7B3A; --m-sun:#B25000; --gold:#8A4A00; --warn:#8A4A00; --warn-weak:rgba(255,149,0,.15); --m8-sun-weak:rgba(255,149,0,.15);
+  --m-clay:#B5000F; --danger:#B5000F; --danger-weak:rgba(255,59,48,.12); --m-clay-weak:rgba(255,59,48,.12); --out:#B5000F; --m-clay-ink:#A50011; --m-clay-line:rgba(255,59,48,.3);
+  --m-grape:#111113; --m-grape-weak:rgba(120,120,128,.14); --m38-lime:#111113; --m38-on-lime:#FFFFFF; --m36-on:#FFFFFF;
+  --m11-lav:rgba(120,120,128,.14); --m11-lav-ink:#111113;
+  --shadow:none; --shadow-lg:0 calc(var(--k)*12px) calc(var(--k)*40px) calc(var(--k)*-12px) rgba(0,0,0,.2); --m8-glass:rgba(255,255,255,.74);
+  --font-body:-apple-system,BlinkMacSystemFont,'SF Pro Text','Mira Inter','Inter','Segoe UI',system-ui,sans-serif; --font-num:-apple-system,BlinkMacSystemFont,'SF Pro Display','Mira Inter','Inter','Segoe UI',system-ui,sans-serif; --m66-head:-apple-system,BlinkMacSystemFont,'SF Pro Display','Mira Inter','Inter','Segoe UI',system-ui,sans-serif;
+  --c1:#34C759; --c2:#FF9500; --c3:#FF2D55; --c4:#AF52DE; --c5:#8E8E93; --t1:rgba(52,199,89,.14); --t2:rgba(255,149,0,.14); --t3:rgba(255,45,85,.12); --t4:rgba(175,82,222,.12); --t5:rgba(142,142,147,.16);
+  --m40-r:calc(var(--k)*26px); --m40-card:#FFFFFF; --m40-bd:transparent; --m40-blur:none; --m40-on:#FFFFFF; --m40-act:#111113; --m40-act-ink:#FFFFFF; --m40-chip:#111113; --m40-chip-ink:#FFFFFF;
+  --m40-line:#1E7B3A; --m40-area:#34C759; --m40-bar:rgba(120,120,128,.2); --m40-bar-on:#111113; --m40-glow:none;
+  --m40-hero:linear-gradient(150deg,#2C2C2E 0%,#1C1C1E 55%,#111113 100%); --m40-hero-ink:#FFFFFF; --m40-hero-mut:rgba(235,235,245,.74); --m40-hero-b1:#FFFFFF; --m40-hero-b1-ink:#000000; --m40-hero-b2:rgba(255,255,255,.14); --m40-hero-b2-ink:#FFFFFF; --m40-hero-track:rgba(255,255,255,.2);
+  --m40-hero-sh:0 calc(var(--k)*18px) calc(var(--k)*36px) calc(var(--k)*-20px) rgba(0,0,0,.45); --m40-hero-bd:none;
+  --m59-acc:#111113; --m59-acc-rgb:17,17,19;
+  --acc:#111113; --acc-ink:#FFFFFF; --acc-weak:rgba(120,120,128,.14); --acc-press:#000000;
+  --m72-r:calc(var(--k)*26px); --m72-r2:calc(var(--k)*20px); --m72-r3:calc(var(--k)*14px); --m72-rb:calc(var(--k)*999px); --m72-bh:calc(var(--k)*50px); --m72-bd:0px; --m72-bdc:transparent; --m72-in:#EEEEF0; --m72-inb:transparent;
+  --m72-nav:rgba(250,250,252,.6); --m72-nav-ink:#3C3C43; --m72-nav-on:#000000; --m72-nav-pill:rgba(120,120,128,.16); --m72-nav-r:calc(var(--k)*999px); --m72-nav-g:calc(var(--k)*14px); --m72-nav-bd:1px solid rgba(255,255,255,.72);
+  --m72-nav-sh:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(0,0,0,.04), 0 calc(var(--k)*10px) calc(var(--k)*30px) calc(var(--k)*-10px) rgba(0,0,0,.24);
+  --m72-plus:#111113; --m72-plus-ink:#FFFFFF; --m72-up:#1E7B3A; --m72-up-w:rgba(52,199,89,.14); --m72-dn:#B5000F; --m72-dn-w:rgba(255,59,48,.12); --m72-tip:#1C1C1E; --m72-tip-ink:#FFFFFF;
+  --m72-deep:#000000; --m72-fill-d:#1C1C1E; --m72-fill:#111113; --m72-fill-l:#D1D1D6; --m72-onf:#FFFFFF; --m72-onf-m:rgba(255,255,255,.8); --m72-acc-rgb:17,17,19; --m72-sh-rgb:0,0,0;
+  --m72-hero-inv:#1C1C1E; --m72-sfa:#111113; --m72-sfs:#FFFFFF; --m95-glow:rgba(255,255,255,.9); --m95-blend:soft-light;
+  --m102-ease:linear(0, 0.017, 0.06, 0.121, 0.192, 0.269, 0.347, 0.424, 0.498, 0.566, 0.629, 0.686, 0.737, 0.781, 0.82, 0.854, 0.883, 0.907, 0.928, 0.945, 0.958, 0.97, 0.979, 0.986, 0.991, 0.996, 0.999, 1.001, 1.003, 1.004, 1.005, 1.005, 1.005, 1.005, 1.005, 1.004, 1.004, 1.004, 1.003, 1.003, 1.002, 1.002, 1.002, 1); --m102-dur:.52s;
+}
+/* ---------- Android ---------- */
+html.m72[data-lk="expr"], .m95-pv[data-lk="expr"]{
+  --bg:#FFF7FA; --surface:#F9EEF4; --surface-2:#F1E5EC; --ink:#201A1E; --muted:#4F444B; --line:#D3C2CB; --track:#EFE0E8; --m8-track:#EFE0E8;
+  --brand:#7E3F74; --brand-ink:#6F3366; --brand-weak:#FFD7F3; --info:#7E3F74; --cu:#7E3F74; --save:#7E3F74;
+  --m-hero:#6F3366; --m-hero-2:#5A2753; --m-hero-sh:rgba(32,26,30,.25); --m-on-navy:#4F444B; --m-navy:#201A1E;
+  --m-leaf:#2E6B30; --m-leaf-weak:rgba(46,107,48,.12); --in:#2E6B30; --m11-go:#2E6B30; --m-sun:#8A5100; --gold:#7A4600; --warn:#7A4600; --warn-weak:rgba(255,183,102,.26); --m8-sun-weak:rgba(255,183,102,.26);
+  --m-clay:#BA1A1A; --danger:#BA1A1A; --danger-weak:#FFDAD6; --m-clay-weak:#FFDAD6; --out:#BA1A1A; --m-clay-ink:#93000A; --m-clay-line:rgba(186,26,26,.3);
+  --m-grape:#81533F; --m-grape-weak:#FFDBCC; --m38-lime:#7E3F74; --m38-on-lime:#FFFFFF; --m36-on:#FFFFFF;
+  --m11-lav:#FFD7F3; --m11-lav-ink:#6F3366;
+  --shadow:none; --shadow-lg:0 calc(var(--k)*4px) calc(var(--k)*8px) calc(var(--k)*3px) rgba(32,26,30,.08), 0 1px calc(var(--k)*3px) rgba(32,26,30,.16); --m8-glass:#F5EAEF;
+  --font-body:'Mira Roboto Flex','Roboto Flex',Roboto,'Mira Inter',system-ui,sans-serif; --font-num:'Mira Roboto Flex','Roboto Flex',Roboto,'Mira Inter',system-ui,sans-serif; --m66-head:'Mira Roboto Flex','Roboto Flex',Roboto,'Mira Inter',system-ui,sans-serif;
+  --c1:#8B4A80; --c2:#81533F; --c3:#2E6B30; --c4:#8A5100; --c5:#81737B; --t1:#FFD7F3; --t2:#FFDBCC; --t3:rgba(46,107,48,.14); --t4:rgba(255,183,102,.28); --t5:#EFE0E8;
+  --m40-r:calc(var(--k)*28px); --m40-card:#F9EEF4; --m40-bd:transparent; --m40-blur:none; --m40-on:#FFFFFF; --m40-act:#7E3F74; --m40-act-ink:#FFFFFF; --m40-chip:#F9DAED; --m40-chip-ink:#2A1724;
+  --m40-line:#8B4A80; --m40-area:#C77DB9; --m40-bar:#EFE0E8; --m40-bar-on:#8B4A80; --m40-glow:none;
+  --m40-hero:#FFD7F3; --m40-hero-ink:#380035; --m40-hero-mut:#6F3366; --m40-hero-b1:#7E3F74; --m40-hero-b1-ink:#FFFFFF; --m40-hero-b2:rgba(139,74,128,.12); --m40-hero-b2-ink:#380035; --m40-hero-track:rgba(56,0,53,.12);
+  --m40-hero-sh:none; --m40-hero-bd:none;
+  --m59-acc:#7E3F74; --m59-acc-rgb:126,63,116;
+  --acc:#7E3F74; --acc-ink:#FFFFFF; --acc-weak:#FFD7F3; --acc-press:#6F3366;
+  --m72-r:calc(var(--k)*28px); --m72-r2:calc(var(--k)*20px); --m72-r3:calc(var(--k)*16px); --m72-rb:calc(var(--k)*999px); --m72-bh:calc(var(--k)*52px); --m72-bd:0px; --m72-bdc:transparent; --m72-in:#EFE5E9; --m72-inb:#81737B;
+  --m72-nav:#F5EAEF; --m72-nav-ink:#4F444B; --m72-nav-on:#2A1724; --m72-nav-pill:#F9DAED; --m72-nav-r:0px; --m72-nav-g:0px; --m72-nav-bd:0; --m72-nav-sh:none;
+  --m72-plus:#FFD7F3; --m72-plus-ink:#380035; --m72-up:#2E6B30; --m72-up-w:rgba(46,107,48,.12); --m72-dn:#BA1A1A; --m72-dn-w:#FFDAD6; --m72-tip:#362F33; --m72-tip-ink:#F9EEF2;
+  --m72-deep:#201A1E; --m72-fill-d:#6F3366; --m72-fill:#7E3F74; --m72-fill-l:#F0C4E5; --m72-onf:#FFFFFF; --m72-onf-m:rgba(255,255,255,.85); --m72-acc-rgb:126,63,116; --m72-sh-rgb:32,26,30;
+  --m72-hero-inv:#380035; --m72-sfa:#7E3F74; --m72-sfs:#FFFFFF; --m95-glow:transparent; --m95-blend:normal;
+  --m102-ease:linear(0, 0.017, 0.062, 0.125, 0.2, 0.281, 0.364, 0.445, 0.523, 0.595, 0.661, 0.721, 0.773, 0.819, 0.859, 0.892, 0.92, 0.943, 0.962, 0.977, 0.989, 0.998, 1.004, 1.009, 1.012, 1.014, 1.015, 1.015, 1.015, 1.014, 1.013, 1.012, 1.011, 1.009, 1.008, 1.007, 1.006, 1.005, 1.004, 1.003, 1.003, 1.002, 1.002, 1); --m102-dur:.44s;
+}
+/* ---------- Тёплый ---------- */
+html.m72[data-lk="clay"], .m95-pv[data-lk="clay"]{
+  --bg:#FFF5F1; --surface:#FFFFFF; --surface-2:#FCEAE3; --ink:#22161A; --muted:#6A5258; --line:rgba(34,22,26,.09); --track:rgba(34,22,26,.07); --m8-track:rgba(34,22,26,.07);
+  --brand:#A82A1C; --brand-ink:#8E2316; --brand-weak:rgba(210,57,43,.10); --info:#A82A1C; --cu:#A82A1C; --save:#A82A1C;
+  --m-hero:#8F2419; --m-hero-2:#B03023; --m-hero-sh:rgba(143,36,25,.3); --m-on-navy:#6A5258; --m-navy:#22161A;
+  --m-leaf:#16794C; --m-leaf-weak:rgba(22,121,76,.10); --in:#16794C; --m11-go:#16794C; --m-sun:#A35407; --gold:#8F4A06; --warn:#8F4A06; --warn-weak:rgba(255,184,69,.22); --m8-sun-weak:rgba(255,184,69,.22);
+  --m-clay:#B42318; --danger:#B42318; --danger-weak:rgba(180,35,24,.09); --m-clay-weak:rgba(180,35,24,.09); --out:#B42318; --m-clay-ink:#912018; --m-clay-line:rgba(180,35,24,.28);
+  --m-grape:#7A3E9D; --m-grape-weak:rgba(122,62,157,.10); --m38-lime:#C93A27; --m38-on-lime:#FFFFFF; --m36-on:#FFFFFF;
+  --m11-lav:rgba(210,57,43,.10); --m11-lav-ink:#8E2316;
+  --shadow:none; --shadow-lg:0 calc(var(--k)*20px) calc(var(--k)*44px) calc(var(--k)*-20px) rgba(34,22,26,.25); --m8-glass:#FFFFFF;
+  --font-body:'Mira Onest','Onest','Segoe UI',system-ui,sans-serif; --font-num:'Mira Onest','Onest','Segoe UI',system-ui,sans-serif; --m66-head:'Mira Onest','Onest','Segoe UI',system-ui,sans-serif;
+  --c1:#D2392B; --c2:#F2A33A; --c3:#16794C; --c4:#7A3E9D; --c5:#B79AA1; --t1:rgba(210,57,43,.11); --t2:rgba(255,184,69,.2); --t3:rgba(22,121,76,.11); --t4:rgba(122,62,157,.11); --t5:rgba(183,154,161,.16);
+  --m40-r:calc(var(--k)*22px); --m40-card:#FFFFFF; --m40-bd:transparent; --m40-blur:none; --m40-on:#FFFFFF; --m40-act:#C93A27; --m40-act-ink:#FFFFFF; --m40-chip:#22161A; --m40-chip-ink:#FFFFFF;
+  --m40-line:#C93A27; --m40-area:#FF8A78; --m40-bar:rgba(210,57,43,.16); --m40-bar-on:#C93A27; --m40-glow:none;
+  --m40-hero:linear-gradient(135deg,#FF9A85 0%,#FFB08F 100%); --m40-hero-ink:#22161A; --m40-hero-mut:#5A2E26; --m40-hero-b1:#22161A; --m40-hero-b1-ink:#FFFFFF; --m40-hero-b2:rgba(255,255,255,.55); --m40-hero-b2-ink:#22161A; --m40-hero-track:rgba(34,22,26,.14);
+  --m40-hero-sh:none; --m40-hero-bd:none;
+  --m59-acc:#C93A27; --m59-acc-rgb:210,57,43;
+  --acc:#C93A27; --acc-ink:#FFFFFF; --acc-weak:rgba(210,57,43,.10); --acc-press:#A82A1C;
+  --m72-r:calc(var(--k)*22px); --m72-r2:calc(var(--k)*18px); --m72-r3:calc(var(--k)*14px); --m72-rb:calc(var(--k)*16px); --m72-bh:calc(var(--k)*54px); --m72-bd:0px; --m72-bdc:transparent; --m72-in:#FCEAE3; --m72-inb:rgba(34,22,26,.12);
+  --m72-nav:#FFFFFF; --m72-nav-ink:#6A5258; --m72-nav-on:#C2321F; --m72-nav-pill:rgba(210,57,43,.10); --m72-nav-r:0px; --m72-nav-g:0px; --m72-nav-bd:0; --m72-nav-sh:0 -1px 0 rgba(34,22,26,.08);
+  --m72-plus:#C93A27; --m72-plus-ink:#FFFFFF; --m72-up:#16794C; --m72-up-w:rgba(22,121,76,.10); --m72-dn:#B42318; --m72-dn-w:rgba(180,35,24,.09); --m72-tip:#22161A; --m72-tip-ink:#FFFFFF;
+  --m72-deep:#22161A; --m72-fill-d:#A82A1E; --m72-fill:#C93A27; --m72-fill-l:#FFC9BE; --m72-onf:#FFFFFF; --m72-onf-m:rgba(255,255,255,.86); --m72-acc-rgb:210,57,43; --m72-sh-rgb:34,22,26;
+  --m72-hero-inv:#22161A; --m72-sfa:#C93A27; --m72-sfs:#FFFFFF; --m95-glow:transparent; --m95-blend:normal;
+  --m102-ease:linear(0, 0.025, 0.092, 0.185, 0.294, 0.41, 0.525, 0.633, 0.732, 0.819, 0.892, 0.952, 0.999, 1.034, 1.058, 1.074, 1.082, 1.083, 1.081, 1.075, 1.067, 1.058, 1.048, 1.039, 1.03, 1.021, 1.014, 1.008, 1.003, 1, 0.997, 0.995, 0.994, 0.993, 0.993, 0.993, 0.994, 0.994, 0.995, 0.996, 0.997, 0.998, 0.998, 1); --m102-dur:.58s;
+}
+/* ---------- Журнал ---------- */
+html.m72[data-lk="brut"], .m95-pv[data-lk="brut"]{
+  --bg:#FAFAF8; --surface:#FFFFFF; --surface-2:#F2F1EC; --ink:#141414; --muted:#5C5B57; --line:#E3E1DA; --track:#ECEAE4; --m8-track:#ECEAE4;
+  --brand:#8F1D2C; --brand-ink:#711522; --brand-weak:rgba(143,29,44,.08); --info:#8F1D2C; --cu:#8F1D2C; --save:#8F1D2C;
+  --m-hero:#141414; --m-hero-2:#2A2A2A; --m-hero-sh:rgba(20,20,20,.2); --m-on-navy:#5C5B57; --m-navy:#141414;
+  --m-leaf:#1F6B3A; --m-leaf-weak:rgba(31,107,58,.09); --in:#1F6B3A; --m11-go:#1F6B3A; --m-sun:#9A4D00; --gold:#7F4300; --warn:#7F4300; --warn-weak:rgba(214,138,30,.14); --m8-sun-weak:rgba(214,138,30,.14);
+  --m-clay:#B42318; --danger:#B42318; --danger-weak:rgba(180,35,24,.08); --m-clay-weak:rgba(180,35,24,.08); --out:#B42318; --m-clay-ink:#912018; --m-clay-line:rgba(180,35,24,.3);
+  --m-grape:#8F1D2C; --m-grape-weak:rgba(143,29,44,.08); --m38-lime:#141414; --m38-on-lime:#FFFFFF; --m36-on:#FFFFFF;
+  --m11-lav:#F2F1EC; --m11-lav-ink:#141414;
+  --shadow:0 0 0 1px #E3E1DA; --shadow-lg:0 0 0 1px #D8D6CE, 0 calc(var(--k)*18px) calc(var(--k)*40px) calc(var(--k)*-24px) rgba(20,20,20,.2); --m8-glass:#FFFFFF;
+  --font-body:'Mira Inter','Inter','Segoe UI',system-ui,sans-serif; --font-num:'Mira Serif Display','Mira Serif','Noto Serif Display',Georgia,serif; --m66-head:'Mira Serif Display','Mira Serif','Noto Serif Display',Georgia,serif;
+  --c1:#141414; --c2:#8F1D2C; --c3:#C08A2D; --c4:#4F6B5C; --c5:#A8A6A0; --t1:rgba(20,20,20,.07); --t2:rgba(143,29,44,.08); --t3:rgba(192,138,45,.12); --t4:rgba(79,107,92,.1); --t5:rgba(168,166,160,.14);
+  --m40-r:calc(var(--k)*12px); --m40-card:#FFFFFF; --m40-bd:#E3E1DA; --m40-blur:none; --m40-on:#FFFFFF; --m40-act:#141414; --m40-act-ink:#FFFFFF; --m40-chip:#141414; --m40-chip-ink:#FFFFFF;
+  --m40-line:#141414; --m40-area:#8F1D2C; --m40-bar:#E3E1DA; --m40-bar-on:#141414; --m40-glow:none;
+  --m40-hero:#FFFFFF; --m40-hero-ink:#141414; --m40-hero-mut:#5C5B57; --m40-hero-b1:#141414; --m40-hero-b1-ink:#FFFFFF; --m40-hero-b2:#F2F1EC; --m40-hero-b2-ink:#141414; --m40-hero-track:#ECEAE4;
+  --m40-hero-sh:0 0 0 1px #E3E1DA; --m40-hero-bd:none;
+  --m59-acc:#8F1D2C; --m59-acc-rgb:143,29,44;
+  --acc:#141414; --acc-ink:#FFFFFF; --acc-weak:#F2F1EC; --acc-press:#000000;
+  --m72-r:calc(var(--k)*12px); --m72-r2:calc(var(--k)*10px); --m72-r3:calc(var(--k)*8px); --m72-rb:calc(var(--k)*10px); --m72-bh:calc(var(--k)*50px); --m72-bd:1px; --m72-bdc:#E3E1DA; --m72-in:#FFFFFF; --m72-inb:#CFCDC5;
+  --m72-nav:#FAFAF8; --m72-nav-ink:#5C5B57; --m72-nav-on:#141414; --m72-nav-pill:transparent; --m72-nav-r:0px; --m72-nav-g:0px; --m72-nav-bd:0; --m72-nav-sh:0 -1px 0 #E3E1DA;
+  --m72-plus:#141414; --m72-plus-ink:#FFFFFF; --m72-up:#1F6B3A; --m72-up-w:rgba(31,107,58,.09); --m72-dn:#B42318; --m72-dn-w:rgba(180,35,24,.08); --m72-tip:#141414; --m72-tip-ink:#FFFFFF;
+  --m72-deep:#141414; --m72-fill-d:#000000; --m72-fill:#141414; --m72-fill-l:#D8D6CE; --m72-onf:#FFFFFF; --m72-onf-m:rgba(255,255,255,.84); --m72-acc-rgb:20,20,20; --m72-sh-rgb:20,20,20;
+  --m72-hero-inv:#141414; --m72-sfa:#141414; --m72-sfs:#FFFFFF; --m95-glow:transparent; --m95-blend:normal;
+  --m102-ease:linear(0, 0.02, 0.07, 0.137, 0.213, 0.292, 0.369, 0.444, 0.513, 0.576, 0.633, 0.684, 0.728, 0.768, 0.802, 0.832, 0.857, 0.879, 0.898, 0.914, 0.928, 0.94, 0.949, 0.958, 0.965, 0.97, 0.975, 0.979, 0.983, 0.986, 0.988, 0.99, 0.992, 0.993, 0.994, 0.995, 0.996, 0.997, 0.997, 0.998, 0.998, 0.999, 0.999, 1); --m102-dur:.3s;
+}
+/* ---------- Про ---------- */
 html.m72[data-lk="metal"], .m95-pv[data-lk="metal"]{
-  --bg:#0F1013; --surface:#17191D; --surface-2:#1F2227; --ink:#ECEDEF; --muted:#A1A5AE; --line:#2B2E35; --track:#262930; --m8-track:#262930;
-  --brand:#D9BC84; --brand-ink:#E8D3A6; --brand-weak:rgba(217,188,132,.12); --info:#D9BC84; --cu:#D9BC84; --save:#D9BC84;
-  --m-hero:#23262B; --m-hero-2:#17191D; --m-hero-sh:rgba(0,0,0,.6); --m-on-navy:#A1A5AE; --m-navy:#ECEDEF;
-  --m-leaf:#6EE7B7; --m-leaf-weak:rgba(110,231,183,.12); --in:#6EE7B7; --m11-go:#6EE7B7; --m-sun:#F4B860; --gold:#E8C27A; --warn:#F4B860; --warn-weak:rgba(244,184,96,.12); --m8-sun-weak:rgba(244,184,96,.12);
-  --m-clay:#FF8F7E; --danger:#FF8F7E; --danger-weak:rgba(255,143,126,.13); --m-clay-weak:rgba(255,143,126,.13); --out:#FF8F7E; --m-clay-ink:#FFB3A6; --m-clay-line:rgba(255,143,126,.4);
-  --m-grape:#C9CED6; --m-grape-weak:rgba(201,206,214,.10); --m38-lime:#D9BC84; --m38-on-lime:#1A1408; --m36-on:#1A1408;
-  --m11-lav:rgba(217,188,132,.12); --m11-lav-ink:#E8D3A6;
-  --shadow:inset 0 1px 0 rgba(255,255,255,.045), 0 0 0 1px #24272D; --shadow-lg:inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 1px #2E3138, 0 calc(var(--k)*26px) calc(var(--k)*52px) calc(var(--k)*-26px) rgba(0,0,0,.85); --m8-glass:rgba(23,25,29,.96);
-  --font-body:'Mira Inter Tight','Inter Tight','Segoe UI',system-ui,sans-serif; --font-num:'Mira Inter Tight','Inter Tight','Segoe UI',system-ui,sans-serif; --m66-head:'Mira Inter Tight','Inter Tight','Segoe UI',system-ui,sans-serif;
-  --c1:#D9BC84; --c2:#6EE7B7; --c3:#F4A261; --c4:#C9CED6; --c5:#6B7078; --t1:rgba(217,188,132,.12); --t2:rgba(110,231,183,.12); --t3:rgba(244,162,97,.12); --t4:rgba(201,206,214,.10); --t5:rgba(107,112,120,.18);
-  --m40-r:calc(var(--k)*22px); --m40-card:#17191D; --m40-bd:#2B2E35; --m40-blur:none; --m40-on:#1A1408; --m40-act:#D9BC84; --m40-act-ink:#1A1408; --m40-chip:#D9BC84; --m40-chip-ink:#1A1408;
-  --m40-line:#6EE7B7; --m40-area:#6EE7B7; --m40-bar:#353840; --m40-bar-on:#D9BC84; --m40-glow:none;
-  --m40-hero:linear-gradient(140deg,#2D3036 0%,#18191D 46%,#25282D 100%); --m40-hero-ink:#F2F2F3; --m40-hero-mut:#A1A5AE; --m40-hero-b1:#D9BC84; --m40-hero-b1-ink:#1A1408; --m40-hero-b2:rgba(255,255,255,.07); --m40-hero-b2-ink:#ECEDEF; --m40-hero-track:#2B2E35;
-  --m40-hero-sh:inset 0 1px 0 rgba(255,255,255,.08), 0 calc(var(--k)*26px) calc(var(--k)*50px) calc(var(--k)*-26px) rgba(0,0,0,.9); --m40-hero-bd:1px solid #3A3D44;
-  --m59-acc:#D9BC84; --m59-acc-rgb:217,188,132;
-  --acc:#D9BC84; --acc-ink:#1A1408; --acc-weak:rgba(217,188,132,.12); --acc-press:#C9AA70;
-  --m72-r:calc(var(--k)*22px); --m72-r2:calc(var(--k)*16px); --m72-r3:calc(var(--k)*12px); --m72-rb:calc(var(--k)*14px); --m72-bh:calc(var(--k)*52px); --m72-bd:1px; --m72-bdc:#2B2E35; --m72-in:#131518; --m72-inb:#3A3D44;
-  --m72-nav:rgba(22,24,28,.86); --m72-nav-ink:#8E929B; --m72-nav-on:#E8D3A6; --m72-nav-pill:rgba(217,188,132,.13); --m72-nav-r:calc(var(--k)*26px); --m72-nav-g:calc(var(--k)*12px); --m72-nav-bd:1px solid #2E3138; --m72-nav-sh:inset 0 1px 0 rgba(255,255,255,.05), 0 calc(var(--k)*18px) calc(var(--k)*40px) calc(var(--k)*-16px) rgba(0,0,0,.85);
-  --m72-plus:#D9BC84; --m72-plus-ink:#1A1408; --m72-up:#6EE7B7; --m72-up-w:rgba(110,231,183,.12); --m72-dn:#FF8F7E; --m72-dn-w:rgba(255,143,126,.13); --m72-tip:#ECEDEF; --m72-tip-ink:#0F1013;
-  --m72-deep:#0A0B0D; --m72-fill-d:#2B2E35; --m72-fill:#3A3328; --m72-fill-l:#3A3D44; --m72-onf:#ECEDEF; --m72-onf-m:#E8D3A6; --m72-acc-rgb:217,188,132; --m72-sh-rgb:0,0,0;
-  --m72-hero-inv:#18191D; --m72-sfa:#D9BC84; --m72-sfs:#1A1408; --m59-on-danger:#1A0906; --m95-glow:rgba(232,211,166,.30); --m95-blend:screen;
+  --bg:#0B0C0E; --surface:#15171A; --surface-2:#1D2024; --ink:#ECEEF0; --muted:#9BA1A9; --line:#272A30; --track:#23262B; --m8-track:#23262B;
+  --brand:#3DDC84; --brand-ink:#7AF0AE; --brand-weak:rgba(61,220,132,.12); --info:#3DDC84; --cu:#3DDC84; --save:#3DDC84;
+  --m-hero:#15171A; --m-hero-2:#0E1012; --m-hero-sh:rgba(0,0,0,.6); --m-on-navy:#9BA1A9; --m-navy:#ECEEF0;
+  --m-leaf:#3DDC84; --m-leaf-weak:rgba(61,220,132,.12); --in:#3DDC84; --m11-go:#3DDC84; --m-sun:#F5B544; --gold:#F5B544; --warn:#F5B544; --warn-weak:rgba(245,181,68,.12); --m8-sun-weak:rgba(245,181,68,.12);
+  --m-clay:#FF6B5E; --danger:#FF6B5E; --danger-weak:rgba(255,107,94,.13); --m-clay-weak:rgba(255,107,94,.13); --out:#FF6B5E; --m-clay-ink:#FF9C92; --m-clay-line:rgba(255,107,94,.4);
+  --m-grape:#A9B0BA; --m-grape-weak:rgba(169,176,186,.1); --m38-lime:#3DDC84; --m38-on-lime:#04140B; --m36-on:#04140B;
+  --m11-lav:rgba(61,220,132,.12); --m11-lav-ink:#7AF0AE;
+  --shadow:0 0 0 1px #202328; --shadow-lg:0 0 0 1px #2A2D33, 0 calc(var(--k)*26px) calc(var(--k)*52px) calc(var(--k)*-26px) rgba(0,0,0,.85); --m8-glass:rgba(21,23,26,.96);
+  --font-body:'Mira Inter','Inter','Segoe UI',system-ui,sans-serif; --font-num:'Mira Inter','Inter','Segoe UI',system-ui,sans-serif; --m66-head:'Mira Inter','Inter','Segoe UI',system-ui,sans-serif;
+  --c1:#3DDC84; --c2:#F5B544; --c3:#FF6B5E; --c4:#E58BFF; --c5:#6B7078; --t1:rgba(61,220,132,.12); --t2:rgba(245,181,68,.12); --t3:rgba(255,107,94,.12); --t4:rgba(229,139,255,.12); --t5:rgba(107,112,120,.18);
+  --m40-r:calc(var(--k)*20px); --m40-card:#15171A; --m40-bd:#23262B; --m40-blur:none; --m40-on:#04140B; --m40-act:#3DDC84; --m40-act-ink:#04140B; --m40-chip:#ECEEF0; --m40-chip-ink:#0B0C0E;
+  --m40-line:#3DDC84; --m40-area:#3DDC84; --m40-bar:#2A2D33; --m40-bar-on:#3DDC84; --m40-glow:none;
+  --m40-hero:linear-gradient(160deg,#1A1D21 0%,#121417 60%,#0F1113 100%); --m40-hero-ink:#F2F3F5; --m40-hero-mut:#9BA1A9; --m40-hero-b1:#3DDC84; --m40-hero-b1-ink:#04140B; --m40-hero-b2:rgba(255,255,255,.08); --m40-hero-b2-ink:#ECEEF0; --m40-hero-track:#2A2D33;
+  --m40-hero-sh:0 0 0 1px #23262B, 0 calc(var(--k)*24px) calc(var(--k)*48px) calc(var(--k)*-26px) rgba(0,0,0,.9); --m40-hero-bd:none;
+  --m59-acc:#3DDC84; --m59-acc-rgb:61,220,132;
+  --acc:#3DDC84; --acc-ink:#04140B; --acc-weak:rgba(61,220,132,.12); --acc-press:#2FC273;
+  --m72-r:calc(var(--k)*20px); --m72-r2:calc(var(--k)*14px); --m72-r3:calc(var(--k)*10px); --m72-rb:calc(var(--k)*12px); --m72-bh:calc(var(--k)*50px); --m72-bd:1px; --m72-bdc:#23262B; --m72-in:#101215; --m72-inb:#30343B;
+  --m72-nav:rgba(18,20,23,.84); --m72-nav-ink:#8E949C; --m72-nav-on:#3DDC84; --m72-nav-pill:rgba(61,220,132,.12); --m72-nav-r:calc(var(--k)*22px); --m72-nav-g:calc(var(--k)*12px); --m72-nav-bd:1px solid #262A30; --m72-nav-sh:0 calc(var(--k)*18px) calc(var(--k)*40px) calc(var(--k)*-16px) rgba(0,0,0,.85);
+  --m72-plus:#3DDC84; --m72-plus-ink:#04140B; --m72-up:#3DDC84; --m72-up-w:rgba(61,220,132,.12); --m72-dn:#FF6B5E; --m72-dn-w:rgba(255,107,94,.13); --m72-tip:#ECEEF0; --m72-tip-ink:#0B0C0E;
+  --m72-deep:#060708; --m72-fill-d:#23262B; --m72-fill:#1F3A2B; --m72-fill-l:#30343B; --m72-onf:#ECEEF0; --m72-onf-m:#7AF0AE; --m72-acc-rgb:61,220,132; --m72-sh-rgb:0,0,0;
+  --m72-hero-inv:#0F1113; --m72-sfa:#3DDC84; --m72-sfs:#04140B; --m59-on-danger:#1A0906; --m95-glow:rgba(61,220,132,.28); --m95-blend:screen;
+  --m102-ease:linear(0, 0.02, 0.07, 0.137, 0.213, 0.292, 0.369, 0.444, 0.513, 0.576, 0.633, 0.684, 0.728, 0.768, 0.802, 0.832, 0.857, 0.879, 0.898, 0.914, 0.928, 0.94, 0.949, 0.958, 0.965, 0.97, 0.975, 0.979, 0.983, 0.986, 0.988, 0.99, 0.992, 0.993, 0.994, 0.995, 0.996, 0.997, 0.997, 0.998, 0.998, 0.999, 0.999, 1); --m102-dur:.32s;
 }
 
-/* =================== характер =================== */
-/* общие: цифры одинаковой ширины, заголовки шрифтом оформления */
-html.m72.m95 :is(.m7-h-amt,.m49-big,.m72-k1 b,.m11-nums b,.m7-m-s b){font-variant-numeric:tabular-nums;}
+/* =================== общее =================== */
+/* суммы — цифры одной ширины, главные числа — крупно и шрифтом вида */
+html.m72.m95 :is(.m7-h-amt,.m49-big,.m72-k1 b,.m11-nums b,.m7-m-s b,.m72-hh-sum){font-variant-numeric:tabular-nums;}
 html.m72.m95[data-lk] .m7-hero{background:var(--m40-hero)!important; color:var(--m40-hero-ink)!important; border:var(--m40-hero-bd)!important; box-shadow:var(--m40-hero-sh)!important;}
 html.m72.m95[data-lk] .m7-hero .m7-b1{background:var(--m40-hero-b1)!important; color:var(--m40-hero-b1-ink)!important;}
 html.m72.m95[data-lk] .m7-hero .m7-b2{background:var(--m40-hero-b2)!important; color:var(--m40-hero-b2-ink)!important;}
-
-/* живой фон: облака плывут (только transform — дёшево для телефона) */
-/* у html свой фон, поэтому фон body делаем прозрачным — иначе он закрывает живой слой #m11Aurora (z-index:-1) */
+html.m72.m95[data-lk] .m7-h-amt{font-family:var(--font-num)!important; font-size:2.85rem!important; line-height:1.02!important; letter-spacing:-.03em!important; font-weight:700!important;}
+/* фон страницы: ровный, без пятен (у html свой фон, body прозрачный — иначе закрывает слой #m11Aurora) */
 html.m72.m95[data-lk] body{background:transparent!important;}
 html.m72.m95[data-lk] #m11Aurora{overflow:hidden!important; contain:paint;}
-html.m72.m95[data-lk] #m11Aurora::before{content:none; position:absolute; inset:-25%; pointer-events:none; opacity:0;}
-@keyframes m95drift{0%{transform:translate3d(0,0,0) rotate(0deg) scale(1);} 50%{transform:translate3d(4%,-3%,0) rotate(8deg) scale(1.06);} 100%{transform:translate3d(-3%,4%,0) rotate(-6deg) scale(1.02);}}
-html.m72[data-lk="liq"] #m11Aurora,html.m72[data-lk="liq"] .bp-page{background:#EAF1EE!important;}
-html.m72.m95[data-lk="liq"] #m11Aurora::before{content:""; opacity:1; background:radial-gradient(38% 26% at 14% 12%,#86E8C6 0%,rgba(134,232,198,0) 100%),radial-gradient(34% 24% at 90% 34%,#FFB98F 0%,rgba(255,185,143,0) 100%),radial-gradient(40% 28% at 26% 72%,#D3B0FF 0%,rgba(211,176,255,0) 100%),radial-gradient(30% 22% at 84% 90%,#FFB3C9 0%,rgba(255,179,201,0) 100%),radial-gradient(26% 18% at 60% 52%,#A6EEDC 0%,rgba(166,238,220,0) 100%); animation:m95drift 34s ease-in-out infinite alternate; will-change:transform;}
-html.m72[data-lk="aur"] #m11Aurora,html.m72[data-lk="aur"] .bp-page{background:#F6F5FB!important;}
-html.m72.m95[data-lk="aur"] #m11Aurora::before{content:""; opacity:.9; background:radial-gradient(42% 26% at 10% 6%,#5EEAD4 0%,rgba(94,234,212,0) 100%),radial-gradient(40% 26% at 94% 28%,#D8B4FE 0%,rgba(216,180,254,0) 100%),radial-gradient(40% 26% at 14% 60%,#FDBA8C 0%,rgba(253,186,140,0) 100%),radial-gradient(36% 22% at 88% 80%,#F9A8D4 0%,rgba(249,168,212,0) 100%); animation:m95drift 28s ease-in-out infinite alternate; will-change:transform;}
-html.m72[data-lk="metal"] #m11Aurora{background:radial-gradient(120% 50% at 50% -8%,#1E2127 0%,#0F1013 62%)!important;}
-html.m72[data-lk="expr"] #m11Aurora{background:#F3FAF5!important;}
-html.m72[data-lk="clay"] #m11Aurora{background:#EFE8E6!important;}
-html.m72[data-lk="brut"] #m11Aurora{background:#FFFFFF!important;}
+html.m72.m95[data-lk] #m11Aurora::before{content:none!important;}
+html.m72[data-lk="aur"] #m11Aurora{background:linear-gradient(180deg,#EAF1EC 0px,#F3F4F2 calc(var(--k)*300px))!important;}
+html.m72[data-lk="aur"] .bp-page{background:#F3F4F2!important;}
+html.m72[data-lk="liq"] #m11Aurora,html.m72[data-lk="liq"] .bp-page{background:#F2F2F7!important;}
+html.m72[data-lk="expr"] #m11Aurora,html.m72[data-lk="expr"] .bp-page{background:#FFF7FA!important;}
+html.m72[data-lk="clay"] #m11Aurora{background:linear-gradient(180deg,#FFF5F1 0px,#FFF5F1 100%)!important;}
+html.m72[data-lk="clay"] .bp-page{background:#FFF5F1!important;}
+html.m72[data-lk="brut"] #m11Aurora,html.m72[data-lk="brut"] .bp-page{background:#FAFAF8!important;}
+html.m72[data-lk="metal"] #m11Aurora{background:radial-gradient(120% 46% at 50% -10%,#171A1E 0%,#0B0C0E 62%)!important;}
 
-/* ---------- Стекло ---------- */
-/* стекло — только у парящих слоёв (как у Apple: Liquid Glass — для слоя управления над содержимым); карточки без размытия, чтобы прокрутка не тормозила */
-html.m72[data-lk="liq"] :is(.sheet,header .me-btn,header .icon-btn){-webkit-backdrop-filter:blur(calc(var(--k)*14px)) saturate(1.9); backdrop-filter:blur(calc(var(--k)*14px)) saturate(1.9);}
-html.m72[data-lk="liq"] .bnav .bn-in,html.m72[data-lk="liq"] #m10Plus.m10-plus{-webkit-backdrop-filter:blur(calc(var(--k)*14px)) saturate(1.9) brightness(1.04); backdrop-filter:blur(calc(var(--k)*14px)) saturate(1.9) brightness(1.04);}
+/* =================== Фирменный =================== */
+/* обложка: деньги на изумрудной обложке, как карточка счёта в лучших необанках; кнопки — белая и стеклянная */
+html.m72[data-lk="aur"] .m7-hero{border-radius:calc(var(--k)*28px)!important;}
+html.m72[data-lk="aur"] .m7-hero .m7-b2{-webkit-backdrop-filter:blur(calc(var(--k)*12px)) saturate(1.4); backdrop-filter:blur(calc(var(--k)*12px)) saturate(1.4);}
+html.m72[data-lk="aur"] :is(h1,h2,.section-h h2,.m40-h h2){font-weight:700!important; letter-spacing:-.02em!important;}
+html.m72[data-lk="aur"] .bnav .bn-in,html.m72[data-lk="aur"] #m10Plus.m10-plus{-webkit-backdrop-filter:blur(calc(var(--k)*20px)) saturate(1.6); backdrop-filter:blur(calc(var(--k)*20px)) saturate(1.6);}
+html.m72[data-lk="aur"] .btn-primary{box-shadow:0 calc(var(--k)*10px) calc(var(--k)*22px) calc(var(--k)*-14px) rgba(13,107,80,.8)!important;}
+html.m72[data-lk="aur"] .chip:not(.on){background:var(--surface-2)!important; border-color:transparent!important;}
+html.m72[data-lk="aur"] .sheet{background:#FFFFFF!important;}
+
+/* =================== iPhone =================== */
+/* стекло — только у слоя управления над содержимым (Apple: Liquid Glass — отдельный функциональный слой); списки — белые группы на #F2F2F7 */
+html.m72[data-lk="liq"] :is(.sheet,header .me-btn,header .icon-btn){-webkit-backdrop-filter:blur(calc(var(--k)*18px)) saturate(1.8); backdrop-filter:blur(calc(var(--k)*18px)) saturate(1.8);}
+html.m72[data-lk="liq"] :is(header .me-btn,header .icon-btn){background:rgba(255,255,255,.62)!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 calc(var(--k)*4px) calc(var(--k)*14px) calc(var(--k)*-6px) rgba(0,0,0,.18)!important; border:1px solid rgba(255,255,255,.7)!important;}
+html.m72[data-lk="liq"] .bnav .bn-in,html.m72[data-lk="liq"] #m10Plus.m10-plus{-webkit-backdrop-filter:blur(calc(var(--k)*12px)) saturate(1.9) brightness(1.05); backdrop-filter:blur(calc(var(--k)*12px)) saturate(1.9) brightness(1.05);}
 html.m72[data-lk="liq"][data-m95lens] .bnav .bn-in{backdrop-filter:url(#m95lens) blur(calc(var(--k)*3px)) saturate(1.9) brightness(1.05);}
 html.m72[data-lk="liq"] .bnav .bn-in{position:relative;}
-html.m72[data-lk="liq"] .bnav .bn-in::before{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 42%), radial-gradient(60% 120% at calc(50% + var(--m95tx,0) * 40%) -30%,rgba(255,255,255,.7),transparent 60%); mix-blend-mode:soft-light;}
-html.m72[data-lk="liq"] .bnav .bn-in > button.on .bi{box-shadow:inset 0 1px 0 #FFFFFF, 0 calc(var(--k)*6px) calc(var(--k)*14px) calc(var(--k)*-8px) rgba(20,50,40,.45)!important;}
-html.m72[data-lk="liq"] .m7-hero::after,html.m72[data-lk="liq"] .m72-hh::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:0;
-  background:radial-gradient(70% 80% at calc(70% + var(--m95tx,0) * 30%) calc(-10% + var(--m95ty,0) * 20%),rgba(255,255,255,.95),rgba(255,255,255,0) 60%); mix-blend-mode:soft-light;}
-html.m72[data-lk="liq"] .m7-hero > *,html.m72[data-lk="liq"] .m72-hh > *{position:relative; z-index:1;}
-html.m72[data-lk="liq"] .btn-primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 calc(var(--k)*10px) calc(var(--k)*22px) calc(var(--k)*-12px) rgba(10,110,84,.7)!important;}
-html.m72[data-lk="liq"] .sheet{background:rgba(244,249,247,.84)!important;}
-html.m72[data-lk="liq"] #demoBar{background:rgba(255,255,255,.4)!important; color:#0E1A15!important; -webkit-backdrop-filter:blur(calc(var(--k)*16px)) saturate(1.8); backdrop-filter:blur(calc(var(--k)*16px)) saturate(1.8); box-shadow:inset 0 -1px 0 rgba(255,255,255,.7);}
+html.m72[data-lk="liq"] .bnav .bn-in::before{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 46%), radial-gradient(60% 120% at calc(50% + var(--m95tx,0) * 40%) -30%,rgba(255,255,255,.65),transparent 60%); mix-blend-mode:soft-light;}
+html.m72[data-lk="liq"] .bnav .bn-in > button.on .bi{background:rgba(120,120,128,.16)!important;}
+html.m72[data-lk="liq"] :is(h1){font-size:2.1rem!important; font-weight:700!important; letter-spacing:.01em!important;}
+html.m72[data-lk="liq"] :is(h2,.section-h h2,.m40-h h2){font-weight:600!important; letter-spacing:-.01em!important;}
+html.m72[data-lk="liq"] .m7-hero{border-radius:calc(var(--k)*22px)!important; position:relative; overflow:hidden;}
+html.m72[data-lk="liq"] .m7-hero::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:0; background:linear-gradient(115deg,rgba(255,255,255,0) calc(30% + var(--m95tx,0) * 25%),rgba(255,255,255,.06) calc(42% + var(--m95tx,0) * 25%),rgba(255,255,255,0) calc(54% + var(--m95tx,0) * 25%));}
+html.m72[data-lk="liq"] .m7-hero > *{position:relative; z-index:1;}
+html.m72[data-lk="liq"] .btn-ghost{background:rgba(120,120,128,.14)!important; color:#0A0A0C!important; border:0!important;}
+html.m72[data-lk="liq"] .sheet{background:rgba(248,248,250,.86)!important;}
+html.m72[data-lk="liq"] .card{box-shadow:none!important;}
+html.m72[data-lk="liq"] .seg{background:rgba(118,118,128,.12)!important; border:0!important; padding:2px!important; border-radius:calc(var(--k)*999px)!important;}
+html.m72[data-lk="liq"] .seg button:is(.on,[aria-pressed="true"],[aria-selected="true"],[aria-checked="true"]){background:#FFFFFF!important; color:#0A0A0C!important; box-shadow:0 calc(var(--k)*3px) calc(var(--k)*8px) rgba(0,0,0,.12), 0 1px 1px rgba(0,0,0,.04)!important; border-radius:calc(var(--k)*999px)!important;}
+html.m72[data-lk="liq"] .m59-sw[aria-checked="true"]{background:#34C759!important;}
+html.m72[data-lk="liq"] #demoBar{background:rgba(255,255,255,.5)!important; color:#0A0A0C!important; -webkit-backdrop-filter:blur(calc(var(--k)*16px)) saturate(1.8); backdrop-filter:blur(calc(var(--k)*16px)) saturate(1.8); box-shadow:inset 0 -1px 0 rgba(255,255,255,.7);}
 
-/* ---------- Экспрессия ---------- */
+/* =================== Android =================== */
+/* панель навигации Material 3 Expressive: прижата к низу, ниже прежней; выбранный раздел — «пилюля» за значком */
 html.m72[data-lk="expr"] .bnav{left:0!important; right:0!important; bottom:0!important; gap:0!important; max-width:none!important;}
-html.m72[data-lk="expr"] .bnav .bn-in{height:calc(calc(var(--k)*80px) + env(safe-area-inset-bottom,0px)); padding:0 calc(var(--k)*6px) env(safe-area-inset-bottom,0px)!important; border-radius:calc(var(--k)*28px) calc(var(--k)*28px) 0 0!important;}
-html.m72[data-lk="expr"] .bnav .bn-in > button .bi{width:calc(var(--k)*58px)!important; height:calc(var(--k)*32px)!important; transition:background .25s, width .45s cubic-bezier(.3,1.6,.4,1)!important;}
+html.m72[data-lk="expr"] .bnav .bn-in{height:calc(calc(var(--k)*68px) + env(safe-area-inset-bottom,0px)); padding:0 calc(var(--k)*4px) env(safe-area-inset-bottom,0px)!important; border-radius:0!important;}
+html.m72[data-lk="expr"] .bnav .bn-in > button .bi{width:calc(var(--k)*56px)!important; height:calc(var(--k)*32px)!important; transition:background .2s, width var(--m102-dur) var(--m102-ease)!important;}
 html.m72[data-lk="expr"] .bnav .bn-in > button:not(.on) .bi{width:calc(var(--k)*32px)!important;}
-html.m72[data-lk="expr"] #m10Plus.m10-plus{border-radius:calc(var(--k)*20px)!important; margin:calc(var(--k)*8px) calc(var(--k)*8px) 0 0!important; height:calc(var(--k)*56px)!important;}
-html.m72[data-lk="expr"] :is(.btn,.chip,.m72-listen,.m72-ab,.m7-hero .m7-b1,.m7-hero .m7-b2){transition:border-radius .42s cubic-bezier(.34,1.28,.5,1), transform .45s cubic-bezier(.3,1.6,.4,1), background .2s!important;}
+html.m72[data-lk="expr"] .bnav .bn-in > button .bl{font-weight:500!important; font-size:9pt!important;}
+html.m72[data-lk="expr"] .bnav .bn-in > button.on .bl{font-weight:700!important;}
+/* плавающая кнопка — квадрат со скруглением 16 (как FAB Material 3) */
+html.m72[data-lk="expr"] #m10Plus.m10-plus{border-radius:calc(var(--k)*18px)!important; margin:calc(var(--k)*8px) calc(var(--k)*8px) 0 0!important; height:calc(var(--k)*56px)!important; box-shadow:0 calc(var(--k)*4px) calc(var(--k)*8px) calc(var(--k)*3px) rgba(32,26,30,.1), 0 1px calc(var(--k)*3px) rgba(32,26,30,.18)!important;}
+/* формы меняются при нажатии: круглая кнопка становится квадратнее и пружинит обратно */
+html.m72[data-lk="expr"] :is(.btn,.chip,.m72-listen,.m72-ab,.m7-hero .m7-b1,.m7-hero .m7-b2){transition:border-radius var(--m102-dur) var(--m102-ease), background .2s!important;}
 html.m72[data-lk="expr"] :is(.btn,.chip,.m72-listen,.m72-ab).m95-dn,html.m72[data-lk="expr"] .m7-hero :is(.m7-b1,.m7-b2).m95-dn{border-radius:calc(var(--k)*12px)!important;}
-html.m72[data-lk="expr"] .seg button{transition:flex-grow .45s cubic-bezier(.3,1.6,.4,1), background .2s!important;}
-html.m72[data-lk="expr"] .seg button:is(.on,[aria-pressed="true"],[aria-selected="true"],[aria-checked="true"]){flex-grow:1.5!important; font-weight:800!important;}
-html.m72[data-lk="expr"] .m7-hero::before{content:""; position:absolute; width:calc(var(--k)*190px); height:calc(var(--k)*190px); right:calc(var(--k)*-46px); top:calc(var(--k)*-52px); pointer-events:none; z-index:0; opacity:.16; background:#B8F0D2;
-  clip-path:polygon(50% 0%,61% 12%,77% 7%,80% 23%,96% 27%,90% 42%,100% 55%,87% 64%,90% 80%,74% 82%,66% 97%,52% 89%,37% 98%,30% 83%,13% 84%,15% 68%,0% 59%,10% 45%,3% 30%,19% 25%,22% 9%,38% 13%); animation:m95spin 40s linear infinite;}
+html.m72[data-lk="expr"] .chip{border:1px solid #81737B!important; background:transparent!important;}
+html.m72[data-lk="expr"] .chip.on{background:#F9DAED!important; color:#2A1724!important; border-color:#F9DAED!important;}
+/* главная карточка — тоновый контейнер и форма-«печенье» (одна из 35 форм Material 3 Expressive), медленно вращается */
+html.m72[data-lk="expr"] .m7-hero{border-radius:calc(var(--k)*28px)!important; position:relative; overflow:hidden;}
+html.m72[data-lk="expr"] .m7-hero::before{content:""; position:absolute; width:calc(var(--k)*200px); height:calc(var(--k)*200px); right:calc(var(--k)*-56px); top:calc(var(--k)*-60px); pointer-events:none; z-index:0; background:#F7C2EA;
+  clip-path:polygon(50% 0%,61% 12%,77% 7%,80% 23%,96% 27%,90% 42%,100% 55%,87% 64%,90% 80%,74% 82%,66% 97%,52% 89%,37% 98%,30% 83%,13% 84%,15% 68%,0% 59%,10% 45%,3% 30%,19% 25%,22% 9%,38% 13%); animation:m95spin 48s linear infinite;}
 html.m72[data-lk="expr"] .m7-hero > *{position:relative; z-index:1;}
 @keyframes m95spin{to{transform:rotate(360deg);}}
-html.m72[data-lk="expr"] :is(h1,h2,.section-h h2,.m40-h h2){letter-spacing:-.025em!important; font-weight:800!important;}
-html.m72[data-lk="expr"] .m7-h-amt{font-weight:800!important; letter-spacing:-.04em!important;}
-html.m72[data-lk="expr"] :is(.card,.focus,.id-sec,.dy,.er-today,.m7-owed,.m64-card){background:#FFFFFF!important;}
+html.m72[data-lk="expr"] :is(h1,h2,.section-h h2,.m40-h h2){letter-spacing:-.01em!important; font-weight:600!important;}
+html.m72[data-lk="expr"] .m7-h-amt{font-weight:800!important; font-stretch:115%; font-variation-settings:'wdth' 115; letter-spacing:-.02em!important;}
+html.m72[data-lk="expr"] .sheet{background:#F5EAEF!important; border-radius:calc(var(--k)*28px) calc(var(--k)*28px) 0 0!important;}
+html.m72[data-lk="expr"] .seg{background:transparent!important; border:1px solid #81737B!important;}
+html.m72[data-lk="expr"] .seg button:is(.on,[aria-pressed="true"],[aria-selected="true"],[aria-checked="true"]){background:#F9DAED!important; color:#2A1724!important;}
 
-/* ---------- Глина ---------- */
-html.m72[data-lk="clay"] :is(.btn,.chip,.m72-ab,.m72-listen,header .me-btn,header .icon-btn,.bnav .bn-in > button .bi){transition:box-shadow .18s ease, transform .5s cubic-bezier(.3,1.7,.45,1)!important;}
-html.m72[data-lk="clay"] .btn-primary,html.m72[data-lk="clay"] .m7-hero .m7-b1{box-shadow:calc(var(--k)*6px) calc(var(--k)*8px) calc(var(--k)*16px) rgba(130,30,110,.32), inset calc(var(--k)*-4px) calc(var(--k)*-5px) calc(var(--k)*10px) rgba(80,10,60,.24), inset calc(var(--k)*4px) calc(var(--k)*5px) calc(var(--k)*10px) rgba(255,255,255,.34)!important;}
-html.m72[data-lk="clay"] :is(.btn-ghost,.chip){box-shadow:calc(var(--k)*5px) calc(var(--k)*6px) calc(var(--k)*12px) rgba(120,80,90,.16), inset calc(var(--k)*-3px) calc(var(--k)*-4px) calc(var(--k)*8px) rgba(120,80,90,.10), inset calc(var(--k)*3px) calc(var(--k)*4px) calc(var(--k)*8px) rgba(255,255,255,.9)!important; border:0!important;}
-html.m72[data-lk="clay"] :is(.btn,.chip,.card,.m72-ab,.m72-listen,header .me-btn,header .icon-btn).m95-dn,html.m72[data-lk="clay"] .m7-hero :is(.m7-b1,.m7-b2).m95-dn{box-shadow:inset calc(var(--k)*6px) calc(var(--k)*8px) calc(var(--k)*14px) rgba(120,80,90,.24), inset calc(var(--k)*-6px) calc(var(--k)*-8px) calc(var(--k)*14px) rgba(255,255,255,.75)!important;}
-html.m72[data-lk="clay"] .bnav .bn-in > button.on .bi{box-shadow:inset calc(var(--k)*3px) calc(var(--k)*4px) calc(var(--k)*8px) rgba(130,40,110,.18), inset calc(var(--k)*-3px) calc(var(--k)*-4px) calc(var(--k)*8px) rgba(255,255,255,.9)!important;}
-html.m72[data-lk="clay"] .seg button:is(.on,[aria-pressed="true"],[aria-selected="true"],[aria-checked="true"]){box-shadow:calc(var(--k)*4px) calc(var(--k)*5px) calc(var(--k)*10px) rgba(120,80,90,.18), inset calc(var(--k)*3px) calc(var(--k)*3px) calc(var(--k)*6px) rgba(255,255,255,.9)!important; background:var(--surface)!important; color:var(--ink)!important;}
-html.m72[data-lk="clay"] :is(.field input:not([type="checkbox"]):not([type="radio"]),.field select,.field textarea){box-shadow:inset calc(var(--k)*4px) calc(var(--k)*5px) calc(var(--k)*10px) rgba(120,80,90,.14), inset calc(var(--k)*-4px) calc(var(--k)*-5px) calc(var(--k)*10px) rgba(255,255,255,.9)!important; border-color:transparent!important;}
-html.m72[data-lk="clay"] .sheet{background:#F4EEEC!important;}
-html.m72[data-lk="clay"] .ic,html.m72[data-lk="clay"] svg.mi{filter:drop-shadow(1px 1.5px 0 rgba(255,255,255,.6));}
+/* =================== Тёплый =================== */
+html.m72[data-lk="clay"] .bnav{left:0!important; right:0!important; bottom:0!important; gap:0!important; max-width:none!important;}
+html.m72[data-lk="clay"] .bnav .bn-in{height:calc(calc(var(--k)*66px) + env(safe-area-inset-bottom,0px)); padding:0 calc(var(--k)*4px) env(safe-area-inset-bottom,0px)!important; border-radius:0!important;}
+html.m72[data-lk="clay"] #m10Plus.m10-plus{border-radius:calc(var(--k)*18px)!important; margin:calc(var(--k)*8px) calc(var(--k)*8px) 0 0!important; height:calc(var(--k)*54px)!important;}
+html.m72[data-lk="clay"] .bnav .bn-in > button .bi{border-radius:calc(var(--k)*999px)!important; transition:background .2s, width var(--m102-dur) var(--m102-ease)!important;}
+html.m72[data-lk="clay"] .bnav .bn-in > button.on .bi{background:#FFE4DC!important; width:calc(var(--k)*52px)!important;}
+html.m72[data-lk="clay"] .bnav .bn-in > button.on .bl{font-weight:800!important;}
+html.m72[data-lk="clay"] :is(h1,h2,.section-h h2,.m40-h h2){font-weight:800!important; letter-spacing:-.025em!important;}
+html.m72[data-lk="clay"] .m7-h-amt{font-weight:800!important; letter-spacing:-.035em!important;}
+html.m72[data-lk="clay"] .m7-hero{border-radius:calc(var(--k)*26px)!important;}
+html.m72[data-lk="clay"] .btn{font-weight:700!important;}
+html.m72[data-lk="clay"] .chip:not(.on){background:var(--surface-2)!important; border-color:transparent!important;}
+html.m72[data-lk="clay"] .sheet{background:#FFFFFF!important;}
+html.m72[data-lk="clay"] .seg{background:var(--surface-2)!important; border:0!important;}
+html.m72[data-lk="clay"] .seg button:is(.on,[aria-pressed="true"],[aria-selected="true"],[aria-checked="true"]){background:#22161A!important; color:#FFFFFF!important;}
 
-/* ---------- Смелый ---------- */
-html.m72[data-lk="brut"] :is(.btn,.chip,.card,.m7-hero,.m72-hh,.m72-ab,.m72-listen,.day,header .me-btn,header .icon-btn,#m10Plus.m10-plus,.seg button){transition:translate .08s steps(2,jump-end), box-shadow .08s steps(2,jump-end)!important;}
-html.m72[data-lk="brut"] .btn{border:calc(var(--k)*2.5px) solid #121212!important; box-shadow:calc(var(--k)*4px) calc(var(--k)*4px) 0 #121212!important;}
-html.m72[data-lk="brut"] .btn-ghost{background:#FFFFFF!important;}
-html.m72[data-lk="brut"] :is(.btn,.chip,.card,.m72-ab,.m72-listen,header .me-btn,header .icon-btn,#m10Plus.m10-plus).m95-dn,html.m72[data-lk="brut"] .m7-hero :is(.m7-b1,.m7-b2).m95-dn{translate:calc(var(--k)*4px) calc(var(--k)*4px)!important; box-shadow:0 0 0 #121212!important;}
-html.m72[data-lk="brut"] .m7-hero .m7-b1,html.m72[data-lk="brut"] .m7-hero .m7-b2{border:calc(var(--k)*2.5px) solid #121212!important; box-shadow:calc(var(--k)*3px) calc(var(--k)*3px) 0 #121212!important;}
-html.m72[data-lk="brut"] .chip{box-shadow:calc(var(--k)*3px) calc(var(--k)*3px) 0 #121212!important;}
-html.m72[data-lk="brut"] .seg{box-shadow:calc(var(--k)*3px) calc(var(--k)*3px) 0 #121212!important;}
-html.m72[data-lk="brut"] .seg button:is(.on,[aria-pressed="true"],[aria-selected="true"],[aria-checked="true"]){background:#FFE14D!important; color:#121212!important; box-shadow:inset 0 0 0 2px #121212!important;}
-html.m72[data-lk="brut"] .bnav .bn-in > button.on .bi{box-shadow:inset 0 0 0 2px #121212!important;}
-html.m72[data-lk="brut"] :is(h1,h2,h3,.section-h h2,.m40-h h2){font-weight:800!important; letter-spacing:-.01em!important; text-transform:none;}
-html.m72[data-lk="brut"] .m7-h-amt{font-family:var(--font-num)!important; font-weight:700!important; letter-spacing:-.03em!important;}
-html.m72[data-lk="brut"] :is(.field input:not([type="checkbox"]):not([type="radio"]),.field select,.field textarea){border:calc(var(--k)*2.5px) solid #121212!important; box-shadow:calc(var(--k)*3px) calc(var(--k)*3px) 0 #121212!important;}
-html.m72[data-lk="brut"] :is(.field input,.field select,.field textarea):focus{box-shadow:calc(var(--k)*3px) calc(var(--k)*3px) 0 #121212, 0 0 0 calc(var(--k)*4px) #FFE14D!important;}
-html.m72[data-lk="brut"] .sheet{border:calc(var(--k)*2.5px) solid #121212!important; border-bottom:0!important;}
-html.m72[data-lk="brut"] .toast{border:calc(var(--k)*2.5px) solid #121212; box-shadow:calc(var(--k)*4px) calc(var(--k)*4px) 0 #121212;}
-html.m72[data-lk="brut"] .m71-bar > i,html.m72[data-lk="brut"] .m71-bar{border-radius:0!important;}
+/* =================== Журнал =================== */
+html.m72[data-lk="brut"] .bnav{left:0!important; right:0!important; bottom:0!important; gap:0!important; max-width:none!important;}
+html.m72[data-lk="brut"] .bnav .bn-in{height:calc(calc(var(--k)*62px) + env(safe-area-inset-bottom,0px)); padding:0 calc(var(--k)*4px) env(safe-area-inset-bottom,0px)!important; border-radius:0!important;}
+html.m72[data-lk="brut"] .bnav .bn-in > button .bi{border-radius:0!important;}
+html.m72[data-lk="brut"] .bnav .bn-in > button.on .bi{background:transparent!important; box-shadow:inset 0 2px 0 #141414!important;}
+html.m72[data-lk="brut"] #m10Plus.m10-plus{border-radius:calc(var(--k)*10px)!important; margin:calc(var(--k)*8px) calc(var(--k)*8px) 0 0!important; height:calc(var(--k)*50px)!important;}
+html.m72[data-lk="brut"] :is(h1,h2,.section-h h2,.m40-h h2){font-family:var(--m66-head)!important; font-weight:600!important; letter-spacing:-.005em!important;}
+html.m72[data-lk="brut"] h1{font-size:2rem!important;}
+html.m72[data-lk="brut"] .m7-h-amt{font-weight:500!important; font-size:3.2rem!important; letter-spacing:-.02em!important;}
+html.m72[data-lk="brut"] .m7-hero{border-radius:calc(var(--k)*12px)!important; border-top:calc(var(--k)*3px) solid #141414!important;}
+html.m72[data-lk="brut"] .btn-ghost{background:#FFFFFF!important; border:1px solid #141414!important; color:#141414!important;}
+html.m72[data-lk="brut"] .chip{background:transparent!important; border:1px solid #CFCDC5!important;}
+html.m72[data-lk="brut"] .chip.on{background:#141414!important; color:#FFFFFF!important; border-color:#141414!important;}
+html.m72[data-lk="brut"] .card{box-shadow:0 0 0 1px #E3E1DA!important;}
+html.m72[data-lk="brut"] :is(a,.link){color:#8F1D2C;}
+html.m72[data-lk="brut"] .sheet{background:#FFFFFF!important; border-radius:calc(var(--k)*14px) calc(var(--k)*14px) 0 0!important; box-shadow:0 0 0 1px #E3E1DA!important;}
+html.m72[data-lk="brut"] .seg{background:transparent!important; border:1px solid #CFCDC5!important;}
+html.m72[data-lk="brut"] .seg button:is(.on,[aria-pressed="true"],[aria-selected="true"],[aria-checked="true"]){background:#141414!important; color:#FFFFFF!important;}
+/* нажатие в «Журнале» — лёгкое затемнение, без прыжков (как кнопки-текст в iOS) */
+html.m72[data-lk="brut"] :is(.btn,.chip,.card,.m72-ab,.m72-listen,header .me-btn,header .icon-btn,#m10Plus.m10-plus,.seg button){transition:opacity .16s ease!important;}
+html.m72[data-lk="brut"] :is(.btn,.chip,.card,.m72-ab,.m72-listen,header .me-btn,header .icon-btn,#m10Plus.m10-plus).m95-dn,html.m72[data-lk="brut"] .m7-hero :is(.m7-b1,.m7-b2).m95-dn{opacity:.62!important;}
 
-/* ---------- Аврора ---------- */
-html.m72[data-lk="aur"] .sheet{-webkit-backdrop-filter:blur(calc(var(--k)*16px)) saturate(1.4); backdrop-filter:blur(calc(var(--k)*16px)) saturate(1.4);}
-html.m72[data-lk="aur"] .bnav .bn-in,html.m72[data-lk="aur"] #m10Plus.m10-plus{-webkit-backdrop-filter:blur(calc(var(--k)*18px)) saturate(1.6); backdrop-filter:blur(calc(var(--k)*18px)) saturate(1.6);}
-html.m72[data-lk="aur"] .m7-hero::before,html.m72[data-lk="aur"] .m72-hh.m95-hg::before{content:""; position:absolute; inset:-40%; pointer-events:none; z-index:0; background:conic-gradient(from var(--m95spin,0deg),rgba(255,255,255,0),rgba(255,255,255,.2),rgba(255,255,255,0) 40%); animation:m95shine 10s linear infinite;}
-html.m72[data-lk="aur"] .m7-hero > *{position:relative; z-index:1;}
-@property --m95spin{syntax:"<angle>"; inherits:false; initial-value:0deg;}
-@keyframes m95shine{to{--m95spin:360deg;}}
-html.m72[data-lk="aur"] #m10Plus.m10-plus,html.m72[data-lk="aur"] .btn-primary{background:linear-gradient(135deg,#0B5F56,#7A1FC7 70%)!important;}
-html.m72[data-lk="aur"] .btn-primary{box-shadow:0 calc(var(--k)*12px) calc(var(--k)*24px) calc(var(--k)*-14px) rgba(122,31,199,.75)!important;}
-html.m72[data-lk="aur"] .sheet{background:rgba(251,249,255,.9)!important;}
-
-/* ---------- Металл ---------- */
+/* =================== Про =================== */
 html.m72[data-lk="metal"] .bnav .bn-in,html.m72[data-lk="metal"] #m10Plus.m10-plus{-webkit-backdrop-filter:blur(calc(var(--k)*18px)) saturate(1.2); backdrop-filter:blur(calc(var(--k)*18px)) saturate(1.2);}
-html.m72[data-lk="metal"] .m7-hero::after,html.m72[data-lk="metal"] .m72-hh::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:0;
-  background:linear-gradient(105deg,transparent calc(35% + var(--m95tx,0) * 30% - 16%),rgba(255,255,255,.13) calc(35% + var(--m95tx,0) * 30%),transparent calc(35% + var(--m95tx,0) * 30% + 16%)), repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 2px,transparent 2px calc(var(--k)*4px));}
-html.m72[data-lk="metal"] .m7-hero > *,html.m72[data-lk="metal"] .m72-hh > *{position:relative; z-index:1;}
-html.m72[data-lk="metal"] .m7-h-amt{font-weight:300!important; letter-spacing:-.04em!important;}
+html.m72[data-lk="metal"] :is(.m7-h-amt,.m49-big,.m72-k1 b,.m11-nums b,.m72-hh-sum){font-feature-settings:'tnum','zero';}
+html.m72[data-lk="metal"] .m7-h-amt{font-weight:600!important; letter-spacing:-.035em!important;}
 html.m72[data-lk="metal"] :is(h1,h2){font-weight:600!important; letter-spacing:-.02em!important;}
-html.m72[data-lk="metal"] .btn-primary,html.m72[data-lk="metal"] .m7-hero .m7-b1,html.m72[data-lk="metal"] #m10Plus.m10-plus{background:linear-gradient(140deg,#EAD6AA 0%,#C9A766 55%,#B08D50 100%)!important; color:#1A1408!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 calc(var(--k)*10px) calc(var(--k)*22px) calc(var(--k)*-14px) rgba(217,188,132,.6)!important;}
-html.m72[data-lk="metal"] .sheet{background:#141619!important; border-color:#2B2E35!important;}
+html.m72[data-lk="metal"] .m7-hero{border-radius:calc(var(--k)*22px)!important; position:relative; overflow:hidden;}
+html.m72[data-lk="metal"] .m7-hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:46%; pointer-events:none; z-index:0;
+  background:linear-gradient(180deg,rgba(61,220,132,0),rgba(61,220,132,.07)); -webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent); mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);}
+html.m72[data-lk="metal"] .m7-hero > *{position:relative; z-index:1;}
+html.m72[data-lk="metal"] .chip:not(.on){background:#1D2024!important; border-color:#272A30!important;}
+html.m72[data-lk="metal"] .sheet{background:#121417!important; border-color:#272A30!important;}
+html.m72[data-lk="metal"] .seg{background:#15171A!important; border:1px solid #272A30!important;}
+html.m72[data-lk="metal"] .seg button:is(.on,[aria-pressed="true"],[aria-selected="true"],[aria-checked="true"]){background:#ECEEF0!important; color:#0B0C0E!important;}
+
 /* полоса с крестиком наверху окна — того же тона, что окно (без «шва») */
 html.m72.m95[data-lk] .sheet > .m61-sx{background:inherit!important;}
-html.m72.m95[data-lk="liq"] .sheet > .m61-sx,html.m72.m95[data-lk="aur"] .sheet > .m61-sx{background:transparent!important; -webkit-backdrop-filter:blur(calc(var(--k)*14px)) saturate(1.6); backdrop-filter:blur(calc(var(--k)*14px)) saturate(1.6);}
+html.m72.m95[data-lk="liq"] .sheet > .m61-sx{background:transparent!important; -webkit-backdrop-filter:blur(calc(var(--k)*14px)) saturate(1.6); backdrop-filter:blur(calc(var(--k)*14px)) saturate(1.6);}
 
 /* ---------- отклик на нажатие: свет из точки касания (один общий слой поверх нажатого элемента) ---------- */
 #m95glow{position:fixed; left:0; top:0; width:0; height:0; z-index:2147483000; pointer-events:none; opacity:0; border-radius:calc(var(--k)*12px); mix-blend-mode:var(--m95-blend,soft-light);
@@ -9172,102 +9220,107 @@ html.m72.m95[data-lk="liq"] .sheet > .m61-sx,html.m72.m95[data-lk="aur"] .sheet 
 #m95glow.on{opacity:1; transition:opacity .05s;}
 html[data-lk="metal"] #m95glow{background:radial-gradient(calc(var(--k)*150px) circle at var(--x,50%) var(--y,50%),var(--m95-glow),transparent 65%);}
 
-/* ---------- переходы между вкладками — у каждого оформления свои (поверх общего перехода v61) ---------- */
+/* ---------- переходы между вкладками — у каждого вида свои (поверх общего перехода v61) ---------- */
 html.m61-vt[data-lk="liq"]::view-transition-old(root){animation:m95vtScaleOut .2s cubic-bezier(.4,0,.2,1) both;}
-html.m61-vt[data-lk="liq"]::view-transition-new(root){animation:m95vtScaleIn .38s cubic-bezier(.2,.9,.25,1.05) both;}
+html.m61-vt[data-lk="liq"]::view-transition-new(root){animation:m95vtScaleIn .4s var(--m102-ease) both;}
 html.m61-vt[data-lk="expr"][data-m61dir="f"]::view-transition-old(root){animation:m95vtOutL .16s cubic-bezier(.4,0,1,1) both;}
-html.m61-vt[data-lk="expr"][data-m61dir="f"]::view-transition-new(root){animation:m95vtInR .42s cubic-bezier(.2,1.3,.4,1) both;}
+html.m61-vt[data-lk="expr"][data-m61dir="f"]::view-transition-new(root){animation:m95vtInR .44s var(--m102-ease) both;}
 html.m61-vt[data-lk="expr"][data-m61dir="b"]::view-transition-old(root){animation:m95vtOutR .16s cubic-bezier(.4,0,1,1) both;}
-html.m61-vt[data-lk="expr"][data-m61dir="b"]::view-transition-new(root){animation:m95vtInL .42s cubic-bezier(.2,1.3,.4,1) both;}
+html.m61-vt[data-lk="expr"][data-m61dir="b"]::view-transition-new(root){animation:m95vtInL .44s var(--m102-ease) both;}
 html.m61-vt[data-lk="clay"]::view-transition-old(root){animation:m95vtFade .14s ease-in both;}
-html.m61-vt[data-lk="clay"]::view-transition-new(root){animation:m95vtPop .46s cubic-bezier(.3,1.55,.45,1) both;}
-html.m61-vt[data-lk="brut"]::view-transition-old(root){animation:m95vtFade .08s steps(2) both;}
-html.m61-vt[data-lk="brut"]::view-transition-new(root){animation:m95vtSlam .16s steps(3) both;}
-html.m61-vt[data-lk="aur"]::view-transition-old(root){animation:m95vtFade .2s ease both;}
-html.m61-vt[data-lk="aur"]::view-transition-new(root){animation:m95vtBloom .4s ease both;}
-html.m61-vt[data-lk="metal"]::view-transition-old(root){animation:m95vtBlurOut .18s ease both;}
-html.m61-vt[data-lk="metal"]::view-transition-new(root){animation:m95vtLift .32s cubic-bezier(.2,.8,.2,1) both;}
+html.m61-vt[data-lk="clay"]::view-transition-new(root){animation:m95vtPop .5s var(--m102-ease) both;}
+html.m61-vt[data-lk="brut"]::view-transition-old(root){animation:m95vtFade .14s ease both;}
+html.m61-vt[data-lk="brut"]::view-transition-new(root){animation:m95vtFadeIn .26s ease both;}
+html.m61-vt[data-lk="aur"]::view-transition-old(root){animation:m95vtFade .18s ease both;}
+html.m61-vt[data-lk="aur"]::view-transition-new(root){animation:m95vtLift .42s var(--m102-ease) both;}
+html.m61-vt[data-lk="metal"]::view-transition-old(root){animation:m95vtFade .12s ease both;}
+html.m61-vt[data-lk="metal"]::view-transition-new(root){animation:m95vtLift .28s var(--m102-ease) both;}
 @keyframes m95vtScaleOut{to{opacity:0; transform:scale(.97);}} @keyframes m95vtScaleIn{from{opacity:0; transform:scale(1.03);}}
 @keyframes m95vtOutL{to{opacity:0; transform:translateX(calc(var(--k)*-24px));}} @keyframes m95vtInR{from{opacity:0; transform:translateX(calc(var(--k)*48px));}}
 @keyframes m95vtOutR{to{opacity:0; transform:translateX(calc(var(--k)*24px));}} @keyframes m95vtInL{from{opacity:0; transform:translateX(calc(var(--k)*-48px));}}
-@keyframes m95vtFade{to{opacity:0;}} @keyframes m95vtPop{from{opacity:0; transform:scale(.92);}}
-@keyframes m95vtSlam{from{opacity:.3; transform:translate(calc(var(--k)*8px),calc(var(--k)*8px));}}
-@keyframes m95vtBloom{from{opacity:0; filter:saturate(1.8) blur(calc(var(--k)*4px));}}
-@keyframes m95vtBlurOut{to{opacity:0; filter:blur(calc(var(--k)*5px));}} @keyframes m95vtLift{from{opacity:0; transform:translateY(calc(var(--k)*12px));}}
-/* окна снизу: у «Экспрессии» — пружина, у «Смелого» — рывком */
-html.m72[data-lk="expr"] .overlay.open .sheet{animation-timing-function:cubic-bezier(.2,1.25,.4,1)!important;}
-html.m72[data-lk="brut"] .overlay.open .sheet{animation-timing-function:steps(4,jump-end)!important; animation-duration:.16s!important;}
+@keyframes m95vtFade{to{opacity:0;}} @keyframes m95vtFadeIn{from{opacity:0;}} @keyframes m95vtPop{from{opacity:0; transform:scale(.94);}}
+@keyframes m95vtLift{from{opacity:0; transform:translateY(calc(var(--k)*12px));}}
+/* окна снизу выезжают пружиной своего вида */
+html.m72[data-lk] .overlay.open .sheet{animation-timing-function:var(--m102-ease)!important;}
 
-/* ---------- окно «Оформление»: живые образцы новых оформлений ---------- */
+/* ---------- окно «Оформление»: живые образцы ---------- */
 .m95-sty{display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--k)*10px);}
 .m95-sty button{position:relative; display:flex; flex-direction:column; gap:calc(var(--k)*6px); padding:calc(var(--k)*8px) calc(var(--k)*8px) calc(var(--k)*10px); border-radius:calc(var(--k)*18px); border:1.5px solid var(--line); background:var(--surface); color:var(--ink); text-align:left; font-family:var(--font-body); cursor:pointer;}
 .m95-sty button[aria-pressed="true"]{border-color:var(--brand); box-shadow:0 0 0 2px var(--brand);}
 .m95-sty button b{font-size:.98rem; font-weight:700;} .m95-sty button small{font-size:.8rem; line-height:1.35; color:var(--muted);}
-
 /* название вида — его же шрифтом */
-.m95-sty [data-m95lk="aur"] b{font-family:'Mira Commissioner','Mira Golos',system-ui,sans-serif;} .m95-sty [data-m95lk="liq"] b{font-family:'Mira Onest','Mira Golos',system-ui,sans-serif;} .m95-sty [data-m95lk="expr"] b{font-family:'Mira Montserrat','Mira Onest',system-ui,sans-serif; font-weight:800;} .m95-sty [data-m95lk="clay"] b{font-family:'Mira Nunito','Mira Golos',system-ui,sans-serif; font-weight:800;} .m95-sty [data-m95lk="brut"] b{font-family:'Mira Tektur','Mira Golos',system-ui,sans-serif; font-weight:800;} .m95-sty [data-m95lk="metal"] b{font-family:'Mira Inter Tight','Mira Golos',system-ui,sans-serif; font-weight:600; letter-spacing:.01em;}
+.m95-sty [data-m95lk="aur"] b{font-family:'Mira Geologica',system-ui,sans-serif;} .m95-sty [data-m95lk="liq"] b{font-family:-apple-system,BlinkMacSystemFont,'Mira Inter',system-ui,sans-serif;} .m95-sty [data-m95lk="expr"] b{font-family:'Mira Roboto Flex',Roboto,system-ui,sans-serif;} .m95-sty [data-m95lk="clay"] b{font-family:'Mira Onest',system-ui,sans-serif; font-weight:800;} .m95-sty [data-m95lk="brut"] b{font-family:'Mira Serif Display','Mira Serif',Georgia,serif; font-weight:600;} .m95-sty [data-m95lk="metal"] b{font-family:'Mira Inter',system-ui,sans-serif;}
 .m95-sty .ok{position:absolute; right:calc(var(--k)*10px); top:calc(var(--k)*10px); width:calc(var(--k)*24px); height:calc(var(--k)*24px); border-radius:50%; display:grid; place-items:center; background:var(--brand); color:var(--surface);}
 .m95-pv{position:relative; height:calc(var(--k)*128px); border-radius:calc(var(--k)*12px); overflow:hidden; background:var(--bg); padding:calc(var(--k)*8px); display:flex; flex-direction:column; gap:calc(var(--k)*6px); font-family:var(--font-body); isolation:isolate;}
 .m95-pv i{display:block; font-style:normal;}
 .m95-pv .sc{position:absolute; inset:0; z-index:-1;}
-.m95-pv[data-lk="liq"] .sc{background:radial-gradient(40% 30% at 15% 15%,#9BEBD0,transparent 70%),radial-gradient(40% 30% at 90% 50%,#FFCBA8,transparent 70%),radial-gradient(50% 35% at 30% 95%,#DCC2FF,transparent 70%),#EAF1EE;}
-.m95-pv[data-lk="aur"] .sc{background:radial-gradient(45% 30% at 10% 5%,#5EEAD4,transparent 70%),radial-gradient(45% 35% at 95% 40%,#D8B4FE,transparent 70%),radial-gradient(45% 30% at 20% 95%,#FDBA8C,transparent 70%),#F6F5FB;}
-.m95-pv[data-lk="metal"] .sc{background:radial-gradient(120% 60% at 50% -10%,#1E2127,#0F1013 65%);}
+.m95-pv[data-lk="aur"] .sc{background:linear-gradient(180deg,#EAF1EC,#F3F4F2 70%);}
+.m95-pv[data-lk="metal"] .sc{background:radial-gradient(120% 60% at 50% -10%,#171A1E,#0B0C0E 65%);}
 .m95-pv .h{position:relative; height:calc(var(--k)*54px); border-radius:calc(var(--m72-r) * .5); background:var(--m40-hero); border:var(--m40-hero-bd); box-shadow:var(--m40-hero-sh); padding:calc(var(--k)*8px) calc(var(--k)*9px); color:var(--m40-hero-ink); overflow:hidden;}
-.m95-pv .h .a{font-family:var(--font-num); font-size:calc(var(--k)*20px); font-weight:800; letter-spacing:-.03em; line-height:1;}
-.m95-pv[data-lk="metal"] .h .a{font-weight:300;}
+.m95-pv[data-lk="brut"] .h{border-top:2px solid #141414;}
+.m95-pv .h .a{font-family:var(--font-num); font-size:calc(var(--k)*20px); font-weight:700; letter-spacing:-.03em; line-height:1;}
+.m95-pv[data-lk="brut"] .h .a{font-weight:500;} .m95-pv[data-lk="expr"] .h .a{font-weight:800; font-stretch:115%;}
 .m95-pv .h .l{width:42%; height:calc(var(--k)*5px); border-radius:calc(var(--k)*3px); background:var(--m40-hero-mut); opacity:.7; margin-top:calc(var(--k)*6px);}
 .m95-pv .h .b{position:absolute; right:calc(var(--k)*8px); bottom:calc(var(--k)*8px); width:34%; height:calc(var(--k)*18px); border-radius:calc(var(--m72-rb) * .5); background:var(--m40-hero-b1);}
-.m95-pv[data-lk="brut"] .h .b{border:2px solid #121212; box-shadow:2px 2px 0 #121212;}
 .m95-pv .r{display:flex; gap:calc(var(--k)*6px);}
 .m95-pv .r > i{flex:1; height:calc(var(--k)*24px); border-radius:calc(var(--m72-r) * .36); background:var(--m40-card); border:calc(var(--m72-bd) * .8) solid var(--m72-bdc); box-shadow:var(--shadow);}
-.m95-pv[data-lk="clay"] .r > i{box-shadow:calc(var(--k)*4px) calc(var(--k)*5px) calc(var(--k)*10px) rgba(120,80,90,.2), inset calc(var(--k)*-3px) calc(var(--k)*-3px) calc(var(--k)*6px) rgba(120,80,90,.1), inset calc(var(--k)*3px) calc(var(--k)*3px) calc(var(--k)*6px) rgba(255,255,255,.9);}
-.m95-pv[data-lk="brut"] .r > i{box-shadow:2px 2px 0 #121212; border-width:2px;}
-.m95-pv .nv{margin-top:auto; height:calc(var(--k)*22px); border-radius:calc(var(--m72-nav-r) * .5); background:var(--m72-nav); border:var(--m72-nav-bd); display:flex; align-items:center; justify-content:space-around; padding:0 calc(var(--k)*6px);}
-.m95-pv[data-lk="expr"] .nv{margin:auto calc(var(--k)*-8px) calc(var(--k)*-8px); border-radius:calc(var(--k)*12px) calc(var(--k)*12px) 0 0; height:calc(var(--k)*26px);}
-.m95-pv[data-lk="brut"] .nv{border-width:2px; box-shadow:2px 2px 0 #121212;}
+.m95-pv .nv{margin-top:auto; height:calc(var(--k)*22px); border-radius:calc(var(--m72-nav-r) * .5); background:var(--m72-nav); border:var(--m72-nav-bd); box-shadow:var(--m72-nav-sh); display:flex; align-items:center; justify-content:space-around; padding:0 calc(var(--k)*6px);}
+.m95-pv:is([data-lk="expr"],[data-lk="clay"],[data-lk="brut"]) .nv{margin:auto calc(var(--k)*-8px) calc(var(--k)*-8px); border-radius:0; height:calc(var(--k)*26px); border:0;}
 .m95-pv .nv > i{width:calc(var(--k)*12px); height:calc(var(--k)*5px); border-radius:calc(var(--k)*3px); background:var(--m72-nav-ink); opacity:.55;}
 .m95-pv .nv > i.on{width:calc(var(--k)*22px); height:calc(var(--k)*12px); border-radius:calc(var(--k)*6px); background:var(--m72-nav-pill); opacity:1;}
-.m95-pv[data-lk="liq"] .nv{background:rgba(255,255,255,.45); box-shadow:inset 0 1px 0 #fff;}
-.m95-hap{display:flex; align-items:center; justify-content:space-between; gap:calc(var(--k)*12px); min-height:calc(var(--k)*56px);}
+.m95-pv[data-lk="clay"] .nv > i.on{background:#D2392B; width:calc(var(--k)*12px); height:calc(var(--k)*5px);}
+.m95-pv[data-lk="brut"] .nv > i.on{background:#141414; width:calc(var(--k)*16px); height:calc(var(--k)*3px); border-radius:0;}
+.m95-pv[data-lk="liq"] .nv{background:rgba(255,255,255,.62);}
 
 @media (prefers-reduced-motion: reduce){
-  html.m72.m95 #m11Aurora::before,html.m72.m95 .m7-hero::before,html.m72.m95 .m72-hh::before{animation:none!important;}
+  html.m72.m95 .m7-hero::before,html.m72.m95 .m72-hh::before{animation:none!important;}
   html.m72.m95[data-lk] :is(.btn,.chip,.card,.m7-hero,.m72-hh,.m72-ab,.m72-listen,.day,.seg button,.bnav .bn-in > button .bi,header .me-btn,header .icon-btn,.m95-sty button){transition:none!important;}
   html.m72.m95[data-lk] :is(#m10Plus.m10-plus,#bnSifra.m10-plus,#bnSifra,#m73Bar){transition:none!important;}
   #m95glow{display:none;}
 }
-html.m95-still #m11Aurora::before,html.m95-still .m7-hero::before{animation-play-state:paused!important;}
+html.m95-still .m7-hero::before{animation-play-state:paused!important;}
 /* <</m95 looks>> */
 
-/* «Меньше прозрачности» в телефоне: плотные поверхности, без размытия и преломления; сияние фона тише */
+/* «Меньше прозрачности» в телефоне: плотные поверхности, без размытия и преломления */
 @media (prefers-reduced-transparency: reduce){
-  html.m72[data-lk="liq"]{--surface:#F7FAF8; --surface-2:#EEF4F1; --m40-card:#F7FAF8;}
-  html.m72[data-lk="aur"]{--m40-card:#FFFFFF;}
   html.m72.m95[data-lk] .sheet > .m61-sx{background:inherit!important;}
-  html.m72.m95[data-lk] :is(.bnav .bn-in,#m10Plus.m10-plus,.sheet,.sheet > .m61-sx,header .me-btn,header .icon-btn,#demoBar){-webkit-backdrop-filter:none!important; backdrop-filter:none!important;}
-  html.m72[data-lk="liq"] .bnav .bn-in,html.m72[data-lk="liq"] .sheet{background:#F7FAF8!important;}
-  html.m72[data-lk="aur"] .bnav .bn-in,html.m72[data-lk="aur"] .sheet{background:#FFFFFF!important;}
-  html.m72[data-lk="metal"] .bnav .bn-in{background:#16181C!important;}
-  html.m72.m95[data-lk] #m11Aurora::before{opacity:.45!important;}
+  html.m72.m95[data-lk] :is(.bnav .bn-in,#m10Plus.m10-plus,.sheet,.sheet > .m61-sx,header .me-btn,header .icon-btn,#demoBar,.m7-hero .m7-b2){-webkit-backdrop-filter:none!important; backdrop-filter:none!important;}
+  html.m72[data-lk="liq"] .bnav .bn-in,html.m72[data-lk="liq"] .sheet,html.m72[data-lk="liq"] :is(header .me-btn,header .icon-btn){background:#F9F9FB!important;}
+  html.m72[data-lk="aur"] .bnav .bn-in{background:#FFFFFF!important;}
+  html.m72[data-lk="metal"] .bnav .bn-in{background:#14161A!important;}
+  html.m72[data-lk="aur"] .m7-hero .m7-b2{background:#1C5A47!important;}
 }
 
-/* v95.2: контраст по сплошной проверке 26 экранов в шести видах */
-/* «с 29.11» у курса — это <i>, старое правило .hb-fx i красило его белым на светлом */
+/* контраст по сплошной проверке 26 экранов (v95.2) — общие правила */
 html.m72.m95[data-lk] .hb-fx .m71-tk1 em .m71-sn{background:none!important; color:inherit!important; padding:0; opacity:1; font-family:var(--font-body);}
 html.m72.m95[data-lk] .m72-fxc .m71-tk1.on :is(.c,em){opacity:.94;}
 html.m72.m95[data-lk] .m72-fxc .m71-tk1 b small,html.m72.m95[data-lk] .chip.on .m42-l small{opacity:.92;}
-/* выбранная подсказка в «Курсах»: цвет текста — в паре с фоном (в «Стекле» поверхность прозрачная) */
 html.m72.m95[data-lk] .m79-ch.on{background:var(--m40-chip); border-color:var(--m40-chip); color:var(--m40-chip-ink);}
 /* три главных числа выпуска на цветной шапке — плотные значки */
-html.m72[data-lk="aur"] .m72-k1 b{background:#FFFFFF; color:#19152E;} html.m72[data-lk="aur"] .m72-k1.good b{background:#E3F4EC; color:#035C43;} html.m72[data-lk="aur"] .m72-k1.bad b{background:#FBE5DC; color:#8F2C08;}
-html.m72[data-lk="metal"] .m72-k1 b{background:#24262B; color:#E8D3A6;} html.m72[data-lk="metal"] .m72-k1.good b{background:#0F3A2A; color:#8EF0C0;} html.m72[data-lk="metal"] .m72-k1.bad b{background:#4A1D16; color:#FFB4A6;}
-/* календарь продаж: третья ступень — полный цвет, четвёртая — темнее (в прозрачных видах смесь с поверхностью светлела) */
+html.m72[data-lk="aur"] .m72-k1 b{background:#FFFFFF; color:#111613;} html.m72[data-lk="aur"] .m72-k1.good b{background:#DDF2E7; color:#0B5C3B;} html.m72[data-lk="aur"] .m72-k1.bad b{background:#FBE3DF; color:#8F2018;}
+html.m72[data-lk="liq"] .m72-k1 b{background:#FFFFFF; color:#0A0A0C;} html.m72[data-lk="liq"] .m72-k1.good b{background:#DDF5E3; color:#16612D;} html.m72[data-lk="liq"] .m72-k1.bad b{background:#FFE2E0; color:#A50011;}
+html.m72[data-lk="metal"] .m72-k1 b{background:#24272C; color:#ECEEF0;} html.m72[data-lk="metal"] .m72-k1.good b{background:#0F3A24; color:#7AF0AE;} html.m72[data-lk="metal"] .m72-k1.bad b{background:#4A1D19; color:#FFB1A8;}
+/* календарь продаж: третья ступень — полный цвет, четвёртая — темнее */
 html.m72.m95:not([data-lk="metal"]) .m40-hm button.l3{background:var(--m40-bar-on);}
 html.m72.m95:not([data-lk="metal"]) .m40-hm button.l4{background:color-mix(in srgb,var(--m40-bar-on) 74%,#000);}
 /* «Закят»: подпись нисаба — на плотном фоне */
 html.m72.m95[data-lk] .m72c-zk .nis span{background:var(--bg); box-shadow:0 0 0 1px var(--line);}
-html.m72[data-lk="expr"] .m72-k1:not(.good):not(.bad) b{background:#00452F; color:#FFFFFF;}
+
+/* v102: «погода денег» на главной — мягким светом только там, где вид тёплый и цветной; в iPhone, Журнале и Про фон остаётся ровным */
+html.m72:is([data-lk="liq"],[data-lk="brut"],[data-lk="metal"])[data-m69mood] #m11Aurora::after{display:none!important;}
+html.m72:is([data-lk="aur"],[data-lk="expr"],[data-lk="clay"])[data-m69mood] #m11Aurora::after{opacity:.45;}
+/* подсказки «Mira заметила»: в iPhone и Журнале — белая группа, как остальные карточки */
+html.m72[data-lk="liq"] .mz-card{background:#FFFFFF!important;}
+html.m72[data-lk="brut"] .mz-card{background:#FFFFFF!important; box-shadow:0 0 0 1px #E3E1DA;}
+/* Журнал: маленькие значки чисел — шрифтом текста, засечки только для крупного */
+html.m72[data-lk="brut"] :is(.m72-k1 b,.chip b,.m42-l small){font-family:var(--font-body)!important;}
+
+/* v102: контраст по сплошной проверке 26 экранов × 6 видов */
+html.m72[data-lk="clay"] :is(.btn-primary,.m7-b1.primary){background:#C93A27!important; color:#FFFFFF!important;}
+html.m72[data-lk="liq"] .seg button:not(.on):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-checked="true"]){color:#0A0A0C!important;}
+html.m72[data-lk="expr"] .m72-k1 b{background:#FFFFFF; color:#201A1E;} html.m72[data-lk="expr"] .m72-k1.good b{background:#D6F5CC; color:#1F5223;} html.m72[data-lk="expr"] .m72-k1.bad b{background:#FFDAD6; color:#93000A;}
+html.m72[data-lk="clay"] .m72-k1 b{background:#FFFFFF; color:#22161A;} html.m72[data-lk="clay"] .m72-k1.good b{background:#DDF3E7; color:#0F5C39;} html.m72[data-lk="clay"] .m72-k1.bad b{background:#FFFFFF; color:#8E1B12;}
+html.m72[data-lk="brut"] :is(.btn,.chip,.m7-hero .m7-b1,.m7-hero .m7-b2):active{transform:none!important;}
 /* v96: «Прогнозы → Бизнес» — все виды деятельности, тепловые полосы, подробный разбор */
 .m96{display:flex; flex-direction:column; gap:calc(var(--k)*12px);}
 .m96-q{display:flex; align-items:center; gap:calc(var(--k)*8px); min-height:calc(var(--k)*54px); padding:0 calc(var(--k)*6px) 0 calc(var(--k)*14px); border-radius:var(--m72-rb,calc(var(--k)*999px)); background:var(--m72-in,var(--surface)); border:1.5px solid var(--m72-inb,var(--line)); color:var(--muted);}
@@ -9360,18 +9413,18 @@ html.m72[data-lk="expr"] .m72-k1:not(.good):not(.bad) b{background:#00452F; colo
 .m97-sw button{width:calc(var(--k)*40px); height:calc(var(--k)*40px); padding:calc(var(--k)*3px); border-radius:50%; border:2px solid transparent; background:transparent; cursor:pointer; display:grid; place-items:center;}
 .m97-sw button[aria-checked="true"]{border-color:var(--brand);}
 .m97-s{display:block; width:calc(var(--k)*30px); height:calc(var(--k)*30px); border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);}
-.m97-s[data-lk="aur"]{background:conic-gradient(#14B8A6,#9333EA,#F97316,#F472B6,#14B8A6);}
-.m97-s[data-lk="liq"]{background:radial-gradient(circle at 30% 25%,#fff 0 18%,transparent 40%),conic-gradient(#86E8C6,#B9A8FF,#FFB98F,#86E8C6);}
-.m97-s[data-lk="expr"]{background:linear-gradient(135deg,#00694A 50%,#FFB68A 50%);}
-.m97-s[data-lk="clay"]{background:radial-gradient(circle at 35% 30%,#fff,#E7A9D7 50%,#8E2680); box-shadow:2px calc(var(--k)*3px) calc(var(--k)*6px) rgba(120,80,90,.35), inset -2px calc(var(--k)*-3px) calc(var(--k)*5px) rgba(80,10,60,.3);}
-.m97-s[data-lk="brut"]{background:linear-gradient(135deg,#FFE14D 50%,#FF94B5 50%); box-shadow:inset 0 0 0 calc(var(--k)*2.5px) #121212, 2px 2px 0 #121212;}
-.m97-s[data-lk="metal"]{background:linear-gradient(140deg,#EAD6AA,#B08D50 55%,#17191D 56%);}
+.m97-s[data-lk="aur"]{background:radial-gradient(circle at 70% 25%,#2FA37A,transparent 60%),linear-gradient(160deg,#0B4A37,#0A3B2E);}
+.m97-s[data-lk="liq"]{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.95) 0 16%,transparent 42%),linear-gradient(150deg,#3A3A3C,#111113);}
+.m97-s[data-lk="expr"]{background:conic-gradient(from 200deg,#8B4A80 0 50%,#FFD7F3 50% 100%); border-radius:34% 66% 58% 42% / 44% 40% 60% 56%;}
+.m97-s[data-lk="clay"]{background:linear-gradient(135deg,#FF9A85,#D2392B);}
+.m97-s[data-lk="brut"]{background:linear-gradient(90deg,#FAFAF8 0 50%,#141414 50%); box-shadow:inset 0 0 0 1px #141414;}
+.m97-s[data-lk="metal"]{background:radial-gradient(circle at 50% 120%,#3DDC84,transparent 58%),#15171A;}
 /* вход по коду */
 .lock.m97-lock{gap:calc(var(--k)*18px); background:transparent!important; isolation:isolate;}
 .lock.m97-lock::before{content:""; position:absolute; inset:0; z-index:-1; background:var(--bg);}
-html.m95[data-lk="aur"] .lock.m97-lock::before{background:radial-gradient(60% 40% at 15% 10%,rgba(94,234,212,.55),transparent 70%),radial-gradient(60% 40% at 90% 40%,rgba(216,180,254,.6),transparent 70%),radial-gradient(60% 40% at 20% 95%,rgba(253,186,140,.5),transparent 70%),#F6F5FB;}
-html.m95[data-lk="liq"] .lock.m97-lock::before{background:radial-gradient(60% 40% at 15% 10%,#86E8C6,transparent 70%),radial-gradient(60% 40% at 90% 40%,#FFB98F,transparent 70%),radial-gradient(60% 40% at 25% 90%,#B9A8FF,transparent 70%),#EAF1EE;}
-html.m95[data-lk="metal"] .lock.m97-lock::before{background:radial-gradient(120% 60% at 50% -10%,#22252B,#0F1013 62%);}
+html.m95[data-lk="aur"] .lock.m97-lock::before{background:linear-gradient(180deg,#E3EEE8 0%,#F3F4F2 55%);}
+html.m95[data-lk="liq"] .lock.m97-lock::before{background:#F2F2F7;}
+html.m95[data-lk="metal"] .lock.m97-lock::before{background:radial-gradient(120% 60% at 50% -10%,#1A1D21,#0B0C0E 62%);}
 .m97-lhd{display:flex; flex-direction:column; align-items:center; gap:calc(var(--k)*10px);} .m97-lhd b{font-family:var(--m66-head); font-size:1.2rem; font-weight:700; color:var(--ink);}
 .m97-ring{display:block; width:calc(var(--k)*64px); height:calc(var(--k)*64px);}
 .lock.m97-lock .lk-t{font-family:var(--font-body)!important; font-weight:600!important; font-size:1rem!important; color:var(--muted);}
@@ -9384,9 +9437,11 @@ html.m95[data-lk="metal"] .lock.m97-lock::before{background:radial-gradient(120%
 .m97-k{width:calc(var(--k)*76px); height:calc(var(--k)*76px); border-radius:50%; border:var(--m72-bd,1px) solid var(--m72-bdc,var(--line)); background:var(--m40-card,var(--surface)); color:var(--ink); font:500 1.7rem var(--font-num); box-shadow:var(--shadow); cursor:pointer; display:grid; place-items:center; -webkit-tap-highlight-color:transparent; touch-action:manipulation;}
 .m97-k[hidden]{display:grid!important; visibility:hidden;}
 .m97-k.f{background:transparent; border-color:transparent; box-shadow:none; color:var(--muted);}
-html.m95[data-lk="brut"] .m97-k:not(.f){border-radius:calc(var(--k)*16px); border:calc(var(--k)*2.5px) solid #121212; box-shadow:calc(var(--k)*4px) calc(var(--k)*4px) 0 #121212;}
-html.m95[data-lk="liq"] .m97-k:not(.f),html.m95[data-lk="aur"] .m97-k:not(.f){-webkit-backdrop-filter:blur(calc(var(--k)*14px)) saturate(1.8); backdrop-filter:blur(calc(var(--k)*14px)) saturate(1.8);}
-html.m95[data-lk="metal"] .m97-k:not(.f){font-weight:300;}
+html.m95[data-lk="brut"] .m97-k:not(.f){box-shadow:0 0 0 1px #CFCDC5; font-family:var(--font-num); font-weight:500;}
+html.m95[data-lk="liq"] .m97-k:not(.f){background:rgba(255,255,255,.7); -webkit-backdrop-filter:blur(calc(var(--k)*14px)) saturate(1.8); backdrop-filter:blur(calc(var(--k)*14px)) saturate(1.8); border:1px solid rgba(255,255,255,.8); box-shadow:inset 0 1px 0 #FFFFFF, 0 calc(var(--k)*6px) calc(var(--k)*18px) calc(var(--k)*-10px) rgba(0,0,0,.25);}
+html.m95[data-lk="expr"] .m97-k:not(.f){background:#F5EAEF; border:0; box-shadow:none; border-radius:32%;}
+html.m95[data-lk="clay"] .m97-k:not(.f){background:#FFFFFF; border:0; box-shadow:none; font-weight:700;}
+html.m95[data-lk="metal"] .m97-k:not(.f){font-weight:400;}
 /* профиль */
 .m97-pf{display:flex; flex-direction:column; gap:calc(var(--k)*12px); padding:calc(var(--k)*14px); border-radius:var(--m72-r,calc(var(--k)*24px)); background:var(--m40-hero); color:var(--m40-hero-ink); border:var(--m40-hero-bd); box-shadow:var(--m40-hero-sh); margin-bottom:calc(var(--k)*14px); position:relative; overflow:hidden;}
 .m97-pfh{display:flex; align-items:center; gap:calc(var(--k)*14px); border:0; background:transparent; color:inherit; text-align:left; padding:0; font-family:var(--font-body); cursor:pointer;}
@@ -9516,6 +9571,51 @@ html[data-theme="dark"] .m99-bar i{color:#0F1013;}
 .m101-qb{display:flex; flex-direction:column; align-items:flex-start; gap:calc(var(--k)*4px); min-height:calc(var(--k)*112px); padding:calc(var(--k)*14px); border:0; border-radius:var(--m72-r2,calc(var(--k)*18px)); background:var(--surface-2); color:var(--ink); text-align:left; font:inherit; cursor:pointer;}
 .m101-qb b{font-size:1rem; font-weight:700; line-height:1.2;} .m101-qb small{font-size:.84rem; color:var(--muted); line-height:1.3;}
 .m101-qi{display:grid; place-items:center; width:calc(var(--k)*40px); height:calc(var(--k)*40px); border-radius:calc(var(--k)*12px); background:var(--acc-weak,var(--brand-weak)); color:var(--brand-ink,var(--brand)); margin-bottom:calc(var(--k)*4px);}
+/* ===================== v102: «Живой материал» ===================== */
+/* 1) нижняя панель: сжимается при прокрутке вниз (подписи прячутся глазу, но остаются для экранного диктора) */
+html.m72[data-lk] .bnav .bn-in{transition:height var(--m102-dur,.45s) var(--m102-ease,ease), padding var(--m102-dur,.45s) var(--m102-ease,ease), background .2s, box-shadow .2s;}
+html.m72[data-lk] .bnav .bn-in > button .bl{display:block; max-height:1.4em; transition:opacity .16s ease, max-height var(--m102-dur,.45s) var(--m102-ease,ease), transform var(--m102-dur,.45s) var(--m102-ease,ease);}
+html.m72[data-lk] .bnav .bn-in > button .bi{transition:background .2s, width var(--m102-dur,.45s) var(--m102-ease,ease), height var(--m102-dur,.45s) var(--m102-ease,ease);}
+html.m72[data-lk] #m10Plus.m10-plus{transition:transform var(--m102-dur,.45s) var(--m102-ease,ease), height var(--m102-dur,.45s) var(--m102-ease,ease);}
+html.m102-min.m72[data-lk] .bnav .bn-in{height:calc(var(--k)*50px);}
+html.m102-min.m72:is([data-lk="expr"],[data-lk="clay"],[data-lk="brut"]) .bnav .bn-in{height:calc(calc(var(--k)*52px) + env(safe-area-inset-bottom,0px));}
+html.m102-min.m72[data-lk] .bnav .bn-in > button .bl{opacity:0; max-height:0; transform:translateY(calc(var(--k)*5px));}
+html.m102-min.m72[data-lk] .bnav .bn-in > button .bi{height:calc(var(--k)*30px)!important;}
+html.m102-min.m72[data-lk] #m10Plus.m10-plus{transform:scale(.88);}
+@media (prefers-reduced-motion: reduce){
+  html.m72[data-lk] .bnav .bn-in,html.m72[data-lk] .bnav .bn-in > button .bl,html.m72[data-lk] .bnav .bn-in > button .bi,html.m72[data-lk] #m10Plus.m10-plus{transition:none!important;}
+}
+/* 2) группы кнопок: нажатая расширяется, соседние уступают; пружина вида; масштаб нажатия v95 здесь не нужен (форма меняется сама) */
+html.m72.m95[data-lk] :is(.seg,.m74-seg) > button{transition:flex-grow var(--m102-dur,.45s) var(--m102-ease,ease), padding var(--m102-dur,.45s) var(--m102-ease,ease), border-radius var(--m102-dur,.45s) var(--m102-ease,ease), background .2s, color .2s, box-shadow .2s;}
+html.m72.m95[data-lk] .m102-gp > button{scale:none!important;}
+html.m72.m95[data-lk] .seg.m102-gp > button.m102-pp{flex-grow:1.3;}
+html.m72.m95[data-lk] .m74-seg.m102-gp > button{padding-inline:calc(var(--k)*10px);}
+html.m72.m95[data-lk] .m74-seg.m102-gp > button.m102-pp{padding-inline:calc(var(--k)*22px);}
+html.m72.m95[data-lk="expr"] .m102-gp > button.m102-pp{border-radius:calc(var(--k)*10px)!important;}
+html.m72.m95[data-lk="clay"] .m102-gp > button.m102-pp{border-radius:calc(var(--k)*8px)!important;}
+@media (prefers-reduced-motion: reduce){ html.m72.m95[data-lk] :is(.seg,.m74-seg) > button{transition:background .1s, color .1s!important;} }
+/* знакомство на узком телефоне (320 px): плитки «Что у вас есть?» не вылезают за край — длинное слово переносится */
+.m65-has{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+.m65-hb{min-width:0;} .m65-hb b{min-width:0; overflow-wrap:anywhere; hyphens:auto;}
+/* кольцо «выплачено N %»: в «Android», «Тёплом» и «Журнале» — цвет вида (как индикаторы в Material 3 и в журнальной вёрстке), в остальных — зелёный «лист» */
+html.m72:is([data-lk="expr"],[data-lk="clay"],[data-lk="brut"]) .m49-ring .f{stroke:var(--brand);}
+/* шапка «Разделы выпуска»: название переносится внутри себя, а переключатель «По разделам / Всё подряд» остаётся в той же строке,
+   если хватает места хотя бы для самого длинного слова (на 412 px — да; на узких экранах переключатель уходит вниз, как раньше) */
+:is(html.m72[data-lk],html.m72.m73.m73-hub[data-lk]) .m72-sh h4{flex:1 1 0; min-width:min-content; text-wrap:balance; line-height:1.2;}
+html.m72[data-lk] .m72-sh h4 > svg{flex:none;}
+html.m72[data-lk] .m72-sh .m71-vw{flex:none;}
+/* узкий телефон (до 384 px): у парящей панели «Фирменного», «iPhone» и «Про» поля по бокам меньше, чтобы «Кредиты» и «Магазин» помещались целиком */
+@media (max-width:24em){
+  html.m72:is([data-lk="aur"],[data-lk="liq"],[data-lk="metal"]) .bnav{left:min(var(--m72-nav-g),calc(var(--k)*8px))!important; right:min(var(--m72-nav-g),calc(var(--k)*8px))!important;}
+  html.m72:is([data-lk="aur"],[data-lk="liq"],[data-lk="metal"]) .bnav .bn-in{padding-inline:2px!important;}
+  html.m72:is([data-lk="aur"],[data-lk="liq"],[data-lk="metal"]) .bnav .bn-in > button{padding:0!important;}
+}
+@media (min-width:21.5625em) and (max-width:24em){ html.m72[data-lk="aur"] .bnav .bn-in > button .bl{letter-spacing:-.02em;} }
+/* узкий экран и крупный шрифт телефона: вкладки магазина в «Фирменном» (Geologica широкая) чуть плотнее, чтобы «Expenses» и «Расходы» не вылезали */
+@media (max-width:24em){ html.m73:not([data-simple])[data-lk="aur"] .ssub button{letter-spacing:-.035em!important; padding:0!important;} }
+/* полоса «Закупки» (5 плиток): подпись чуть плотнее и поля по 1 px — таджикское «Андозаҳо» помещается целиком, слово не рвётся */
+html.m72[data-lk] .m12-strip button{padding-inline:1px;}
+html.m72[data-lk] .m12-strip small{letter-spacing:-.015em;}
 /* <</v44 css>> */
 
 
@@ -30623,16 +30723,17 @@ for(const k of ['ru','tg','en']){ try{ m44Wrap(M59S[k]); }catch(e){} Object.assi
    2) Размер: корень 16px × выбранный множитель — это текст. Блоки в стилях обёрнуты в calc(var(--k)*Npx): при «Мельче» --k=.93 (меньше становится всё),
       при обычном и крупных размерах --k=1 (растёт только текст, как было всегда — блоки на узком телефоне не разъезжаются, зоны нажатия не меньше прежних).
    3) Значки: один ряд размеров (14, 16, 20, 24, 32, 40); контур в «Сосне» и «Просто», два тона в «Стекле» и «Полночи», заливка в «Песке». */
-const M59_BASE=16, M59_LOOKS=['paper','glass','plain','night','sand','gold'], M59_CODE={paper:'a',plain:'a',sand:'a',glass:'c',night:'b',gold:'b'}, M59_META={paper:'#F1F4F2',glass:'#EAE6F3',plain:'#FFFFFF',night:'#0E0F11',sand:'#F2EADC',gold:'#100E0A'};
+/* v102: список видов и их коды — сразу новые шесть (Фирменный, iPhone, Android, Тёплый, Журнал, Про); прежние ключи переезжают в m59Pref, одно тело на функцию */
+const M59_BASE=16, M59_LOOKS=['aur','liq','expr','clay','brut','metal'], M59_CODE={aur:'a',liq:'c',expr:'a',clay:'a',brut:'a',metal:'b'}, M59_META={aur:'#EAF1EC',liq:'#F2F2F7',expr:'#FFF7FA',clay:'#FFF5F1',brut:'#FAFAF8',metal:'#0B0C0E'}, M59_OLD={paper:'aur',glass:'liq',plain:'expr',sand:'clay',night:'metal',gold:'metal'};
 const M59_SIZES=[['0.93','m59Sz1'],['1','m59Sz2'],['1.12','m59Sz3'],['1.25','m59Sz4']];
 let M59Lk=null;
 /* дневное оформление, выбранное человеком (без учёта «в темноте — Ночь») */
-function m59Pref(){ const v=lsGet('m59lk'), o=lsGet('m40sk'); /* прежний ключ m40sk могут записать восстановление копии или семейный обмен: если он расходится с m59lk — верим ему */
-  if(M59_LOOKS.includes(v)&&(!o||o==='auto'||M59_CODE[v]===o)) return v; if(o==='c') return 'glass'; if(o==='b') return 'night'; if(o==='a') return 'paper';
-  if(!o){ const t=lsGet('m8theme'); if(t==='dark') return 'night'; } return M59_LOOKS.includes(v)&&v!=='night'?v:'paper'; }
+function m59Pref(){ let v=lsGet('m59lk'); const o=lsGet('m40sk'); if(M59_OLD[v]) v=M59_OLD[v]; /* прежний ключ m40sk могут записать восстановление копии или семейный обмен: если он расходится с m59lk — верим ему */
+  if(M59_LOOKS.includes(v)&&(!o||o==='auto'||M59_CODE[v]===o)) return v; if(o==='c') return 'liq'; if(o==='b') return 'metal'; if(o==='a') return 'aur';
+  if(!o){ const t=lsGet('m8theme'); if(t==='dark') return 'metal'; } return M59_LOOKS.includes(v)&&v!=='metal'?v:'aur'; }
 function m59Auto(){ const o=lsGet('m40sk'); if(o==='auto') return true; if(o) return false; return lsGet('m8theme')==='auto'; }   /* новый человек получает светлую «Сосну», даже если телефон в тёмной теме — так решено ещё в v40; «в темноте — Полночь» включают сами */
 /* оформление, которое показано сейчас */
-function m59Look(){ return (m59Auto()&&m40Dark())?'night':m59Pref(); }
+function m59Look(){ return (m59Auto()&&m40Dark())?'metal':m59Pref(); }
 function m59Set(lk){ if(!M59_LOOKS.includes(lk)) return; const au=m59Auto(); lsSet('m59lk',lk); lsSet('m40sk',(au&&M59_CODE[lk]!=='b')?'auto':M59_CODE[lk]); m8ApplyTheme(); }
 function m59SetAuto(on){ const lk=m59Pref(); lsSet('m59lk',lk); lsSet('m40sk',on?'auto':M59_CODE[lk]); m8ApplyTheme(); }
 m40Pref=function(){ return m59Auto()?'auto':M59_CODE[m59Pref()]; };
@@ -34104,7 +34205,7 @@ function m72dMz(){ const box=document.getElementById('mzBox'); if(!box) return; 
   b.textContent=M72D.mz?U.mzLess:U.mzMore(it.length-1); b.setAttribute('aria-expanded',M72D.mz); const mm=box.querySelector('.mz-more'); if(mm) mm.hidden=!M72D.mz; }
 try{ const _mz=renderMz; renderMz=function(){ const r=_mz.apply(this,arguments); try{ m72dMz(); }catch(e){} return r; }; }catch(e){}
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.m72d-mz'); if(!b) return; M72D.mz=!M72D.mz; m72dMz(); if(M72D.mz){ const n=document.querySelectorAll('#mzBox .mz-it')[1]; if(n) n.querySelector('button')?.focus(); } });
-function m72dLookName(){ try{ const k=m59Pref(); return ({paper:L.m59P,glass:L.m59G,plain:L.m72Pl,night:L.m59N,sand:L.m72Sd,gold:L.m72Gd})[k]||''; }catch(e){ return ''; } }
+function m72dLookName(){ try{ return (m95T().n||{})[m59Pref()]||''; }catch(e){ return ''; } }   /* v102: имя выбранного вида из новых шести */
 try{ const _mi=moreItems; moreItems=function(){ const a=_mi.apply(this,arguments); try{ const t=a.find(x=>x&&x.k==='theme'); const n=m72dLookName(); if(t&&n){ let s=n; try{ if(m59Auto()) s+=' · '+m72dT().auto; }catch(e){} t.s=s; } }catch(e){} return a; }; }catch(e){}
 /* v72.4: строки — «Окупаемость» у идей и новый «Год вперёд» */
 const M72ES={
@@ -37682,29 +37783,30 @@ document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest||!t.c
   const r=t.closest('[data-m94hop]'); if(r){ e.preventDefault(); m94HopStart(); return; }
   const g=t.closest('[data-m94go]'); if(g){ e.preventDefault(); S.sec=g.dataset.m94go; S.open=g.dataset.m94o||null; persist(); m90Draw(); try{ document.getElementById('m90').scrollIntoView({block:'start',behavior:m94Rm()?'auto':'smooth'}); }catch(x){} return; } });
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) m94HopStop(); });
-/* v95: тексты шести новых оформлений */
+/* v95: тексты шести оформлений; v102 — новые шесть: Фирменный, iPhone, Android, Тёплый, Журнал, Про */
 const M95S={
-  ru:{ now:(a,b)=>`Сейчас на экране «${b}»: в телефоне включена тёмная тема. «${a}» вернётся, когда она выключится. Чтобы видеть «${a}» всегда, выключите переключатель выше.`,  n:{aur:'Аврора',liq:'Стекло',expr:'Экспрессия',clay:'Глина',brut:'Смелый',metal:'Металл'},
-    d:{aur:'Плывущее сияние, светлые островки',liq:'Жидкое стекло: блик бежит за пальцем',expr:'Смелые цвета, формы меняются от нажатия',clay:'Мягкий объём, кнопки вдавливаются',brut:'Чёрные рамки, жёсткие тени, яркие цвета',metal:'Тёмный графит и золото'},
-    hap:'Отклик вибрацией', hapS:'Короткая вибрация при нажатии кнопок', tilt:'Блик от наклона телефона', tiltS:'Стекло и Металл ловят свет, когда телефон наклоняется', auto:'Вечером — Металл' },
-  tg:{ now:(a,b)=>`Ҳоло дар экран «${b}» аст: дар телефон намуди торик фаъол аст. «${a}» бармегардад, вақте он хомӯш шавад. Барои ҳамеша дидани «${a}» калиди болоро хомӯш кунед.`,  n:{aur:'Аврора',liq:'Шиша',expr:'Ифода',clay:'Гил',brut:'Ҷасур',metal:'Металл'},
-    d:{aur:'Шуълаи шинокунанда, ҷазираҳои равшан',liq:'Шишаи моеъ: дурахш аз паи ангушт',expr:'Рангҳои ҷасур, шакл аз пахш иваз мешавад',clay:'Ҳаҷми мулоим, тугмаҳо пахш мешаванд',brut:'Чорчӯбаи сиёҳ, сояи сахт, рангҳои равшан',metal:'Графити торик ва тилло'},
-    hap:'Ларзиш ҳангоми пахш', hapS:'Ларзиши кӯтоҳ ҳангоми пахши тугмаҳо', tilt:'Дурахш аз хам кардани телефон', tiltS:'Шиша ва Металл нурро ҳангоми хам кардани телефон мегиранд', auto:'Бегоҳ — Металл' },
-  en:{ now:(a,b)=>`“${b}” is on screen now because your phone is in dark mode. “${a}” comes back when dark mode is off. To always see “${a}”, turn off the switch above.`,  n:{aur:'Aurora',liq:'Glass',expr:'Expressive',clay:'Clay',brut:'Bold',metal:'Metal'},
-    d:{aur:'Drifting glow, calm light islands',liq:'Liquid glass: the highlight follows your finger',expr:'Bold colours, shapes react to touch',clay:'Soft volume, buttons press in',brut:'Black outlines, hard shadows, bright colours',metal:'Dark graphite and gold'},
-    hap:'Vibration feedback', hapS:'A short vibration when you tap buttons', tilt:'Tilt highlight', tiltS:'Glass and Metal catch the light as the phone tilts', auto:'Metal in the evening' }
+  ru:{ now:(a,b)=>`Сейчас на экране «${b}»: в телефоне включена тёмная тема. «${a}» вернётся, когда она выключится. Чтобы видеть «${a}» всегда, выключите переключатель выше.`,  n:{aur:'Фирменный',liq:'iPhone',expr:'Android',clay:'Тёплый',brut:'Журнал',metal:'Про'},
+    d:{aur:'Как лучшие необанки: деньги на изумрудной обложке',liq:'Как в iPhone: жидкое стекло, панель сжимается при прокрутке',expr:'Как в Android 16: Material 3, формы и пружины',clay:'Тёплые цвета, крупно и дружелюбно',brut:'Как журнал: бумага, засечки, тишина',metal:'Тёмный, для цифр: точные графики, зелёный и красный'},
+    hap:'Отклик вибрацией', hapS:'Короткая вибрация при нажатии кнопок', tilt:'Блик от наклона телефона', tiltS:'iPhone и Про ловят свет, когда телефон наклоняется', auto:'Вечером — Про' },
+  tg:{ now:(a,b)=>`Ҳоло дар экран «${b}» аст: дар телефон намуди торик фаъол аст. «${a}» бармегардад, вақте он хомӯш шавад. Барои ҳамеша дидани «${a}» калиди болоро хомӯш кунед.`,  n:{aur:'Фирмавӣ',liq:'iPhone',expr:'Android',clay:'Гарм',brut:'Маҷалла',metal:'Про'},
+    d:{aur:'Мисли беҳтарин необонкҳо: пул дар муқоваи зумуррадӣ',liq:'Мисли iPhone: шишаи моеъ, панел ҳангоми варақзанӣ хурд мешавад',expr:'Мисли Android 16: Material 3, шаклҳо ва пружинаҳо',clay:'Рангҳои гарм, калон ва дӯстона',brut:'Мисли маҷалла: коғаз, ҳарфҳои нафис, оромӣ',metal:'Торик, барои рақамҳо: графикҳои дақиқ, сабз ва сурх'},
+    hap:'Ларзиш ҳангоми пахш', hapS:'Ларзиши кӯтоҳ ҳангоми пахши тугмаҳо', tilt:'Дурахш аз хам кардани телефон', tiltS:'iPhone ва Про нурро ҳангоми хам кардани телефон мегиранд', auto:'Бегоҳ — Про' },
+  en:{ now:(a,b)=>`“${b}” is on screen now because your phone is in dark mode. “${a}” comes back when dark mode is off. To always see “${a}”, turn off the switch above.`,  n:{aur:'Signature',liq:'iPhone',expr:'Android',clay:'Warm',brut:'Editorial',metal:'Pro'},
+    d:{aur:'Like the best neobanks: money on an emerald cover',liq:'Like iPhone: liquid glass, the bar shrinks as you scroll',expr:'Like Android 16: Material 3, shapes and springs',clay:'Warm colours, big and friendly',brut:'Like a magazine: paper, serifs, quiet',metal:'Dark, made for numbers: crisp charts, green and red'},
+    hap:'Vibration feedback', hapS:'A short vibration when you tap buttons', tilt:'Tilt highlight', tiltS:'iPhone and Pro catch the light as the phone tilts', auto:'Pro in the evening' }
 };
-/* ===================== v95: шесть новых оформлений и живой отклик =====================
-   1) Оформления: aur «Аврора» (по умолчанию), liq «Стекло», expr «Экспрессия», clay «Глина», brut «Смелый», metal «Металл».
-      Прежние переезжают сами: Сосна → Аврора, Стекло → Стекло, Просто → Экспрессия, Песок → Глина, Полночь и Золото → Металл. «В темноте» — Металл.
-   2) Нажатие: свет расходится из точки касания (Стекло, Аврора, Металл, Глина), кнопка сжимается и пружинит по-своему в каждом оформлении,
-      в «Экспрессии» пилюля становится квадратом, в «Глине» вдавливается, в «Смелом» проваливается в свою тень. На Android — короткая вибрация (выключается).
-   3) Стекло: нижняя панель преломляет то, что под ней (линза по краям — только в Chrome/Android, в Safari остаётся размытие);
-      блик на главной карточке и панели следует за пальцем и наклоном телефона (Android; на iPhone — за пальцем).
-   4) Фон «Стекла» и «Авроры» медленно плывёт (только transform — дёшево); при «уменьшить движение» и слабой батарее — стоит. */
+/* ===================== v95 → v102: шесть оформлений и живой отклик =====================
+   v102 (30.11): шесть новых видов на уровне лучших настоящих приложений, каждый — свой:
+     aur «Фирменный» (по умолчанию) — как лучшие необанки (Revolut 10): деньги на изумрудной обложке, белые карточки, Geologica;
+     liq «iPhone» — как iOS 26: жидкое стекло у панели и окон, сгруппированные списки, системный шрифт (SF на iPhone, Inter на Android);
+     expr «Android» — как Android 16 (Material 3 Expressive): тоновые поверхности, Roboto Flex, формы меняются при нажатии, пружины;
+     clay «Тёплый» — тёплый коралл и персик, крупно и дружелюбно, плоско (Onest);
+     brut «Журнал» — бумага, засечки Noto Serif Display в заголовках и суммах, волосяные линии, бордо;
+     metal «Про» — тёмный для цифр (графит, неоновый зелёный и красный, Inter с цифрами одной ширины). «В темноте» — Про.
+   Прежние ключи остаются (код и сохранённый выбор переезжают сами); нажатие — пружина по-своему в каждом виде. */
 const M95={looks:['aur','liq','expr','clay','brut','metal'], old:{paper:'aur',glass:'liq',plain:'expr',sand:'clay',night:'metal',gold:'metal'}, code:{aur:'a',liq:'c',expr:'a',clay:'a',brut:'a',metal:'b'},
-  meta:{aur:'#F6F5FB',liq:'#EAF1EE',expr:'#F3FAF5',clay:'#EFE8E6',brut:'#FFFFFF',metal:'#0F1013'}, spr:{liq:{d:.965,k:260,c:18},expr:{d:.94,k:320,c:14},clay:{d:.95,k:230,c:11,sq:1},brut:null,aur:{d:.96,k:250,c:17},metal:{d:.98,k:340,c:28}},
-  glow:{liq:1,aur:1,metal:1,clay:1}, vib:{brut:14,clay:10,expr:9,liq:7,aur:7,metal:6}, p:null, tx:0, ty:0, tiltOn:false, lensKey:''};
+  meta:{aur:'#EAF1EC',liq:'#F2F2F7',expr:'#FFF7FA',clay:'#FFF5F1',brut:'#FAFAF8',metal:'#0B0C0E'}, spr:{liq:{d:.965,k:300,c:24},expr:{d:.93,k:380,c:15},clay:{d:.95,k:340,c:17},brut:null,aur:{d:.965,k:320,c:21},metal:{d:.975,k:440,c:32}},
+  glow:{liq:1,aur:1,metal:1}, vib:{brut:5,clay:10,expr:9,liq:7,aur:7,metal:6}, p:null, tx:0, ty:0, tiltOn:false, lensKey:''};
 const m95T=()=>M95S[lang]||M95S.ru;
 function m95Rm(){ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
 function m95IOS(){ try{ return typeof m59IsIOS==='function'?m59IsIOS():/iPad|iPhone|iPod/.test(navigator.userAgent); }catch(e){ return false; } }
@@ -37715,14 +37817,9 @@ function m95TiltPref(){ return lsGet('m95tilt')!=='0'; }
 /* ---------- 1. список оформлений ---------- */
 (function(){ try{ M59_LOOKS.splice(0,M59_LOOKS.length,...M95.looks); Object.assign(M59_CODE,M95.code); Object.assign(M59_META,M95.meta);
   const v=lsGet('m59lk'); if(M95.old[v]){ const n=M95.old[v]; lsSet('m59lk',n); const o=lsGet('m40sk'); if(o&&o!=='auto'&&o!==M95.code[n]) lsSet('m40sk',M95.code[n]); } }catch(e){} })();
-m59Pref=function(){ let v=lsGet('m59lk'); const o=lsGet('m40sk'); if(M95.old[v]) v=M95.old[v];
-  if(M59_LOOKS.includes(v)&&(!o||o==='auto'||M59_CODE[v]===o)) return v; if(o==='c') return 'liq'; if(o==='b') return 'metal'; if(o==='a') return 'aur';
-  if(!o){ const t=lsGet('m8theme'); if(t==='dark') return 'metal'; } return M59_LOOKS.includes(v)&&v!=='metal'?v:'aur'; };
-m59Look=function(){ return (m59Auto()&&m40Dark())?'metal':m59Pref(); };
-/* «Ещё» → «Оформление»: подпись — имя выбранного вида из новых шести (прежняя знала только старые ключи и показывала «Светлая») */
-m72dLookName=function(){ try{ return (m95T().n||{})[m59Pref()]||''; }catch(e){ return ''; } };
-ico=function(n,s,cls){ const lk=M59Lk||m59Look(), set=(lk==='expr'||lk==='clay')?M40IC.f:M40IC.d, p=set[n]||set.info, z=m59IcoSize(s), duo=(lk==='liq'||lk==='aur'||lk==='metal')&&p[0];
-  return `<svg class="mi${cls?' '+cls:''}" width="${z}" height="${z}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">${duo?`<path d="${p[0]}" opacity="${lk==='liq'?'.24':'.2'}"/>`:''}<path d="${p[1]}"/></svg>`; };
+/* m59Pref, m59Look и m72dLookName (v102) — теперь одно тело в m59.js и m72d.js, без переприсваивания */
+ico=function(n,s,cls){ const lk=M59Lk||m59Look(), set=(lk==='expr'||lk==='clay'||lk==='liq')?M40IC.f:M40IC.d, p=set[n]||set.info, z=m59IcoSize(s), duo=(lk==='aur')&&p[0];   /* v102: iPhone, Android, Тёплый — заливные значки (как SF Symbols и Material); Фирменный — двухтоновые; Журнал и Про — тонкий контур */
+  return `<svg class="mi${cls?' '+cls:''}" width="${z}" height="${z}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">${duo?`<path d="${p[0]}" opacity=".22"/>`:''}<path d="${p[1]}"/></svg>`; };
 { const _ap95=m40Apply; m40Apply=function(){ const r=_ap95.apply(this,arguments); try{ document.documentElement.classList.add('m95'); m95Live(); }catch(e){} return r; }; }
 
 /* ---------- 2. окно «Оформление»: новые образцы + вибрация и наклон ---------- */
@@ -38498,6 +38595,65 @@ function m101Quick(){ const T=m101T(), Q=T.q||{}, IC={exp:'receipt',sifra:'spark
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest?e.target.closest('[data-m101q]'):null; if(!b) return; e.preventDefault(); const k=b.dataset.m101q; try{ closeSheet(); }catch(x){}
   setTimeout(()=>{ try{ history.replaceState(null,'','?go='+k); handleGo(); }catch(x){} },60); });
 try{ m101Money(); }catch(e){}
+/* ===================== v102: «Живой материал» вместо плоских карточек =====================
+   Опора: Apple, iOS 26 — «при прокрутке панель вкладок сжимается, чтобы дать место содержимому, и плавно раскрывается при обратной прокрутке»;
+   Google, Material 3 Expressive — группы кнопок: «нажатая кнопка расширяется, соседние сжимаются», формы меняются при нажатии, движение — пружины.
+   1) Нижняя панель сжимается, когда листаете вниз, и раскрывается, когда листаете вверх, вернулись наверх или остановились (через 1,3 с).
+      Подписи не удаляются — только прячутся глазу, экранный диктор их читает. При «меньше движения» — без анимации.
+   2) Группы кнопок (.seg, .m74-seg): нажатая кнопка расширяется, соседние уступают место, в «Android» углы становятся квадратнее; отпускаете — пружина назад.
+      Если подписи и так еле помещаются, ширина не меняется (чтобы ничего не обрезалось).
+   3) Пружины — у каждого вида своя (переменные --m102-ease и --m102-dur в оформлении). */
+const M102={min:false, el:null, y:0, t:0};
+function m102Set(on){ try{ if(M102.min===on) return; M102.min=on; document.documentElement.classList.toggle('m102-min',on); }catch(e){} }
+function m102Scroll(e){ try{
+  const tg=e.target; let el;
+  if(tg===document||tg===document.documentElement||tg===document.body) el=document.scrollingElement||document.documentElement;
+  else if(tg&&tg.nodeType===1){ if(tg.closest('#overlay,.overlay,.sheet,#bnav,[data-m102no]')) return; el=tg; if(el.scrollHeight-el.clientHeight<160) return; }
+  else return;
+  const y=el.scrollTop; if(M102.el!==el){ M102.el=el; M102.y=y; return; }
+  const d=y-M102.y; M102.y=y; if(Math.abs(d)<2) return;          /* горизонтальная прокрутка полос не меняет scrollTop */
+  clearTimeout(M102.t);
+  if(y<56) m102Set(false); else if(d>6) m102Set(true); else if(d<-10) m102Set(false);
+  M102.t=setTimeout(()=>m102Set(false),1300);                      /* остановились — панель раскрывается */
+}catch(_){} }
+document.addEventListener('scroll',m102Scroll,{capture:true,passive:true});
+/* касание панели, фокус с клавиатуры или открытие окна — панель снова полная */
+document.addEventListener('focusin',e=>{ try{ if(e.target&&e.target.closest&&e.target.closest('#bnav')) m102Set(false); }catch(_){} });
+document.addEventListener('pointerdown',e=>{ try{ if(M102.min&&e.target&&e.target.closest&&e.target.closest('#bnav')) m102Set(false); }catch(_){} },{capture:true,passive:true});
+try{ const _st102=setTab; setTab=function(){ m102Set(false); return _st102.apply(this,arguments); }; }catch(e){}
+
+/* ---------- группы кнопок ---------- */
+/* хватает ли места: ширина текста против внутренней ширины кнопки (scrollWidth не годится — он не меньше clientWidth) */
+function m102Fits(b){ try{ const r=document.createRange(); r.selectNodeContents(b); const tw=r.getBoundingClientRect().width, cs=getComputedStyle(b), iw=b.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight); return tw<=iw*.86+1; }catch(e){ return false; } }
+function m102Room(g){ try{ return [...g.children].every(b=>b.tagName!=='BUTTON'||m102Fits(b)); }catch(e){ return false; } }
+document.addEventListener('pointerdown',e=>{ try{
+  if(!document.documentElement.classList.contains('m95')) return;
+  const b=e.target&&e.target.closest?e.target.closest(':is(.seg,.m74-seg) > button'):null; if(!b||b.disabled) return;
+  const g=b.parentElement; if(!m102Room(g)) return;
+  g.querySelectorAll(':scope > .m102-pp').forEach(x=>x.classList.remove('m102-pp')); g.classList.add('m102-gp'); b.classList.add('m102-pp');
+  const up=()=>{ removeEventListener('pointerup',up,true); removeEventListener('pointercancel',up,true); setTimeout(()=>{ b.classList.remove('m102-pp'); if(!g.querySelector(':scope > .m102-pp')) g.classList.remove('m102-gp'); },90); };
+  addEventListener('pointerup',up,true); addEventListener('pointercancel',up,true);
+}catch(_){} },{capture:true,passive:true});
+
+/* ---------- переход к разделу «Рынка дня» попадает точно ----------
+   В режиме «Всё подряд» разделы выше дорисовываются (графики, картинки), пока страница едет вниз и ещё секунду-две после,
+   и цель уезжает (бывало на 400 px мимо). Три секунды после перехода сверяем место в каждом кадре (до отрисовки) и, если промахнулись
+   больше чем на 24 px, ставим раздел точно. Пока сверяем, браузерная «якорная» подстройка прокрутки выключена, чтобы не спорить.
+   Раздел ищем заново при каждой сверке: выпуск может перерисоваться. Человек коснулся экрана или покрутил — сверка прекращается. */
+try{ const _hj102=hbJump; hbJump=function(k){ const r=_hj102.apply(this,arguments); try{
+  if(typeof m71Full==='function'&&!m71Full()) return r;
+  const mm=BPG.el&&BPG.el.querySelector('#bpg-m'), el=mm&&mm.querySelector('#hb-s-'+k); if(!mm||!el) return r;
+  if(mm._m102stop) mm._m102stop();
+  const nav=mm.querySelector('.hb-tabs'), off=(nav?nav.offsetHeight:56)+18, t0=Date.now(); let n=0, raf=0, moving=true, live=true;
+  mm.style.overflowAnchor='none';
+  const stop=()=>{ live=false; cancelAnimationFrame(raf); mm.style.overflowAnchor=''; mm.removeEventListener('scrollend',onEnd); mm.removeEventListener('touchstart',stop); mm.removeEventListener('wheel',stop); mm._m102stop=null; };
+  const onEnd=()=>{ moving=false; };
+  const fix=()=>{ if(!live) return; if(Date.now()-t0>3200||n>=12){ stop(); return; } raf=requestAnimationFrame(fix); if(moving&&Date.now()-t0<1300) return;
+    if(!mm.isConnected){ stop(); return; } const e2=mm.querySelector('#hb-s-'+k); if(!e2||!e2.offsetParent) return;   /* раздел перерисовывается — ждём следующий кадр */
+    const d=e2.getBoundingClientRect().top-mm.getBoundingClientRect().top-off; if(Math.abs(d)>24){ n++; mm.scrollTo({top:Math.max(0,mm.scrollTop+d),behavior:'auto'}); } };
+  mm.addEventListener('scrollend',onEnd); raf=requestAnimationFrame(fix); mm._m102stop=stop;
+  mm.addEventListener('touchstart',stop,{passive:true}); mm.addEventListener('wheel',stop,{passive:true});
+}catch(e){} return r; }; }catch(e){}
 /* <</v44 js>> */
 /* ===================== Клики ===================== */
 document.addEventListener('click', e=>{
