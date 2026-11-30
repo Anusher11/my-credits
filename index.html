@@ -38516,7 +38516,11 @@ function m100WhyHTML(){ const T=m100T(), W=m100Week(); if(!W.any) return `<secti
   return `<section class="hb-card m100-w" id="m100Why"><h3>${ico('chart',20)} ${esc(T.whyT)}</h3><p class="m100-n">${esc(T.whyS)}</p>${svg}<p class="m100-main">${esc(calm?T.calm:T.main(lbl(top.k).toLowerCase(),(top.v>=0?'+':'−')+money(Math.abs(top.v))))}</p></section>`; }
 { const _h100=m72HeroHTML; m72HeroHTML=function(t){ let h=_h100.apply(this,arguments); try{ const T=m100T();
     if(t&&(t.summary||(t.brief||[]).length)) h=h.replace(/(<div class="m72-act f34-hact">[\s\S]*?<div class="m72-act2">[\s\S]*?<\/div><\/div>)/,`$1<button type="button" class="m100-rb" data-m100radio="1" aria-label="${esc(T.radio)}">${ico('people',20)}<span>${esc(T.radio)}</span></button>`);
-    h+=m100WhyHTML(); }catch(e){} return h; }; }
+  }catch(e){} return h; }; }
+/* v104: «Почему двигаются деньги» — в разделе «Сегодня», а не в шапке. Шапка перерисовывается часто (загрузка, «Слушать», колокольчик)
+   и заменяется только она сама, поэтому карточка размножалась. Плюс страховка: после перерисовки шапки остаётся одна карточка. */
+{ const _t100=hbTodayHTML; hbTodayHTML=function(){ let h=_t100.apply(this,arguments); try{ h=m100WhyHTML()+h; }catch(e){} return h; }; }
+{ const _hd100=hbHeroDraw; hbHeroDraw=function(){ const r=_hd100.apply(this,arguments); try{ [...document.querySelectorAll('#m100Why')].slice(1).forEach(x=>x.remove()); }catch(e){} return r; }; }
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest?e.target.closest('[data-m100radio]'):null; if(!b) return; e.preventDefault(); e.stopPropagation(); m100Open(); },true);
 /* v101: лента, поток денег, мода или тренд, значки и ярлыки */
 const M101S={
