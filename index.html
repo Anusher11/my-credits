@@ -21258,7 +21258,7 @@ function sfImgShow(){ const p=$('#sf-pv'); if(!p) return; p.hidden=!sfImg||!!sfT
 /* ---- возможности сервера: живой голос (tts) и распознавание речи (stt) ---- */
 let sfCaps=null, sfCapsP=null;
 function sfCapsLoad(){ if(sfCaps&&Date.now()-sfCaps.at<6e5) return Promise.resolve(sfCaps); if(sfCapsP) return sfCapsP;
-  sfCapsP=fetch(API_BASE+'/api/mk/ping',{cache:'no-store'}).then(r=>r.json()).then(j=>{ sfCaps={v:+j.v||1,tts:!!j.tts,stt:!!j.stt,at:Date.now()}; return sfCaps; })
+  sfCapsP=fetch(API_BASE+'/api/mk/ping',{cache:'no-store'}).then(r=>r.json()).then(j=>{ sfCaps={v:+j.v||1,tts:!!j.tts,stt:!!j.stt,at:Date.now(),aerr:j.aerr&&typeof j.aerr==='object'?j.aerr:null,aok:+j.aok||0}; return sfCaps; })
     .catch(()=>{ sfCaps=sfCaps||{v:0,tts:false,stt:false,at:0}; return sfCaps; }).finally(()=>{ sfCapsP=null; }); return sfCapsP; }
 function sfPref(k,d){ try{ return localStorage.getItem(k)||d; }catch(e){ return d; } }
 function sfRateK(){ const r=sfPref('sf_rate_v1','n'); return r==='s'||r==='f'?r:'n'; }
@@ -39812,7 +39812,7 @@ async function m103Req(path,body,ms){ const ac=new AbortController(), tm=setTime
   try{ return await fetch(API_BASE+'/api/mk/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({id:mkId(),lang},body)),signal:ac.signal}); } finally{ clearTimeout(tm); } }
 /* 202 — другой слушатель уже озвучивает это место: ждём и берём готовое */
 async function m103Get(body,kind){ for(let i=0;i<45;i++){ const r=await m103Req('radio',body); if(r.status===202){ let j={}; try{ j=await r.json(); }catch(e){} await m103Wait(Math.min(5,Math.max(1,+j.retry||2))*1000); continue; }
-    if(!r.ok){ let j={}; try{ j=await r.json(); }catch(e){} const e=new Error(j.error||'radio'); e.code=j.error||'radio'; e.status=r.status; throw e; }
+    if(!r.ok){ let j={}; try{ j=await r.json(); }catch(e){} const e=new Error(j.error||'radio'); e.code=j.error||'radio'; e.status=r.status; e.why=j.why||''; throw e; }
     return kind==='blob'?await r.blob():await r.json(); } const e=new Error('wait'); e.code='wait'; throw e; }
 function m103Audio(n){ if(M103.blobs[n]) return Promise.resolve(M103.blobs[n]); const key=M103.key;
   return m103Get({step:'audio',key,n},'blob').then(b=>{ if(!b||!b.size) throw new Error('empty'); if(key===M103.key) M103.blobs[n]=b; return b; }); }
@@ -40572,5 +40572,237 @@ try{ const _ms111=m110Sync; m110Sync=function(){ _ms111.apply(this,arguments); m
 /* в темноте на экране «тёмная Капля» — заметка в «Оформлении» называет её (было: «Мята») */
 try{ if(typeof M95S==='object'&&M95S){ const D={ru:'тёмная Капля',tg:'Қатраи торик',en:'dark Drop'}; ['ru','tg','en'].forEach(l=>{ const o=M95S[l]; if(o&&typeof o.now==='function'){ const f=o.now; o.now=(a,b)=>f(a,D[l]); } }); } }catch(e){}
 /* <</m111 js>> */
+</script>
+<style id="m113">
+/* <<m113>> v113: «Радио Mira» — студия вместо стены текста. Два ведущих «живут» от настоящего голоса, текст — только по желанию */
+.m113{display:flex; flex-direction:column; gap:14px; padding-bottom:6px;}
+.m113-top{display:flex; align-items:center; gap:10px; min-height:28px;}
+.m113-when{color:var(--muted); font-size:.84rem; font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.m113-h{margin:-6px 0 0; font-size:1.55rem; line-height:1.15; letter-spacing:-.02em; color:var(--ink);}
+.m113 .m113-air.on i{background:#D32F2F;}
+.m113-sub{margin:-8px 0 0; color:var(--muted); font-size:.92rem; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+
+/* сцена: два ведущих, между ними звук */
+.m113-stage{position:relative; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:22px 24px 18px; border-radius:calc(var(--m72-r,24px) + 2px);
+  background:radial-gradient(120% 100% at 50% 0%,color-mix(in srgb,var(--brand) 16%,var(--surface,#fff)) 0%,var(--surface,#fff) 72%); background-color:var(--bg,#fff); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 7%,transparent); overflow:hidden; min-height:172px; isolation:isolate;}
+.m113-cv{position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none;}
+.m113-sp{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:6px; width:104px; transition:opacity .35s ease, transform .45s cubic-bezier(.2,.9,.2,1);}
+.m113[data-m113st="play"] .m113-sp:not(.on){opacity:.58; transform:scale(.94);}
+.m113-sp.on{transform:scale(1.04);}
+.m113-av{width:84px; height:84px; border-radius:50%; display:grid; place-items:center; box-shadow:0 10px 26px -14px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.35);}
+.m113-sp.h .m113-av{background:linear-gradient(150deg,color-mix(in srgb,var(--ink) 78%,var(--brand)),var(--ink)); color:var(--bg,#fff);}
+.m113-sp.s .m113-av{background:linear-gradient(150deg,color-mix(in srgb,var(--brand) 82%,#fff),var(--brand)); color:var(--acc-ink,#fff);}
+.m113-av svg{width:38px; height:38px;}
+.m113-av .m105-mk{width:42px; height:42px;}
+.m113-sp b{font-size:.95rem; color:var(--ink); line-height:1.1;}
+.m113-rx{display:block; min-height:1.2em; font-size:.78rem; font-weight:700; color:var(--brand-ink); opacity:0; transform:translateY(-3px); transition:opacity .25s, transform .25s;}
+.m113-rx.on{opacity:1; transform:none;}
+.m113-mid{position:relative; z-index:1; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; color:var(--muted); font-size:.8rem; font-weight:600; text-align:center;}
+
+.m113-st{margin:-4px 0 0; min-height:1.3em; color:var(--muted); font-size:.9rem; text-align:center; display:flex; align-items:center; justify-content:center; gap:8px;}
+.m113-st:empty{display:none;}
+.m113-cap{margin:0; padding:12px 14px; border-radius:16px; background:var(--surface-2); color:var(--ink); font-size:1.02rem; line-height:1.45; min-height:3.2em;}
+.m113-cap b{color:var(--brand-ink); font-size:.82rem; display:block; margin-bottom:2px;}
+
+/* ход выпуска */
+.m113-pr{position:relative; height:6px; border-radius:99px; background:color-mix(in srgb,var(--ink) 10%,transparent); overflow:hidden;}
+.m113-pr i{position:absolute; inset:0; transform-origin:0 50%; transform:scaleX(0); background:var(--brand); border-radius:inherit; transition:transform .5s linear;}
+
+/* кнопки: назад · слушать/пауза · дальше */
+.m113-ctl{display:flex; align-items:center; justify-content:center; gap:26px;}
+.m113-pl{width:72px; height:72px; border-radius:50%; border:0; display:grid; place-items:center; background:var(--brand); color:var(--acc-ink,#fff); box-shadow:0 14px 30px -16px color-mix(in srgb,var(--brand) 80%,#000); cursor:pointer; transition:transform .12s;}
+.m113-pl:active{transform:scale(.94);}
+.m113-pl svg{width:30px; height:30px;}
+.m113-sk{width:52px; height:52px; border-radius:50%; border:0; background:var(--surface-2); color:var(--ink); display:grid; place-items:center; cursor:pointer;}
+.m113-sk svg{width:26px; height:26px;}
+.m113-pl:disabled,.m113-sk:disabled{opacity:.45; cursor:default;}
+
+.m113-tools{display:flex; flex-wrap:wrap; justify-content:center; gap:8px;}
+.m113-chip{min-height:44px; padding:0 14px; border-radius:99px; border:0; background:var(--surface-2); color:var(--ink); font:600 .88rem var(--font-body,inherit); display:inline-flex; align-items:center; gap:6px; cursor:pointer;}
+.m113-chip.on{background:color-mix(in srgb,var(--brand) 16%,var(--surface,#fff)); color:var(--brand-ink); box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--brand) 40%,transparent);}
+.m113-chip svg{width:16px; height:16px;}
+
+/* позвонить в эфир */
+.m113-call{display:flex; align-items:center; gap:12px; width:100%; min-height:60px; padding:10px 16px; border-radius:20px; border:0; text-align:left; cursor:pointer;
+  background:color-mix(in srgb,var(--brand) 12%,var(--surface,#fff)); color:var(--ink); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 26%,transparent);}
+.m113-call > svg{flex:none; width:24px; height:24px; color:var(--brand-ink);}
+.m113-call b{display:block; font-size:1rem;} .m113-call small{display:block; color:var(--muted); font-size:.82rem; line-height:1.3; margin-top:2px;}
+.m113-call:disabled{opacity:.5;}
+
+/* текст выпуска — по кнопке, только читать (касание не перематывает) */
+.m113-tr{display:flex; flex-direction:column; gap:8px; max-height:46vh; overflow:auto; padding:2px; border-top:1px solid var(--line); padding-top:12px;}
+.m113-tr .m100-l{cursor:default;}
+
+/* «Рынок»: почему выпуск не обновился */
+.m113-why{margin:6px 0 0; color:var(--muted); font-size:.84rem; line-height:1.4;}
+
+@media (max-width:360px){ .m113-sp{width:92px;} .m113-av{width:74px; height:74px;} .m113-ctl{gap:18px;} }
+@media (prefers-reduced-motion:reduce){ .m113-sp,.m113-rx,.m113-pr i{transition:none!important;} }
+/* <</m113>> */
+</style>
+<script id="m113js">
+/* <<m113 js>> v113: «Радио Mira» — студия вместо стены текста.
+   Было: окно — расшифровка во всю высоту; случайное касание реплики перематывало разговор; если сервер не собрал живой выпуск —
+   включалось прежнее окно со стеной текста и голосами телефона.
+   Стало: два ведущих на сцене; у того, кто говорит, кольца и звуковая дорожка двигаются от настоящей громкости голоса
+   (звук разбирается отдельно и в динамик не пропускается — слушать можно и с погасшим экраном); смех, вздох, перебивание — подписью под именем.
+   Текст — только по желанию: «Субтитры» (одна текущая реплика) и «Текст выпуска» (весь разговор, только читать — WCAG 1.2.1).
+   Касание текста ничего не перематывает: назад/дальше — кнопками. Экран блокировки и наушники управляют радио (Media Session).
+   Не собрался живой выпуск — то же окно, разговор по выпуску читается голосами попроще, и видно почему (причину сообщает сервер v56). */
+const M113S={
+  ru:{ back:'Назад', fwd:'Дальше', cc:'Субтитры', text:'Текст выпуска', prog:'Ход выпуска', paused:'Пауза — нажмите, чтобы слушать дальше', start:'Нажмите ▶ — ведущие начнут разговор',
+    local:'Живой разговор сейчас недоступен — читаю выпуск голосами попроще', localWhy:w=>'Живой разговор не собрался: '+w+'. Пока читаю выпуск голосами попроще',
+    rx:{laugh:'смех',sigh:'вздох',joy:'радость',soft:'тише',wow:'удивление',cut:'вмешивается'},
+    ai:{balance:'на счёте Claude API закончились деньги',cap:'достигнут предел расходов Claude API',limit:'слишком много запросов к Claude',key:'ключ Claude API не подходит',perm:'ключу закрыт доступ к модели',model:'модель недоступна ключу',busy:'Claude перегружен',bad:'Claude отклонил запрос'},
+    fix:{balance:'Пополните счёт: console.anthropic.com → Billing.',cap:'Поднимите предел: console.anthropic.com → Limits.',key:'Проверьте ANTHROPIC_API_KEY в Cloudflare.',perm:'Проверьте доступ ключа в console.anthropic.com.',model:'Сервер попробует другую модель.',limit:'Попробую позже сам.',busy:'Попробую позже сам.',bad:''},
+    mkWhy:(w,f)=>'Почему: '+w+'.'+(f?' '+f:'') },
+  tg:{ back:'Ба ақиб', fwd:'Минбаъда', cc:'Зерновис', text:'Матни нашр', prog:'Рафти нашр', paused:'Таваққуф — барои идома пахш кунед', start:'▶-ро пахш кунед — барандагон суҳбатро сар мекунанд',
+    local:'Суҳбати зинда ҳоло дастрас нест — нашрро бо овозҳои соддатар мехонам', localWhy:w=>'Суҳбати зинда ҷамъ нашуд: '+w+'. Ҳоло нашрро бо овозҳои соддатар мехонам',
+    rx:{laugh:'ханда',sigh:'оҳ',joy:'шодӣ',soft:'оҳиста',wow:'ҳайрат',cut:'гап мегузаронад'},
+    ai:{balance:'дар ҳисоби Claude API пул тамом шуд',cap:'ҳадди хароҷоти Claude API расид',limit:'дархостҳо ба Claude аз ҳад зиёданд',key:'калиди Claude API мувофиқ нест',perm:'ба калид дастрасии модел баста аст',model:'модел барои калид дастрас нест',busy:'Claude серкор аст',bad:'Claude дархостро рад кард'},
+    fix:{balance:'Ҳисобро пур кунед: console.anthropic.com → Billing.',cap:'Ҳадро баланд кунед: console.anthropic.com → Limits.',key:'ANTHROPIC_API_KEY-ро дар Cloudflare санҷед.',perm:'Дастрасии калидро дар console.anthropic.com санҷед.',model:'Сервер модели дигарро месанҷад.',limit:'Баъдтар худам бори дигар мекӯшам.',busy:'Баъдтар худам бори дигар мекӯшам.',bad:''},
+    mkWhy:(w,f)=>'Сабаб: '+w+'.'+(f?' '+f:'') },
+  en:{ back:'Back', fwd:'Next', cc:'Captions', text:'Transcript', prog:'Show progress', paused:'Paused — tap to keep listening', start:'Tap ▶ — the hosts will start talking',
+    local:'The live conversation is unavailable right now — reading the edition with simpler voices', localWhy:w=>'The live conversation didn’t come together: '+w+'. Reading the edition with simpler voices for now',
+    rx:{laugh:'laughs',sigh:'sighs',joy:'delighted',soft:'softly',wow:'surprised',cut:'jumps in'},
+    ai:{balance:'the Claude API account is out of credit',cap:'the Claude API spend limit is reached',limit:'too many requests to Claude',key:'the Claude API key doesn’t work',perm:'the key has no access to the model',model:'the model isn’t available to the key',busy:'Claude is overloaded',bad:'Claude rejected the request'},
+    fix:{balance:'Top up: console.anthropic.com → Billing.',cap:'Raise the limit: console.anthropic.com → Limits.',key:'Check ANTHROPIC_API_KEY in Cloudflare.',perm:'Check the key’s access in console.anthropic.com.',model:'The server will try another model.',limit:'I’ll retry later.',busy:'I’ll retry later.',bad:''},
+    mkWhy:(w,f)=>'Why: '+w+'.'+(f?' '+f:'') } };
+const m113T=()=>M113S[lang]||M113S.ru;
+const M113={cc:(()=>{ try{ return localStorage.getItem('m113cc')==='1'; }catch(e){ return false; } })(),tx:false,local:false,env:null,envFor:null,raf:0,lv:0,hist:[],col:'',msKey:'',why:'',pingAsk:0};
+const M113I={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3"/><path d="M3.5 3.8v4.4h4.4"/><text x="12.6" y="15.6" text-anchor="middle" font-size="8.2" font-weight="800" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">15</text></svg>',
+  fwd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6l7 6-7 6V6z"/><path d="M13 6l7 6-7 6V6z"/></svg>',
+  cc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 10.2a2.4 2.4 0 1 0 0 3.6M17 10.2a2.4 2.4 0 1 0 0 3.6"/></svg>',
+  host:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>'};
+const M113RX=[[/\[(laugh|laughs|laughing|chuckle|chuckles)[^\]]*\]/i,'laugh'],[/\[(sigh|sighs)[^\]]*\]/i,'sigh'],[/\[(excited|elated|cheerful|cheerfully|happy)[^\]]*\]/i,'joy'],[/\[(whisper|whispers|softly)[^\]]*\]/i,'soft'],[/\[(gasp|gasps|surprised)[^\]]*\]/i,'wow'],[/\[(jumping in|interrupting|cuts in|interrupts)[^\]]*\]/i,'cut']];
+function m113Rx(t){ const s=String(t||''); for(const [re,k] of M113RX) if(re.test(s)) return k; return ''; }
+function m113Cur(){ const S=M103.S; if(!S) return null; const c=M103.inCall; if(c&&c.now>=0) return c.turns[c.now]||null; return M103.turn>=0?S.turns[M103.turn]||null:null; }
+function m113When(){ const S=M103.S; return S&&S.live?String(S.live):''; }
+function m113Why(code){ const U=m113T(); return (U.ai||{})[code]||''; }
+
+/* ---------- окно ---------- */
+function m103Html(){ const T=m103T(), U=m113T(), S=M103.S, mic=m103MicOk()&&!M113.local;
+  const sp=k=>`<div class="m113-sp ${k}" data-sp="${k}"><div class="m113-av">${k==='s'?((typeof M105==='object'&&M105.mk)||''):M113I.host}</div><b>${esc(k==='s'?T.sifra:T.host)}</b><small class="m113-rx" aria-hidden="true"></small></div>`;
+  return `<div class="m100-r m103-r m113" data-m113st="${S?(M103.on?'play':'pause'):'prep'}">
+  <div class="m113-top"><span class="m103-air m113-air${M103.on?' on':''}" id="m103Air"><i aria-hidden="true"></i>${esc(T.live)}</span><span class="m113-when">${esc(m113When())}</span></div>
+  <h3 class="m113-h">${esc(T.radio)}</h3>${S&&S.title?`<p class="m113-sub">${esc(S.title)}</p>`:''}
+  <div class="m113-stage" aria-hidden="true"><canvas class="m113-cv" id="m113Cv"></canvas>${sp('h')}<div class="m113-mid"></div>${sp('s')}</div>
+  <p class="m113-st" id="m113St" role="status">${S?'':`<span class="m103-dots" aria-hidden="true"><i></i><i></i><i></i></span>${esc(M103.fresh?T.prepLive:T.prep)}`}</p>
+  <p class="m113-cap" id="m113Cap" hidden></p>
+  <div class="m113-pr" role="progressbar" aria-label="${esc(U.prog)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="m113Pr"></i></div>
+  <div class="m113-ctl"><button type="button" class="m113-sk" id="m113Bk" aria-label="${esc(U.back)}"${S?'':' disabled'}>${M113I.back}</button>
+    <button type="button" class="m113-pl" id="m103Pl" data-s="${M103.on?'p':'l'}" aria-label="${esc(M103.on?T.pause:T.play)}"${S?'':' disabled'}>${M103.on?M113I.pause:M113I.play}</button>
+    <button type="button" class="m113-sk" id="m103Nx" aria-label="${esc(U.fwd)}"${S?'':' disabled'}>${M113I.fwd}</button></div>
+  <div class="m113-tools"><button type="button" class="m113-chip${M113.cc?' on':''}" id="m113Cc" aria-pressed="${M113.cc}">${M113I.cc}${esc(U.cc)}</button>
+    <button type="button" class="m113-chip${M113.tx?' on':''}" id="m113Tx" aria-expanded="${M113.tx}" aria-controls="m103Tr">${ico('doc',16)}${esc(U.text)}</button>
+    ${S&&!M113.local&&sfCaps&&+sfCaps.v>=52?`<button type="button" class="m113-chip" id="m103New" title="${esc(T.freshS)}">${ico('repeat',16)}${esc(T.fresh)}</button>`:''}</div>
+  ${mic?`<button type="button" class="m113-call" id="m103Call"${S?'':' disabled'}>${ico('mic',22)}<span><b>${esc(T.call)}</b><small>${esc(T.callS)}</small></span></button>`:''}
+  <div class="m103-cb" id="m103Cb" hidden></div>
+  <div class="m113-tr" id="m103Tr"${M113.tx&&S?'':' hidden'}>${S&&M113.tx?m103Lines():''}</div>
+  <p class="note m103-nt" id="m103Note"${M103.note?'':' hidden'}>${esc(M103.note||'')}</p></div>`; }
+/* текст выпуска — только читать: у строк нет нажатия */
+function m103Lines(){ let h=''; M103.S.turns.forEach((x,i)=>{ h+=m103Line(x,'data-i="'+i+'"',i===M103.turn); M103.calls.filter(c=>c.after===i).forEach(c=>{ h+=m103CallHtml(c); }); }); return h; }
+function m103Redraw(){ const tr=m103El('#m103Tr'); if(tr&&M103.S&&M113.tx) tr.innerHTML=m103Lines(); m103Mark(); }
+function m113Prog(){ const S=M103.S; if(!S||!S.turns.length) return 0; const n=S.turns.length;
+  try{ const a=M103.a; if(!M103.legacy&&!M103.inCall&&a&&isFinite(a.duration)&&a.duration>0&&S.parts[M103.part]){ const [a0,z]=S.parts[M103.part]; return Math.min(1,(a0+(a.currentTime/a.duration)*(z-a0))/n); } }catch(e){}
+  return Math.max(0,M103.turn)/n; }
+function m103Mark(){ try{ const r=m103El('.m113'); if(!r) return; const T=m103T(), U=m113T(), S=M103.S, on=!!M103.on, st=S?(on?'play':'pause'):'prep';
+    if(r.dataset.m113st!==st) r.dataset.m113st=st;
+    const cur=m113Cur(), who=cur&&!(M103.callBusy&&!M103.inCall)?(cur.s==='h'?'h':'s'):'';
+    r.querySelectorAll('.m113-sp').forEach(e=>{ const a=on&&e.dataset.sp===who; if(e.classList.contains('on')!==a) e.classList.toggle('on',a);
+      const rx=e.querySelector('.m113-rx'), k=a?m113Rx(cur&&cur.t):'', txt=k?(U.rx[k]||''):''; if(rx){ if(rx.textContent!==txt&&txt) rx.textContent=txt; if(rx.classList.contains('on')!==!!txt) rx.classList.toggle('on',!!txt); } });
+    const cap=r.querySelector('#m113Cap'); if(cap){ const show=M113.cc&&!!S&&!!cur; if(cap.hidden===show) cap.hidden=!show;
+      const h=show&&cur?`<b>${esc(cur.s==='h'?T.host:T.sifra)}</b>${esc(m103Tx(cur.t))}`:''; if(cap.dataset.h!==h){ cap.dataset.h=h; cap.innerHTML=h; } }
+    const sl=r.querySelector('#m113St'); if(sl&&S){ const t2=M103.callBusy||on?'':(M103.turn<0?U.start:U.paused); if(sl.textContent!==t2) sl.textContent=t2; }
+    const f=m113Prog(), pr=r.querySelector('#m113Pr'); if(pr){ const v='scaleX('+f.toFixed(3)+')'; if(pr.style.transform!==v) pr.style.transform=v; } const pb=r.querySelector('.m113-pr'), pv=String(Math.round(f*100)); if(pb&&pb.getAttribute('aria-valuenow')!==pv) pb.setAttribute('aria-valuenow',pv);
+    const pl=r.querySelector('#m103Pl'); if(pl){ const s2=on?'p':'l'; if(pl.dataset.s!==s2){ pl.dataset.s=s2; pl.innerHTML=on?M113I.pause:M113I.play; pl.setAttribute('aria-label',on?T.pause:T.play); } const d=!S||M103.callBusy; if(pl.disabled!==d) pl.disabled=d; }
+    ['#m103Nx','#m113Bk','#m103Call'].forEach(q=>{ const b=r.querySelector(q), d=!S||M103.callBusy; if(b&&b.disabled!==d) b.disabled=d; });
+    const air=r.querySelector('#m103Air'); if(air&&air.classList.contains('on')!==on) air.classList.toggle('on',on);
+    const wn=r.querySelector('.m113-when'), wt=m113When(); if(wn&&wn.textContent!==wt) wn.textContent=wt;
+    if(M113.tx) r.querySelectorAll('#m103Tr .m100-l[data-i]').forEach(e=>{ const a=+e.dataset.i===M103.turn&&!M103.inCall; if(e.classList.contains('now')!==a) e.classList.toggle('now',a); });
+    m113Media(); m113Loop(); }catch(e){} }
+function m113Skip(d){ if(!M103.S||M103.callBusy) return; const a=M103.a;
+  if(d<0&&M103.on&&!M103.legacy&&a&&isFinite(a.duration)&&a.currentTime>4){ try{ a.currentTime=Math.max(0,a.currentTime-15); }catch(e){} return; }
+  const n=M103.S.turns.length; m103Jump(Math.max(0,Math.min(n-1,Math.max(0,M103.turn)+(d<0?-1:1)))); }
+function m103Bind(){ const r=m103El('.m113'); if(!r) return; const q=s=>r.querySelector(s);
+  const pl=q('#m103Pl'); if(pl) pl.onclick=()=>{ if(M103.on) m103Stop(); else m103Play(); };
+  const nx=q('#m103Nx'); if(nx) nx.onclick=()=>m113Skip(1); const bk=q('#m113Bk'); if(bk) bk.onclick=()=>m113Skip(-1);
+  const cl=q('#m103Call'); if(cl) cl.onclick=()=>m103Call(); const nw=q('#m103New'); if(nw) nw.onclick=()=>m103Fresh();
+  const cc=q('#m113Cc'); if(cc) cc.onclick=()=>{ M113.cc=!M113.cc; try{ localStorage.setItem('m113cc',M113.cc?'1':'0'); }catch(e){} cc.classList.toggle('on',M113.cc); cc.setAttribute('aria-pressed',String(M113.cc)); m103Mark(); };
+  const tx=q('#m113Tx'); if(tx) tx.onclick=()=>{ M113.tx=!M113.tx; tx.classList.toggle('on',M113.tx); tx.setAttribute('aria-expanded',String(M113.tx)); const t=q('#m103Tr');
+    if(t){ t.innerHTML=M113.tx&&M103.S?m103Lines():''; t.hidden=!(M113.tx&&M103.S); if(!t.hidden){ const now=t.querySelector('.now'); (now||t).scrollIntoView({block:'nearest'}); } } m103Mark(); };
+  m113Loop(); }
+
+/* ---------- звук: громкость голоса — из самой записи (разбирается отдельно, в динамик идёт как обычно) ---------- */
+function m113Env(blob){ M113.env=null; M113.envFor=blob; try{ const AC=window.OfflineAudioContext||window.webkitOfflineAudioContext; if(!AC||!blob||!blob.arrayBuffer) return;
+    blob.arrayBuffer().then(buf=>new Promise((ok,no)=>{ const c=new AC(1,1,44100); const p=c.decodeAudioData(buf,ok,no); if(p&&p.then) p.then(ok,no); })).then(ab=>{ if(M113.envFor!==blob) return;
+      const ch=ab.getChannelData(0), sr=ab.sampleRate, win=Math.max(1,Math.round(sr*0.04)), n=Math.ceil(ch.length/win), e=new Float32Array(n); let mx=0;
+      for(let i=0;i<n;i++){ let s=0; const a=i*win, b=Math.min(ch.length,a+win); for(let j=a;j<b;j+=4){ const v=ch[j]; s+=v*v; } const rms=Math.sqrt(s/Math.max(1,(b-a)/4)); e[i]=rms; if(rms>mx) mx=rms; }
+      const k=mx>0?1/(mx*0.8):1; for(let i=0;i<n;i++) e[i]=Math.min(1,e[i]*k); M113.env={e,dt:0.04}; }).catch(()=>{}); }catch(e){} }
+{ const _pb113=m103PlayBlob; m103PlayBlob=function(blob){ m113Env(blob); return _pb113.apply(this,arguments); }; }
+function m113Level(t){ try{ if(!M103.on) return 0; const a=M103.a;
+    if(a&&!a.paused&&M113.env&&isFinite(a.currentTime)){ const i=Math.floor(a.currentTime/M113.env.dt); return M113.env.e[Math.min(M113.env.e.length-1,Math.max(0,i))]||0; }
+    if(window.speechSynthesis&&speechSynthesis.speaking) return Math.max(0,.42+.22*Math.sin(t/110)+.16*Math.sin(t/47)+.1*Math.sin(t/23));
+    if(a&&!a.paused) return .35+.15*Math.sin(t/90); }catch(e){} return 0; }
+function m113Loop(){ if(M113.raf) return; const r=m103El('.m113'); if(!r) return; M113.raf=requestAnimationFrame(m113Frame); }
+function m113Frame(t){ M113.raf=0; const r=m103El('.m113'); if(!r) return; const cv=r.querySelector('#m113Cv'); if(!cv) return;
+  const rm=typeof m95Rm==='function'&&m95Rm(), st=r.querySelector('.m113-stage'), W=st.clientWidth, H=st.clientHeight, dpr=Math.min(2,window.devicePixelRatio||1);
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
+  const g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  if(!M113.col){ try{ M113.col=getComputedStyle(r).getPropertyValue('--brand').trim()||'#0A8754'; }catch(e){ M113.col='#0A8754'; } }
+  const raw=m113Level(t); M113.lv+= (raw-M113.lv)*(raw>M113.lv?.55:.18); const lv=rm?Math.min(.35,M113.lv):M113.lv;
+  M113.hist.push(lv); if(M113.hist.length>48) M113.hist.shift();
+  const sb=st.getBoundingClientRect(), on=r.querySelector('.m113-sp.on .m113-av'), hA=r.querySelector('.m113-sp.h .m113-av'), sA=r.querySelector('.m113-sp.s .m113-av');
+  g.globalCompositeOperation='source-over';
+  if(on&&M103.on){ const b=on.getBoundingClientRect(), cx=b.left-sb.left+b.width/2, cy=b.top-sb.top+b.height/2, R=b.width/2;
+    for(let k=0;k<3;k++){ const rr=R+4+k*8+lv*(9+k*6); g.beginPath(); g.arc(cx,cy,rr,0,Math.PI*2); g.strokeStyle=M113.col; g.globalAlpha=Math.max(0,(.42-k*.12)*(.25+lv)); g.lineWidth=2.2-k*.5; g.stroke(); }
+    g.globalAlpha=1; }
+  if(hA&&sA){ const a=hA.getBoundingClientRect(), b=sA.getBoundingClientRect(), x0=a.right-sb.left+14, x1=b.left-sb.left-14, cy=a.top-sb.top+a.height/2, n=Math.max(6,Math.floor((x1-x0)/7)), step=(x1-x0)/n;
+    for(let i=0;i<n;i++){ const hv=M103.on?(M113.hist[Math.max(0,M113.hist.length-1-Math.abs(i-Math.floor(n/2)))]||0):0; const h=Math.max(3,(rm?.5:1)*hv*34*(0.65+0.35*Math.sin(i*1.7+t/240)));
+      g.fillStyle=M113.col; g.globalAlpha=M103.on?.22+hv*.6:.22; const x=x0+i*step+step*.25, w=Math.max(2,step*.5); g.beginPath(); if(g.roundRect) g.roundRect(x,cy-h/2,w,h,w/2); else g.rect(x,cy-h/2,w,h); g.fill(); }
+    g.globalAlpha=1; }
+  if(M103.on||M113.lv>.02) M113.raf=requestAnimationFrame(m113Frame); }
+
+/* ---------- экран блокировки, наушники ---------- */
+function m113Media(){ try{ if(!('mediaSession' in navigator)||!M103.S) return; const ms=navigator.mediaSession, T=m103T(), key=M103.key+'|'+lang;
+    if(M113.msKey!==key){ M113.msKey=key; try{ ms.metadata=new MediaMetadata({title:M103.S.title||T.radio,artist:T.radio,album:'Mira',artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'}]}); }catch(e){}
+      const h=(a,f)=>{ try{ ms.setActionHandler(a,f); }catch(e){} }; h('play',()=>{ if(!M103.on) m103Play(); }); h('pause',()=>{ if(M103.on) m103Stop(); }); h('seekbackward',()=>m113Skip(-1)); h('seekforward',()=>m113Skip(1)); h('previoustrack',()=>m113Skip(-1)); h('nexttrack',()=>m113Skip(1)); }
+    const s=M103.on?'playing':'paused'; if(ms.playbackState!==s) ms.playbackState=s; }catch(e){} }
+function m113MediaOff(){ try{ if(!('mediaSession' in navigator)) return; const ms=navigator.mediaSession; M113.msKey=''; ['play','pause','seekbackward','seekforward','previoustrack','nexttrack'].forEach(a=>{ try{ ms.setActionHandler(a,null); }catch(e){} }); ms.metadata=null; ms.playbackState='none'; }catch(e){} }
+
+/* ---------- запасной путь: тот же эфир, разговор по выпуску голосами попроще ---------- */
+function m113Local(t,why){ let L=[]; try{ L=m100Script(t)||[]; }catch(e){} if(!L.length) return;
+  m103Reset(); M113.local=true; M103.legacy=true; M103.S={title:'',live:'',turns:L.map(x=>({s:x.w==='h'?'h':'s',t:String(x.t||'')})),parts:[[0,L.length]]}; M103.key='local:'+(t&&t.at||'');
+  const U=m113T(), html=m103Html(); if(m103El('.m103-r')) sheet.querySelector('.m103-r').outerHTML=html; else openSheet(html); m103Bind(); m103NoteSet(why?U.localWhy(why):U.local); m103Play(); }
+/* почему живое не собралось: причина от сервера (v56) или по ping */
+async function m113WhyOf(e){ const T=m103T(), c=e&&e.code; if(e&&e.why&&m113Why(e.why)) return m113Why(e.why);
+  if(c==='limit') return T.why.limit; if(c==='wait') return T.why.wait; if(c==='src') return T.why.src; if(e&&(e.name==='TypeError'||e.name==='AbortError')) return T.why.net;
+  try{ if(sfCaps) sfCaps.at=0; await sfCapsLoad(); const a=sfCaps&&sfCaps.aerr; if(a&&m113Why(a.code)) return m113Why(a.code); }catch(x){} return T.why.ai; }
+async function m103Open(t,old,opt){ opt=opt||{}; const after=opt.note||''; m103Reset(); M113.local=false; M103.fresh=!!opt.fresh; const lid=++M103.lid;
+  if(m103El('.m103-r')){ sheet.querySelector('.m103-r').outerHTML=m103Html(); m103Bind(); } else { openSheet(m103Html()); m103Bind(); }
+  try{ const S=await m103Get(Object.assign({step:'script',src:m103Src(t)},opt.fresh?{fresh:true,prev:opt.prev||''}:{})); if(lid!==M103.lid||!m103El('.m103-r')) return;
+    if(!S||!Array.isArray(S.turns)||!S.turns.length) throw new Error('empty');
+    M103.S={title:String(S.title||''),live:String(S.live||''),turns:S.turns.map(x=>({s:x.s==='h'?'h':'s',t:String(x.t||'')})),parts:Array.isArray(S.parts)&&S.parts.length?S.parts:[[0,S.turns.length]]}; M103.key=String(S.key||'');
+    M103.fresh=false; const body=sheet.querySelector('.m103-r'); if(body){ body.outerHTML=m103Html(); m103Bind(); } if(after) m103NoteSet(after); m103Play(); }
+  catch(e){ if(lid!==M103.lid||!m103El('.m103-r')) return; M103.fresh=false;
+    if(opt.fresh){ m103Open(t,old,{note:e&&e.code==='limit'?m103T().freshLimit:m103T().fail}); return; }
+    const why=await m113WhyOf(e); if(lid!==M103.lid||!m103El('.m103-r')) return; m113Local(t,why); } }
+m100Open=function(){ let t=null; try{ t=hbToday(); }catch(e){} if(!t) return; m103Unlock();
+  const go=()=>{ if(m103Can()) m103Open(t,null); else m113Local(t,''); };
+  if(sfCaps&&sfCaps.at&&Date.now()-sfCaps.at<30000) go(); else { try{ if(sfCaps) sfCaps.at=0; sfCapsLoad().then(go,()=>m113Local(t,'')); }catch(e){ m113Local(t,''); } } };
+{ const _cs113=closeSheet; closeSheet=function(){ let was=false; try{ was=!!sheet.querySelector('.m113'); }catch(e){} const r=_cs113.apply(this,arguments); if(was){ try{ cancelAnimationFrame(M113.raf); }catch(e){} M113.raf=0; M113.env=null; M113.hist=[]; M113.col=''; M113.local=false; m113MediaOff(); } return r; }; }
+/* смена вида: цвет дорожки — заново */
+try{ new MutationObserver(()=>{ M113.col=''; }).observe(document.documentElement,{attributes:true,attributeFilter:['data-lk','class']}); }catch(e){}
+
+/* ---------- «Рынок»: почему выпуск не обновился ---------- */
+function m113MarketWhy(){ try{ const pill=document.querySelector('#bpg-m .hb-hero .m71-pill.old'), ex=document.querySelector('#bpg-m .m113-why');
+    if(!pill){ if(ex) ex.remove(); return; } const a=sfCaps&&sfCaps.aerr;
+    if(!a){ if(Date.now()-M113.pingAsk>600e3){ M113.pingAsk=Date.now(); try{ if(sfCaps) sfCaps.at=0; sfCapsLoad().then(()=>{ if(sfCaps&&sfCaps.aerr) m113MarketWhy(); }); }catch(e){} } if(ex) ex.remove(); return; }
+    const U=m113T(), w=m113Why(a.code)||U.ai.bad, txt=U.mkWhy(w,(U.fix||{})[a.code]||''); if(ex){ if(ex.textContent!==txt) ex.textContent=txt; return; }
+    const row=pill.closest('.m71-st')||pill; row.insertAdjacentHTML('afterend',`<p class="m113-why" role="note">${esc(txt)}</p>`); }catch(e){} }
+try{ const _ms113=m110Sync; m110Sync=function(){ _ms113.apply(this,arguments); m113MarketWhy(); }; }catch(e){}
+/* <</m113 js>> */
 </script>
 </body></html>
