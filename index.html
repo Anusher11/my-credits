@@ -40157,7 +40157,10 @@ function m107Pay(id){ try{ let b=document.querySelector(`[data-action="pay"][dat
 
 /* ---------- «потянуть — обновить» (главная, кредиты, магазин) ---------- */
 (function(){ let y0=null, dy=0, busy=false, ind=null, wrap=null;
-  const ok=t=>!busy&&(window.scrollY||document.documentElement.scrollTop)<=0&&!document.querySelector('#overlay.show,#overlay.open,#m107cm,.m106-sh')&&!document.documentElement.classList.contains('m106-sh')&&!t.closest('.m106-slide,#cards > .card,.m107-acts,input,textarea,select,[data-m72hub-scroll]')&&['today','loans','shop'].includes(document.documentElement.dataset.curtab||'today');
+  /* v112: «Рынок» и окна листаются внутри себя — окно браузера при этом стоит на нуле, и жест «вверх» принимался за «потянуть — обновить».
+     Тянуть можно только когда и страница, и всё, что под пальцем, долистано до самого верха; на «Рынке» — своё «потяните вниз» */
+  const inScroll=t=>{ for(let e=t; e&&e!==document.body&&e!==document.documentElement; e=e.parentElement){ if(e.scrollTop>0){ const o=getComputedStyle(e).overflowY; if(o==='auto'||o==='scroll') return true; } } return false; };
+  const ok=t=>!busy&&!inScroll(t)&&!t.closest('#bpg-m,.bp-page')&&!document.documentElement.classList.contains('bp-lock')&&!document.documentElement.classList.contains('m73-hub')&&(window.scrollY||document.documentElement.scrollTop)<=0&&!document.querySelector('#overlay.show,#overlay.open,#m107cm,.m106-sh')&&!document.documentElement.classList.contains('m106-sh')&&!t.closest('.m106-slide,#cards > .card,.m107-acts,input,textarea,select,[data-m72hub-scroll]')&&['today','loans','shop'].includes(document.documentElement.dataset.curtab||'today');
   const mk=()=>{ if(ind) return; ind=document.createElement('div'); ind.id='m107ptr'; ind.setAttribute('aria-hidden','true'); ind.innerHTML=(typeof M105==='object'&&M105.mk)||''; document.body.appendChild(ind); };
   const set=v=>{ dy=v; if(!wrap) wrap=document.querySelector('.wrap'); if(wrap) wrap.style.transform=v?`translateY(${v*.45}px)`:''; if(ind){ ind.style.transform=`translateY(${Math.min(v*.6,70)-90}px) rotate(${v*2.2}deg)`; ind.style.opacity=String(Math.min(1,v/60)); } };
   const back=()=>{ if(wrap){ wrap.classList.add('m107-back'); } set(0); setTimeout(()=>{ wrap&&wrap.classList.remove('m107-back'); },520); };
