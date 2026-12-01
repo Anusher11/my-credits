@@ -6843,7 +6843,7 @@ html.m70-hide body>*{filter:blur(calc(var(--k)*18px))!important;}
 .m71-finding > :not(section){display:none!important;}
 .m71-finding .m71-hit{box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 45%,transparent);}
 /* потяните вниз */
-.m71-pl{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--k)*6px);overflow:hidden;color:var(--muted);font-size:.82rem;font-weight:700;padding-bottom:calc(var(--k)*6px);}
+.m71-pl{display:flex;align-items:center;justify-content:center;gap:calc(var(--k)*6px);overflow:hidden;color:var(--muted);font-size:.82rem;font-weight:700;padding-bottom:calc(var(--k)*6px);}
 .m71-pl.go{color:var(--brand-ink);}
 /* сохранённое */
 .m71-svl{list-style:none;margin:0 0 calc(var(--k)*12px);padding:0;display:flex;flex-direction:column;gap:calc(var(--k)*8px);max-height:60vh;overflow:auto;}
@@ -34464,7 +34464,7 @@ document.addEventListener('scroll',e=>{ const m=e.target; if(!m||m.id!=='bpg-m'|
   document.addEventListener('touchstart',e=>{ const m=e.target.closest&&e.target.closest('#bpg-m'); if(!m||!hbOn()||m.scrollTop>0||document.querySelector('.overlay.open')) { P=null; return; } P={m,y:e.touches[0].clientY,dy:0}; },{passive:true});
   document.addEventListener('touchmove',e=>{ if(!P) return; P.dy=e.touches[0].clientY-P.y; if(P.dy<=4||P.m.scrollTop>0){ m71PullUI(P.m,0); return; } m71PullUI(P.m,P.dy); },{passive:true});
   document.addEventListener('touchend',()=>{ if(!P) return; const go=P.dy>TH&&P.m.scrollTop<=0; const m=P.m; P=null; if(go){ const b=m.querySelector('[data-hbupd]:not([disabled])'); if(b){ m71PullUI(m,TH,true); b.click(); setTimeout(()=>m71PullUI(m,0),900); return; } } m71PullUI(m,0); },{passive:true}); })();
-function m71PullUI(m,dy,busy){ const T=m71T(); let el=m.querySelector(':scope > .m71-pl'); if(!dy){ if(el) el.remove(); return; } if(!el){ m.insertAdjacentHTML('afterbegin',`<div class="m71-pl" aria-hidden="true">${ico('repeat',16)}<span></span></div>`); el=m.querySelector(':scope > .m71-pl'); }
+function m71PullUI(m,dy,busy){ const T=m71T(); let el=m.querySelector(':scope > .m71-pl'); if(!dy){ if(el) el.remove(); return; } if(!el){ /* v112: подсказка — под вкладками «Рынка» (над ними её закрывала липкая строка вкладок) */ const html=`<div class="m71-pl" aria-hidden="true">${ico('repeat',16)}<span></span></div>`, tb=m.querySelector(':scope > .hb-tabs'); if(tb) tb.insertAdjacentHTML('afterend',html); else m.insertAdjacentHTML('afterbegin',html); el=m.querySelector(':scope > .m71-pl'); }
   const h=Math.min(64,dy*0.5); el.style.height=h+'px'; el.classList.toggle('go',dy>72); el.querySelector('span').textContent=busy?T.pullBusy:dy>72?T.pullGo:T.pull; el.querySelector('svg').style.transform=`rotate(${Math.min(360,dy*3)}deg)`; }
 
 /* ---------- «Учиться»: оглавление и сворачиваемые разделы ---------- */
