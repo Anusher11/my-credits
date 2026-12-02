@@ -1,12 +1,12 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style id="m115r">/* базовые стили, которые с v111 приходили из обёртки, — без изменений */:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Новая Mira</title>
 <meta name="description" content="Mira — кредиты, платежи и кто вам должен. Все платежи — спокойно.">
-<meta name="theme-color" content="#F6F5FB">
+<meta name="theme-color" content="#F1F5F2">
 <script>(function(){var d=document.documentElement,C={aur:'a',liq:'c',expr:'a',clay:'a',brut:'a',metal:'b'},O={paper:'aur',glass:'liq',plain:'expr',sand:'clay',night:'metal',gold:'metal'},lk='aur';try{var g=function(k){return localStorage.getItem(k)},v=g('m59lk'),o=g('m40sk');if(O[v])v=O[v];lk=(C[v]&&(!o||o==='auto'||C[v]===o))?v:o==='c'?'liq':o==='b'?'metal':'aur';if((o==='auto'||(!o&&g('m8theme')==='auto'))&&matchMedia('(prefers-color-scheme: dark)').matches)lk='metal';}catch(e){}d.className+=' m40 m59 m72 m95';d.setAttribute('data-lk',lk);d.setAttribute('data-sk',C[lk]);d.setAttribute('data-theme','light');})();</script>
 <script>/* v72: страховка запуска — если Mira не нарисовалась (ошибка или очень медленная загрузка), вместо белого экрана: что случилось, «Скопировать», «Починить» (сбросить сохранённую копию приложения; записи в телефоне не трогаются). Только ES5 — чтобы работала на любом телефоне. */
 (function(){var E=[],shown=0,dismissed=0,T0=Date.now();window.__miraErr=E;
@@ -10705,10 +10705,22 @@ html.m107-dk .m110-dot{background:#1A1220;}
 
 
 </style>
+<style id="m115e">
+  /* v115: первый кадр совпадает с окном Android (фон и кольцо) — дальше сцена «Перевал свободы» или короткий вход */
+  #m115o{position:fixed; inset:0; z-index:2147483000; overflow:hidden; contain:strict;}
+  #m115o>.bg{position:absolute; inset:0; background:#F1F5F2;}
+  #m115o>.rg{position:absolute; left:50%; top:50%; width:112px; height:112px; margin:-56px 0 0 -56px; display:block;}
+  html.m115-hold header, html.m115-hold .view>*, html.m115-hold #bnav{opacity:0;}
+</style>
 </head>
 <body>
-<div id="m8splash" aria-hidden="true"><svg width="92" height="92" viewBox="0 0 120 120"><circle class="t" cx="60" cy="60" r="38" fill="none" stroke-width="16"/><circle class="a" cx="60" cy="60" r="38" fill="none" stroke-width="16" stroke-linecap="round" transform="rotate(-90 60 60)"/></svg><b>mira</b></div>
-<script>try{if(sessionStorage.getItem('m8sp')||matchMedia('(prefers-reduced-motion: reduce)').matches){var m8s=document.getElementById('m8splash');if(m8s)m8s.remove();}else sessionStorage.setItem('m8sp','1');}catch(e){}</script>
+<div id="m115o" aria-hidden="true"><i class="bg"></i><svg class="rg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#DDE3EF" stroke-width="4"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="#F2B53A" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 12 12)"/></svg></div>
+<script>(function(){var E=window.M115E={mode:'quick',t0:Date.now()};try{var d=new Date(),ls=function(k){try{return localStorage.getItem(k)}catch(e){return null}};E.day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches,wide=innerWidth>760||innerWidth>innerHeight*0.8;
+E.mode=red||ls('simple_v1')==='1'?'still':(ls('m115off')==='1'||ls('m115day')===E.day||/[?&](go|share)=/.test(location.search)||wide||document.visibilityState==='hidden')?'quick':'scene';}catch(e){}
+document.documentElement.classList.add(E.mode==='still'?'m115-still':'m115-hold');
+E.okIntro=function(){if(E.playing)return false;try{if(navigator.userActivation)return navigator.userActivation.isActive}catch(e){}return Date.now()-E.t0>6000};
+setTimeout(function(){if(E.live)return;var o=document.getElementById('m115o');if(o)o.remove();document.documentElement.classList.remove('m115-hold','m115-still')},8000);})();</script>
 
 <div class="wrap">
   <header>
@@ -39990,8 +40002,8 @@ function m105Intro(force){ try{ if(!document.documentElement.classList.contains(
     o.innerHTML='<div class="lg"><svg viewBox="0 0 24 24"><circle class="rg" cx="12" cy="12" r="8.5" fill="none" stroke-width="2.4" stroke-linecap="round" transform="rotate(-62 12 12)"/><path class="sp" d="M12 7.6l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z"/></svg><span class="tx">mira</span></div>';
     document.body.appendChild(o); let done=false; const end=()=>{ if(done) return; done=true; o.classList.add('out'); setTimeout(()=>o.remove(),600); };
     o.addEventListener('pointerdown',end,{once:true}); setTimeout(end,force?720:900); }catch(e){} }
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>m105Intro(false)); else m105Intro(false);
-try{ const _set=m59Set; m59Set=function(lk){ const r=_set.apply(this,arguments); setTimeout(()=>m105Intro(true),30); return r; }; }catch(e){}
+/* v115: при запуске — «Перевал свободы» (m115), второй заставки нет */
+try{ const _set=m59Set; m59Set=function(lk){ const r=_set.apply(this,arguments); setTimeout(()=>{ if(window.M115E&&M115E.okIntro&&!M115E.okIntro()) return; m105Intro(true); },30); return r; }; }catch(e){}
 /* v106: живое управление (из «Новой Mira») поверх настоящих разделов */
 const M106={y:0, min:false, sc:false, names:{today:'Главная',loans:'Кредиты',shop:'Магазин',buy:'Закупка',money:'Деньги',stats:'Итоги',more:'Ещё'},
   rm:()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }, raf:0};
@@ -41013,5 +41025,346 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest?e.targ
   if(kind==='ld'){ M114.th.add('landed'); M114.run.add('ld'); Promise.resolve(m51QGo()).finally(()=>{ M114.run.delete('ld'); M114.th.delete('landed'); }); return; }
   if(kind==='bp') return m114BpDeep(arg); }, true);
 /* <</m114 js>> */
+</script>
+<style id="m115">
+/* <<m115 css>> «Перевал свободы»: сцена и вход в приложение */
+#m115o{touch-action:none; cursor:pointer; user-select:none; -webkit-user-select:none;}
+#m115o>svg.ly,#m115o>canvas{position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none;}
+#m115o>svg.ly{opacity:0; will-change:transform,opacity;}
+#m115o .rg{transform-origin:50% 50%; will-change:transform,opacity;}
+#m115o text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Mira Inter",Inter,system-ui,sans-serif; letter-spacing:-.01em;}
+header .m7-logo, header #appTitle{-webkit-touch-callout:none; -webkit-user-select:none; user-select:none;}
+/* главная поднимается, когда горы опускаются */
+html.m115-rise .view>*{animation:m115up .44s cubic-bezier(0,0,.2,1) both; animation-delay:calc(var(--m115d,0ms) + var(--m115i,0) * 45ms);}
+html.m115-rise header .m7-logo{animation:m115pop .26s cubic-bezier(0,0,.2,1) both; animation-delay:calc(var(--m115d,0ms) + 180ms);}
+html.m115-rise header #appTitle, html.m115-rise header #appSub{animation:m115sl .3s cubic-bezier(0,0,.2,1) both; animation-delay:calc(var(--m115d,0ms) + 230ms);}
+html.m115-rise header #meBtn, html.m115-rise header .hbtns{animation:m115fd .34s cubic-bezier(0,0,.2,1) both; animation-delay:calc(var(--m115d,0ms) + 100ms);}
+html.m115-rise #bnav{animation:m115nav .38s cubic-bezier(0,0,.2,1) both; animation-delay:calc(var(--m115d,0ms) + 220ms);}
+html.m115-rq .view>*{animation:m115uq .34s cubic-bezier(0,0,.2,1) both; animation-delay:calc(var(--m115i,0) * 40ms);}
+html.m115-rq header, html.m115-rq #bnav{animation:m115fd .3s cubic-bezier(0,0,.2,1) both;}
+@keyframes m115up{from{opacity:0; translate:0 40px}to{opacity:1; translate:0 0}}
+@keyframes m115uq{from{opacity:0; translate:0 14px}to{opacity:1; translate:0 0}}
+@keyframes m115pop{from{opacity:0; scale:.7}to{opacity:1; scale:1}}
+@keyframes m115sl{from{opacity:0; translate:-8px 0}to{opacity:1; translate:0 0}}
+@keyframes m115fd{from{opacity:0}to{opacity:1}}
+@keyframes m115nav{from{opacity:0; translate:0 28px}to{opacity:1; translate:0 0}}
+/* «Оформление» → «Сцена при запуске» */
+.m115-row small{margin-top:2px;}
+.m115-see{display:inline-flex; align-items:center; min-height:calc(var(--k)*40px); margin:0 0 calc(var(--k)*6px); padding:0 calc(var(--k)*16px); border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink); font:inherit; font-size:.88rem; font-weight:650; cursor:pointer;}
+.m115-see:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
+@media (prefers-reduced-motion: reduce){ html.m115-rise .view>*, html.m115-rise header *, html.m115-rise #bnav, html.m115-rq .view>*, html.m115-rq header, html.m115-rq #bnav{animation:none!important;} }
+/* <</m115 css>> */
+</style>
+<script id="m115js">
+/* <<m115 js>> v115 «Перевал свободы» — сцена при первом открытии за день.
+   Первый кадр (фон + кольцо) рисуется разметкой в начале <body> — он совпадает с окном Android, поэтому вспышки старой шапки и тёмного окна больше нет.
+   Сцена: кольцо становится солнцем или луной, горы поднимаются слоями, золотая тропа рисуется до вас (доля выплаченного), лагеря — закрытые кредиты,
+   флаг — жизнь без кредитов. Небо — настоящее: время суток по восходу и закату для вашего города, время года, погода (Open-Meteo, кэш 3 ч), фаза луны.
+   Повторные открытия за день — короткий вход без сцены. Касание пропускает. Долгое нажатие на знак Mira — показать снова. */
+(()=>{
+const E=window.M115E||(window.M115E={mode:'quick',t0:Date.now()}); E.live=true;
+const NS='http://www.w3.org/2000/svg', H0=document.documentElement;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t, eOut=p=>1-Math.pow(1-p,3), eIO=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, eDec=p=>1-Math.pow(1-p,4), eAcc=p=>p*p*p;
+const spring=p=>p<=0?0:p>=1?1:1-Math.exp(-6*p)*Math.cos(10*p);
+/* «Крупно и просто» и «уменьшить движение» — без сцены; на слабом телефоне — меньше частиц и без мерцания звёзд */
+const calm=()=>{ try{ return M8_RED()||lsGet('simple_v1')==='1'; }catch(e){ return false; } }, LITE=(()=>{ try{ return m69Lite(); }catch(e){ return false; } })();
+function prng(seed){ let s=seed>>>0||1; return ()=>{ s=(s*16807)%2147483647; return s/2147483647; }; }
+function el(t,a,p){ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
+const hx=c=>{ c=c.replace('#',''); return [0,2,4].map(i=>parseInt(c.slice(i,i+2),16)); }, toHx=a=>'#'+a.map(v=>Math.round(clamp(v,0,255)).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,t)=>{ const A=hx(a),B=hx(b); return toHx(A.map((v,i)=>lerp(v,B[i],t))); };
+function ridge(seed,base,amp,fr,px,ph,pw){ const r=prng(seed), a=[r()*6.3,r()*6.3,r()*6.3], pts=[];
+  for(let x=-60;x<=450;x+=6){ const n=Math.sin(x*fr+a[0])*.5+Math.sin(x*fr*2.3+a[1])*.3+Math.sin(x*fr*5.1+a[2])*.12, b=ph*Math.exp(-Math.pow((x-px)/pw,2)); pts.push([x,base-amp*n-b]); }
+  return pts; }
+const pathOf=pts=>'M-60,1000 L'+pts.map(p=>p[0]+','+p[1].toFixed(1)).join(' L')+' L450,1000 Z';
+function snowOf(pts,line,depth){ let d='', seg=[];
+  const edge=(p,i)=>{ const h=clamp((line-p[1])/140); return p[1]+depth*h*(.55+.45*Math.abs(Math.sin(i*1.7+p[0]*.05))); };
+  const flush=()=>{ if(seg.length<2){ seg=[]; return; } d+='M'+seg.map(p=>p[0]+','+p[1].toFixed(1)).join(' L')+' L'+seg.slice().reverse().map((p,i)=>p[0]+','+edge(p,i).toFixed(1)).join(' L')+' Z '; seg=[]; };
+  for(const p of pts){ if(p[1]<line) seg.push(p); else flush(); } flush(); return d; }
+
+/* ---------- тексты ---------- */
+const pl=(n,f)=>{ const a=Math.abs(n)%100, b=a%10; return f[a>10&&a<20?2:b===1?0:b>1&&b<5?1:2]; };
+const TX={
+  ru:{greet:['Доброе утро','Добрый день','Добрый вечер','Доброй ночи'], left:n=>`До вершины — ${n} ${pl(n,['месяц','месяца','месяцев'])}`, left0:'Вершина уже близко', pct:p=>`Пройдено ${p}%`,
+    step:n=>n>0?`Шаг вперёд · ещё ${n} мес.`:'Шаг вперёд!', mile:['','Четверть пути!','Половина пути!','Три четверти пути!'],
+    closed:n=>`Кредит закрыт! ${pl(n,['Остался','Осталось','Осталось'])} ${n} ${pl(n,['кредит','кредита','кредитов'])}`, summit:'Вершина! Вы без кредитов', free:'Вы без кредитов',
+    hol:{nav:'С Наврузом!',mother:'С Днём матери!',w8:'С 8 Марта!',ny:'С Новым годом!',i9:'С Днём независимости!',fitr:'С праздником Ураза-байрам!',adha:'С праздником Курбан-байрам!'}, more:n=>` Ещё ${n} мес.`,
+    wx:{clear:'солнечно',clearN:'ясно',partly:'облачно',overcast:'пасмурно',fog:'туман',rain:'дождь',snow:'снег',storm:'гроза'}, moon:p=>`луна ${p}%`,
+    setT:'Сцена при запуске', setS:'Раз в день: небо, время года и погода — как у вас сейчас. Долгое нажатие на знак Mira — показать снова.', setGo:'Показать сейчас', src:'Погода: Open-Meteo'},
+  tg:{greet:['Субҳ ба хайр','Рӯз ба хайр','Шом ба хайр','Шаб ба хайр'], left:n=>`То қулла — ${n} моҳ`, left0:'Қулла хеле наздик', pct:p=>`${p}% роҳ тай шуд`,
+    step:n=>n>0?`Як қадам пеш · боз ${n} моҳ`:'Як қадам пеш!', mile:['','Чоряки роҳ!','Нисфи роҳ!','Се чоряки роҳ!'],
+    closed:n=>`Қарз пӯшида шуд! Боз ${n} монд`, summit:'Қулла! Шумо бе қарз', free:'Шумо бе қарз',
+    hol:{nav:'Наврӯз муборак!',mother:'Рӯзи Модар муборак!',w8:'8 Март муборак!',ny:'Соли нав муборак!',i9:'Рӯзи Истиқлолият муборак!',fitr:'Иди Рамазон муборак!',adha:'Иди Қурбон муборак!'}, more:n=>` Боз ${n} моҳ.`,
+    wx:{clear:'офтобӣ',clearN:'соф',partly:'қисман абрнок',overcast:'абрнок',fog:'туман',rain:'борон',snow:'барф',storm:'раъду барқ'}, moon:p=>`моҳ ${p}%`,
+    setT:'Манзара ҳангоми кушодан', setS:'Рӯзе як бор: осмон, фасл ва обу ҳаво — мисли ҳозира дар назди шумо. Нишони Mira-ро пахш карда нигоҳ доред — боз нишон медиҳад.', setGo:'Ҳозир нишон деҳ', src:'Обу ҳаво: Open-Meteo'},
+  en:{greet:['Good morning','Good afternoon','Good evening','Good night'], left:n=>`${n} ${n===1?'month':'months'} to the summit`, left0:'The summit is close', pct:p=>`${p}% of the way`,
+    step:n=>n>0?`A step closer · ${n} mo to go`:'A step closer!', mile:['','A quarter of the way!','Halfway there!','Three quarters done!'],
+    closed:n=>`Loan closed! ${n} to go`, summit:'Summit! You’re loan-free', free:'You’re loan-free',
+    hol:{nav:'Happy Navruz!',mother:'Happy Mother’s Day!',w8:'Happy Women’s Day!',ny:'Happy New Year!',i9:'Happy Independence Day!',fitr:'Eid Mubarak!',adha:'Eid Mubarak!'}, more:()=>'',
+    wx:{clear:'sunny',clearN:'clear',partly:'partly cloudy',overcast:'cloudy',fog:'fog',rain:'rain',snow:'snow',storm:'thunderstorm'}, moon:p=>`moon ${p}%`,
+    setT:'Launch scene', setS:'Once a day: the sky, season and weather as they are where you are. Long-press the Mira mark to replay.', setGo:'Play now', src:'Weather: Open-Meteo'}};
+const T_=()=>{ let l='ru'; try{ l=lang; }catch(e){} return TX[l]||TX.ru; }, LG=()=>{ try{ return TX[lang]?lang:'ru'; }catch(e){ return 'ru'; } };
+
+/* ---------- мир: место, солнце, время года, погода, луна ---------- */
+function loc(){ try{ const c=m76City(); if(c) return {lat:+c.lat,lon:+c.lon,k:'c:'+c.n}; }catch(e){} let r='XX'; try{ r=m8Region(); }catch(e){}
+  const p=typeof M70_CITY==='object'&&M70_CITY[r]; return p?{lat:p[0],lon:p[1],k:'r:'+r}:null; }
+/* восход и закат — та же формула, что у «Тёмной темы по солнцу» (m70Sun), но для вашего города */
+function sunT(d,lat,lon){ const rad=Math.PI/180, n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2000,0,1,12))/864e5)+0.0008;
+  const J=n-lon/360, M=(357.5291+0.98560028*J)%360, C=1.9148*Math.sin(M*rad)+0.02*Math.sin(2*M*rad)+0.0003*Math.sin(3*M*rad), Lm=(M+C+180+102.9372)%360, Jt=2451545+J+0.0053*Math.sin(M*rad)-0.0069*Math.sin(2*Lm*rad);
+  const dec=Math.asin(Math.sin(Lm*rad)*Math.sin(23.44*rad)), cw=(Math.sin(-0.833*rad)-Math.sin(lat*rad)*Math.sin(dec))/(Math.cos(lat*rad)*Math.cos(dec)); if(cw<-1||cw>1) return null; const w=Math.acos(cw)/rad;
+  const toD=j=>new Date((j-2440587.5)*864e5); return {rise:toD(Jt-w/360),set:toD(Jt+w/360)}; }
+function moonAge(t){ const syn=29.530588853; return (((t-Date.UTC(2000,0,6,18,14))/864e5)%syn+syn)%syn; }
+/* коды погоды WMO → вид неба */
+const WMO=c=>c==null?null:c<=1?'clear':c===2?'partly':c===3?'overcast':c===45||c===48?'fog':(c>=51&&c<=67)||(c>=80&&c<=82)?'rain':(c>=71&&c<=77)||c===85||c===86?'snow':c>=95?'storm':'partly';
+function wxGet(){ const L0=loc(); if(!L0) return null; try{ const o=JSON.parse(lsGet('m115wx')||'null'); if(o&&o.k===L0.k&&Date.now()-o.t<3*3600e3&&o.t<=Date.now()) return o; }catch(e){} return null; }
+function wxFetch(){ if(M115.wxP) return M115.wxP; const L0=loc(); if(!L0||navigator.onLine===false) return Promise.resolve(null);
+  try{ const o=JSON.parse(lsGet('m115wx')||'null'); if(o&&o.k===L0.k&&Date.now()-o.t<45*60e3&&o.t<=Date.now()) return Promise.resolve(o); }catch(e){}
+  const ctl=typeof AbortController==='function'?new AbortController():null, to=setTimeout(()=>{ try{ ctl&&ctl.abort(); }catch(e){} },8000);
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${L0.lat.toFixed(2)}&longitude=${L0.lon.toFixed(2)}&current=weather_code,is_day,temperature_2m&timezone=auto&forecast_days=1`;
+  M115.wxP=fetch(u,ctl?{signal:ctl.signal}:{}).then(r=>r.ok?r.json():null).then(j=>{ const c=j&&j.current; if(!c||c.weather_code==null) return null;
+    const o={k:L0.k,t:Date.now(),code:+c.weather_code,day:+c.is_day,temp:typeof c.temperature_2m==='number'?c.temperature_2m:null}; lsSet('m115wx',JSON.stringify(o)); return o; })
+    .catch(()=>null).finally(()=>{ clearTimeout(to); M115.wxP=null; }); return M115.wxP; }
+function world(){ const now=new Date(), L0=loc(), st=L0?sunT(now,L0.lat,L0.lon):null; let f;
+  if(st){ /* формула даёт восход ближайшего солнечного полдня — переносим на сегодняшнюю дату */ const nn=new Date((+st.rise+ +st.set)/2), dd=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(nn.getFullYear(),nn.getMonth(),nn.getDate()))/864e5);
+    f=(now-st.rise-dd*864e5)/(st.set-st.rise); } else { const h=now.getHours()+now.getMinutes()/60, m=now.getMonth(), rise=[7.6,7.2,6.5,5.6,5.0,4.7,4.9,5.4,6.0,6.6,7.1,7.5][m], set=[17.4,17.9,18.5,19.1,19.6,20.0,19.9,19.4,18.6,17.8,17.1,17.0][m]; f=(h-rise)/(set-rise); }
+  const tod=f<-.1||f>1.12?'night':f<.07?'dawn':f<.86?'day':f<1.0?'golden':'dusk';
+  const m=now.getMonth(), sm=L0&&L0.lat<0?(m+6)%12:m, season=sm<2||sm===11?'winter':sm<5?'spring':sm<8?'summer':'autumn';
+  const w=wxGet(), wx=w&&WMO(w.code)||'clear', temp=w&&w.temp!=null?Math.round(w.temp):null;
+  const ph=moonAge(Date.now())/29.530588853;
+  return {tod,f,season,wx,known:!!w,temp,night:tod==='night',ph,moon:Math.round((1-Math.cos(2*Math.PI*ph))/2*100),snowGround:wx==='snow'||(season==='winter'&&(temp==null?!!(L0&&Math.abs(L0.lat)>45):temp<=1))}; }
+/* праздники: только те, что празднуют в вашей стране */
+function holiday(){ const d=new Date(), md=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'), y=d.getFullYear(); let r='XX'; try{ r=m8Region(); }catch(e){}
+  const CA=['TJ','UZ','KZ','KG','AF','IR','AZ','TM'];
+  if(md==='12-31'||md==='01-01'||md==='01-02') return 'ny';
+  if(md>='03-21'&&md<='03-24'&&(CA.includes(r)||r==='XX'&&LG()==='tg')) return 'nav';
+  if(md==='03-08') return r==='TJ'?'mother':['RU','UZ','KZ','KG'].includes(r)?'w8':null;
+  if(md==='09-09'&&r==='TJ') return 'i9';
+  const ev={2026:{fitr:'03-20',adha:'05-27'},2027:{fitr:'03-10',adha:'05-16'},2028:{fitr:'02-27',adha:'05-05'},2029:{fitr:'02-14',adha:'04-24'}}[y]||{};
+  if(['TJ','UZ','KZ','KG','AZ','TM','AF','IR','TR','AE'].includes(r)) for(const k in ev) if(ev[k]===md) return k;
+  return null; }
+
+/* ---------- путь: из ваших кредитов ---------- */
+const TF=p=>.15+.85*clamp(p);   /* доля пути → место на тропе: начало пути — у кишлака, над нижним краем экрана */
+function pathData(){ const out={has:false,P:0,P0:0,pct:0,camps:[],mo:null,act:0,cl:0,occ:'hello',mile:0,hol:holiday()};
+  try{ const real=activeList().filter(x=>!x.loan.example), T=m8Totals(real); if(!real.length||!(T.total>0)) return fin(out);
+    out.has=true; out.P=clamp(T.paid/T.total); out.pct=T.pct; const act=real.filter(x=>!x.a.done), cl=real.filter(x=>x.a.done); out.act=act.length; out.cl=cl.length;
+    let acc=0; cl.map(x=>+x.a.total||0).sort((a,b)=>a-b).slice(0,6).forEach(v=>{ acc+=v; out.camps.push(clamp(acc/T.total,.02,out.P)); });
+    const fr=act.length?m8Free(act):null; out.mo=fr?Math.max(0,fr.months-1):null; out.P0=out.P;
+    let last=null; try{ last=JSON.parse(lsGet('m115last')||'null'); }catch(e){}
+    if(!act.length) out.occ=last&&last.act>0?'summit':'free';
+    else if(last&&out.cl>last.cl){ out.occ='closed'; if(out.P>last.p) out.P0=clamp(last.p); }
+    else if(last&&out.P>last.p+.002){ out.P0=clamp(last.p); const q=Math.floor(out.P*4), q0=Math.floor(out.P0*4); out.occ=q>q0&&q>=1&&q<=3?'mile':'paid'; out.mile=q; }
+    else out.occ='none';
+    if(out.occ==='summit') out.P0=Math.min(clamp(last&&last.p||.96),.96);
+  }catch(e){ console.error('m115 data',e); }
+  return fin(out); }
+function fin(o){ const t=T_(), h=new Date().getHours(), g=t.greet[h>=5&&h<12?0:h>=12&&h<18?1:h>=18&&h<23?2:3];
+  const left=o.mo==null?t.pct(o.pct):o.mo>0?t.left(o.mo):t.left0;
+  o.text=o.occ==='closed'?t.closed(o.act):o.occ==='summit'?t.summit:o.occ==='mile'?t.mile[o.mile]:o.occ==='paid'?t.step(o.mo||0)
+    :o.hol?t.hol[o.hol]+((o.hol==='nav'||o.hol==='ny')&&o.has&&o.mo>0?t.more(o.mo):''):o.occ==='free'?t.free:o.occ==='none'?left:g;
+  return o; }
+
+/* ---------- сцена ---------- */
+const TL={A:450, A1:1080, B:960, B1:1500, M:1460, C:1560, C1:2520, D:2440, D1:3040, H:2600, END:3100};
+const SKY={dawn:['#E9A88E','#F6CDB1','#FCEBDD'],day:['#CFE7DD','#E5F2EA','#F6FAF7'],golden:['#F0B36F','#F8D7A9','#FCEFD9'],dusk:['#4E3654','#B86677','#EFAE87'],night:['#100C18','#1C1626','#30233A']};
+const TINT={dawn:['#F2A98A',.18],day:['#FFFFFF',0],golden:['#E89A58',.18],dusk:['#4E3654',.42],night:['#0C0A12',.68]};
+const LAND={winter:{far:'#DCE3E1',mid:'#B9C9C3',near:'#7F998F',front:'#4C665C',snow:430,tree:'#5B5049'},
+  spring:{far:'#D6E8DC',mid:'#A6D2BA',near:'#5FA383',front:'#2D6B52',snow:395,tree:'#5B4A3C'},
+  summer:{far:'#DDE6D1',mid:'#BACF9F',near:'#7FA167',front:'#4E7444',snow:360,tree:'#5B4A3C'},
+  autumn:{far:'#E6DAC8',mid:'#CDB490',near:'#A07B50',front:'#6A5033',snow:380,tree:'#4E3E30'}};
+const TRAIL='M112,900 C160,820 262,770 232,706 S118,652 168,598 S288,548 242,486 S166,430 214,388 S246,348 232,326';
+const M115={S:null, raf:0, busy:false, wxP:null, data:null};
+window.M115=M115;
+function view(){ const W=innerWidth, H=innerHeight, s=Math.max(W/390,H/844); return {W,H,s,ox:(W-390*s)/2,oy:(H-844*s)/2,x0:-((W-390*s)/2)/s,x1:390+((W-390*s)/2)/s,y0:-((H-844*s)/2)/s}; }
+/* сцена — стопка слоёв: каждый слой — отдельный svg на весь экран; горы, небо, солнце, облака, огонёк и подпись двигаются
+   преобразованием слоя (видеокарта сдвигает готовую картинку и не перерисовывает её), внутри слоёв меняются только мелочи */
+const LAYERS=['sky','stars','sun','cl1','cl2','far','fog1','mid','near','front','fog2','mark','bub','chip','flash'];
+function build(o,D){ const w=world(), V=view(); o.querySelectorAll('svg.ly').forEach(e=>e.remove());
+  let cv=o.querySelector('canvas'); if(!cv){ cv=document.createElement('canvas'); cv.setAttribute('aria-hidden','true'); o.insertBefore(cv,o.querySelector('.rg')); }
+  const Ls={}; for(const n of LAYERS){ const e=el('svg',{class:'ly'+(n==='sky'?' sc':''),viewBox:'0 0 390 844',preserveAspectRatio:'xMidYMid slice','aria-hidden':'true','data-l':n}); o.insertBefore(e,cv); Ls[n]=e; }
+  const tod=w.tod, season=w.season, wx=w.wx, LD=LAND[season], night=w.night;
+  const grey=['overcast','rain','fog','snow','storm'].includes(wx), dark=wx==='rain'||wx==='storm';
+  let sky=SKY[tod].slice(); if(grey) sky=sky.map((c,i)=>mix(c,night?'#24222A':dark?(i?'#A9B1AD':'#8E9893'):'#C8CECA',night?.35:dark?.72:.58));
+  const [tc,ta]=TINT[tod], tint=c=>mix(grey&&!night?mix(c,'#B9C1BD',.25):c,tc,ta);
+  const R={w,D,V,grey,dark,skyC:sky,L:Ls}; const d=el('defs',{},Ls.sky);
+  const g=el('linearGradient',{id:'m115-sky',x1:0,y1:0,x2:0,y2:1},d); sky.forEach((c,i)=>el('stop',{offset:i/(sky.length-1),'stop-color':c},g));
+  const sg=el('radialGradient',{id:'m115-glow'},d); el('stop',{offset:0,'stop-color':night?'#F4ECD6':tod==='dawn'||tod==='golden'?'#FFC482':'#FFEEB4','stop-opacity':night?.35:tod==='dawn'||tod==='golden'?.75:.6},sg); el('stop',{offset:1,'stop-color':'#FFFFFF','stop-opacity':0},sg);
+  const fg=el('linearGradient',{id:'m115-fog',x1:0,y1:0,x2:0,y2:1},d); [[0,0],[.5,night?.75:.85],[1,0]].forEach(([of,op])=>el('stop',{offset:of,'stop-color':night?'#464252':'#F6F8F7','stop-opacity':op},fg));
+  const cc=night?'#3A3442':tod==='dusk'?'#C98C93':tod==='golden'||tod==='dawn'?'#FBE3CF':dark?'#7E8984':'#FFFFFF';
+  const cg0=el('radialGradient',{id:'m115-cl'},d); [[0,.95],[.55,.85],[1,0]].forEach(([of,op])=>el('stop',{offset:of,'stop-color':cc,'stop-opacity':op},cg0));
+  const mg=el('radialGradient',{id:'m115-mk'},d); el('stop',{offset:0,'stop-color':'#F2B53A','stop-opacity':.55},mg); el('stop',{offset:1,'stop-color':'#F2B53A','stop-opacity':0},mg);
+  el('rect',{x:-80,y:-200,width:550,height:1250,fill:'url(#m115-sky)'},Ls.sky);
+  R.starL=[]; if((night||tod==='dusk')&&!grey){ const r=prng(7); for(let i=0;i<80;i++){ const c=el('circle',{cx:(r()*430-20).toFixed(1),cy:(r()*430).toFixed(1),r:(.45+r()*1.15).toFixed(2),fill:'#FFF6E2',opacity:night?(.4+r()*.6).toFixed(2):(.2+r()*.3).toFixed(2)},Ls.stars); if(i%3===0) R.starL.push([c,r()*6.28]); } }
+  /* солнце, огонёк и подпись нарисованы в центре своего слоя (195, 422) — слой сдвигается и масштабируется вокруг центра экрана */
+  const sun=el('g',{transform:'translate(195 422)'},Ls.sun); el('circle',{r:95,fill:'url(#m115-glow)'},sun);
+  if(night){ const k=Math.cos(2*Math.PI*w.ph), r=20, wax=w.ph<.5, ex=(Math.abs(k)*r).toFixed(2); el('circle',{r,fill:'#F4ECD6',opacity:.12},sun);
+    el('path',{d:`M0,${-r} A${r},${r} 0 0 ${wax?1:0} 0,${r} A${ex},${r} 0 0 ${wax?(k>0?0:1):(k>0?1:0)} 0,${-r} Z`,fill:'#F4ECD6'},sun); }
+  else el('circle',{r:24,fill:tod==='golden'||tod==='dawn'?'#F4A24C':'#F6C44F',opacity:clamp(w.f<0?(w.f+.03)/.03:w.f>1?(1.02-w.f)/.03:1).toFixed(2)},sun);   /* после заката диска нет — только зарево */
+  const nc={clear:0,partly:4,overcast:9,fog:5,rain:9,snow:8,storm:10}[wx]; const cr=prng(31);
+  for(let i=0;i<nc;i++){ const cg=el('g',{opacity:(grey?.88:.95).toFixed(2)},i%2?Ls.cl2:Ls.cl1), cx=cr()*470-40, cy=40+cr()*(grey?260:200), wd=70+cr()*100; for(let k=0;k<4;k++) el('ellipse',{cx:(cx+(k-1.5)*wd*.32).toFixed(0),cy:(cy-(k%2)*wd*.12).toFixed(0),rx:(wd*.5).toFixed(0),ry:(wd*.3).toFixed(0),fill:'url(#m115-cl)'},cg); cr(); }
+  const farP=ridge(11,560,42,.018,80,170,70), midP=ridge(23,640,36,.022,330,150,62), nearP=ridge(5,720,26,.02,232,392,96), frontP=ridge(41,830,18,.025,0,0,1);
+  el('path',{d:pathOf(farP),fill:tint(LD.far)},Ls.far); el('path',{d:snowOf(farP,LD.snow+70,26),fill:tint('#FBFCFB')},Ls.far);
+  R.fogA=wx==='fog'?1:wx==='overcast'||wx==='rain'?.45:0; R.fog2A=wx==='fog'?1:0;
+  if(R.fogA) el('rect',{x:-80,y:520,width:550,height:120,fill:'url(#m115-fog)'},Ls.fog1);
+  el('path',{d:pathOf(midP),fill:tint(LD.mid)},Ls.mid); el('path',{d:snowOf(midP,LD.snow+150,24),fill:tint('#FAFBFA')},Ls.mid);
+  const near=Ls.near; el('path',{d:pathOf(nearP),fill:tint(LD.near)},near); el('path',{d:snowOf(nearP,LD.snow,season==='winter'?46:30),fill:tint('#FFFFFF'),opacity:.96},near);
+  R.trail=el('path',{d:TRAIL,fill:'none',stroke:night?'#D9CFB8':'#FFF8E8','stroke-width':2.2,'stroke-linecap':'round','stroke-dasharray':'2 7',opacity:.8},near);
+  R.done=el('path',{d:TRAIL,fill:'none',stroke:'#F2B53A','stroke-width':3.6,'stroke-linecap':'round'},near);
+  R.len=R.trail.getTotalLength()||1000; R.done.setAttribute('stroke-dasharray',R.len.toFixed(1)+' '+R.len.toFixed(1)); R.done.setAttribute('stroke-dashoffset',R.len.toFixed(1));
+  const P=t=>R.trail.getPointAtLength(R.len*clamp(t));
+  for(const c of D.camps){ const q=P(TF(c)); const k=el('g',{transform:`translate(${(q.x+16).toFixed(0)} ${(q.y+3).toFixed(0)})`},near); el('path',{d:'M-9,0 L0,-12 L9,0 Z',fill:'#F2B53A'},k); el('path',{d:'M-2.5,0 L0,-5 L2.5,0 Z',fill:'#7A4A00'},k); el('line',{x1:0,y1:-12,x2:0,y2:-22,stroke:'#EDE3CF','stroke-width':1.2},k); el('path',{d:'M0,-22 L8,-19.5 L0,-17 Z',fill:'#0A8754'},k); }
+  if(D.has){ const q=P(TF(.5)); const k=el('g',{transform:`translate(${(q.x-13).toFixed(0)} ${q.y.toFixed(0)})`},near); el('line',{x1:0,y1:0,x2:0,y2:-12,stroke:night?'#CFC5AE':'#5B4A3C','stroke-width':1.6},k); el('circle',{cx:0,cy:-14,r:3,fill:'#F2B53A'},k); }
+  R.flag=el('g',{transform:'translate(232 326)'},near); el('line',{x1:0,y1:0,x2:0,y2:-32,stroke:night?'#E8E0CC':'#2B2F2C','stroke-width':1.7},R.flag); R.flagCloth=el('path',{d:'M0,-32 L24,-25.5 L0,-19 Z',fill:'#F2B53A'},R.flag);
+  R.tulL=[]; if(D.hol==='nav'){ const rr=prng(99); for(let i=0;i<30;i++){ const q=P(TF(rr()*.45)), x=q.x+(rr()-.5)*70, y=q.y+rr()*30; const t=el('g',{transform:`translate(${x.toFixed(0)} ${y.toFixed(0)})`,opacity:0},near); el('line',{x1:0,y1:0,x2:0,y2:9,stroke:'#3D7A57','stroke-width':1.2},t); const h=el('path',{d:'M-3.2,0 C-3.2,-6 3.2,-6 3.2,0 L1.6,-2.6 L0,0 L-1.6,-2.6 Z',fill:rr()<.6?'#E0475B':'#F28AA0'},t); h.style.transformBox='fill-box'; h.style.transformOrigin='50% 100%'; R.tulL.push([t,h,rr()*350]); } }
+  /* передний план: тополя, абрикосы, кишлак; зимой — снег на земле, если холодно */
+  const front=Ls.front; el('path',{d:pathOf(frontP),fill:tint(LD.front)},front); if(w.snowGround) el('path',{d:pathOf(frontP.map(p=>[p[0],p[1]+1.5])),fill:tint('#EEF3F1')},front);
+  const tr=prng(77); R.trees=[]; for(let i=0;i<16;i++){ const x=tr()<.5?-10+tr()*140:270+tr()*135, y=812+tr()*26, poplar=tr()<.55, gg=el('g',{transform:`translate(${x.toFixed(0)} ${y.toFixed(0)})`},front);
+    if(poplar){ el('line',{x1:0,y1:0,x2:0,y2:-8,stroke:tint(LD.tree),'stroke-width':2},gg); if(season!=='winter') el('ellipse',{cx:0,cy:-26,rx:5.5,ry:22,fill:tint(season==='autumn'?'#E8B53A':season==='spring'?'#7DB86A':'#5E8F4B')},gg); else el('path',{d:'M0,-8 L0,-40 M0,-20 L-5,-30 M0,-26 L5,-36',stroke:tint(LD.tree),'stroke-width':1.2,fill:'none'},gg); }
+    else { el('line',{x1:0,y1:0,x2:0,y2:-10,stroke:tint(LD.tree),'stroke-width':2.4},gg); if(season!=='winter'){ const cr2=el('g',{},gg); el('circle',{cx:0,cy:-17,r:10,fill:tint(season==='spring'?'#F6D3DE':season==='autumn'?'#D9662F':'#6A9A52')},cr2); if(season==='spring') for(let k=0;k<6;k++) el('circle',{cx:(tr()*14-7).toFixed(1),cy:(-17+tr()*12-6).toFixed(1),r:1.6,fill:'#FFFFFF'},cr2); R.trees.push(cr2); } else el('path',{d:'M0,-10 L-6,-22 M0,-10 L6,-21 M0,-14 L0,-26',stroke:tint(LD.tree),'stroke-width':1.3,fill:'none'},gg); } }
+  R.win=[]; const vr=prng(5); for(let i=0;i<9;i++){ const x=150+vr()*100, y=818+vr()*18; el('rect',{x:x.toFixed(0),y:y.toFixed(0),width:12,height:8,rx:1,fill:tint(w.snowGround?'#F1F1EE':'#E9DFCF')},front); el('path',{d:`M${(x-1).toFixed(0)},${y.toFixed(0)} L${(x+6).toFixed(0)},${(y-5).toFixed(0)} L${(x+13).toFixed(0)},${y.toFixed(0)} Z`,fill:tint(w.snowGround?'#FFFFFF':'#B5653E')},front); if(night||tod==='dusk') R.win.push(el('rect',{x:(x+4).toFixed(0),y:(y+2).toFixed(0),width:3.5,height:3.5,fill:'#F7C65A',opacity:0},front)); }
+  if(R.fog2A) el('rect',{x:-80,y:730,width:550,height:110,fill:'url(#m115-fog)'},Ls.fog2);
+  const mk=el('g',{transform:'translate(195 422)'},Ls.mark); el('circle',{r:18,fill:'url(#m115-mk)'},mk); el('circle',{r:6.8,fill:'#FFF6DA',stroke:'#F2B53A','stroke-width':2.6},mk);
+  if(D.hol==='mother'||D.hol==='w8'){ const b=el('g',{transform:'translate(9 -9)'},mk); ['#E0475B','#F28AA0','#F2B53A'].forEach((c,i)=>el('circle',{cx:(i-1)*3.4,cy:-2+(i%2)*2,r:2.6,fill:c},b)); el('line',{x1:0,y1:2,x2:-2,y2:10,stroke:'#3D7A57','stroke-width':1.2},b); }
+  /* подпись — коротко: 4–5 слов читаются примерно за секунду */
+  const bub=el('g',{transform:'translate(195 422)'},Ls.bub); R.bubR=el('rect',{x:0,y:-40,rx:13,height:30,fill:night?'#F4EFE6':'#0C1310'},bub); R.bubT=el('text',{x:13,y:-20,'font-size':14,'font-weight':650,fill:night?'#0C1310':'#FFFFFF'},bub); R.bubT.textContent=D.text;
+  let tw=0; try{ tw=R.bubT.getComputedTextLength(); }catch(e){} R.bubW=(tw||D.text.length*7.6)+26; R.bubR.setAttribute('width',R.bubW.toFixed(0)); bub.setAttribute('transform',`translate(${(195-R.bubW/2).toFixed(1)} 422)`);   /* по центру слоя, чтобы длинная подпись не обрезалась краем слоя */
+  /* дата, погода и луна — в углу; без данных о погоде пишем только то, что знаем */
+  const t=T_(), now=new Date(), lg=LG(); let dt='';
+  try{ dt=lg==='en'?`${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][now.getDay()]}, ${MONTHS.en.short[now.getMonth()]} ${now.getDate()}`:`${L.wdShort[now.getDay()]}, ${now.getDate()} ${MONTHS[lg].long[now.getMonth()]}`; }catch(e){ dt=now.toLocaleDateString(); }
+  const parts=[dt]; if(w.known){ if(w.temp!=null) parts.push(`${w.temp>0?'+':w.temp<0?'−':''}${Math.abs(w.temp)}°`); parts.push(wx==='clear'&&(night||tod==='dusk')?t.wx.clearN:t.wx[wx]); } if(night&&!grey) parts.push(t.moon(w.moon));
+  R.chip=el('text',{x:(V.x0+20).toFixed(1),y:(Math.max(V.y0,0)+58).toFixed(1),'font-size':13.5,'font-weight':650,fill:night||tod==='dusk'?'#F4EFE6':'#0C1310',opacity:.85},Ls.chip); R.chip.textContent=parts.join(' · ');
+  if(wx==='storm') el('rect',{x:-80,y:-200,width:550,height:1250,fill:'#FFFFFF'},Ls.flash);
+  R.P=P; R.svg=Ls.sky; R.cv=cv; R.o=o; R.bg=o.querySelector('.bg'); R.rg=o.querySelector('.rg');
+  R.homeBg='#F1F5F2'; try{ for(const e of [document.documentElement,document.body]){ const c=getComputedStyle(e).backgroundColor; if(c&&!/rgba\(0, 0, 0, 0\)|transparent/.test(c)){ R.homeBg=c; break; } } }catch(e){}
+  M115.S=R; return R; }
+
+function frame(t){ const R=M115.S; if(!R) return; const w=R.w, D=R.D, Ls=R.L, V=R.V, S=V.s, on=t<TL.A?0:1;
+  const a=eOut(clamp((t-TL.A)/420)), up=(i,dy)=>dy*(1-eDec(clamp((t-TL.A-70*i)/520))), x=eIO(clamp((t-TL.D)/(TL.D1-TL.D))), dn=k=>x*k, y=eIO(clamp((t-TL.D)/380));
+  const mv=(e,dx,dy,sc,op)=>{ e.style.transform=`translate3d(${(dx*S).toFixed(1)}px,${(dy*S).toFixed(1)}px,0)${sc!=null?` scale(${sc.toFixed(3)})`:''}`; e.style.opacity=op.toFixed(3); };
+  /* небо растворяется быстрее, чем опускаются горы: ночью над главной не остаётся серой дымки; под небом — уже цвет фона приложения */
+  if(!R.bgSet&&t>=TL.A+600&&R.bg){ R.bgSet=1; R.bg.style.background=R.homeBg; }
+  /* кольцо → солнце (или луна), фон Mira уходит, когда горы опускаются */
+  if(R.rg){ const k=clamp((t-TL.A)/260); R.rg.style.opacity=(1-k).toFixed(3); R.rg.style.transform=`scale(${lerp(1,.7,eAcc(k)).toFixed(3)})`; }
+  if(R.bg) R.bg.style.opacity=(1-(t<2520?0:eIO(clamp((t-2520)/440)))).toFixed(3);
+  Ls.sky.style.opacity=(on*a*(1-y)).toFixed(3);
+  Ls.stars.style.opacity=(clamp((t-700)/600)*(1-y)).toFixed(3); if(!LITE) for(const [c,p] of R.starL) c.setAttribute('opacity',(.55+.45*Math.sin(t/260+p)).toFixed(2));
+  let sx,sy; if(w.night){ sx=96; sy=136; } else { const ff=clamp(w.f,-.05,1.08); sx=40+310*ff; sy=470-330*Math.sin(Math.PI*clamp(ff,0,1))+(ff>1?1400*(ff-1):ff<0?1400*-ff:0); }   /* до восхода и после заката диск за горами, видно только зарево */
+  const sp=eDec(clamp((t-TL.A)/560)); mv(Ls.sun,lerp(195,sx,sp)-195,lerp(422,sy,sp)+dn(220)-422,lerp(1.35,1,sp),on*clamp((t-TL.A)/200)*(R.grey?.18:1)*(1-y));
+  const cy=up(0,60)+dn(260), co=on*a*(1-y); mv(Ls.cl1,(t*.008)%60-20,cy,null,co); mv(Ls.cl2,(t*.013)%60-20,cy,null,co);
+  mv(Ls.far,0,up(0,170)+dn(380),null,on); mv(Ls.mid,0,up(1,230)+dn(520),null,on);
+  const nearDy=up(2,300)+dn(680); mv(Ls.near,0,nearDy,null,on); mv(Ls.front,0,up(3,200)+dn(820),null,on);
+  if(R.fogA) mv(Ls.fog1,Math.sin(t/900)*18,up(1,230)+dn(520),null,on*R.fogA*(1-y)); if(R.fog2A) mv(Ls.fog2,-Math.sin(t/800)*20,up(3,200)+dn(820),null,on*R.fog2A*(1-y));
+  R.trees.forEach((g,i)=>g.setAttribute('transform',`rotate(${(Math.sin(t/420+i)*1.6*(w.wx==='storm'?2.2:1)).toFixed(2)} 0 -10)`));
+  R.win.forEach((e,i)=>{ const v=t<900+i*60?'0':'1'; if(e.getAttribute('opacity')!==v) e.setAttribute('opacity',v); });
+  /* путь: тропа рисуется до вас, огонёк приземляется с пружиной; шаг вперёд — если с прошлого раза был платёж */
+  const stepOcc=(D.occ==='paid'||D.occ==='mile'||D.occ==='closed'||D.occ==='summit')&&D.P0<D.P||D.occ==='summit';
+  const p0=TF(D.occ==='free'?1:D.P0), target=TF(D.occ==='summit'||D.occ==='free'?1:D.P), reach=eIO(clamp((t-TL.B)/(TL.B1-TL.B))), step=stepOcc?eIO(clamp((t-1650)/(D.occ==='summit'?380:330))):0;
+  const pr=D.has?lerp(0,p0,reach)+(target-p0)*step:0; const off=(R.len*(1-pr)).toFixed(1); if(off!==R.off){ R.off=off; R.done.setAttribute('stroke-dashoffset',off); }
+  const q=R.P(Math.max(D.has?.001:TF(0),pr||TF(0))), mx=q.x, my=q.y+nearDy, land=spring(clamp((t-TL.M)/420));
+  mv(Ls.mark,mx-195,my-422,t<TL.M?0:land*(1+.08*Math.sin(t/160)),t<TL.M?0:1-x);
+  R.flagCloth.setAttribute('d',`M0,-32 Q${(12+Math.sin(t/120)*2).toFixed(1)},${(-30+Math.sin(t/150)*1.5).toFixed(1)} 24,-25.5 Q${(12+Math.sin(t/130)*2).toFixed(1)},${(-21+Math.sin(t/170)*1.5).toFixed(1)} 0,-19 Z`);
+  if(D.occ==='summit'){ const fr=eOut(clamp((t-1900)/400)); R.flag.setAttribute('transform',`translate(232 326) scale(${(1+.35*fr).toFixed(3)})`); }
+  for(const [g,h,dd] of R.tulL){ const s=eOut(clamp((t-1000-dd)/300)); g.setAttribute('opacity',s.toFixed(3)); h.style.transform=`scale(${s.toFixed(3)})`; }
+  /* подпись держится ~1 с — столько нужно, чтобы прочитать 4–5 слов */
+  const bo=clamp((t-TL.C)/180)*(1-clamp((t-TL.C1)/160)); const bx=clamp(mx-R.bubW/2,V.x0+14,V.x1-14-R.bubW);
+  mv(Ls.bub,bx+R.bubW/2-195,my-8-8*(1-clamp((t-TL.C)/180))-422,null,bo);
+  Ls.chip.style.opacity=(clamp((t-900)/300)*(1-clamp((t-TL.D)/200))).toFixed(3);
+  /* гроза: одна мягкая вспышка (не чаще 3 раз в секунду — WCAG 2.3.1) */
+  if(w.wx==='storm') Ls.flash.style.opacity=(Math.max(0,1-Math.abs(t-1250)/90)*.5).toFixed(3);
+  /* частицы: дождь, снег, салют */
+  const c=R.cv, k=Math.min(2,window.devicePixelRatio||1), cw=Math.round(V.W*k), ch=Math.round(V.H*k); if(c.width!==cw||c.height!==ch){ c.width=cw; c.height=ch; }
+  const cx=c.getContext('2d'); if(R.cvUsed){ cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cw,ch); R.cvUsed=0; } cx.setTransform(k*V.s,0,0,k*V.s,k*V.ox,k*V.oy); const fade=on*clamp((t-TL.A)/300)*(1-y);
+  const use=()=>{ R.cvUsed=1; };
+  if((w.wx==='rain'||w.wx==='storm')&&fade>0){ use(); rainDraw(cx,t,fade,w.wx==='storm'?1.5:1); }
+  if((w.wx==='snow'||D.hol==='ny')&&fade>0){ use(); snowDraw(cx,t,fade); }
+  const B=[]; if(D.occ==='closed') B.push({t:1700,x:mx+20,y:my-160,seed:3,c:['#F2B53A','#FFE7A8']},{t:1850,x:mx-70,y:my-130,seed:5,c:['#9FE3C4','#FFFFFF']},{t:2000,x:mx+85,y:my-180,seed:9,c:['#F28AA0','#F2B53A']});
+  else if(D.occ==='mile') B.push({t:1850,x:mx+10,y:my-140,seed:4,c:['#F2B53A','#FFE7A8']},{t:2000,x:mx-60,y:my-110,seed:7,c:['#9FE3C4','#FFFFFF']});
+  if(D.occ==='summit'){ const sy2=326+nearDy; B.push({t:1950,x:232,y:sy2-150,seed:2,c:['#F2B53A','#FFE7A8']},{t:2080,x:150,y:sy2-110,seed:6,c:['#9FE3C4','#FFFFFF']},{t:2200,x:310,y:sy2-130,seed:8,c:['#F28AA0','#F2B53A']},{t:2320,x:232,y:sy2-200,seed:12,c:['#FFFFFF','#F2B53A']}); }
+  if(D.hol==='ny'||D.hol==='i9'||D.hol==='fitr'||D.hol==='adha'){ const C=D.hol==='i9'?['#CC0000','#FFFFFF','#2E8B3A']:['#F2B53A','#FFE7A8','#FFFFFF']; B.push({t:1500,x:110,y:200,seed:21,c:C},{t:1720,x:290,y:170,seed:23,c:C}); }
+  if(B.some(b=>t>=b.t&&t-b.t<=950)){ use(); sparkDraw(cx,t,B); }
+}
+function rainDraw(x,t,a,k){ const r=prng(4); x.strokeStyle='rgba(236,242,239,.55)'; x.lineWidth=1.1; x.globalAlpha=a; x.beginPath(); for(let i=0;i<(LITE?70:150)*k;i++){ const x0=r()*480-45, y0=r()*900, sp=.85+r()*.5; const y=(y0+t*sp)%900-40, px=x0-(y+40)*.18; x.moveTo(px,y); x.lineTo(px-3,y+15); } x.stroke(); x.globalAlpha=1; }
+function snowDraw(x,t,a){ const r=prng(3); x.fillStyle='#FFFFFF'; for(let i=0;i<(LITE?60:130);i++){ const x0=r()*440-25, y0=r()*900, sp=.04+r()*.06, ph=r()*6.28, z=.8+r()*1.9; const y=(y0+t*sp)%900-30, px=x0+Math.sin(t/650+ph)*12; x.globalAlpha=a*(.55+.45*r()); x.beginPath(); x.arc(px,y,z,0,6.2832); x.fill(); } x.globalAlpha=1; }
+function sparkDraw(x,t,bursts){ for(const B of bursts){ const age=t-B.t; if(age<0||age>950) continue; const r=prng(B.seed), f=1-age/950; for(let i=0;i<50;i++){ const a=r()*Math.PI*2, v=.08+r()*.11, px=B.x+Math.cos(a)*v*age, py=B.y+Math.sin(a)*v*age+.00011*age*age; x.globalAlpha=Math.max(0,f); x.fillStyle=B.c[i%B.c.length]; x.beginPath(); x.arc(px,py,1.6+1.3*f,0,6.2832); x.fill(); } } x.globalAlpha=1; }
+
+/* ---------- вход в приложение ---------- */
+function curView(){ let t='today'; try{ t=curTab; }catch(e){} return document.getElementById('view-'+t); }
+function stagger(){ const v=curView(); if(!v) return; const kids=[...v.children].filter(x=>x.offsetParent!==null&&x.innerHTML.trim()).map(x=>({x,o:+getComputedStyle(x).order||0})).sort((a,b)=>a.o-b.o);
+  kids.forEach((k,i)=>k.x.style.setProperty('--m115i',Math.min(i,8))); }
+const metaTC=()=>document.querySelector('meta[name="theme-color"]');
+function rise(cls,ms,lead){ stagger(); H0.style.setProperty('--m115d',(lead||0)+'ms'); H0.classList.remove('m115-hold'); H0.classList.add(cls); clearTimeout(M115.rt); M115.rt=setTimeout(()=>{ H0.classList.remove('m115-rise','m115-rq'); H0.style.removeProperty('--m115d'); },ms+(lead||0)); }
+function done(o){ cancelAnimationFrame(M115.raf); M115.raf=0; E.playing=false; M115.busy=false; if(o&&o.parentNode) o.remove(); M115.S=null; H0.classList.remove('m115-hold');
+  if(M115.tc!=null){ const m=metaTC(); if(m&&m.content===M115.tcSet) m.content=M115.tc; M115.tc=null; } setTimeout(()=>{ wxFetch(); },1200); }
+function saveLast(D){ if(!D||!D.has) return; try{ lsSet('m115last',JSON.stringify({p:+D.P.toFixed(4),cl:D.cl,act:D.act,d:E.day})); }catch(e){} }
+/* быстрый вход: повторное открытие за день, настройка выключена, ярлык или блокировка */
+function quick(o,still){ if(!o) return done(o); const rg=o.querySelector('.rg');
+  if(still){ o.style.transition='opacity .16s linear'; requestAnimationFrame(()=>{ o.style.opacity='0'; }); setTimeout(()=>done(o),190); H0.classList.remove('m115-hold','m115-still'); return; }
+  if(rg){ rg.style.transition='transform .2s cubic-bezier(.4,0,1,1),opacity .2s cubic-bezier(.4,0,1,1)'; rg.style.transform='scale(.7)'; rg.style.opacity='0'; }
+  o.style.transition='opacity .28s cubic-bezier(.4,0,.2,1)'; o.style.pointerEvents='none'; requestAnimationFrame(()=>{ o.style.opacity='0'; rise('m115-rq',900); }); setTimeout(()=>done(o),320); }
+function play(o,D,t0){ M115.busy=true; E.playing=true; M115.data=D; build(o,D); const start=performance.now()-(t0||0); M115.t0=start; let risen=false, counted=false, tcOn=false, tcOff=false;
+  o.style.opacity=''; o.style.transition=''; o.style.pointerEvents='';
+  const tick=()=>{ const t=performance.now()-start; try{ frame(t); }catch(e){ console.error('m115',e); return quick(o); }
+    if(!tcOn&&t>=TL.A+220){ tcOn=true; const m=metaTC(); if(m){ M115.tc=m.content; M115.tcSet=M115.S.skyC[0]; m.content=M115.tcSet; } }
+    if(!tcOff&&t>=TL.D+200){ tcOff=true; const m=metaTC(); if(m&&M115.tc!=null&&m.content===M115.tcSet){ m.content=M115.tc; } M115.tc=null; }
+    /* тяжёлая часть подъёма (стили, слои карточек) — заранее, пока сцена закрывает главную; само движение начнётся ровно в TL.H */
+    if(!risen&&t>=TL.H-350){ risen=true; rise('m115-rise',1300,Math.round(TL.H-t)); }
+    if(!counted&&t>=TL.H+60){ counted=true; try{ if(curView()&&curView().id==='view-today') m8CountUp(); }catch(e){} }
+    if(t>=TL.END){ saveLast(D); return done(o); }
+    M115.raf=requestAnimationFrame(tick); };
+  M115.raf=requestAnimationFrame(tick);
+  M115.skip=()=>{ const t=performance.now()-start; cancelAnimationFrame(M115.raf); saveLast(D); if(t>=TL.H){ done(o); return; } o.style.transition='opacity .22s cubic-bezier(.4,0,.2,1)'; o.style.pointerEvents='none'; o.style.opacity='0'; rise('m115-rq',900); setTimeout(()=>done(o),250); };
+}
+function overlay(){ let o=document.getElementById('m115o'); if(o) return o; o=document.createElement('div'); o.id='m115o'; o.setAttribute('aria-hidden','true');
+  o.innerHTML='<i class="bg"></i><svg class="rg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#DDE3EF" stroke-width="4"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="#F2B53A" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 12 12)"/></svg>';
+  document.body.appendChild(o); return o; }
+/* касание по сцене только пропускает её: само касание (и щелчок после него) до главной не доходит */
+document.addEventListener('pointerdown',e=>{ const o=document.getElementById('m115o'); if(!o||!o.contains(e.target)) return; e.preventDefault(); M115.eatP=e.pointerId; M115.eat=performance.now()+3000; if(M115.busy&&M115.skip) M115.skip(); else E.tap=true; },true);
+for(const ev of ['pointerup','click','mouseup','touchend','contextmenu']) document.addEventListener(ev,e=>{ if(!M115.eat||performance.now()>=M115.eat) return;
+  if(ev==='pointerup'){ if(e.pointerId!==M115.eatP) return; M115.eatP=null; M115.eat=performance.now()+150; }   /* палец поднят — ждём только его «щелчок» */
+  if(ev==='click'||ev==='contextmenu'){ e.preventDefault(); if(ev==='click') M115.eat=0; } e.stopImmediatePropagation(); },true);
+/* повтор: долгое нажатие на знак Mira или «Показать сейчас» в «Оформлении» */
+M115.replay=()=>{ if(M115.busy||calm()) return; const o=overlay(); o.style.transition='none'; o.style.opacity='0'; o.style.pointerEvents='';
+  const rg=o.querySelector('.rg'); if(rg){ rg.style.transition='none'; rg.style.opacity='1'; rg.style.transform='scale(.6)'; }
+  void o.offsetWidth; o.style.transition='opacity .22s cubic-bezier(0,0,.2,1)'; o.style.opacity='1'; if(rg){ rg.style.transition='transform .26s cubic-bezier(0,0,.2,1)'; rg.style.transform='none'; }
+  M115.busy=true; setTimeout(()=>{ H0.classList.add('m115-hold'); const D=pathData(); if(M115.data&&M115.data.day===E.day){ D.occ=M115.data.occ; D.P0=M115.data.P0; D.text=M115.data.text; } play(o,D,250); },260); };
+/* запуск: ждём, пока приложение отрисуется под первым кадром, и (только для сцены) — свежую погоду, но не дольше 0,5 с */
+async function boot(){ const o=document.getElementById('m115o'); if(!o){ H0.classList.remove('m115-hold','m115-still'); return; }
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  let mode=E.mode; const lock=!!document.querySelector('.lock');
+  if(mode==='still') return quick(o,true);
+  if(mode==='scene'&&(lock||E.tap)) mode='quick';
+  if(mode!=='scene') return quick(o);
+  /* сцена начинается, когда приложение закончило первые дела (не дольше 0,65 с), и со свежей погодой (ждём не дольше 0,5 с) */
+  const idle=new Promise(r=>{ try{ if('requestIdleCallback' in window){ requestIdleCallback(()=>r(),{timeout:650}); return; } }catch(e){} setTimeout(r,250); });
+  await Promise.all([idle, !wxGet()&&M115.wxP?Promise.race([M115.wxP,new Promise(r=>setTimeout(r,500))]):null]);
+  if(E.tap||document.querySelector('.lock')) return quick(o);
+  lsSet('m115day',E.day); const D=pathData(); D.day=E.day; play(o,D,300); }
+try{ if(!wxGet()) wxFetch(); }catch(e){}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>{ boot().catch(e=>{ console.error('m115',e); quick(document.getElementById('m115o')); }); });
+else boot().catch(e=>{ console.error('m115',e); quick(document.getElementById('m115o')); });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&!wxGet()) setTimeout(()=>wxFetch(),1500); });
+/* на всякий случай: сцена не может висеть дольше 6 с */
+setInterval(()=>{ const o=document.getElementById('m115o'); if(o&&!M115.busy&&Date.now()-E.t0>9000){ done(o); } },3000);
+
+/* долгое нажатие на знак Mira в шапке */
+{ let tm=0, x0=0, y0=0, fired=0; const tgt=e=>e.target&&e.target.closest&&e.target.closest('header .m7-logo, header #appTitle');
+  document.addEventListener('pointerdown',e=>{ if(!tgt(e)) return; x0=e.clientX; y0=e.clientY; clearTimeout(tm); tm=setTimeout(()=>{ fired=Date.now(); M115.replay(); },560); },true);
+  const stop=()=>clearTimeout(tm); document.addEventListener('pointerup',stop,true); document.addEventListener('pointercancel',stop,true);
+  document.addEventListener('pointermove',e=>{ if(tm&&(Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10)) clearTimeout(tm); },true);
+  document.addEventListener('click',e=>{ if(fired&&Date.now()-fired<900&&tgt(e)){ e.preventDefault(); e.stopImmediatePropagation(); fired=0; } },true);
+  document.addEventListener('contextmenu',e=>{ if(tgt(e)) e.preventDefault(); },true); }
+
+/* «Оформление»: включить или выключить сцену, посмотреть сейчас */
+try{ const _ts115=m8ThemeSheet; m8ThemeSheet=function(){ const r=_ts115.apply(this,arguments); try{ if(!sheet.querySelector('#m115Sw')){ const t=T_(), on=lsGet('m115off')!=='1';
+      const row=`<div class="m59-row m115-row"><div><b id="m115L">${esc(t.setT)}</b><small>${esc(t.setS)} ${esc(t.src)}</small></div><button type="button" class="m59-sw" id="m115Sw" role="switch" aria-checked="${on}" aria-labelledby="m115L"></button></div>${on&&!calm()?`<button type="button" class="m115-see" data-m115see="1">${esc(t.setGo)}</button>`:''}`;
+      const host=sheet.querySelector('.m70-sunrow')||(sheet.querySelector('#m59Au')&&sheet.querySelector('#m59Au').closest('.m59-row')), rows=sheet.querySelectorAll('.sheet-row'), last=rows[rows.length-1];
+      if(host) host.insertAdjacentHTML('afterend',row); else if(last) last.insertAdjacentHTML('beforebegin',row); else sheet.insertAdjacentHTML('beforeend',row);
+      sheet.querySelector('#m115Sw').onclick=()=>{ lsSet('m115off',lsGet('m115off')==='1'?'0':'1'); m8ThemeSheet(); const b=sheet.querySelector('#m115Sw'); if(b) b.focus({preventScroll:true}); };
+      const see=sheet.querySelector('[data-m115see]'); if(see) see.onclick=()=>{ try{ closeSheet(); }catch(e){} setTimeout(()=>M115.replay(),380); }; } }catch(e){ console.error('m115 set',e); } return r; }; }catch(e){}
+M115.pathData=pathData; M115.world=world; M115.holiday=holiday; M115.TX=TX; M115.wxFetch=wxFetch;
+/* для проверок: один кадр сцены без движения */
+M115.still=(t,patch)=>{ const o=overlay(); o.style.opacity=''; o.style.transition=''; const D=Object.assign(pathData(),patch||{}); if(patch&&!patch.text) fin(D); build(o,D); frame(t); return {D,w:M115.S.w,chip:M115.S.chip.textContent,bub:M115.S.bubT.textContent}; };
+M115.clear=()=>done(document.getElementById('m115o'));
+})();
+/* <</m115 js>> */
 </script>
 </body></html>
