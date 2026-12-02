@@ -40821,4 +40821,197 @@ async function m103Legacy(n,id){ if(!M103.legacy){ M103.legacy=true; m103NoteSet
 { const _rs113=m103Reset; m103Reset=function(){ try{ M113.tq.clear(); }catch(e){} return _rs113.apply(this,arguments); }; }
 /* <</m113 js>> */
 </script>
+<style id="m114">
+/* <<m114>> v114: какая модель ответила и «Подумать глубже» */
+.m114-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 0 2px; min-width:0;}
+.m114-row.top{margin:2px 0 12px;}
+.m114-row.hero{margin:12px 0 0;}
+.m114-row.end{margin:12px 0 4px;}
+.m114-chip{display:inline-flex; align-items:center; gap:6px; min-height:28px; padding:3px 10px 3px 8px; border-radius:999px; max-width:100%;
+  background:color-mix(in srgb,var(--ink) 5%,transparent); color:var(--muted); font-size:max(.78rem,8.5pt); line-height:1.25; font-weight:600;}
+.m114-chip b{color:var(--ink); font-weight:700; white-space:nowrap;}
+.m114-chip small{font-size:inherit; font-weight:600; color:inherit; min-width:0; overflow-wrap:anywhere;}
+.m114-chip svg{flex:none; opacity:.8;}
+.m114-chip.dp{background:color-mix(in srgb,var(--brand) 13%,transparent); color:color-mix(in srgb,var(--brand-ink,var(--brand)) 85%,var(--ink));}
+.m114-chip.dp b{color:var(--brand-ink,var(--brand));}
+.m114-chip.dp svg{opacity:1; color:var(--brand-ink,var(--brand));}
+.m114-chip.on{background:color-mix(in srgb,var(--brand) 10%,transparent); color:var(--ink);}
+.m114-go{display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 16px 0 13px; border-radius:999px; cursor:pointer; font:inherit;
+  font-size:max(.88rem,9.5pt); font-weight:700; color:var(--brand-ink,var(--brand)); background:var(--surface,#fff);
+  border:1px solid color-mix(in srgb,var(--brand) 38%,transparent); box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 5%,transparent);
+  transition:background-color .18s ease, transform .12s ease; -webkit-tap-highlight-color:transparent;}
+.m114-go svg{flex:none;}
+.m114-go:hover{background:color-mix(in srgb,var(--brand) 9%,var(--surface,#fff));}
+.m114-go:active{transform:scale(.97);}
+.m114-go:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent); outline-offset:2px;}
+.m114-go:disabled,.m114-go.on{opacity:.55; cursor:default; transform:none;}
+.m114-fail{flex-basis:100%; color:var(--muted); font-size:max(.78rem,8.5pt); line-height:1.35;}
+.m114-spin{width:12px; height:12px; border-radius:50%; border:2px solid color-mix(in srgb,var(--brand) 30%,transparent); border-top-color:var(--brand); animation:m114s .8s linear infinite; flex:none;}
+@keyframes m114s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){ .m114-spin{animation:none; border-top-color:color-mix(in srgb,var(--brand) 30%,transparent);} .m114-go{transition:none;} }
+/* Сифра: вместо повтора вопроса — короткая отметка «Подумать глубже» */
+.sf-m.u.m114-dq{display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:max(.86rem,9.25pt);}
+.sf-m.u.m114-dq small{font-size:.92em; font-weight:600; color:inherit;}
+.sf-m.u.m114-dq svg{flex:none;}
+.sf-m.a .m114-row{margin-top:12px;}
+/* вид «Экспресс»: светло-зелёный пузырь вопроса — белый текст на нём не читался (1,9:1); тёмный текст — 9:1 */
+html[data-lk="expr"] .sf-m.u{color:#062A1D;}
+/* <</m114>> */
+</style>
+<script id="m114js">
+/* <<m114 js>> v114: две модели — Opus 5.5 обычно, Fable 5.2 «глубже».
+   Анушер (2.12): «Рынок дня» — Fable; «Учиться» — Opus; в Сифре, менторе, цели, бизнес-плане, у судьи спора, в покупках, доставке
+   и у команды исследователей — и Fable, и Opus: обычно отвечает Opus, на сложное и важное Mira сама берёт Fable (решает сервер v58),
+   а под ответом — какая модель ответила и кнопка «Подумать глубже»: тот же вопрос заново у Fable 5.2.
+   Как устроено: кнопка ставит отметку, запрос к серверу уходит с think:1. Для плана команды, спора и разбора недели сервер
+   не повторяет всю работу — заново думает только главный (план, вывод судьи, разбор) по тем же отчётам и доводам.
+   Если Fable занята — остаётся прежний ответ и короткая подпись. Кнопка — только на сервере v58+, ничего не теряется:
+   отметки шагов, недели ментора и выполненные пункты не трогаются (там, где новый план их сбросил бы, кнопки нет). */
+const M114S={
+ru:{ go:'Подумать глубже', goA:'Подумать глубже: тот же вопрос заново у Fable 5.2 — дольше, но глубже', rowA:'Какая модель ответила',
+  opT:'Ответила Opus 5.5 — быстрая и сильная модель', dpT:'Ответила Fable 5.2 — самая глубокая модель', deep0:'глубоко', busy:'Mira думает глубже…',
+  why:{btn:'глубоко, по вашей просьбе',docs:'глубоко: документы банка',ask:'глубоко: вы просили подробно',big:'глубоко: крупная сумма',decide:'глубоко: важное решение',long:'глубоко: сложный вопрос'},
+  fail:'Fable сейчас занята — оставила прежний ответ', dq:'Подумать глубже', dqS:'тот же вопрос — Fable 5.2', old:'Нужен сервер новее — обновите mira-api' },
+tg:{ go:'Амиқтар фикр кунед', goA:'Амиқтар: ҳамон савол аз нав ба Fable 5.2 — дарозтар, вале амиқтар', rowA:'Кадом модел ҷавоб дод',
+  opT:'Opus 5.5 ҷавоб дод — модели тез ва қавӣ', dpT:'Fable 5.2 ҷавоб дод — модели аз ҳама амиқ', deep0:'амиқ', busy:'Mira амиқтар фикр мекунад…',
+  why:{btn:'амиқ, бо хоҳиши шумо',docs:'амиқ: ҳуҷҷатҳои бонк',ask:'амиқ: шумо муфассал хостед',big:'амиқ: маблағи калон',decide:'амиқ: қарори муҳим',long:'амиқ: саволи мураккаб'},
+  fail:'Fable ҳоло банд аст — ҷавоби пешина монд', dq:'Амиқтар фикр кунед', dqS:'ҳамон савол — Fable 5.2', old:'Сервери навтар лозим аст — mira-api-ро нав кунед' },
+en:{ go:'Think deeper', goA:'Think deeper: ask Fable 5.2 the same question again — slower, but deeper', rowA:'Which model answered',
+  opT:'Answered by Opus 5.5 — a fast, strong model', dpT:'Answered by Fable 5.2 — the deepest model', deep0:'deep', busy:'Mira is thinking deeper…',
+  why:{btn:'deep, as you asked',docs:'deep: bank documents',ask:'deep: you asked for detail',big:'deep: large amount',decide:'deep: important decision',long:'deep: complex question'},
+  fail:'Fable is busy right now — kept the previous answer', dq:'Think deeper', dqS:'same question — Fable 5.2', old:'Needs a newer server — update mira-api' }
+};
+const m114T=()=>M114S[lang]||M114S.ru;
+const M114={sfTh:0, th:new Set(), jobs:new Set(), last:{}, run:new Set()};
+function m114Ok(){ try{ return !!(sfCaps&&+sfCaps.v>=58); }catch(e){ return false; } }
+function m114Name(m){ m=String(m||''); return /fable/i.test(m)?'Fable 5.2':/opus/i.test(m)?'Opus 5.5':/sonnet/i.test(m)?'Sonnet 5.5':/haiku/i.test(m)?'Haiku 5.5':''; }
+function m114Dp(m){ return /fable/i.test(String(m||'')); }
+function m114Db(){ state.misc=state.misc||{}; return state.misc.m114&&typeof state.misc.m114==='object'?state.misc.m114:(state.misc.m114={}); }
+function m114Put(k,o){ const d=m114Db(); d[k]=Object.assign({},d[k]||{},o,{at:Date.now()}); const ks=Object.keys(d); if(ks.length>80) ks.sort((a,b)=>(d[a].at||0)-(d[b].at||0)).slice(0,ks.length-80).forEach(x=>{ delete d[x]; }); return d[k]; }
+function m114Get(k){ const d=m114Db(); return d[k]&&typeof d[k]==='object'?d[k]:null; }
+/* строка под ответом: модель (и почему глубоко) + «Подумать глубже» */
+function m114Row(x,go,o){ o=o||{}; const T=m114T(), m=x&&x.m||'', nm=m114Name(m), dp=m114Dp(m), busy=!!o.busy;
+  if(!busy&&!nm&&!go) return '';
+  const chip=busy?`<span class="m114-chip on" role="status"><i class="m114-spin" aria-hidden="true"></i><span>${esc(T.busy)}</span></span>`
+    :nm?`<span class="m114-chip${dp?' dp':''}" title="${esc(dp?T.dpT:T.opT)}">${ico(dp?'sparkle':'chat',13)}<b>${esc(nm)}</b>${dp?`<small>${esc(T.why[x.w]||T.deep0)}</small>`:''}</span>`:'';
+  const btn=!busy&&go&&!dp&&m114Ok()?`<button type="button" class="m114-go" data-m114go="${esc(go)}" aria-label="${esc(T.goA)}">${ico('sparkle',15)}<span>${esc(T.go)}</span></button>`:'';
+  const fail=!busy&&x&&x.f?`<small class="m114-fail" role="status">${esc(T.fail)}</small>`:'';
+  if(!chip&&!btn&&!fail) return '';
+  return `<div class="m114-row${dp?' dp':''}${o.cls?' '+o.cls:''}" role="group" aria-label="${esc(T.rowA)}">${chip}${btn}${fail}</div>`; }
+
+/* ---------- запросы: отметка think и что ответил сервер ---------- */
+function m114Seen(ep,b,j){ const x={m:String(j.model||''),w:String(j.why||''),f:j.deepFail?1:0};
+  if(ep==='ai'){ if(typeof j.text==='string'||j.action) M114.last.ai=x; }
+  else if(ep==='team'){ if(j.plan&&j.job) M114.last['t:'+j.job]=x; }
+  else if(ep==='debate'){ if(j.verdict&&j.job) M114.last.db=Object.assign({job:j.job,q:String(j.q||'')},x); }
+  else if(ep==='mentor'){ if(j.review) M114.last.rev=Object.assign({job:String(j.job||b.job||'')},x); }
+  else if(ep==='buy'){ if(j.rep||j.text) M114.last['buy:'+(b.mode||'')]=x; }
+  else if(ep==='landed'){ if(j.rep) M114.last.landed=x; }
+  else if(ep==='bplan'){ if(b.stage==='think'&&j.aid){ m114Put('bp:'+j.aid,x); try{ persist(); }catch(e){} } } }
+(function(){ const F=window.fetch; window.fetch=function(u,o){
+  try{ const url=typeof u==='string'?u:(u&&u.url)||'', mt=/\/api\/mk\/(ai|team|debate|mentor|buy|landed|bplan)$/.exec(url);
+    if(mt&&o&&typeof o.body==='string'){ const ep=mt[1]; let b=null; try{ b=JSON.parse(o.body); }catch(e){ b=null; }
+      if(b&&typeof b==='object'){ let th=false;
+        if(ep==='ai'){ if(M114.sfTh&&typeof b.q==='string'&&!b.voice&&!b.img_only){ th=true; M114.sfTh=0;
+            /* прошлый ответ Opus в историю не кладём: Fable думает заново, а не пересказывает */
+            const h=Array.isArray(b.hist)?b.hist:[]; if(h.length>=2&&h[h.length-1].r==='a'&&h[h.length-2].r==='u') b.hist=h.slice(0,-2); } }
+        else if(ep==='team'){ if(b.job&&M114.jobs.has(b.job)&&!b.peek&&b.steer==null) th=true; }
+        else if(ep==='debate'||ep==='mentor'){ if(b.job&&M114.jobs.has(b.job)) th=true; }
+        else if(ep==='buy'){ const k='buy:'+(b.mode||''); if(M114.th.has(k)){ th=true; M114.th.delete(k); } }
+        else if(ep==='landed'){ if(M114.th.has('landed')){ th=true; M114.th.delete('landed'); } }
+        else if(ep==='bplan'){ if(b.stage==='think'&&M114.th.has('bp')){ th=true; M114.th.delete('bp'); } }
+        if(th){ b.think=1; o=Object.assign({},o,{body:JSON.stringify(b)}); }
+        /* ответ разбираем до того, как его увидит раздел: метка модели готова к моменту, когда раздел рисует результат */
+        return F.call(window,u,o).then(r=>{ let c=null; try{ c=r.clone(); }catch(e){ return r; } return c.json().then(j=>{ try{ if(j&&typeof j==='object') m114Seen(ep,b,j); }catch(e){} return r; },()=>r); }); } } }catch(e){}
+  return F.apply(this,arguments); }; })();
+
+/* ---------- Сифра ---------- */
+function m114SfCan(m,i){ try{ const log=sfLog(), u=log[i-1]; return i===log.length-1&&m&&m.mdl&&!m114Dp(m.mdl)&&!m.err&&!m.loc&&u&&u.r==='u'&&!u.dp&&String(u.t||'').trim().length>1&&!sfBusy&&!sfT; }catch(e){ return false; } }
+{ const f0=sfMsgHTML; sfMsgHTML=function(m,i){
+  try{ if(m&&m.r==='u'&&m.dp){ const T=m114T(); return `<div class="sf-m u m114-dq" data-m54ts="${+m.ts||0}">${ico('sparkle',14)}<b>${esc(T.dq)}</b><small>${esc(T.dqS)}</small></div>`; } }catch(e){}
+  let h=f0.apply(this,arguments);
+  try{ if(m&&m.r==='a'&&m.mdl){ const row=m114Row({m:m.mdl,w:m.dw||'',f:0},m114SfCan(m,i)?'sf:'+i:'');
+      if(row){ const k=`<button class="sf-say" data-sfsay="${i}"`; if(h.includes(k)) h=h.replace(k,row+k); else h=h.replace(/<\/div>\s*$/,row+'</div>'); } } }catch(e){}
+  return h; }; }
+{ const f0=sfAsk; sfAsk=function(q,voice){ const t0=Date.now(), p=f0.apply(this,arguments);
+  try{ Promise.resolve(p).then(()=>{ const x=M114.last.ai; M114.last.ai=null; if(!x||!x.m) return; const log=sfLog(); for(let k=log.length-1;k>=0;k--){ const m=log[k]; if(m.r==='u') break; if(m.r==='a'&&(m.ts||0)>=t0-50&&!m.err&&!m.mdl){ m.mdl=x.m; if(x.w) m.dw=x.w; try{ persist(); }catch(e){} try{ if($('#sf-log')&&overlay.classList.contains('open')) sfRedraw(); }catch(e){} break; } } }).catch(()=>{}); }catch(e){}
+  return p; }; }
+function m114SfDeep(i){ try{ if(sfBusy) return; const log=sfLog(), a=log[i], u=log[i-1]; if(!a||!u||u.r!=='u') return; const q=String(u.t||'').trim(); if(!q) return;
+    M114.sfTh=1; const n0=log.length; sfAsk(q);
+    const um=log.slice(n0).find(x=>x&&x.r==='u'); if(um){ um.dp=1; try{ persist(); }catch(e){} try{ sfRedraw(); }catch(e){} }
+    setTimeout(()=>{ M114.sfTh=0; },15000); }catch(e){ M114.sfTh=0; } }
+
+/* ---------- команда: план цели, покупки, закупки, наставника ---------- */
+{ const f0=m50Team; m50Team=function(kind,payload,key,job){ if(key&&job) m114Put('k:'+key,{job,kind}); const p=f0.apply(this,arguments);
+  try{ p.then(j=>{ if(j&&j.plan&&key){ const x=M114.last['t:'+(j.job||job)]||{m:String(j.model||''),w:String(j.why||''),f:j.deepFail?1:0}; delete M114.last['t:'+(j.job||job)]; m114Put('k:'+key,{job:j.job||job,kind,m:x.m,w:x.w,f:x.f}); try{ persist(); }catch(e){} } },()=>{}).finally(()=>{ M114.jobs.delete(job); M114.run.delete('k:'+key); }); }catch(e){}
+  return p; }; }
+function m114TeamX(key,model){ const x=m114Get('k:'+key); if(x&&(x.m||!model)) return x; return model?{m:model,w:'',f:0}:null; }
+function m114TeamGo(key){ const x=m114Get('k:'+key); return x&&x.job&&!M114.run.has('k:'+key)?'t:'+key:''; }
+function m114TeamDeep(key){ const x=m114Get('k:'+key); if(!x||!x.job) return; if(!m114Ok()){ toast(m114T().old); return; } M114.jobs.add(x.job); M114.run.add('k:'+key); m114Put('k:'+key,{f:0});
+  try{
+    if(x.kind==='buy'){ const b=m44Item(key); if(!b||!b.tp) return; b.tp.st='wait'; b.tp.t0=Date.now(); b.tp.job=x.job; delete b.tp.err; m50BuyGo(b,true); return; }
+    if(x.kind==='goal'){ const e=m46St().list.find(z=>z.id===key); if(!e) return; e.job=x.job; e.jt=Date.now(); m46Run(e); setTimeout(()=>{ try{ bpRender(true); }catch(_){} },60); return; }
+    if(x.kind==='src'){ const e=m51St().list.find(z=>z.id===key); if(!e) return; e.job=x.job; e.jt=Date.now(); m51Run(e); setTimeout(()=>{ try{ bpRender(true); }catch(_){} },60); return; }
+    if(x.kind==='mentor'){ const p=m55St().list.find(z=>z.id===key); if(!p) return; p.job=x.job; p.jt=Date.now(); m55Run(p); return; }
+  }catch(e){ M114.jobs.delete(x.job); M114.run.delete('k:'+key); } }
+/* план покупки, цели и закупки: строка сверху; новый план сбросил бы отметки шагов — тогда только подпись, без кнопки */
+try{ const f0=m50PlanHTML; m50PlanHTML=function(b){ const h=f0.apply(this,arguments); try{ const T=b.tp||{}, done=Object.keys(T.done||{}).some(k=>T.done[k]); return m114Row(m114TeamX(b.id,''),done?'':m114TeamGo(b.id),{cls:'top'})+h; }catch(e){ return h; } }; }catch(e){}
+try{ const f0=m46PlanHTML; m46PlanHTML=function(e){ const h=f0.apply(this,arguments); try{ const done=Object.keys(e.done||{}).some(k=>e.done[k]); return m114Row(m114TeamX(e.id,e.model),done?'':m114TeamGo(e.id),{cls:'top'})+h; }catch(x){ return h; } }; }catch(e){}
+try{ const f0=m51PlanHTML; m51PlanHTML=function(e){ const h=f0.apply(this,arguments); try{ return m114Row(m114TeamX(e.id,e.model),m114TeamGo(e.id),{cls:'top'})+h; }catch(x){ return h; } }; }catch(e){}
+/* наставник: план — под шапкой; если недели уже разобраны, новый план начал бы путь заново — тогда только подпись */
+try{ const f0=m55HeroHTML; m55HeroHTML=function(p){ const h=f0.apply(this,arguments); try{ const rev=(p.weeks||[]).some(w=>w&&w.review), busy=M114.run.has('k:'+p.id); return h+m114Row(m114TeamX(p.id,p.model),rev?'':m114TeamGo(p.id),{cls:'hero',busy:busy&&p.st==='wait'}); }catch(x){ return h; } }; }catch(e){}
+
+/* ---------- наставник: разбор недели ---------- */
+{ const f0=m55RevBody; m55RevBody=function(p,w){ M114.revW={p,w}; return f0.apply(this,arguments); }; }
+{ const f0=m55RevPost; m55RevPost=function(body){ const cur=M114.revW; M114.revW=null; const p=f0.apply(this,arguments);
+  try{ p.then(j=>{ if(!cur||!j||!j.review) return; const x=M114.last.rev||{m:String(j.model||''),w:String(j.why||''),f:j.deepFail?1:0}; M114.last.rev=null; cur.w.r114={job:String(j.job||x.job||body.job||''),m:x.m,w:x.w,f:x.f}; },()=>{}).finally(()=>{ if(body&&body.job) M114.jobs.delete(body.job); if(cur) M114.run.delete('r:'+cur.p.id+':'+cur.w.n); }); }catch(e){}
+  return p; }; }
+function m114RevDeep(pid,wn){ const p=m55St().list.find(z=>z.id===pid); if(!p) return; const w=(p.weeks||[]).find(z=>String(z.n)===String(wn)); if(!w||!w.r114||!w.r114.job) return; if(!m114Ok()){ toast(m114T().old); return; }
+  M114.jobs.add(w.r114.job); M114.run.add('r:'+pid+':'+w.n); w.rjob=w.r114.job; w.rjt=Date.now(); w.r114.f=0; m55Review(p,w); }
+try{ const f0=m55ReviewHTML; m55ReviewHTML=function(p,w){ const h=f0.apply(this,arguments); try{ if(!h||!w||!w.review) return h; const x=w.r114||(w.rmodel?{m:w.rmodel}:null), go=w.r114&&w.r114.job&&!M114.run.has('r:'+p.id+':'+w.n)?'r:'+p.id+':'+w.n:'';
+    return m114Row(x,go,{cls:'top'})+h; }catch(e){ return h; } }; }catch(e){}
+
+/* ---------- спор: вывод судьи ---------- */
+{ const f0=m68DbRun; m68DbRun=async function(e){ const deep=!!(e&&e.job&&M114.jobs.has(e.job)), job=e&&e.job; try{ return await f0.apply(this,arguments); }
+  finally{ try{ const x=M114.last.db; if(e&&e.verdict&&x&&(x.job===job||x.q===String(e.q||'').slice(0,300).trim()||!job)){ e.d114={job:x.job,m:x.m,w:x.w,f:x.f}; M114.last.db=null; persist(); } if(deep&&job) M114.jobs.delete(job); M114.run.delete('db:'+(e&&e.id)); const t=m68DbTop(); if(t&&e&&t.arg===e.id){ const m=$('#bpg-m'), y=m?m.scrollTop:0; bpRender(true); if(m) m.scrollTop=y; } }catch(x){} } }; }
+function m114DbDeep(id){ const e=m68DbE(id); if(!e||!e.d114||!e.d114.job) return; if(!m114Ok()){ toast(m114T().old); return; } M114.jobs.add(e.d114.job); M114.run.add('db:'+id); e.job=e.d114.job; e.d114.f=0; m68DbRun(e); }
+try{ const f0=m68DbViewHTML; m68DbViewHTML=function(e){ const h=f0.apply(this,arguments); try{ if(!e||!e.verdict||e.st==='wait') return h; const go=e.d114&&e.d114.job&&!M114.run.has('db:'+e.id)?'db:'+e.id:'';
+    return h+m114Row(e.d114||null,go,{cls:'end'}); }catch(x){ return h; } }; }catch(e){}
+
+/* ---------- покупка: цены и объяснение ---------- */
+{ const f0=m44Find; m44Find=async function(b){ const r=await f0.apply(this,arguments); try{ const x=M114.last['buy:price']; M114.last['buy:price']=null; if(x&&M44.find&&M44.find.id===b.id&&M44.find.rep){ M44.find.x114=x; m44FindDone(b); } }catch(e){} return r; }; }
+{ const f0=m44AskSf; m44AskSf=async function(b){ const r=await f0.apply(this,arguments); try{ const x=M114.last['buy:explain']; M114.last['buy:explain']=null; if(x&&M44.ask&&M44.ask.id===b.id&&M44.ask.text){ M44.ask.x114=x; const el=$('#m44Res'); if(el){ const y=BPG.el?BPG.el.querySelector('#bpg-m').scrollTop:0; el.innerHTML=m44ResHTML(b); m44PlotBind(b); if(BPG.el) BPG.el.querySelector('#bpg-m').scrollTop=y; } } }catch(e){} return r; }; }
+try{ const f0=m44FindHTML; m44FindHTML=function(b){ const h=f0.apply(this,arguments); try{ const F=M44.find&&M44.find.id===b.id?M44.find:null; if(!h||!F||!F.rep) return h; return h+m114Row(F.x114||null,'bf:'+b.id,{cls:'end'}); }catch(e){ return h; } }; }catch(e){}
+try{ const f0=m44ResHTML; m44ResHTML=function(b){ const h=f0.apply(this,arguments); try{ const A=M44.ask&&M44.ask.id===b.id?M44.ask:null; if(!A||!A.text) return h; const k='<button type="button" class="gp-mini" id="m44Ask"'; return h.includes(k)?h.replace(k,m114Row(A.x114||null,'bx:'+b.id,{cls:'end'})+k):h; }catch(e){ return h; } }; }catch(e){}
+
+/* ---------- доставка с таможней ---------- */
+{ const f0=m51QGo; m51QGo=async function(){ const r=await f0.apply(this,arguments); try{ const x=M114.last.landed; M114.last.landed=null; const s=m51QSt(); if(x&&s&&s.auto){ s.auto.x114=x; try{ persist(); }catch(e){} m51QDraw(); } }catch(e){} return r; }; }
+try{ const f0=m51QFoundHTML; m51QFoundHTML=function(s){ const h=f0.apply(this,arguments); try{ if(!h||!s||!s.auto) return h; return h+m114Row(s.auto.x114||null,M51.busy?'':'ld',{cls:'end',busy:!!M51.busy&&M114.run.has('ld')}); }catch(e){ return h; } }; }catch(e){}
+
+/* ---------- бизнес-план: анализ ---------- */
+function m114BpRow(m,id){ const it=bpSt().plans.find(x=>x.id===id)||bpLast(); if(!it||!it.a||!m) return; const old=m.querySelector('.m114-row.bp'); if(old) old.remove();
+  const x=it.aid?m114Get('bp:'+it.aid):null, busy=f32PB===it.id&&M114.run.has('bp:'+it.id), row=m114Row(x,busy||!it.f||bpBusyNow?'':'bp:'+it.id,{cls:'bp top',busy});
+  if(!row) return; const at=m.querySelector('.bp-at'); if(at) at.insertAdjacentHTML('afterend',row); else m.insertAdjacentHTML('afterbegin',row); }
+{ const f0=bpViewR; bpViewR=function(m,foot,id){ const r=f0.apply(this,arguments); try{ m114BpRow(m,id); }catch(e){} return r; }; }
+function m114BpDeep(id){ const it=bpSt().plans.find(x=>x.id===id); if(!it||!it.f) return; if(!m114Ok()){ toast(m114T().old); return; } M114.th.add('bp'); M114.run.add('bp:'+id);
+  const ok=f32PlanAuto(it,true); if(!ok){ M114.th.delete('bp'); M114.run.delete('bp:'+id); return; }
+  const m=BPG.el&&BPG.el.querySelector('#bpg-m'); if(m) m114BpRow(m,id);
+  const iv=setInterval(()=>{ if(f32PB!==id){ clearInterval(iv); M114.run.delete('bp:'+id); M114.th.delete('bp'); try{ const t=bpTop(); if(bpOpenNow()&&t&&t.name==='view'&&t.arg===id){ const mm=BPG.el.querySelector('#bpg-m'); m114BpRow(mm,id); } }catch(e){} } },700); }
+
+/* ---------- одна кнопка на всё ---------- */
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest?e.target.closest('[data-m114go]'):null; if(!b) return; e.preventDefault(); e.stopPropagation();
+  const k=String(b.dataset.m114go||''), i=k.indexOf(':'), kind=i>0?k.slice(0,i):k, arg=i>0?k.slice(i+1):'';
+  try{ m40Vib(); }catch(x){}
+  if(kind==='sf') return m114SfDeep(+arg);
+  if(!m114Ok()){ toast(m114T().old); return; }
+  b.disabled=true; b.classList.add('on');
+  if(kind==='t') return m114TeamDeep(arg);
+  if(kind==='r'){ const j=arg.lastIndexOf(':'); return m114RevDeep(arg.slice(0,j),arg.slice(j+1)); }
+  if(kind==='db') return m114DbDeep(arg);
+  if(kind==='bf'){ const x=m44Item(arg); if(x){ M114.th.add('buy:price'); m44Find(x); } return; }
+  if(kind==='bx'){ const x=m44Item(arg); if(x){ M114.th.add('buy:explain'); m44AskSf(x); } return; }
+  if(kind==='ld'){ M114.th.add('landed'); M114.run.add('ld'); Promise.resolve(m51QGo()).finally(()=>{ M114.run.delete('ld'); M114.th.delete('landed'); }); return; }
+  if(kind==='bp') return m114BpDeep(arg); }, true);
+/* <</m114 js>> */
+</script>
 </body></html>
