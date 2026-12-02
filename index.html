@@ -10709,15 +10709,38 @@ html.m107-dk .m110-dot{background:#1A1220;}
   /* v115: первый кадр совпадает с окном Android (фон и кольцо) — дальше сцена «Перевал свободы» или короткий вход */
   #m115o{position:fixed; inset:0; z-index:2147483000; overflow:hidden; contain:strict;}
   #m115o>.bg{position:absolute; inset:0; background:#F1F5F2;}
-  #m115o>.rg{position:absolute; left:50%; top:50%; width:112px; height:112px; margin:-56px 0 0 -56px; display:block;}
+  #m115o>.rg{position:absolute; left:50%; top:50%; --ts:min(240px,62vw); width:var(--ts); height:var(--ts); margin:calc(var(--ts) / -2) 0 0 calc(var(--ts) / -2); border-radius:32%; overflow:hidden; display:block;}
+  #m115o>.rg>svg{display:block; width:100%; height:100%;}
   html.m115-hold header, html.m115-hold .view>*, html.m115-hold #bnav{opacity:0;}
 </style>
 </head>
 <body>
-<div id="m115o" aria-hidden="true"><i class="bg"></i><svg class="rg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#DDE3EF" stroke-width="4"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="#F2B53A" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 12 12)"/></svg></div>
+<div id="m115o" aria-hidden="true"><i class="bg"></i><div class="rg"><svg aria-hidden="true" focusable="false" viewBox="51.2 51.2 409.6 409.6"><defs>
+<linearGradient id="m115isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF2E2"/><stop offset=".42" stop-color="#FCD8B2"/><stop offset=".78" stop-color="#F5B386"/><stop offset="1" stop-color="#EE9C72"/></linearGradient>
+<radialGradient id="m115iglow"><stop offset="0" stop-color="#FFE8B0" stop-opacity=".95"/><stop offset=".6" stop-color="#FFE8B0" stop-opacity=".35"/><stop offset="1" stop-color="#FFE8B0" stop-opacity="0"/></radialGradient>
+<linearGradient id="m115igold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08F"/><stop offset=".55" stop-color="#F2B53A"/><stop offset="1" stop-color="#D68F1E"/></linearGradient>
+<linearGradient id="m115imtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F9170"/><stop offset=".45" stop-color="#1D5B45"/><stop offset="1" stop-color="#113A2C"/></linearGradient>
+<radialGradient id="m115idot"><stop offset="0" stop-color="#F7C04F" stop-opacity=".7"/><stop offset="1" stop-color="#F7C04F" stop-opacity="0"/></radialGradient>
+</defs><rect x="-200" y="-200" width="912" height="912" fill="url(#m115isky)"/>
+<g transform="translate(256 256) scale(0.82) translate(-256 -256)">
+<circle cx="256" cy="226" r="200" fill="url(#m115iglow)"/>
+<circle cx="256" cy="226" r="96" fill="none" stroke="#FFF7EC" stroke-opacity=".72" stroke-width="34"/>
+<circle cx="256" cy="226" r="96" fill="none" stroke="url(#m115igold)" stroke-width="34" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 256 226)"/>
+<path d="M158 196 A104 104 0 0 1 214 130" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="6" stroke-linecap="round"/>
+<path d="M-140 352 L-20 320 L58 342 L128 312 L196 352 L262 318 L330 346 L404 306 L470 330 L650 300 V700 H-140Z" fill="#F4C29C"/>
+<path d="M-140 400 L-10 360 L70 386 L150 350 L230 396 L300 360 L380 392 L460 356 L650 380 V700 H-140Z" fill="#E7A27E"/>
+<path d="M-130 660 C20 520 150 340 256 206 C362 340 492 520 642 660Z" fill="url(#m115imtn)"/>
+<path d="M256 206 C362 340 492 520 642 660 L318 660 C316 500 292 330 256 206Z" fill="#6FBF97" fill-opacity=".28"/>
+<path d="M256 206 C241 223 228 240 216 256 L233 251 L245 265 L257 250 L270 264 L282 250 L297 255 C285 239 271 223 256 206Z" fill="#FFFFFF"/>
+<path d="M256 206 C241 223 228 240 216 256 L233 251 L245 265 L256 251 Z" fill="#E3ECEA"/>
+<path d="M180 660 C214 560 306 492 286 432 C270 390 212 378 238 336" fill="none" stroke="url(#m115igold)" stroke-width="13" stroke-linecap="round"/>
+<path d="M238 336 C254 308 264 290 258 270" fill="none" stroke="#FFF4E6" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15"/>
+<circle cx="238" cy="336" r="30" fill="url(#m115idot)"/>
+<circle cx="238" cy="336" r="12" fill="#FFF8E6" stroke="#F2B53A" stroke-width="6.5"/>
+</g></svg></div></div>
 <script>(function(){var E=window.M115E={mode:'quick',t0:Date.now()};try{var d=new Date(),ls=function(k){try{return localStorage.getItem(k)}catch(e){return null}};E.day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 var red=matchMedia('(prefers-reduced-motion: reduce)').matches,wide=innerWidth>760||innerWidth>innerHeight*0.8;
-E.ver='v115.2';E.fq=ls('m115fq')==='each'?'each':'day';E.calm=red?'red':ls('simple_v1')==='1'?'simple':'';
+E.ver='v115.3';E.fq=ls('m115fq')==='each'?'each':'day';E.calm=red?'red':ls('simple_v1')==='1'?'simple':'';
 E.mode=E.calm?'still':(ls('m115off')==='1'||/[?&](go|share)=/.test(location.search)||wide)?'quick':(E.fq==='each'||ls('m115day')!==E.day||ls('m115ver')!==E.ver)?'scene':'quick';}catch(e){}
 document.documentElement.classList.add(E.mode==='still'?'m115-still':'m115-hold');
 E.okIntro=function(){if(E.playing)return false;try{if(navigator.userActivation)return navigator.userActivation.isActive}catch(e){}return Date.now()-E.t0>6000};
@@ -41180,6 +41203,8 @@ const LAND={winter:{far:'#DCE3E1',mid:'#B9C9C3',near:'#7F998F',front:'#4C665C',s
   autumn:{far:'#E6DAC8',mid:'#CDB490',near:'#A07B50',front:'#6A5033',snow:380,tree:'#4E3E30'}};
 const TRAIL='M112,900 C160,820 262,770 232,706 S118,652 168,598 S288,548 242,486 S166,430 214,388 S246,348 232,326';
 const M115={S:null, raf:0, busy:false, wxP:null, data:null};
+/* иконка первого кадра — для повтора сцены, когда первого кадра уже нет */
+const TILE=(()=>{ const r=document.querySelector('#m115o .rg'); return r?r.outerHTML:'<div class="rg"></div>'; })();
 /* скорость сцены: 0,6 — медленно, 0,75 — спокойно (по умолчанию), 1 — средне */
 const SPEEDS=[.6,.75,1], speedK=()=>{ const v=+lsGet('m115sp'); return SPEEDS.includes(v)?v:.75; };
 window.M115=M115;
@@ -41252,7 +41277,8 @@ function frame(t){ const R=M115.S; if(!R) return; const w=R.w, D=R.D, Ls=R.L, V=
   /* небо растворяется быстрее, чем опускаются горы: ночью над главной не остаётся серой дымки; под небом — уже цвет фона приложения */
   if(!R.bgSet&&t>=TL.A+600&&R.bg){ R.bgSet=1; R.bg.style.background=R.homeBg; }
   /* кольцо → солнце (или луна), фон Mira уходит, когда горы опускаются */
-  if(R.rg){ const k=clamp((t-TL.A)/260); R.rg.style.opacity=(1-k).toFixed(3); R.rg.style.transform=`scale(${lerp(1,.7,eAcc(k)).toFixed(3)})`; }
+  /* иконка из окна запуска мягко раскрывается и уступает место миру */
+  if(R.rg){ const k=clamp((t-(TL.A-120))/300); R.rg.style.opacity=(1-eIO(k)).toFixed(3); R.rg.style.transform=`scale(${lerp(1,1.16,eOut(k)).toFixed(3)})`; }
   if(R.bg) R.bg.style.opacity=(1-(t<2520?0:eIO(clamp((t-2520)/440)))).toFixed(3);
   Ls.sky.style.opacity=(on*a*(1-y)).toFixed(3);
   Ls.stars.style.opacity=(clamp((t-700)/600)*(1-y)).toFixed(3); if(!LITE) for(const [c,p] of R.starL) c.setAttribute('opacity',(.55+.45*Math.sin(t/260+p)).toFixed(2));
@@ -41307,7 +41333,7 @@ function saveLast(D){ if(!D||!D.has) return; try{ lsSet('m115last',JSON.stringif
 /* быстрый вход: повторное открытие за день, настройка выключена, ярлык или блокировка */
 function quick(o,still){ if(!o) return done(o); const rg=o.querySelector('.rg');
   if(still){ o.style.transition='opacity .16s linear'; requestAnimationFrame(()=>{ o.style.opacity='0'; }); setTimeout(()=>done(o),190); H0.classList.remove('m115-hold','m115-still'); return; }
-  if(rg){ rg.style.transition='transform .2s cubic-bezier(.4,0,1,1),opacity .2s cubic-bezier(.4,0,1,1)'; rg.style.transform='scale(.7)'; rg.style.opacity='0'; }
+  if(rg){ rg.style.transition='transform .2s cubic-bezier(.4,0,1,1),opacity .2s cubic-bezier(.4,0,1,1)'; rg.style.transform='scale(1.06)'; rg.style.opacity='0'; }
   o.style.transition='opacity .28s cubic-bezier(.4,0,.2,1)'; o.style.pointerEvents='none'; requestAnimationFrame(()=>{ o.style.opacity='0'; rise('m115-rq',900); }); setTimeout(()=>done(o),320); }
 function play(o,D,t0){ M115.busy=true; E.playing=true; M115.data=D; build(o,D); const K=speedK(), T0=t0||0, st0=performance.now(), now=()=>T0+(performance.now()-st0)*K, start=st0-T0/K; M115.t0=start; M115.K=K; let risen=false, counted=false, tcOn=false, tcOff=false;
   o.style.opacity=''; o.style.transition=''; o.style.pointerEvents='';
@@ -41323,7 +41349,7 @@ function play(o,D,t0){ M115.busy=true; E.playing=true; M115.data=D; build(o,D); 
   M115.skip=()=>{ const t=now(); cancelAnimationFrame(M115.raf); saveLast(D); if(t>=TL.H){ done(o); return; } o.style.transition='opacity .22s cubic-bezier(.4,0,.2,1)'; o.style.pointerEvents='none'; o.style.opacity='0'; rise('m115-rq',900); setTimeout(()=>done(o),250); };
 }
 function overlay(){ let o=document.getElementById('m115o'); if(o) return o; o=document.createElement('div'); o.id='m115o'; o.setAttribute('aria-hidden','true');
-  o.innerHTML='<i class="bg"></i><svg class="rg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#DDE3EF" stroke-width="4"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="#F2B53A" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 12 12)"/></svg>';
+  o.innerHTML='<i class="bg"></i>'+TILE;
   document.body.appendChild(o); return o; }
 /* касание по сцене только пропускает её: само касание (и щелчок после него) до главной не доходит */
 document.addEventListener('pointerdown',e=>{ const o=document.getElementById('m115o'); if(!o||!o.contains(e.target)) return; e.preventDefault(); M115.eatP=e.pointerId; M115.eat=performance.now()+3000; if(M115.busy&&M115.skip) M115.skip(); else E.tap=true; },true);
@@ -41332,7 +41358,7 @@ for(const ev of ['pointerup','click','mouseup','touchend','contextmenu']) docume
   if(ev==='click'||ev==='contextmenu'){ e.preventDefault(); if(ev==='click') M115.eat=0; } e.stopImmediatePropagation(); },true);
 /* повтор: долгое нажатие на знак Mira или «Показать сейчас» в «Оформлении» */
 M115.replay=()=>{ if(M115.busy||calm()) return; const o=overlay(); o.style.transition='none'; o.style.opacity='0'; o.style.pointerEvents='';
-  const rg=o.querySelector('.rg'); if(rg){ rg.style.transition='none'; rg.style.opacity='1'; rg.style.transform='scale(.6)'; }
+  const rg=o.querySelector('.rg'); if(rg){ rg.style.transition='none'; rg.style.opacity='1'; rg.style.transform='scale(.86)'; }
   void o.offsetWidth; o.style.transition='opacity .22s cubic-bezier(0,0,.2,1)'; o.style.opacity='1'; if(rg){ rg.style.transition='transform .26s cubic-bezier(0,0,.2,1)'; rg.style.transform='none'; }
   M115.busy=true; setTimeout(()=>{ H0.classList.add('m115-hold'); const D=pathData(); if(M115.data&&M115.data.day===E.day){ D.occ=M115.data.occ; D.P0=M115.data.P0; D.text=M115.data.text; } play(o,D,250); },260); };
 /* запуск: ждём, пока приложение отрисуется под первым кадром, и (только для сцены) — свежую погоду, но не дольше 0,5 с */

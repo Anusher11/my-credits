@@ -3,7 +3,7 @@
    если интернет медленный, сразу открывается сохранённая копия, а свежая
    версия докачивается в фоне и откроется в следующий раз.
    Для иконок/шрифтов — «сначала кэш» (быстро). */
-const CACHE='mira-v115.1';
+const CACHE='mira-v115.3';
 const MK_API='https://mira-1sq.pages.dev';
 const CORE = [
   './',
@@ -15,6 +15,9 @@ const CORE = [
   './mira-icon-192.png',
   './mira-icon-512.png',
   './mira-icon-maskable-512.png',
+  './mira-dawn-192.png',
+  './mira-dawn-512.png',
+  './mira-dawn-maskable-512.png',
   './badge-96.png',
   './apple-touch-icon.png',
   './s.html',
