@@ -40803,6 +40803,22 @@ function m113MarketWhy(){ try{ const pill=document.querySelector('#bpg-m .hb-her
     const U=m113T(), w=m113Why(a.code)||U.ai.bad, txt=U.mkWhy(w,(U.fix||{})[a.code]||''); if(ex){ if(ex.textContent!==txt) ex.textContent=txt; return; }
     const row=pill.closest('.m71-st')||pill; row.insertAdjacentHTML('afterend',`<p class="m113-why" role="note">${esc(txt)}</p>`); }catch(e){} }
 try{ const _ms113=m110Sync; m110Sync=function(){ _ms113.apply(this,arguments); m113MarketWhy(); }; }catch(e){}
+/* ---------- v113.1: без долгой тишины между репликами в запасном режиме ----------
+   Было: каждая реплика заказывалась серверу только после того, как закончилась предыдущая, — пауза = сеть + синтез
+   (у длинного ответа Mira — несколько секунд, особенно заметно после вопроса ведущего).
+   Стало: пока звучит реплика, следующие две уже готовятся (и через границу частей); голос — быстрый вариант для разговора. */
+M113.tq=new Map();
+function m113TtsReq(i){ const S=M103.S; if(!S||!S.turns||i<0||i>=S.turns.length) return null; const k=(M103.key||'')+'|'+lang+'|'+i; if(M113.tq.has(k)) return M113.tq.get(k);
+  const tr=S.turns[i], t=m103Tx(tr.t); if(!t) return null;
+  const p=fetch(API_BASE+'/api/mk/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:mkId(),text:t,lang,v:tr.s==='h'?'host':'',rate:1,fast:true})}).then(r=>{ if(!r.ok){ const e=new Error('tts'); e.status=r.status; throw e; } return r.blob(); });
+  p.catch(()=>{}); M113.tq.set(k,p); if(M113.tq.size>40) M113.tq.delete(M113.tq.keys().next().value); return p; }
+async function m103Legacy(n,id){ if(!M103.legacy){ M103.legacy=true; m103NoteSet(M103.why==='quota'?m103T().quota:m103T().fallback); }
+  const [a0,z]=M103.S.parts[n], from=M103.turn>=a0&&M103.turn<z?M103.turn:a0;
+  for(let i=from;i<z;i++){ if(!M103.on||id!==M103.id) return; M103.turn=i; m103Mark(); const tr=M103.S.turns[i], x={w:tr.s==='h'?'h':'s',t:m103Tx(tr.t)};
+    const srv=!M103.noSrv&&typeof sfUseSrv==='function'&&sfUseSrv(); let b=null;
+    if(srv){ const cur=m113TtsReq(i); m113TtsReq(i+1); m113TtsReq(i+2); try{ b=await cur; }catch(e){ b=null; if(e&&e.status===429){ M103.noSrv=true; } } }
+    if(!M103.on||id!==M103.id) return; if(b&&b.size) await m103PlayBlob(b,null,id); else await new Promise(r=>m100Dev(x,r)); } }
+{ const _rs113=m103Reset; m103Reset=function(){ try{ M113.tq.clear(); }catch(e){} return _rs113.apply(this,arguments); }; }
 /* <</m113 js>> */
 </script>
 </body></html>
