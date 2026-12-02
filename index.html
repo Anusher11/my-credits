@@ -41052,6 +41052,11 @@ html.m115-rq header, html.m115-rq #bnav{animation:m115fd .3s cubic-bezier(0,0,.2
 .m115-row small{margin-top:2px;}
 .m115-see{display:inline-flex; align-items:center; min-height:calc(var(--k)*40px); margin:0 0 calc(var(--k)*6px); padding:0 calc(var(--k)*16px); border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink); font:inherit; font-size:.88rem; font-weight:650; cursor:pointer;}
 .m115-see:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
+.m115-sp{display:flex; flex-wrap:wrap; align-items:center; gap:calc(var(--k)*6px); margin:0 0 calc(var(--k)*10px);}
+.m115-sp>span{flex-basis:100%; font-size:max(.76rem,8.25pt); color:var(--muted);}
+.m115-sp>button{min-height:calc(var(--k)*36px); padding:0 calc(var(--k)*13px); border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink); font:inherit; font-size:.86rem; font-weight:600; cursor:pointer;}
+.m115-sp>button[aria-checked="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+.m115-sp>button:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
 @media (prefers-reduced-motion: reduce){ html.m115-rise .view>*, html.m115-rise header *, html.m115-rise #bnav, html.m115-rq .view>*, html.m115-rq header, html.m115-rq #bnav{animation:none!important;} }
 /* <</m115 css>> */
 </style>
@@ -41089,19 +41094,19 @@ const TX={
     closed:n=>`Кредит закрыт! ${pl(n,['Остался','Осталось','Осталось'])} ${n} ${pl(n,['кредит','кредита','кредитов'])}`, summit:'Вершина! Вы без кредитов', free:'Вы без кредитов',
     hol:{nav:'С Наврузом!',mother:'С Днём матери!',w8:'С 8 Марта!',ny:'С Новым годом!',i9:'С Днём независимости!',fitr:'С праздником Ураза-байрам!',adha:'С праздником Курбан-байрам!'}, more:n=>` Ещё ${n} мес.`,
     wx:{clear:'солнечно',clearN:'ясно',partly:'облачно',overcast:'пасмурно',fog:'туман',rain:'дождь',snow:'снег',storm:'гроза'}, moon:p=>`луна ${p}%`,
-    setT:'Сцена при запуске', setS:'Раз в день: небо, время года и погода — как у вас сейчас. Долгое нажатие на знак Mira — показать снова.', setGo:'Показать сейчас', src:'Погода: Open-Meteo'},
+    setT:'Сцена при запуске', setS:'Раз в день: небо, время года и погода — как у вас сейчас. Долгое нажатие на знак Mira — показать снова.', setGo:'Показать сейчас', spL:'Скорость', sp:['Медленно','Спокойно','Средне'], src:'Погода: Open-Meteo'},
   tg:{greet:['Субҳ ба хайр','Рӯз ба хайр','Шом ба хайр','Шаб ба хайр'], left:n=>`То қулла — ${n} моҳ`, left0:'Қулла хеле наздик', pct:p=>`${p}% роҳ тай шуд`,
     step:n=>n>0?`Як қадам пеш · боз ${n} моҳ`:'Як қадам пеш!', mile:['','Чоряки роҳ!','Нисфи роҳ!','Се чоряки роҳ!'],
     closed:n=>`Қарз пӯшида шуд! Боз ${n} монд`, summit:'Қулла! Шумо бе қарз', free:'Шумо бе қарз',
     hol:{nav:'Наврӯз муборак!',mother:'Рӯзи Модар муборак!',w8:'8 Март муборак!',ny:'Соли нав муборак!',i9:'Рӯзи Истиқлолият муборак!',fitr:'Иди Рамазон муборак!',adha:'Иди Қурбон муборак!'}, more:n=>` Боз ${n} моҳ.`,
     wx:{clear:'офтобӣ',clearN:'соф',partly:'қисман абрнок',overcast:'абрнок',fog:'туман',rain:'борон',snow:'барф',storm:'раъду барқ'}, moon:p=>`моҳ ${p}%`,
-    setT:'Манзара ҳангоми кушодан', setS:'Рӯзе як бор: осмон, фасл ва обу ҳаво — мисли ҳозира дар назди шумо. Нишони Mira-ро пахш карда нигоҳ доред — боз нишон медиҳад.', setGo:'Ҳозир нишон деҳ', src:'Обу ҳаво: Open-Meteo'},
+    setT:'Манзара ҳангоми кушодан', setS:'Рӯзе як бор: осмон, фасл ва обу ҳаво — мисли ҳозира дар назди шумо. Нишони Mira-ро пахш карда нигоҳ доред — боз нишон медиҳад.', setGo:'Ҳозир нишон деҳ', spL:'Суръат', sp:['Оҳиста','Ором','Миёна'], src:'Обу ҳаво: Open-Meteo'},
   en:{greet:['Good morning','Good afternoon','Good evening','Good night'], left:n=>`${n} ${n===1?'month':'months'} to the summit`, left0:'The summit is close', pct:p=>`${p}% of the way`,
     step:n=>n>0?`A step closer · ${n} mo to go`:'A step closer!', mile:['','A quarter of the way!','Halfway there!','Three quarters done!'],
     closed:n=>`Loan closed! ${n} to go`, summit:'Summit! You’re loan-free', free:'You’re loan-free',
     hol:{nav:'Happy Navruz!',mother:'Happy Mother’s Day!',w8:'Happy Women’s Day!',ny:'Happy New Year!',i9:'Happy Independence Day!',fitr:'Eid Mubarak!',adha:'Eid Mubarak!'}, more:()=>'',
     wx:{clear:'sunny',clearN:'clear',partly:'partly cloudy',overcast:'cloudy',fog:'fog',rain:'rain',snow:'snow',storm:'thunderstorm'}, moon:p=>`moon ${p}%`,
-    setT:'Launch scene', setS:'Once a day: the sky, season and weather as they are where you are. Long-press the Mira mark to replay.', setGo:'Play now', src:'Weather: Open-Meteo'}};
+    setT:'Launch scene', setS:'Once a day: the sky, season and weather as they are where you are. Long-press the Mira mark to replay.', setGo:'Play now', spL:'Speed', sp:['Slow','Calm','Medium'], src:'Weather: Open-Meteo'}};
 const T_=()=>{ let l='ru'; try{ l=lang; }catch(e){} return TX[l]||TX.ru; }, LG=()=>{ try{ return TX[lang]?lang:'ru'; }catch(e){ return 'ru'; } };
 
 /* ---------- мир: место, солнце, время года, погода, луна ---------- */
@@ -41173,6 +41178,8 @@ const LAND={winter:{far:'#DCE3E1',mid:'#B9C9C3',near:'#7F998F',front:'#4C665C',s
   autumn:{far:'#E6DAC8',mid:'#CDB490',near:'#A07B50',front:'#6A5033',snow:380,tree:'#4E3E30'}};
 const TRAIL='M112,900 C160,820 262,770 232,706 S118,652 168,598 S288,548 242,486 S166,430 214,388 S246,348 232,326';
 const M115={S:null, raf:0, busy:false, wxP:null, data:null};
+/* скорость сцены: 0,6 — медленно, 0,75 — спокойно (по умолчанию), 1 — средне */
+const SPEEDS=[.6,.75,1], speedK=()=>{ const v=+lsGet('m115sp'); return SPEEDS.includes(v)?v:.75; };
 window.M115=M115;
 function view(){ const W=innerWidth, H=innerHeight, s=Math.max(W/390,H/844); return {W,H,s,ox:(W-390*s)/2,oy:(H-844*s)/2,x0:-((W-390*s)/2)/s,x1:390+((W-390*s)/2)/s,y0:-((H-844*s)/2)/s}; }
 /* сцена — стопка слоёв: каждый слой — отдельный svg на весь экран; горы, небо, солнце, облака, огонёк и подпись двигаются
@@ -41300,18 +41307,18 @@ function quick(o,still){ if(!o) return done(o); const rg=o.querySelector('.rg');
   if(still){ o.style.transition='opacity .16s linear'; requestAnimationFrame(()=>{ o.style.opacity='0'; }); setTimeout(()=>done(o),190); H0.classList.remove('m115-hold','m115-still'); return; }
   if(rg){ rg.style.transition='transform .2s cubic-bezier(.4,0,1,1),opacity .2s cubic-bezier(.4,0,1,1)'; rg.style.transform='scale(.7)'; rg.style.opacity='0'; }
   o.style.transition='opacity .28s cubic-bezier(.4,0,.2,1)'; o.style.pointerEvents='none'; requestAnimationFrame(()=>{ o.style.opacity='0'; rise('m115-rq',900); }); setTimeout(()=>done(o),320); }
-function play(o,D,t0){ M115.busy=true; E.playing=true; M115.data=D; build(o,D); const start=performance.now()-(t0||0); M115.t0=start; let risen=false, counted=false, tcOn=false, tcOff=false;
+function play(o,D,t0){ M115.busy=true; E.playing=true; M115.data=D; build(o,D); const K=speedK(), T0=t0||0, st0=performance.now(), now=()=>T0+(performance.now()-st0)*K, start=st0-T0/K; M115.t0=start; M115.K=K; let risen=false, counted=false, tcOn=false, tcOff=false;
   o.style.opacity=''; o.style.transition=''; o.style.pointerEvents='';
-  const tick=()=>{ const t=performance.now()-start; try{ frame(t); }catch(e){ console.error('m115',e); return quick(o); }
+  const tick=()=>{ const t=now(); try{ frame(t); }catch(e){ console.error('m115',e); return quick(o); }
     if(!tcOn&&t>=TL.A+220){ tcOn=true; const m=metaTC(); if(m){ M115.tc=m.content; M115.tcSet=M115.S.skyC[0]; m.content=M115.tcSet; } }
     if(!tcOff&&t>=TL.D+200){ tcOff=true; const m=metaTC(); if(m&&M115.tc!=null&&m.content===M115.tcSet){ m.content=M115.tc; } M115.tc=null; }
     /* тяжёлая часть подъёма (стили, слои карточек) — заранее, пока сцена закрывает главную; само движение начнётся ровно в TL.H */
-    if(!risen&&t>=TL.H-350){ risen=true; rise('m115-rise',1300,Math.round(TL.H-t)); }
+    if(!risen&&t>=TL.H-350*K){ risen=true; rise('m115-rise',1300,Math.round((TL.H-t)/K)); }
     if(!counted&&t>=TL.H+60){ counted=true; try{ if(curView()&&curView().id==='view-today') m8CountUp(); }catch(e){} }
     if(t>=TL.END){ saveLast(D); return done(o); }
     M115.raf=requestAnimationFrame(tick); };
   M115.raf=requestAnimationFrame(tick);
-  M115.skip=()=>{ const t=performance.now()-start; cancelAnimationFrame(M115.raf); saveLast(D); if(t>=TL.H){ done(o); return; } o.style.transition='opacity .22s cubic-bezier(.4,0,.2,1)'; o.style.pointerEvents='none'; o.style.opacity='0'; rise('m115-rq',900); setTimeout(()=>done(o),250); };
+  M115.skip=()=>{ const t=now(); cancelAnimationFrame(M115.raf); saveLast(D); if(t>=TL.H){ done(o); return; } o.style.transition='opacity .22s cubic-bezier(.4,0,.2,1)'; o.style.pointerEvents='none'; o.style.opacity='0'; rise('m115-rq',900); setTimeout(()=>done(o),250); };
 }
 function overlay(){ let o=document.getElementById('m115o'); if(o) return o; o=document.createElement('div'); o.id='m115o'; o.setAttribute('aria-hidden','true');
   o.innerHTML='<i class="bg"></i><svg class="rg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#DDE3EF" stroke-width="4"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="#F2B53A" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 12 12)"/></svg>';
@@ -41355,10 +41362,12 @@ setInterval(()=>{ const o=document.getElementById('m115o'); if(o&&!M115.busy&&Da
 
 /* «Оформление»: включить или выключить сцену, посмотреть сейчас */
 try{ const _ts115=m8ThemeSheet; m8ThemeSheet=function(){ const r=_ts115.apply(this,arguments); try{ if(!sheet.querySelector('#m115Sw')){ const t=T_(), on=lsGet('m115off')!=='1';
-      const row=`<div class="m59-row m115-row"><div><b id="m115L">${esc(t.setT)}</b><small>${esc(t.setS)} ${esc(t.src)}</small></div><button type="button" class="m59-sw" id="m115Sw" role="switch" aria-checked="${on}" aria-labelledby="m115L"></button></div>${on&&!calm()?`<button type="button" class="m115-see" data-m115see="1">${esc(t.setGo)}</button>`:''}`;
+      const k=speedK(), sp=on&&!calm()?`<div class="m115-sp" role="radiogroup" aria-label="${esc(t.spL)}"><span>${esc(t.spL)}</span>${SPEEDS.map((v,i)=>`<button type="button" role="radio" aria-checked="${v===k}" data-m115sp="${v}">${esc(t.sp[i])}</button>`).join('')}</div>`:'';
+      const row=`<div class="m59-row m115-row"><div><b id="m115L">${esc(t.setT)}</b><small>${esc(t.setS)} ${esc(t.src)}</small></div><button type="button" class="m59-sw" id="m115Sw" role="switch" aria-checked="${on}" aria-labelledby="m115L"></button></div>${sp}${on&&!calm()?`<button type="button" class="m115-see" data-m115see="1">${esc(t.setGo)}</button>`:''}`;
       const host=sheet.querySelector('.m70-sunrow')||(sheet.querySelector('#m59Au')&&sheet.querySelector('#m59Au').closest('.m59-row')), rows=sheet.querySelectorAll('.sheet-row'), last=rows[rows.length-1];
       if(host) host.insertAdjacentHTML('afterend',row); else if(last) last.insertAdjacentHTML('beforebegin',row); else sheet.insertAdjacentHTML('beforeend',row);
       sheet.querySelector('#m115Sw').onclick=()=>{ lsSet('m115off',lsGet('m115off')==='1'?'0':'1'); m8ThemeSheet(); const b=sheet.querySelector('#m115Sw'); if(b) b.focus({preventScroll:true}); };
+      sheet.querySelectorAll('[data-m115sp]').forEach(b=>b.onclick=()=>{ lsSet('m115sp',b.dataset.m115sp); m8ThemeSheet(); const x=sheet.querySelector(`[data-m115sp="${b.dataset.m115sp}"]`); if(x) x.focus({preventScroll:true}); });
       const see=sheet.querySelector('[data-m115see]'); if(see) see.onclick=()=>{ try{ closeSheet(); }catch(e){} setTimeout(()=>M115.replay(),380); }; } }catch(e){ console.error('m115 set',e); } return r; }; }catch(e){}
 M115.pathData=pathData; M115.world=world; M115.holiday=holiday; M115.TX=TX; M115.wxFetch=wxFetch;
 /* для проверок: один кадр сцены без движения */
