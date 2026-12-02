@@ -6,7 +6,7 @@
 <style id="m115r">/* базовые стили, которые с v111 приходили из обёртки, — без изменений */:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Новая Mira</title>
 <meta name="description" content="Mira — кредиты, платежи и кто вам должен. Все платежи — спокойно.">
-<meta name="theme-color" content="#F1F5F2">
+<meta name="theme-color" content="#F8F6F1">
 <script>(function(){var d=document.documentElement,C={aur:'a',liq:'c',expr:'a',clay:'a',brut:'a',metal:'b'},O={paper:'aur',glass:'liq',plain:'expr',sand:'clay',night:'metal',gold:'metal'},lk='aur';try{var g=function(k){return localStorage.getItem(k)},v=g('m59lk'),o=g('m40sk');if(O[v])v=O[v];lk=(C[v]&&(!o||o==='auto'||C[v]===o))?v:o==='c'?'liq':o==='b'?'metal':'aur';if((o==='auto'||(!o&&g('m8theme')==='auto'))&&matchMedia('(prefers-color-scheme: dark)').matches)lk='metal';}catch(e){}d.className+=' m40 m59 m72 m95';d.setAttribute('data-lk',lk);d.setAttribute('data-sk',C[lk]);d.setAttribute('data-theme','light');})();</script>
 <script>/* v72: страховка запуска — если Mira не нарисовалась (ошибка или очень медленная загрузка), вместо белого экрана: что случилось, «Скопировать», «Починить» (сбросить сохранённую копию приложения; записи в телефоне не трогаются). Только ES5 — чтобы работала на любом телефоне. */
 (function(){var E=[],shown=0,dismissed=0,T0=Date.now();window.__miraErr=E;
@@ -10708,39 +10708,22 @@ html.m107-dk .m110-dot{background:#1A1220;}
 <style id="m115e">
   /* v115: первый кадр совпадает с окном Android (фон и кольцо) — дальше сцена «Перевал свободы» или короткий вход */
   #m115o{position:fixed; inset:0; z-index:2147483000; overflow:hidden; contain:strict;}
-  #m115o>.bg{position:absolute; inset:0; background:#F1F5F2;}
+  #m115o>.bg{position:absolute; inset:0; background:#F8F6F1;}
   #m115o>.rg{position:absolute; left:50%; top:50%; --ts:min(240px,62vw); width:var(--ts); height:var(--ts); margin:calc(var(--ts) / -2) 0 0 calc(var(--ts) / -2); border-radius:32%; overflow:hidden; display:block;}
   #m115o>.rg>svg{display:block; width:100%; height:100%;}
   html.m115-hold header, html.m115-hold .view>*, html.m115-hold #bnav{opacity:0;}
 </style>
 </head>
 <body>
-<div id="m115o" aria-hidden="true"><i class="bg"></i><div class="rg"><svg aria-hidden="true" focusable="false" viewBox="51.2 51.2 409.6 409.6"><defs>
-<linearGradient id="m115isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF2E2"/><stop offset=".42" stop-color="#FCD8B2"/><stop offset=".78" stop-color="#F5B386"/><stop offset="1" stop-color="#EE9C72"/></linearGradient>
-<radialGradient id="m115iglow"><stop offset="0" stop-color="#FFE8B0" stop-opacity=".95"/><stop offset=".6" stop-color="#FFE8B0" stop-opacity=".35"/><stop offset="1" stop-color="#FFE8B0" stop-opacity="0"/></radialGradient>
-<linearGradient id="m115igold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08F"/><stop offset=".55" stop-color="#F2B53A"/><stop offset="1" stop-color="#D68F1E"/></linearGradient>
-<linearGradient id="m115imtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F9170"/><stop offset=".45" stop-color="#1D5B45"/><stop offset="1" stop-color="#113A2C"/></linearGradient>
-<radialGradient id="m115idot"><stop offset="0" stop-color="#F7C04F" stop-opacity=".7"/><stop offset="1" stop-color="#F7C04F" stop-opacity="0"/></radialGradient>
-</defs><rect x="-200" y="-200" width="912" height="912" fill="url(#m115isky)"/>
-<g transform="translate(256 256) scale(0.82) translate(-256 -256)">
-<circle cx="256" cy="226" r="200" fill="url(#m115iglow)"/>
-<circle cx="256" cy="226" r="96" fill="none" stroke="#FFF7EC" stroke-opacity=".72" stroke-width="34"/>
-<circle cx="256" cy="226" r="96" fill="none" stroke="url(#m115igold)" stroke-width="34" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 256 226)"/>
-<path d="M158 196 A104 104 0 0 1 214 130" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="6" stroke-linecap="round"/>
-<path d="M-140 352 L-20 320 L58 342 L128 312 L196 352 L262 318 L330 346 L404 306 L470 330 L650 300 V700 H-140Z" fill="#F4C29C"/>
-<path d="M-140 400 L-10 360 L70 386 L150 350 L230 396 L300 360 L380 392 L460 356 L650 380 V700 H-140Z" fill="#E7A27E"/>
-<path d="M-130 660 C20 520 150 340 256 206 C362 340 492 520 642 660Z" fill="url(#m115imtn)"/>
-<path d="M256 206 C362 340 492 520 642 660 L318 660 C316 500 292 330 256 206Z" fill="#6FBF97" fill-opacity=".28"/>
-<path d="M256 206 C241 223 228 240 216 256 L233 251 L245 265 L257 250 L270 264 L282 250 L297 255 C285 239 271 223 256 206Z" fill="#FFFFFF"/>
-<path d="M256 206 C241 223 228 240 216 256 L233 251 L245 265 L256 251 Z" fill="#E3ECEA"/>
-<path d="M180 660 C214 560 306 492 286 432 C270 390 212 378 238 336" fill="none" stroke="url(#m115igold)" stroke-width="13" stroke-linecap="round"/>
-<path d="M238 336 C254 308 264 290 258 270" fill="none" stroke="#FFF4E6" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15"/>
-<circle cx="238" cy="336" r="30" fill="url(#m115idot)"/>
-<circle cx="238" cy="336" r="12" fill="#FFF8E6" stroke="#F2B53A" stroke-width="6.5"/>
-</g></svg></div></div>
+<div id="m115o" aria-hidden="true"><i class="bg"></i><div class="rg"><svg aria-hidden="true" focusable="false" viewBox="51.2 51.2 409.6 409.6"><defs><linearGradient id="m115iv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F2EEE3"/></linearGradient>
+<linearGradient id="m115im" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A8B63"/><stop offset="1" stop-color="#0B4A37"/></linearGradient>
+<linearGradient id="m115ia" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0B43C"/><stop offset=".6" stop-color="#D6921F"/><stop offset="1" stop-color="#B0700C"/></linearGradient></defs><g transform="translate(256 256) scale(0.66) translate(-256 -256) translate(-5 6)">
+<path d="M146 352 V196 L236 286 L292 230" fill="none" stroke="url(#m115im)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M292 230 L362 160" fill="none" stroke="url(#m115ia)" stroke-width="46" stroke-linecap="round"/>
+<path d="M318 142 H380 V204" fill="none" stroke="url(#m115ia)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div></div>
 <script>(function(){var E=window.M115E={mode:'quick',t0:Date.now()};try{var d=new Date(),ls=function(k){try{return localStorage.getItem(k)}catch(e){return null}};E.day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 var red=matchMedia('(prefers-reduced-motion: reduce)').matches,wide=innerWidth>760||innerWidth>innerHeight*0.8;
-E.ver='v115.3';E.fq=ls('m115fq')==='each'?'each':'day';E.calm=red?'red':ls('simple_v1')==='1'?'simple':'';
+E.ver='v115.4';E.fq=ls('m115fq')==='each'?'each':'day';E.calm=red?'red':ls('simple_v1')==='1'?'simple':'';
 E.mode=E.calm?'still':(ls('m115off')==='1'||/[?&](go|share)=/.test(location.search)||wide)?'quick':(E.fq==='each'||ls('m115day')!==E.day||ls('m115ver')!==E.ver)?'scene':'quick';}catch(e){}
 document.documentElement.classList.add(E.mode==='still'?'m115-still':'m115-hold');
 E.okIntro=function(){if(E.playing)return false;try{if(navigator.userActivation)return navigator.userActivation.isActive}catch(e){}return Date.now()-E.t0>6000};
